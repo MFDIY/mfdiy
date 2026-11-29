@@ -113,8 +113,8 @@ function Steadying({
 }
 
 /**
- * Temporary: ways to keep a fast-changing number readable, side by side on the same live values,
- * 20 times a second like the game's feed (0018). Every value but the simulator's jitters by up to
+ * Steady numbers and updates per second (0018), side by side on the same live values, 20 times a
+ * second like the game's feed. Every value but the simulator's jitters by up to
  * 1.6 m/s, as a real feed likely does.
  */
 export default {
@@ -122,8 +122,8 @@ export default {
   tags: ['!autodocs', '!visual']
 } satisfies Meta;
 
-/** Ignoring changes smaller than a width: steadier, but a wide one moves in jumps. */
-export const Deadband: StoryObj = {
+/** Steady numbers, up to a limit: the deadband narrows to the jitter it measures. */
+export const SteadyNumbers: StoryObj = {
   render: function Render(_args, context) {
     const signals = useSignals();
 
@@ -134,10 +134,9 @@ export const Deadband: StoryObj = {
         values={[signals.simulator, signals.speedingUp, signals.quiet]}
         ways={[
           { name: 'Off', options: {} },
-          { name: '2 m/s', options: { deadband: 2 } },
-          { name: '2 m/s, ratchet', options: { deadband: 2, ratchet: true } },
-          { name: 'Adaptive up to 2 m/s, ratchet', options: { adaptive: true, deadband: 2, ratchet: true } },
-          { name: 'Adaptive up to 5 m/s, ratchet', options: { adaptive: true, deadband: 5, ratchet: true } }
+          { name: 'Up to 1 m/s', options: { limit: 1 } },
+          { name: 'Up to 2 m/s', options: { limit: 2 } },
+          { name: 'Up to 5 m/s', options: { limit: 5 } }
         ]}
       />
     );
@@ -145,7 +144,7 @@ export const Deadband: StoryObj = {
 };
 
 /** Showing a new number at most so many times a second, while the value moves fast. */
-export const UpdateRate: StoryObj = {
+export const UpdatesPerSecond: StoryObj = {
   render: function Render(_args, context) {
     const signals = useSignals();
 
@@ -155,10 +154,10 @@ export const UpdateRate: StoryObj = {
         themeName={String(context.globals['theme'] ?? '')}
         values={[signals.simulator, signals.ramp]}
         ways={[
-          { name: 'As it comes, 20 a second', options: {} },
-          { name: '10 a second', options: { interval: 100 } },
-          { name: '4 a second', options: { interval: 250 } },
-          { name: '2 a second', options: { interval: 500 } }
+          { name: 'Off', options: {} },
+          { name: '10 a second', options: { perSecond: 10 } },
+          { name: '4 a second', options: { perSecond: 4 } },
+          { name: '2 a second', options: { perSecond: 2 } }
         ]}
       />
     );

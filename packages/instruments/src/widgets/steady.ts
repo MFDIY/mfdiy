@@ -1,22 +1,22 @@
 /**
- * Ways to keep a fast-changing number readable without lagging what it says (0018, "Steadier
- * numbers"). All are off unless asked for, and can be combined; being compared before choosing.
+ * Keeps a fast-changing number readable without lagging what it says (0018, "Steady numbers").
+ * Both settings are off unless given, and can be combined.
  */
 export type SteadyOptions = {
-  /** Narrows the deadband to the jitter measured on the value, up to `deadband`. */
-  adaptive?: boolean | undefined;
-  /** Changes the number shown only once the value has moved at least this far from it, in the signal's unit. */
-  deadband?: number | undefined;
-  /** Shows a new number at most this often, in milliseconds. */
-  interval?: number | undefined;
-  /** Lets the number keep moving the way it last moved by `step`; only turning back needs the deadband. */
-  ratchet?: boolean | undefined;
+  /**
+   * Steady numbers: the furthest the number shown may be from the value, in the signal's unit.
+   * Below it, the deadband narrows to the jitter measured on the value, and a number keeps moving
+   * the way it moves by a `step`; only turning back needs the deadband.
+   */
+  limit?: number | undefined;
+  /** Shows a new number at most this many times a second. */
+  perSecond?: number | undefined;
   /** The smallest change shown, one unit of the last digit; 1 unless given. */
   step?: number | undefined;
 };
 
 export type SteadyState = {
-  /** When the value last arrived. */
+  /** When the value last changed. */
   at: number;
   /** Which way the number shown last moved: -1, 0 or 1. */
   direction: number;
@@ -32,20 +32,24 @@ export type SteadyState = {
 const ESTIMATE_TIME_CONSTANT_MS = 500;
 const JITTER_TO_BAND = 3;
 
-/** Whether any way of steadying is turned on. */
-export function isSteadied({ deadband, interval }: SteadyOptions): boolean {
-  return (deadband !== undefined && deadband > 0) || (interval !== undefined && interval > 0);
+function interval({ perSecond }: SteadyOptions): number {
+  return perSecond !== undefined && perSecond > 0 ? 1000 / perSecond : 0;
 }
 
-/** The deadband in force: the one asked for, or, adapting, the measured jitter up to it. */
-export function steadyBand(state: SteadyState, { adaptive = false, deadband = 0 }: SteadyOptions): number {
-  return adaptive ? Math.min(deadband, state.jitter * JITTER_TO_BAND) : deadband;
+/** Whether either setting is turned on. */
+export function isSteadied(options: SteadyOptions): boolean {
+  return (options.limit !== undefined && options.limit > 0) || interval(options) > 0;
+}
+
+/** The deadband in force: the jitter measured on the value, up to the limit. */
+export function steadyBand(state: SteadyState, { limit = 0 }: SteadyOptions): number {
+  return Math.min(limit, state.jitter * JITTER_TO_BAND);
 }
 
 function hasMoved(state: SteadyState, options: SteadyOptions): boolean {
   const delta = state.raw - state.shown;
   const band = steadyBand(state, options);
-  const need = options.ratchet && Math.sign(delta) === state.direction ? Math.min(options.step ?? 1, band) : band;
+  const need = Math.sign(delta) === state.direction ? Math.min(options.step ?? 1, band) : band;
 
   return delta !== 0 && (band <= 0 || Math.abs(delta) >= need);
 }
@@ -72,9 +76,8 @@ export function nextSteady(
     raw,
     slope: previous.slope + (change / elapsed - previous.slope) * weight
   };
-  const due = now - previous.shownAt >= (options.interval ?? 0);
 
-  if (!due || !hasMoved(state, options)) {
+  if (now - previous.shownAt < interval(options) || !hasMoved(state, options)) {
     return state;
   }
 
@@ -88,11 +91,9 @@ export function nextSteady(
   };
 }
 
-/** When to look again with no new value: to show the latest once an interval has passed. */
+/** When to look again with no new value: to show the latest once it's time for a new number. */
 export function steadyWakeAt(state: SteadyState, options: SteadyOptions): number | undefined {
-  const interval = options.interval ?? 0;
+  const wait = interval(options);
 
-  return interval > 0 && hasMoved(state, options) && state.shownAt + interval > state.at
-    ? state.shownAt + interval
-    : undefined;
+  return wait > 0 && hasMoved(state, options) && state.shownAt + wait > state.at ? state.shownAt + wait : undefined;
 }
