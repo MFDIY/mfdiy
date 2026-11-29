@@ -60,9 +60,10 @@ Fast-changing values (speed in particular) are hard to read: the last digit flic
 - **Steady numbers, up to _n_** (in the signal's unit, e.g. "Up to 2 m/s"): the number shown is never more than _n_ from the value. Below that limit:
   - **The deadband adapts to the jitter.** MFDIY measures how far the value strays from its own trend and changes the number shown only once the value has moved further than that (three times the measured jitter) from it. A noisy signal gets the whole limit, a quiet one hardly any, so it stays close to the value.
   - **A ratchet.** A number that keeps moving the way it last moved changes as soon as it has moved one digit, so a slow climb counts up (400, 401, 402) instead of stepping by the deadband. Only turning back needs the deadband, as jitter turns back and forth.
-  - Its default limit is meant to come from the signal (the adapter's catalogue knows roughly how noisy each signal is), so most players only switch it on.
+  - Where it starts when switched on comes from the signal (`steadyUpTo` in the adapter's catalogue, which knows roughly how noisy each signal is; drafts until real frames), or one step, so most players only switch it on.
 - **Updates per second, at most _n_:** shows a new number at most _n_ times a second, always the latest when it's time.
-- Never averaging or smoothing, which lags exactly when it matters and shows a number that isn't the current one. Thresholds are judged on the value itself, never on the number shown, so amber and red come on at once.
+- **Set per input**, like thresholds: under Data, in each input's accordion item, before its thresholds (0023), as they describe the signal rather than the widget (`steadyUpTo` and `updatesPerSecond` on the binding). Widgets that show the value as a number use them; the Readout does, the Bar follows with its redesign.
+- Never averaging or smoothing, which lags exactly when it matters and shows a number that isn't the current one. Thresholds are judged on the value itself, never on the number shown, so amber and red come on at once; the panel says so under the thresholds once either setting is on.
 - Chosen by comparing on the same live values (`Widgets/Steadying`): the simulator's speed, a slow climb with 1.6 m/s of jitter, and the same climb quiet. Adaptive up to 2 m/s with the ratchet felt best on all three. Ruled out: a fixed deadband (wide enough for the jitter, it moves a slow climb in jumps; narrower, it only slows the flicker down); fewer digits while moving fast (rounding to tens). **Rolling digits** (each digit rolling into place like an airspeed drum) may come back later, tuned, as a finish rather than a fix; Readout's `rolling` prop keeps it for now.
 - `steady.ts` and `useSteadyNumber` in `packages/instruments`. Accepted by the maintainer on 2026-11-29.
 
@@ -78,5 +79,4 @@ Covers what real MFD pages show and the data the game provides, in the order tha
 
 ## Open questions
 
-- **Where steady numbers and updates per second are set** in the properties panel (0023): likely per input, under Data next to its thresholds and Hold state for, as they belong to the signal rather than the widget. And how a signal declares its default limit.
 - Mark **Accepted** once the maintainer has confirmed the list of types.
