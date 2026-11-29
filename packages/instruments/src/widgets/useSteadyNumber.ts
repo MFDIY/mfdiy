@@ -7,7 +7,7 @@ import { isSteadied, nextSteady, steadyWakeAt, type SteadyOptions, type SteadySt
  * set, it's the value itself. Thresholds are never judged on what this returns, only on the value.
  */
 export function useSteadyNumber(value: number | null, options: SteadyOptions): number | null {
-  const { deadband, interval } = options;
+  const { adaptive, deadband, interval, ratchet, step } = options;
   const steadied = isSteadied(options);
   const [state, setState] = useState<SteadyState | undefined>(undefined);
 
@@ -16,7 +16,7 @@ export function useSteadyNumber(value: number | null, options: SteadyOptions): n
       return;
     }
 
-    const current = { deadband, interval };
+    const current = { adaptive, deadband, interval, ratchet, step };
     const wakeAt = state?.raw === value ? steadyWakeAt(state, current) : performance.now();
 
     if (wakeAt === undefined) {
@@ -29,7 +29,7 @@ export function useSteadyNumber(value: number | null, options: SteadyOptions): n
     );
 
     return () => clearTimeout(timer);
-  }, [deadband, interval, state, steadied, value]);
+  }, [adaptive, deadband, interval, ratchet, state, steadied, step, value]);
 
   if (value === null || !steadied) {
     return value;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { nextSteady, steadyWakeAt, type SteadyOptions, type SteadyState } from './steady.js';
+import { nextSteady, steadyBand, steadyWakeAt, type SteadyOptions, type SteadyState } from './steady.js';
 
 function run(values: readonly (readonly [number, number])[], options: SteadyOptions): SteadyState {
   let state: SteadyState | undefined;
@@ -80,6 +80,37 @@ describe('nextSteady', () => {
     );
 
     expect(steadyWakeAt(state, options)).toBeUndefined();
+  });
+
+  it('keeps moving the way it moves by a step, and turns back only past the deadband', () => {
+    const options = { deadband: 2, ratchet: true };
+    const rising = run(
+      [
+        [0, 400],
+        [50, 402.1],
+        [100, 403.2]
+      ],
+      options
+    );
+
+    expect(rising.shown).toBe(403.2);
+    expect(nextSteady(rising, 401.6, 150, options).shown).toBe(403.2);
+    expect(nextSteady(rising, 401.1, 150, options).shown).toBe(401.1);
+  });
+
+  it('narrows the deadband to the jitter it measures', () => {
+    const options = { adaptive: true, deadband: 5 };
+    const quiet = run(
+      Array.from({ length: 40 }, (_, index) => [index * 50, 400 + (index % 2) * 0.2] as const),
+      options
+    );
+    const noisy = run(
+      Array.from({ length: 40 }, (_, index) => [index * 50, 400 + (index % 2) * 2] as const),
+      options
+    );
+
+    expect(steadyBand(quiet, options)).toBeLessThan(1);
+    expect(steadyBand(noisy, options)).toBe(5);
   });
 
   it('needs no wake-up once the latest value is shown', () => {

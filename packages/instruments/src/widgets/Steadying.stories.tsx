@@ -13,7 +13,7 @@ const TICK_MS = 50;
 const MAX_SPEED = 1400;
 const JITTER = 1.6;
 
-type Signals = { ramp: number; simulator: number; speedingUp: number; time: number };
+type Signals = { quiet: number; ramp: number; simulator: number; speedingUp: number; time: number };
 
 function jitter(): number {
   return (Math.random() - 0.5) * JITTER;
@@ -26,11 +26,11 @@ function simulatorStep(value: number): number {
   return drifted <= 0 ? MAX_SPEED : Math.min(MAX_SPEED, drifted);
 }
 
-/** Speeding up by 3 m/s a second for 10 s, then slowing down again, with jitter. */
-function speedingUp(time: number): number {
+/** Speeding up by 3 m/s a second for 10 s, then slowing down again, with jitter scaled by `noise`. */
+function speedingUp(time: number, noise = 1): number {
   const phase = (time / 1000) % 20;
 
-  return 400 + (phase < 10 ? phase : 20 - phase) * 3 + jitter();
+  return 400 + (phase < 10 ? phase : 20 - phase) * 3 + jitter() * noise;
 }
 
 /** Up to 1200 m/s in 6 s, back down in 6 s, then holding at 300 m/s for 3 s. */
@@ -50,6 +50,7 @@ function ramp(time: number): number {
 
 function useSignals(): Signals {
   const [signals, setSignals] = useState<Signals>({
+    quiet: 400,
     ramp: 300,
     simulator: 700,
     speedingUp: 400,
@@ -66,6 +67,7 @@ function useSignals(): Signals {
             ramp: ramp(time),
             simulator: simulatorStep(previous.simulator),
             speedingUp: speedingUp(time),
+            quiet: speedingUp(time, 0.2),
             time
           };
         }),
@@ -127,15 +129,15 @@ export const Deadband: StoryObj = {
 
     return (
       <Steadying
-        columns={['Simulator', 'Speeding up slowly']}
+        columns={['Simulator', 'Speeding up slowly', 'Same, quiet']}
         themeName={String(context.globals['theme'] ?? '')}
-        values={[signals.simulator, signals.speedingUp]}
+        values={[signals.simulator, signals.speedingUp, signals.quiet]}
         ways={[
           { name: 'Off', options: {} },
-          { name: '1 m/s', options: { deadband: 1 } },
           { name: '2 m/s', options: { deadband: 2 } },
-          { name: '5 m/s', options: { deadband: 5 } },
-          { name: '10 m/s', options: { deadband: 10 } }
+          { name: '2 m/s, ratchet', options: { deadband: 2, ratchet: true } },
+          { name: 'Adaptive up to 2 m/s, ratchet', options: { adaptive: true, deadband: 2, ratchet: true } },
+          { name: 'Adaptive up to 5 m/s, ratchet', options: { adaptive: true, deadband: 5, ratchet: true } }
         ]}
       />
     );
