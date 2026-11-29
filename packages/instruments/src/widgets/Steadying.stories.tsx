@@ -13,7 +13,7 @@ const TICK_MS = 50;
 const MAX_SPEED = 1400;
 const JITTER = 1.6;
 
-type Signals = { holding: number; ramp: number; simulator: number; speedingUp: number; time: number };
+type Signals = { ramp: number; simulator: number; speedingUp: number; time: number };
 
 function jitter(): number {
   return (Math.random() - 0.5) * JITTER;
@@ -24,11 +24,6 @@ function simulatorStep(value: number): number {
   const drifted = value + (Math.random() - 0.5) * MAX_SPEED * 0.02;
 
   return drifted <= 0 ? MAX_SPEED : Math.min(MAX_SPEED, drifted);
-}
-
-/** Holding a speed, drifting a little, with the jitter a real feed likely has. */
-function holding(time: number): number {
-  return 412 + Math.sin(time / 6000) * 1.5 + jitter();
 }
 
 /** Speeding up by 3 m/s a second for 10 s, then slowing down again, with jitter. */
@@ -55,7 +50,6 @@ function ramp(time: number): number {
 
 function useSignals(): Signals {
   const [signals, setSignals] = useState<Signals>({
-    holding: 412,
     ramp: 300,
     simulator: 700,
     speedingUp: 400,
@@ -69,7 +63,6 @@ function useSignals(): Signals {
           const time = previous.time + TICK_MS;
 
           return {
-            holding: holding(time),
             ramp: ramp(time),
             simulator: simulatorStep(previous.simulator),
             speedingUp: speedingUp(time),
@@ -127,21 +120,22 @@ export default {
   tags: ['!autodocs', '!visual']
 } satisfies Meta;
 
-/** Ignoring changes smaller than a width: steady while holding, but a wide one moves in jumps. */
+/** Ignoring changes smaller than a width: steadier, but a wide one moves in jumps. */
 export const Deadband: StoryObj = {
   render: function Render(_args, context) {
     const signals = useSignals();
 
     return (
       <Steadying
-        columns={['Holding', 'Speeding up slowly']}
+        columns={['Simulator', 'Speeding up slowly']}
         themeName={String(context.globals['theme'] ?? '')}
-        values={[signals.holding, signals.speedingUp]}
+        values={[signals.simulator, signals.speedingUp]}
         ways={[
           { name: 'Off', options: {} },
           { name: '1 m/s', options: { deadband: 1 } },
           { name: '2 m/s', options: { deadband: 2 } },
-          { name: '5 m/s', options: { deadband: 5 } }
+          { name: '5 m/s', options: { deadband: 5 } },
+          { name: '10 m/s', options: { deadband: 10 } }
         ]}
       />
     );
