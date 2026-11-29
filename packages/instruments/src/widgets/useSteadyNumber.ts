@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 
-import { nextSteady, steadyWakeAt, type SteadyOptions, type SteadyState } from './steady.js';
+import { isSteadied, nextSteady, steadyWakeAt, type SteadyOptions, type SteadyState } from './steady.js';
 
 /**
  * The number to show for a fast-changing value, steadied as `options` ask (0018). With no options
  * set, it's the value itself. Thresholds are never judged on what this returns, only on the value.
  */
 export function useSteadyNumber(value: number | null, options: SteadyOptions): number | null {
-  const { coarseAbove, deadband, interval, step } = options;
-  const steadied = coarseAbove !== undefined || deadband === true || interval !== undefined;
+  const { deadband, interval } = options;
+  const steadied = isSteadied(options);
   const [state, setState] = useState<SteadyState | undefined>(undefined);
 
   useEffect(() => {
@@ -16,7 +16,7 @@ export function useSteadyNumber(value: number | null, options: SteadyOptions): n
       return;
     }
 
-    const current = { coarseAbove, deadband, interval, step };
+    const current = { deadband, interval };
     const wakeAt = state?.raw === value ? steadyWakeAt(state, current) : performance.now();
 
     if (wakeAt === undefined) {
@@ -29,7 +29,7 @@ export function useSteadyNumber(value: number | null, options: SteadyOptions): n
     );
 
     return () => clearTimeout(timer);
-  }, [coarseAbove, deadband, interval, state, steadied, step, value]);
+  }, [deadband, interval, state, steadied, value]);
 
   if (value === null || !steadied) {
     return value;

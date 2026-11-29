@@ -11,8 +11,13 @@ import { useSteadyNumber } from './useSteadyNumber.js';
 
 const TICK_MS = 50;
 const MAX_SPEED = 1400;
+const JITTER = 1.6;
 
-type Signals = { cruising: number; ramp: number; simulator: number; time: number };
+type Signals = { holding: number; ramp: number; simulator: number; speedingUp: number; time: number };
+
+function jitter(): number {
+  return (Math.random() - 0.5) * JITTER;
+}
 
 /** The bridge's simulator: a random walk of up to 1 % of the range each tick, wrapping at the bottom. */
 function simulatorStep(value: number): number {
@@ -21,29 +26,41 @@ function simulatorStep(value: number): number {
   return drifted <= 0 ? MAX_SPEED : Math.min(MAX_SPEED, drifted);
 }
 
-/** Holding a speed, with the small noise a real feed likely has. */
-function cruising(time: number): number {
-  return 412 + Math.sin(time / 4000) * 3 + (Math.random() - 0.5) * 1.6;
+/** Holding a speed, drifting a little, with the jitter a real feed likely has. */
+function holding(time: number): number {
+  return 412 + Math.sin(time / 6000) * 1.5 + jitter();
 }
 
-/** Up to 1200 m/s in 6 s, back down in 6 s, then holding for 3 s. */
+/** Speeding up by 3 m/s a second for 10 s, then slowing down again, with jitter. */
+function speedingUp(time: number): number {
+  const phase = (time / 1000) % 20;
+
+  return 400 + (phase < 10 ? phase : 20 - phase) * 3 + jitter();
+}
+
+/** Up to 1200 m/s in 6 s, back down in 6 s, then holding at 300 m/s for 3 s. */
 function ramp(time: number): number {
   const phase = (time / 1000) % 15;
-  const noise = (Math.random() - 0.5) * 0.8;
 
   if (phase < 6) {
-    return (phase / 6) * 1200 + noise;
+    return 300 + (phase / 6) * 900 + jitter();
   }
 
   if (phase < 12) {
-    return ((12 - phase) / 6) * 1200 + noise;
+    return 300 + ((12 - phase) / 6) * 900 + jitter();
   }
 
-  return Math.max(0, noise);
+  return 300 + jitter();
 }
 
 function useSignals(): Signals {
-  const [signals, setSignals] = useState<Signals>({ cruising: 412, ramp: 0, simulator: 700, time: 0 });
+  const [signals, setSignals] = useState<Signals>({
+    holding: 412,
+    ramp: 300,
+    simulator: 700,
+    speedingUp: 400,
+    time: 0
+  });
 
   useEffect(() => {
     const timer = setInterval(
@@ -51,7 +68,13 @@ function useSignals(): Signals {
         setSignals(previous => {
           const time = previous.time + TICK_MS;
 
-          return { cruising: cruising(time), ramp: ramp(time), simulator: simulatorStep(previous.simulator), time };
+          return {
+            holding: holding(time),
+            ramp: ramp(time),
+            simulator: simulatorStep(previous.simulator),
+            speedingUp: speedingUp(time),
+            time
+          };
         }),
       TICK_MS
     );
@@ -62,43 +85,32 @@ function useSignals(): Signals {
   return signals;
 }
 
-function SteadyReadout({ options, rolling, value }: { options: SteadyOptions; rolling: boolean; value: number }) {
+function SteadyReadout({ options, value }: { options: SteadyOptions; value: number }) {
   const shown = useSteadyNumber(value, options) ?? value;
 
-  return <Readout label='Speed' rolling={rolling} unit='m/s' value={formatNumber(shown, { digits: 4 })} />;
+  return <Readout label='Speed' unit='m/s' value={formatNumber(shown, { digits: 4 })} />;
 }
 
-const ways: { name: string; options: Omit<SteadyOptions, 'step'>; rolling?: boolean }[] = [
-  { name: 'As it comes', options: {} },
-  { name: 'Deadband', options: { deadband: true } },
-  { name: '4 a second', options: { interval: 250 } },
-  { name: 'Deadband, 4 a second', options: { deadband: true, interval: 250 } },
-  { name: 'Fewer digits when fast', options: { coarseAbove: 40, deadband: true } },
-  { name: 'Rolling digits', options: {}, rolling: true },
-  { name: 'Deadband, rolling', options: { deadband: true }, rolling: true },
-  { name: 'Fewer digits, rolling', options: { coarseAbove: 40, deadband: true }, rolling: true }
-];
+type Way = { name: string; options: SteadyOptions };
 
-const columns = ['Simulator speed', 'Cruising, with noise', 'Speeding up, braking, holding'] as const;
-
-function Steadying({ themeName }: { themeName: string }) {
-  const signals = useSignals();
-  const values = [signals.simulator, signals.cruising, signals.ramp];
-
+function Steadying({
+  columns,
+  themeName,
+  values,
+  ways
+}: {
+  columns: readonly string[];
+  themeName: string;
+  values: readonly number[];
+  ways: readonly Way[];
+}) {
   return (
     <Comparison
-      cell={{ height: 88, width: 200 }}
+      cell={{ height: 88, width: 180 }}
       columns={columns}
       rows={ways.map(way => ({
         name: way.name,
-        cells: values.map((value, index) => (
-          <SteadyReadout
-            key={columns[index]}
-            options={{ ...way.options, step: 1 }}
-            rolling={way.rolling ?? false}
-            value={value}
-          />
-        ))
+        cells: values.map((value, index) => <SteadyReadout key={columns[index]} options={way.options} value={value} />)
       }))}
       themeName={themeName}
     />
@@ -107,13 +119,52 @@ function Steadying({ themeName }: { themeName: string }) {
 
 /**
  * Temporary: ways to keep a fast-changing number readable, side by side on the same live values,
- * 20 times a second like the game's feed (0018). Rolling digits need motion: they don't move with
- * reduced motion turned on.
+ * 20 times a second like the game's feed (0018). Every value but the simulator's jitters by up to
+ * 1.6 m/s, as a real feed likely does.
  */
 export default {
   title: 'Widgets/Steadying',
-  tags: ['!autodocs', '!visual'],
-  render: (_args, context) => <Steadying themeName={String(context.globals['theme'] ?? '')} />
+  tags: ['!autodocs', '!visual']
 } satisfies Meta;
 
-export const Compare: StoryObj = {};
+/** Ignoring changes smaller than a width: steady while holding, but a wide one moves in jumps. */
+export const Deadband: StoryObj = {
+  render: function Render(_args, context) {
+    const signals = useSignals();
+
+    return (
+      <Steadying
+        columns={['Holding', 'Speeding up slowly']}
+        themeName={String(context.globals['theme'] ?? '')}
+        values={[signals.holding, signals.speedingUp]}
+        ways={[
+          { name: 'Off', options: {} },
+          { name: '1 m/s', options: { deadband: 1 } },
+          { name: '2 m/s', options: { deadband: 2 } },
+          { name: '5 m/s', options: { deadband: 5 } }
+        ]}
+      />
+    );
+  }
+};
+
+/** Showing a new number at most so many times a second, while the value moves fast. */
+export const UpdateRate: StoryObj = {
+  render: function Render(_args, context) {
+    const signals = useSignals();
+
+    return (
+      <Steadying
+        columns={['Simulator', 'Speeding up, braking']}
+        themeName={String(context.globals['theme'] ?? '')}
+        values={[signals.simulator, signals.ramp]}
+        ways={[
+          { name: 'As it comes, 20 a second', options: {} },
+          { name: '10 a second', options: { interval: 100 } },
+          { name: '4 a second', options: { interval: 250 } },
+          { name: '2 a second', options: { interval: 500 } }
+        ]}
+      />
+    );
+  }
+};

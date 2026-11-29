@@ -15,11 +15,11 @@ type ComparisonProps = {
 
 /**
  * Stories only: a table of widgets on an MFD in the theme picked in the toolbar, one row per look
- * being compared, each cell about the size of a widget on a tablet.
+ * being compared, each cell about the size of a widget on a tablet. Narrower on a phone, so it fits.
  */
 export function Comparison({ cell = { height: 88, width: 150 }, columns, rows, themeName }: ComparisonProps) {
   const theme = builtInThemes.find(candidate => candidate.name === themeName) ?? builtInThemes[0];
-  const template = `112px repeat(${columns.length}, ${cell.width}px)`;
+  const template = `minmax(72px, 112px) repeat(${columns.length}, minmax(0, ${cell.width}px))`;
 
   return (
     <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>

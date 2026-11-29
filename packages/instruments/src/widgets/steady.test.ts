@@ -24,20 +24,20 @@ describe('nextSteady', () => {
           [0, 10],
           [50, 10.4]
         ],
-        { step: 1 }
+        {}
       ).shown
     ).toBe(10.4);
   });
 
-  it('holds the shown number while the value stays within a step of it', () => {
-    const options = { deadband: true, step: 1 };
+  it('holds the shown number while the value stays within the deadband of it', () => {
+    const options = { deadband: 2 };
 
     expect(
       run(
         [
           [0, 412.3],
-          [50, 413.1],
-          [100, 411.6]
+          [50, 414.1],
+          [100, 410.6]
         ],
         options
       ).shown
@@ -46,15 +46,15 @@ describe('nextSteady', () => {
       run(
         [
           [0, 412.3],
-          [50, 413.4]
+          [50, 414.4]
         ],
         options
       ).shown
-    ).toBe(413.4);
+    ).toBe(414.4);
   });
 
   it('shows a new number at most once an interval, and the latest when it comes round', () => {
-    const options = { interval: 250, step: 1 };
+    const options = { interval: 250 };
     const state = run(
       [
         [0, 10],
@@ -69,22 +69,21 @@ describe('nextSteady', () => {
     expect(nextSteady(state, 30, 250, options).shown).toBe(30);
   });
 
-  it('rounds to tens while the value moves fast, and shows every digit once it settles', () => {
-    const options = { coarseAbove: 40, step: 1 };
-    const fast = run(
-      Array.from({ length: 10 }, (_, index) => [index * 50, 100 + index * 7.3] as const),
+  it('needs no wake-up while the latest value is within the deadband', () => {
+    const options = { deadband: 2, interval: 250 };
+    const state = run(
+      [
+        [0, 10],
+        [50, 11]
+      ],
       options
     );
 
-    expect(fast.shown % 10).toBe(0);
-
-    const wakeAt = steadyWakeAt(fast, options) ?? 0;
-
-    expect(nextSteady(fast, fast.raw, wakeAt, options).shown).toBe(fast.raw);
+    expect(steadyWakeAt(state, options)).toBeUndefined();
   });
 
   it('needs no wake-up once the latest value is shown', () => {
-    const options = { interval: 250, step: 1 };
+    const options = { interval: 250 };
 
     expect(
       steadyWakeAt(
