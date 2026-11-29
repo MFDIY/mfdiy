@@ -18,7 +18,7 @@ import { starterDocuments } from './starterDocuments.js';
  * - Mapping these actions to the game's TriggerGameAction names (see ListTriggerableActions).
  */
 
-/** Drafts until real frames show what players need; users change them per widget (0023). */
+/** Drafts until real frames show what players need, as are the steady numbers' limits; users change them per widget (0023). */
 const runningLow: Thresholds = { low: { warning: 25, critical: 10 } };
 
 const percent = (id: string, label: string, group: string, thresholds?: Thresholds): SignalDefinition => ({
@@ -55,6 +55,7 @@ const signals: SignalDefinition[] = [
     min: 0,
     max: 1400,
     unit: 'm/s',
+    steadyUpTo: 2,
     unbounded: true
   },
   {
@@ -65,6 +66,7 @@ const signals: SignalDefinition[] = [
     min: 0,
     max: 100_000,
     unit: 'm',
+    steadyUpTo: 5,
     unbounded: true
   },
   {
@@ -75,6 +77,7 @@ const signals: SignalDefinition[] = [
     min: -10,
     max: 15,
     unit: 'g',
+    steadyUpTo: 0.2,
     thresholds: { high: { warning: 7, critical: 9 }, low: { warning: -3, critical: -5 } }
   },
   percent('flight.boost', 'Boost', 'Flight'),

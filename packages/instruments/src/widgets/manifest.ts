@@ -39,13 +39,18 @@ export type OptionValue = string | number | boolean;
 
 /**
  * A bound input as the widget receives it: the signal's definition, its current value, and how much
- * attention that value needs by the binding's thresholds. Widgets colour themselves by `state` and
- * never work it out; `thresholds` is there for those that mark them, like a gauge's red line (0023).
+ * attention that value needs by the binding's thresholds, judged on the value as it comes, never on
+ * a steadied number. Widgets colour themselves by `state` and never work it out; `thresholds` is
+ * there for those that mark them, like a gauge's red line (0023).
  */
 export type ResolvedInput = {
   signal: SignalDefinition;
   state: SignalState;
+  /** Steady numbers' limit, in the signal's unit, for widgets that show the value as a number (0018). */
+  steadyUpTo?: number | undefined;
   thresholds: Thresholds | undefined;
+  /** At most this many new numbers a second, for widgets that show the value as a number (0018). */
+  updatesPerSecond?: number | undefined;
   value: SignalValue;
 };
 
@@ -55,7 +60,14 @@ export function resolveInput(
   value: SignalValue,
   binding: Binding | undefined
 ): ResolvedInput {
-  return { signal, state: thresholdState(value, binding?.thresholds), thresholds: binding?.thresholds, value };
+  return {
+    signal,
+    state: thresholdState(value, binding?.thresholds),
+    steadyUpTo: binding?.steadyUpTo,
+    thresholds: binding?.thresholds,
+    updatesPerSecond: binding?.updatesPerSecond,
+    value
+  };
 }
 
 export type WidgetAction = {

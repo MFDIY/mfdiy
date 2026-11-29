@@ -32,7 +32,7 @@ const catalogue: Catalogue = {
       unit: 'g',
       thresholds: { high: { warning: 7, critical: 9 }, low: { warning: -3, critical: -5 } }
     },
-    { id: 'speed', label: 'Speed', group: 'Flight', kind: 'number', min: 0, max: 1400, unit: 'm/s' },
+    { id: 'speed', label: 'Speed', group: 'Flight', kind: 'number', min: 0, max: 1400, steadyUpTo: 2, unit: 'm/s' },
     { id: 'gear', label: 'Landing gear down', group: 'Vehicle', kind: 'boolean' },
     {
       id: 'mode',
@@ -63,7 +63,8 @@ const layout: Layout = {
     empty: { column: 1, row: 5, columnSpan: 4, rowSpan: 4 },
     mode: { column: 5, row: 5, columnSpan: 4, rowSpan: 4 },
     'low-fuel': { column: 9, row: 5, columnSpan: 4, rowSpan: 4 },
-    'to-combat': { column: 13, row: 5, columnSpan: 4, rowSpan: 4 }
+    'to-combat': { column: 13, row: 5, columnSpan: 4, rowSpan: 4 },
+    'steady-speed': { column: 17, row: 5, columnSpan: 4, rowSpan: 4 }
   }
 };
 
@@ -100,6 +101,11 @@ const page: PageData = {
       bindings: { value: { signal: 'fuel', thresholds: { low: { warning: 20, critical: 10 } } } }
     },
     { id: 'to-combat', type: 'label', action: { page: 'combat' } },
+    {
+      id: 'steady-speed',
+      type: 'readout',
+      bindings: { value: { signal: 'speed', steadyUpTo: 2, updatesPerSecond: 4 } }
+    },
     { id: 'new-light', type: 'light' }
   ]
 };
@@ -216,6 +222,27 @@ export const BarWarningBothWays: Story = { args: { selectedId: 'g-force' } };
 
 /** A readout of a number with no default thresholds; both sides are off. */
 export const Readout: Story = { args: { selectedId: 'speed' } };
+
+/** A readout with steady numbers and updates per second on, and a note that warnings don't wait for them (0018). */
+export const ReadoutSteadied: Story = { args: { selectedId: 'steady-speed' } };
+
+/** Switching steady numbers on starts at the signal's own limit; Reset turns both off again. */
+export const SwitchingOnSteadyNumbers: Story = {
+  tags: ['!dev', '!visual'],
+  args: { selectedId: 'speed' },
+  play: async ({ canvasElement, userEvent }) => {
+    const panel = within(canvasElement);
+
+    await expect(panel.queryByRole('textbox', { name: 'Up to' })).not.toBeInTheDocument();
+    await userEvent.click(panel.getByRole('switch', { name: 'Steady numbers' }));
+    await expect(panel.getByRole('textbox', { name: 'Up to' })).toHaveValue('2');
+    await userEvent.click(panel.getByRole('switch', { name: 'Limit updates per second' }));
+    await expect(panel.getByRole('textbox', { name: 'Updates per second' })).toHaveValue('4');
+    await userEvent.click(panel.getByRole('button', { name: 'Reset' }));
+    await expect(panel.getByRole('switch', { name: 'Steady numbers' })).not.toBeChecked();
+    await expect(panel.getByRole('switch', { name: 'Limit updates per second' })).not.toBeChecked();
+  }
+};
 
 /** A readout of something that isn't a number has no thresholds. */
 export const ReadoutOfAChoice: Story = { args: { selectedId: 'mode' } };

@@ -3,8 +3,9 @@ import type { Binding, SignalDefinition } from '@mfdiy/schema';
 import type { FocusEvent } from 'react';
 
 import { bindingFor } from '@mfdiy/schema';
-import { Box, Button, Inline, NumberField, Stack, Toggletip } from '@mfdiy/ui/components';
+import { Box, Button, Inline, NumberField, Stack, Text, Toggletip } from '@mfdiy/ui/components';
 
+import { SteadyFields } from './SteadyFields.js';
 import { ThresholdFields } from './ThresholdFields.js';
 import { OpensRow, Typing } from './fields.js';
 import { atDefaults } from './inputs.js';
@@ -23,7 +24,10 @@ type InputFieldsProps = {
   signal: SignalDefinition | undefined;
 };
 
-/** Everything about one of a widget's inputs (0023): its signal, thresholds, Hold state for and Reset. */
+/**
+ * Everything about one of a widget's inputs (0023): its signal, steady numbers and updates per second
+ * (0018), thresholds, Hold state for and Reset.
+ */
 export function InputFields({ binding, input, merge, onBlur, onChange, onPick, required, signal }: InputFieldsProps) {
   const numeric = binding && signal?.kind === 'number' ? signal : undefined;
 
@@ -38,6 +42,14 @@ export function InputFields({ binding, input, merge, onBlur, onChange, onPick, r
       />
       {binding && numeric ? (
         <>
+          <SteadyFields
+            binding={binding}
+            input={input}
+            merge={merge}
+            onBlur={onBlur}
+            onChange={onChange}
+            signal={numeric}
+          />
           <ThresholdFields
             input={input}
             merge={merge}
@@ -50,6 +62,11 @@ export function InputFields({ binding, input, merge, onBlur, onChange, onPick, r
             signal={numeric}
             thresholds={binding.thresholds}
           />
+          {binding.steadyUpTo || binding.updatesPerSecond ? (
+            <Text color='text.dim' variant='body'>
+              Warnings use the value as it comes, so steady numbers and updates per second never delay them.
+            </Text>
+          ) : null}
           <Typing onBlur={onBlur}>
             <NumberField
               description='Keeps a warning showing for this long after the value is back, instead of clearing at once. Warnings still show straight away. Useful to reduce flickering.'
@@ -73,7 +90,7 @@ export function InputFields({ binding, input, merge, onBlur, onChange, onPick, r
               </Button>
             </Box>
             <Toggletip label='About Reset'>
-              {`Puts this input's thresholds and Hold state for back to ${numeric.label}'s defaults.`}
+              {`Puts this input's settings back to ${numeric.label}'s defaults: steady numbers and updates per second off, its thresholds, and Hold state for.`}
             </Toggletip>
           </Inline>
         </>

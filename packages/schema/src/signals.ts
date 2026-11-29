@@ -43,6 +43,8 @@ export const NumberSignalSchema = v.object({
   min: v.number(),
   max: v.number(),
   unit: v.optional(v.pipe(v.string(), v.maxLength(16))),
+  /** Where steady numbers start when a player switches them on, roughly how far the value jitters (0018). */
+  steadyUpTo: v.optional(v.pipe(v.number(), v.gtValue(0))),
   /** Copied into a binding when the signal is picked, so a new widget warns without setting up. */
   thresholds: v.optional(ThresholdsSchema),
   /**

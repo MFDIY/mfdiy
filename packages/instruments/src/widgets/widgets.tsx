@@ -9,6 +9,7 @@ import { Readout } from '../primitives/Readout.js';
 
 import { formatNumber, formatValue, normalise } from './format.js';
 import { readOption, type ResolvedInput, type WidgetManifest, type WidgetProps } from './manifest.js';
+import { useSteadyNumber } from './useSteadyNumber.js';
 
 /*
  * Widgets connect pure primitives to data: they turn resolved inputs and options into primitive
@@ -70,6 +71,11 @@ function ReadoutWidget(props: WidgetProps) {
   const input = props.inputs['value'];
   const unit = input?.signal.kind === 'number' ? input.signal.unit : undefined;
   const decimals = readOption(props, 'decimals', 0);
+  const shown = useSteadyNumber(typeof input?.value === 'number' ? input.value : null, {
+    limit: input?.steadyUpTo,
+    perSecond: input?.updatesPerSecond,
+    step: 10 ** -decimals
+  });
 
   return pressable(
     props,
@@ -78,8 +84,8 @@ function ReadoutWidget(props: WidgetProps) {
       state={input?.state ?? 'normal'}
       unit={unit}
       value={
-        typeof input?.value === 'number'
-          ? formatNumber(input.value, { decimals, digits: readOption(props, 'digits', 0) })
+        shown !== null
+          ? formatNumber(shown, { decimals, digits: readOption(props, 'digits', 0) })
           : formatValue(input, decimals)
       }
     />

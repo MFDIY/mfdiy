@@ -5,12 +5,17 @@ import { bindingFor } from '@mfdiy/schema';
 const levelsOf = (thresholds: Thresholds | undefined) =>
   (['low', 'high'] as const).flatMap(side => [thresholds?.[side]?.warning, thresholds?.[side]?.critical]);
 
-/** Whether an input's thresholds and hold are its signal's defaults, so Reset has nothing to do. */
+/** Whether an input's settings are its signal's defaults, so Reset has nothing to do. */
 export function atDefaults(binding: Binding, signal: SignalDefinition): boolean {
   const defaults = bindingFor(signal);
   const ours = levelsOf(binding.thresholds);
 
-  return !binding.holdSeconds && levelsOf(defaults.thresholds).every((level, index) => level === ours[index]);
+  return (
+    !binding.holdSeconds &&
+    !binding.steadyUpTo &&
+    !binding.updatesPerSecond &&
+    levelsOf(defaults.thresholds).every((level, index) => level === ours[index])
+  );
 }
 
 /** What an input shows, at a glance: its signal and thresholds, e.g. "Hydrogen fuel · low 25 / 10 %". */
