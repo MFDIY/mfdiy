@@ -11,6 +11,11 @@ export const readoutStates = ['normal', 'warning', 'critical'] as const;
 
 export type ReadoutState = (typeof readoutStates)[number];
 
+/** Temporary, to compare where a surface ends: inside the readout's margins, or at its bottom and sides. */
+export const surfaceBounds = ['margins', 'edges'] as const;
+
+export type SurfaceBounds = (typeof surfaceBounds)[number];
+
 /** A number split for display: its sign, the leading zeros drawn dim, then the digits that count (0022). */
 export type ReadoutNumber = {
   digits: string;
@@ -31,6 +36,8 @@ export type ReadoutProps = {
   state?: ReadoutState | undefined;
   /** Drawn as the readout's surface, under its label and value, e.g. the value's history (`Trace`). */
   surface?: ReactNode | undefined;
+  /** Temporary, see `surfaceBounds`. */
+  surfaceBounds?: SurfaceBounds | undefined;
   unit?: string | undefined;
   /**
    * Text, left-aligned; a number, right-aligned so its last digit stays put (0022); or `null` for a
@@ -200,7 +207,16 @@ function lengthOf(value: ReadoutNumber | string | null): number {
  * gets the whole width, and the value sits at the bottom, so a row of readouts lines up; in a wide,
  * low cell the label moves to its left. Digits roll into place on drums (0018).
  */
-export function Readout({ boxed = false, characters, label, state = 'normal', surface, unit, value }: ReadoutProps) {
+export function Readout({
+  boxed = false,
+  characters,
+  label,
+  state = 'normal',
+  surface,
+  surfaceBounds = 'margins',
+  unit,
+  value
+}: ReadoutProps) {
   const size = Math.max(characters ?? 0, lengthOf(value), 1);
   const kind = value === null || typeof value === 'object' ? 'number' : 'text';
 
@@ -213,7 +229,10 @@ export function Readout({ boxed = false, characters, label, state = 'normal', su
       justifyContent='space-between'
     >
       {surface ? (
-        <Box className={styles.surface} cssVariables={assignInlineVars({ [styles.characters]: String(size) })}>
+        <Box
+          className={[styles.surface, surfaceBounds === 'edges' ? styles.surfaceToEdges : undefined]}
+          cssVariables={assignInlineVars({ [styles.characters]: String(size) })}
+        >
           {surface}
         </Box>
       ) : null}
