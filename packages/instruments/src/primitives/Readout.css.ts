@@ -2,6 +2,7 @@ import { createVar, keyframes, style } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
+import { drumBlurMask } from './drumBlur.js';
 import { labelFontSize } from './shared.css.js';
 import { glow, transition } from './styleHelpers.js';
 
@@ -116,8 +117,13 @@ export const strip = style({
   }
 });
 
+/** How far a drum may lag behind its number, in digits, and so how many digits its strip holds. */
+export const drumReach = 40;
+export const drumLines = drumReach * 2 + 20;
+
 export const drumDigits = style({
-  transform: `translateY(calc(1em * ${offset}))`
+  transform: `translateY(calc(1em * ${offset}))`,
+  willChange: 'transform'
 });
 
 /** How strongly a roll blurs, by how far it went; fixed values, so the blur runs off the main thread. */
@@ -147,3 +153,33 @@ export const blurFade = Object.fromEntries(
     [`${level}-odd`, fade(level)]
   ])
 ) as Record<`${BlurLevel}-${'even' | 'odd'}`, string>;
+
+export const blurredDigits = style({
+  backgroundColor: 'currentColor',
+  height: `${drumLines}em`,
+  maskImage: `url(${drumBlurMask})`,
+  maskPosition: '0 0',
+  maskRepeat: 'repeat-y',
+  maskSize: '100% 10em',
+  opacity: 0
+});
+
+const opacityFade = (from: number, to: number) =>
+  style({
+    animation: `${keyframes({ from: { opacity: from }, to: { opacity: to } })} ${token('duration')} ease-out`,
+
+    '@media': {
+      '(prefers-reduced-motion: reduce)': { animation: 'none' }
+    }
+  });
+
+const opacityFades = (from: (level: BlurLevel) => number, to: number) =>
+  Object.fromEntries(
+    blurLevels.flatMap(level => [
+      [`${level}-even`, opacityFade(from(level), to)],
+      [`${level}-odd`, opacityFade(from(level), to)]
+    ])
+  ) as Record<`${BlurLevel}-${'even' | 'odd'}`, string>;
+
+export const blurredFade = opacityFades(level => level / blurLevels.length, 0);
+export const sharpFade = opacityFades(level => 1 - (0.85 * level) / blurLevels.length, 1);

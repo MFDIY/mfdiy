@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
 import * as styles from './Readout.css.js';
-import { blurLevels } from './Readout.css.js';
+import { blurLevels, drumLines, drumReach } from './Readout.css.js';
 
 export const readoutStates = ['normal', 'warning', 'critical'] as const;
 
@@ -19,6 +19,11 @@ export type ReadoutNumber = {
   zeros: string;
 };
 
+/** Temporary: none; a CSS blur filter; or a strip of digits blurred only vertically, faded in (0018). */
+export const readoutMotionBlurs = ['none', 'filter', 'strip'] as const;
+
+export type ReadoutMotionBlur = (typeof readoutMotionBlurs)[number];
+
 export type ReadoutProps = {
   /** In a hairline box; without one, only the value and its label show (0018). */
   boxed?: boolean | undefined;
@@ -28,8 +33,8 @@ export type ReadoutProps = {
    */
   characters?: number | undefined;
   label: string;
-  /** Temporary: digits rolling fast blur, while it's compared with none (0018). */
-  motionBlur?: boolean | undefined;
+  /** Temporary: how digits rolling fast blur, while the ways are compared (0018). */
+  motionBlur?: ReadoutMotionBlur | undefined;
   state?: ReadoutState | undefined;
   unit?: string | undefined;
   /**
@@ -39,8 +44,7 @@ export type ReadoutProps = {
   value: ReadoutNumber | string | null;
 };
 
-const DRUM_REACH = 40;
-const DRUM_TEXT = Array.from({ length: DRUM_REACH * 2 + 20 }, (_, index) => index % 10).join(' ');
+const DRUM_TEXT = Array.from({ length: drumLines }, (_, index) => index % 10).join(' ');
 const SHARP_STEPS = 1;
 const STEPS_PER_BLUR_LEVEL = 3;
 
@@ -62,7 +66,7 @@ function nextPosition(position: number, from: number, to: number): number {
  * by how far the drum rolled and sharpen as it slows; only a filter and transforms change, which
  * the graphics card applies, so nothing is drawn again while it rolls.
  */
-function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionBlur: boolean }) {
+function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionBlur: ReadoutMotionBlur }) {
   const [drum, setDrum] = useState({ blur: 0, count, position: count % 10, turn: 0 });
 
   if (drum.count !== count) {
@@ -77,9 +81,15 @@ function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionB
     });
   }
 
-  const start = Math.floor((drum.position - DRUM_REACH) / 10) * 10;
+  const start = Math.floor((drum.position - drumReach) / 10) * 10;
   const level = blurLevels.find(candidate => candidate === drum.blur);
-  const fade = level && motionBlur ? (`${level}-${drum.turn % 2 === 0 ? 'even' : 'odd'}` as const) : undefined;
+  const fade = level ? (`${level}-${drum.turn % 2 === 0 ? 'even' : 'odd'}` as const) : undefined;
+  const sharpFade =
+    fade && motionBlur === 'filter'
+      ? styles.blurFade[fade]
+      : fade && motionBlur === 'strip'
+        ? styles.sharpFade[fade]
+        : undefined;
 
   return (
     <Box
@@ -104,7 +114,7 @@ function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionB
         tagName='span'
       >
         <Box
-          className={[styles.drumDigits, fade ? styles.blurFade[fade] : undefined]}
+          className={[styles.drumDigits, sharpFade]}
           left='none'
           position='absolute'
           right='none'
@@ -113,12 +123,21 @@ function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionB
         >
           {DRUM_TEXT}
         </Box>
+        {motionBlur === 'strip' ? (
+          <Box
+            className={[styles.drumDigits, styles.blurredDigits, fade ? styles.blurredFade[fade] : undefined]}
+            left='none'
+            position='absolute'
+            right='none'
+            tagName='span'
+          />
+        ) : null}
       </Box>
     </Box>
   );
 }
 
-function NumberValue({ motionBlur, number }: { motionBlur: boolean; number: ReadoutNumber }) {
+function NumberValue({ motionBlur, number }: { motionBlur: ReadoutMotionBlur; number: ReadoutNumber }) {
   const characters = [...(number.zeros + number.digits)];
   const digits = characters.filter(character => /\d/.test(character)).join('');
   let digitsSeen = 0;
@@ -165,7 +184,7 @@ export function Readout({
   boxed = false,
   characters,
   label,
-  motionBlur = false,
+  motionBlur = 'none',
   state = 'normal',
   unit,
   value

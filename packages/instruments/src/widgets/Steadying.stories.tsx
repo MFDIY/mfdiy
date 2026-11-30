@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 
 import { Comparison } from '../primitives/Comparison.js';
-import { Readout } from '../primitives/Readout.js';
+import { Readout, type ReadoutMotionBlur } from '../primitives/Readout.js';
 
 import { formatNumber } from './format.js';
 import { useSteadyNumber } from './useSteadyNumber.js';
@@ -80,7 +80,15 @@ function useSignals(): Signals {
   return signals;
 }
 
-function SteadyReadout({ motionBlur, options, value }: { motionBlur: boolean; options: SteadyOptions; value: number }) {
+function SteadyReadout({
+  motionBlur,
+  options,
+  value
+}: {
+  motionBlur: ReadoutMotionBlur;
+  options: SteadyOptions;
+  value: number;
+}) {
   const shown = useSteadyNumber(value, options) ?? value;
 
   return (
@@ -95,7 +103,7 @@ function SteadyReadout({ motionBlur, options, value }: { motionBlur: boolean; op
   );
 }
 
-type Way = { motionBlur?: boolean; name: string; options: SteadyOptions };
+type Way = { motionBlur?: ReadoutMotionBlur; name: string; options: SteadyOptions };
 
 function Steadying({
   columns,
@@ -117,7 +125,7 @@ function Steadying({
         cells: values.map((value, index) => (
           <SteadyReadout
             key={columns[index]}
-            motionBlur={way.motionBlur ?? false}
+            motionBlur={way.motionBlur ?? 'none'}
             options={way.options}
             value={value}
           />
@@ -181,8 +189,9 @@ export const UpdatesPerSecond: StoryObj = {
 };
 
 /**
- * Temporary: motion blur on the rolling drums (0018), on steady numbers up to 2 m/s. A smeared copy
- * of each drum fades out as it slows, by how far it rolled: none for a step, fully for a turn.
+ * Temporary: motion blur on the rolling drums (0018), on steady numbers up to 2 m/s, by how far a
+ * drum rolled: none for a step, most for a turn. The blur filter softens the digits every way; the
+ * blurred strip fades in a copy of 0–9 blurred only vertically, drawn once at build time.
  */
 export const MotionBlur: StoryObj = {
   render: function Render(_args, context) {
@@ -195,7 +204,8 @@ export const MotionBlur: StoryObj = {
         values={[signals.simulator, signals.speedingUp, signals.ramp]}
         ways={[
           { name: 'Drum', options: { limit: 2 } },
-          { motionBlur: true, name: 'Drum, motion blur', options: { limit: 2 } }
+          { motionBlur: 'filter', name: 'Blur filter', options: { limit: 2 } },
+          { motionBlur: 'strip', name: 'Blurred strip', options: { limit: 2 } }
         ]}
       />
     );
