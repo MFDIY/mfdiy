@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 
 import { Comparison } from '../primitives/Comparison.js';
-import { Readout, type ReadoutMotionBlur } from '../primitives/Readout.js';
+import { Readout } from '../primitives/Readout.js';
 
 import { formatNumber } from './format.js';
 import { useSteadyNumber } from './useSteadyNumber.js';
@@ -80,30 +80,13 @@ function useSignals(): Signals {
   return signals;
 }
 
-function SteadyReadout({
-  motionBlur,
-  options,
-  value
-}: {
-  motionBlur: ReadoutMotionBlur;
-  options: SteadyOptions;
-  value: number;
-}) {
+function SteadyReadout({ options, value }: { options: SteadyOptions; value: number }) {
   const shown = useSteadyNumber(value, options) ?? value;
 
-  return (
-    <Readout
-      boxed
-      characters={4}
-      label='Speed'
-      motionBlur={motionBlur}
-      unit='m/s'
-      value={formatNumber(shown, { digits: 4 })}
-    />
-  );
+  return <Readout boxed characters={4} label='Speed' unit='m/s' value={formatNumber(shown, { digits: 4 })} />;
 }
 
-type Way = { motionBlur?: ReadoutMotionBlur; name: string; options: SteadyOptions };
+type Way = { name: string; options: SteadyOptions };
 
 function Steadying({
   columns,
@@ -122,14 +105,7 @@ function Steadying({
       columns={columns}
       rows={ways.map(way => ({
         name: way.name,
-        cells: values.map((value, index) => (
-          <SteadyReadout
-            key={columns[index]}
-            motionBlur={way.motionBlur ?? 'none'}
-            options={way.options}
-            value={value}
-          />
-        ))
+        cells: values.map((value, index) => <SteadyReadout key={columns[index]} options={way.options} value={value} />)
       }))}
       themeName={themeName}
     />
@@ -189,11 +165,10 @@ export const UpdatesPerSecond: StoryObj = {
 };
 
 /**
- * Temporary: motion blur on the rolling drums (0018), on steady numbers up to 2 m/s, by how far a
- * drum rolls: a copy of 0–9 blurred only vertically, drawn once at build time, fades in over the
- * digits, from 10 digits a second. Two strengths: blurred by 0.18 em and by 0.3 em.
+ * Digits roll on drums, like an odometer, and blur only vertically while a drum rolls fast the same
+ * way, on steady numbers up to 2 m/s (0018). With reduced motion, nothing rolls or blurs.
  */
-export const MotionBlur: StoryObj = {
+export const RollingDigits: StoryObj = {
   render: function Render(_args, context) {
     const signals = useSignals();
 
@@ -202,11 +177,7 @@ export const MotionBlur: StoryObj = {
         columns={['Simulator', 'Speeding up slowly', 'Speeding up, braking']}
         themeName={String(context.globals['theme'] ?? '')}
         values={[signals.simulator, signals.speedingUp, signals.ramp]}
-        ways={[
-          { name: 'Drum', options: { limit: 2 } },
-          { motionBlur: 'medium', name: 'Medium', options: { limit: 2 } },
-          { motionBlur: 'strong', name: 'Strong', options: { limit: 2 } }
-        ]}
+        ways={[{ name: 'Up to 2 m/s', options: { limit: 2 } }]}
       />
     );
   }

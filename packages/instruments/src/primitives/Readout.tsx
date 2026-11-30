@@ -19,11 +19,6 @@ export type ReadoutNumber = {
   zeros: string;
 };
 
-/** Temporary: none, or a strip of digits blurred only vertically, faded in, in two strengths (0018). */
-export const readoutMotionBlurs = ['none', 'medium', 'strong'] as const;
-
-export type ReadoutMotionBlur = (typeof readoutMotionBlurs)[number];
-
 export type ReadoutProps = {
   /** In a hairline box; without one, only the value and its label show (0018). */
   boxed?: boolean | undefined;
@@ -33,8 +28,6 @@ export type ReadoutProps = {
    */
   characters?: number | undefined;
   label: string;
-  /** Temporary: how digits rolling fast blur, while the ways are compared (0018). */
-  motionBlur?: ReadoutMotionBlur | undefined;
   state?: ReadoutState | undefined;
   unit?: string | undefined;
   /**
@@ -82,8 +75,9 @@ function nextPosition(position: number, from: number, to: number): number {
  * so a fast number still passes every digit on its way (0018). The strip repeats 0–9 and moves in
  * whole turns, so it covers the drum however far it lags behind. With motion blur, a copy of 0–9
  * blurred only vertically shows over the digits by how fast the drum rolls, and fades as it stops.
+ * With reduced motion, nothing rolls or blurs.
  */
-function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionBlur: ReadoutMotionBlur }) {
+function Drum({ count, dim }: { count: number; dim: boolean }) {
   const [drum, setDrum] = useState({ blur: 0 as 0 | BlurLevel, count, position: count % 10, steps: 0 });
   const lastRoll = useRef({ at: 0, direction: 0 });
 
@@ -116,7 +110,6 @@ function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionB
   }
 
   const start = Math.floor((drum.position - drumReach) / 10) * 10;
-  const blur = motionBlur === 'none' ? 0 : drum.blur;
 
   return (
     <Box
@@ -152,21 +145,19 @@ function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionB
         >
           {DRUM_TEXT}
         </Box>
-        {motionBlur === 'none' ? null : (
-          <Box
-            className={[styles.drumDigits, styles.blurredDigits[motionBlur], styles.blurredOpacity[blur]]}
-            left='none'
-            position='absolute'
-            right='none'
-            tagName='span'
-          />
-        )}
+        <Box
+          className={[styles.drumDigits, styles.blurredDigits, styles.blurredOpacity[drum.blur]]}
+          left='none'
+          position='absolute'
+          right='none'
+          tagName='span'
+        />
       </Box>
     </Box>
   );
 }
 
-function NumberValue({ motionBlur, number }: { motionBlur: ReadoutMotionBlur; number: ReadoutNumber }) {
+function NumberValue({ number }: { number: ReadoutNumber }) {
   const characters = [...(number.zeros + number.digits)];
   const digits = characters.filter(character => /\d/.test(character)).join('');
   let digitsSeen = 0;
@@ -188,9 +179,7 @@ function NumberValue({ motionBlur, number }: { motionBlur: ReadoutMotionBlur; nu
 
         digitsSeen += 1;
 
-        return (
-          <Drum count={Number(digits.slice(0, digitsSeen))} dim={dim} key={`digit-${place}`} motionBlur={motionBlur} />
-        );
+        return <Drum count={Number(digits.slice(0, digitsSeen))} dim={dim} key={`digit-${place}`} />;
       })}
     </>
   );
@@ -209,15 +198,7 @@ function lengthOf(value: ReadoutNumber | string | null): number {
  * gets the whole width, and the value sits at the bottom, so a row of readouts lines up; in a wide,
  * low cell the label moves to its left. Digits roll into place on drums (0018).
  */
-export function Readout({
-  boxed = false,
-  characters,
-  label,
-  motionBlur = 'none',
-  state = 'normal',
-  unit,
-  value
-}: ReadoutProps) {
+export function Readout({ boxed = false, characters, label, state = 'normal', unit, value }: ReadoutProps) {
   const size = Math.max(characters ?? 0, lengthOf(value), 1);
   const kind = value === null || typeof value === 'object' ? 'number' : 'text';
 
@@ -257,7 +238,7 @@ export function Readout({
             {value}
           </Box>
         ) : (
-          <NumberValue motionBlur={motionBlur} number={value} />
+          <NumberValue number={value} />
         )}
       </Box>
     </Frame>

@@ -12,7 +12,7 @@ import { formatNumber } from '../widgets/format.js';
 import { Comparison } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
 import { Pressable } from './Pressable.js';
-import { Readout, readoutMotionBlurs, readoutStates, type ReadoutProps } from './Readout.js';
+import { Readout, readoutStates, type ReadoutProps } from './Readout.js';
 import { mfdFrame } from './mfdFrame.js';
 
 const meta = {
@@ -23,7 +23,6 @@ const meta = {
     boxed: { control: { type: 'boolean' } },
     characters: { control: { type: 'number', min: 0, max: 16 } },
     label: { control: { type: 'text' } },
-    motionBlur: { control: 'select', options: readoutMotionBlurs },
     state: { control: 'select', options: readoutStates },
     unit: { control: { type: 'text' } },
     value: { control: false }
@@ -32,7 +31,6 @@ const meta = {
     boxed: false,
     characters: undefined,
     label: 'Readout',
-    motionBlur: undefined,
     state: undefined,
     unit: undefined,
     value: '—'

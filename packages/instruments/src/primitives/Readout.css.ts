@@ -2,7 +2,7 @@ import { createVar, style, styleVariants } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { drumBlurMasks } from './drumBlur.js';
+import { drumBlurMask } from './drumBlur.js';
 import { labelFontSize } from './shared.css.js';
 import { glow, transition } from './styleHelpers.js';
 
@@ -131,25 +131,25 @@ export const blurLevels = [1, 2, 3] as const;
 
 export type BlurLevel = (typeof blurLevels)[number];
 
-const blurredDigitsBase = style({
+/** The drum's digits blurred only vertically, in their own colour; never drawn with reduced motion. */
+export const blurredDigits = style({
   backgroundColor: 'currentColor',
   height: `${drumLines}em`,
+  maskImage: `url(${drumBlurMask})`,
   maskPosition: '0 0',
   maskRepeat: 'repeat-y',
-  maskSize: '100% 10em'
-});
+  maskSize: '100% 10em',
 
-export const blurredDigits = styleVariants(drumBlurMasks, mask => [blurredDigitsBase, { maskImage: `url(${mask})` }]);
+  '@media': {
+    '(prefers-reduced-motion: reduce)': { display: 'none' }
+  }
+});
 
 /** Opacity held while a drum rolls at a level, easing back when it changes, e.g. as the drum stops. */
 const blurOpacity = (opacities: Record<0 | BlurLevel, number>) =>
   styleVariants(opacities, opacity => ({
     opacity,
-    transition: `opacity ${token('duration')} ease-out`,
-
-    '@media': {
-      '(prefers-reduced-motion: reduce)': { transition: 'none' }
-    }
+    transition: `opacity ${token('duration')} ease-out`
   }));
 
 export const blurredOpacity = blurOpacity({ 0: 0, 1: 0.5, 2: 0.8, 3: 1 });
