@@ -1,3 +1,4 @@
+import type { TracePoints } from './Trace.js';
 import type { Thresholds } from '@mfdiy/schema';
 
 import { Box } from '@mfdiy/ui/components';
@@ -6,63 +7,83 @@ import { assignInlineVars } from '@vanilla-extract/dynamic';
 import * as styles from './BarSketch.css.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
-import { Trace, type TracePoints } from './Trace.js';
 
 export const barSketchOrientations = ['vertical', 'horizontal'] as const;
 
-export const barSketchHistoryLooks = ['none', 'range', 'afterglow', 'strip', 'behind'] as const;
-
-export const barSketchMarks = ['off', 'lines', 'ticks', 'band', 'zones'] as const;
-
 export const barSketchStates = ['normal', 'warning', 'critical'] as const;
+
+/** How long a recent high or low holds before it falls back, in seconds. */
+const HOLD_SECONDS = 1;
+/** How fast a recent high or low falls back, as a share of the scale a second. */
+const FALL_PER_SECOND = 0.1;
 
 export type BarSketchProps = {
   /** Labels at the low and high ends of the scale, e.g. `Empty` and `Full`. */
   ends?: readonly [low: string, high: string] | undefined;
-  /** The value's recent history, drawn as `historyLook` shows it. */
-  history?: TracePoints | undefined;
-  /** Temporary: how the history shows, to compare the options (0018). */
-  historyLook?: (typeof barSketchHistoryLooks)[number] | undefined;
+  /** Temporary: the recent high and low fall back after a moment, like an audio meter's peaks. */
+  falling?: boolean | undefined;
   label: string;
-  /** Temporary: how the thresholds show on the track, to compare the options. */
-  marks?: (typeof barSketchMarks)[number] | undefined;
+  /** Temporary: a band beside the track over each threshold's part of the scale. */
+  marks?: boolean | undefined;
   max: number;
   min: number;
   orientation?: (typeof barSketchOrientations)[number] | undefined;
+  /** The value's recent history, shown as its range on a rail beside the track. */
+  recent?: TracePoints | undefined;
+  /** How many seconds `recent` covers. */
+  recentSeconds?: number | undefined;
   state?: (typeof barSketchStates)[number] | undefined;
   thresholds?: Thresholds | undefined;
   value: number | null;
+  /** The value as text on the top line, e.g. `34%` or `6.6 g`. */
+  valueText?: string | undefined;
 };
 
-/** A threshold's part of the scale, and `edge`, where it starts. */
-type Span = { edge: number; from: number; state: 'critical' | 'warning'; to: number };
+type Level = 'critical' | 'warning';
 
-/** The parts of the scale beyond each threshold, from the threshold to the end of the scale. */
-function zonesOf(thresholds: Thresholds | undefined, at: (value: number) => number): Span[] {
-  const high = (['warning', 'critical'] as const).flatMap(state => {
-    const value = thresholds?.high?.[state];
+/** A threshold's part of the scale, from 0 (low end) to 1 (high end). */
+type Zone = { from: number; state: Level; to: number };
 
-    return value === undefined ? [] : [{ edge: at(value), from: at(value), state, to: 1 }];
+/** Each threshold's part of the scale, warnings first, so a critical part covers the warning under it. */
+function zonesOf(thresholds: Thresholds | undefined, at: (value: number) => number): Zone[] {
+  return (['warning', 'critical'] as const).flatMap(state => {
+    const high = thresholds?.high?.[state];
+    const low = thresholds?.low?.[state];
+
+    return [
+      ...(high === undefined ? [] : [{ from: at(high), state, to: 1 }]),
+      ...(low === undefined ? [] : [{ from: 0, state, to: at(low) }])
+    ];
   });
-  const low = (['warning', 'critical'] as const).flatMap(state => {
-    const value = thresholds?.low?.[state];
-
-    return value === undefined ? [] : [{ edge: at(value), from: 0, state, to: at(value) }];
-  });
-
-  return [...high, ...low];
 }
 
-function lowest(values: number[]): number | undefined {
-  const known = values.filter(value => !Number.isNaN(value));
+/**
+ * The recent low and high, on the scale. Falling, each point counts for less with its age once it
+ * has held a moment, so an extreme falls back towards the value instead of dropping out at once.
+ */
+function rangeOf(
+  points: TracePoints,
+  seconds: number,
+  falling: boolean,
+  at: (value: number) => number
+): { high: number; low: number } | undefined {
+  let high = Number.NEGATIVE_INFINITY;
+  let low = Number.POSITIVE_INFINITY;
 
-  return known.length > 0 ? Math.min(...known) : undefined;
-}
+  points.value.forEach((value, index) => {
+    if (Number.isNaN(value)) {
+      return;
+    }
 
-function highest(values: number[]): number | undefined {
-  const known = values.filter(value => !Number.isNaN(value));
+    const age = (1 - (points.x[index] ?? 1)) * seconds;
+    const fall = falling ? Math.max(0, age - HOLD_SECONDS) * FALL_PER_SECOND : 0;
+    const point = at(value);
 
-  return known.length > 0 ? Math.max(...known) : undefined;
+    high = Math.max(high, point - fall);
+    low = Math.min(low, point + fall);
+  });
+
+  return high >= low ? { high, low } : undefined;
 }
 
 function spanVars(from: number, to: number) {
@@ -70,106 +91,79 @@ function spanVars(from: number, to: number) {
 }
 
 /**
- * The fill's recent positions, faint and fading with age, like a phosphor's afterglow: where the
- * value has been shows past where it is.
- */
-function Afterglow({
-  at,
-  orientation,
-  origin,
-  points
-}: {
-  at: (value: number) => number;
-  orientation: 'horizontal' | 'vertical';
-  origin: number;
-  points: TracePoints;
-}) {
-  const count = points.value.length;
-
-  return (
-    <Box
-      aria-hidden
-      className={styles.layer}
-      inset='none'
-      position='absolute'
-      preserveAspectRatio='none'
-      tagName='svg'
-      viewBox='0 0 1 1'
-    >
-      {points.value.map((value, index) => {
-        if (Number.isNaN(value)) {
-          return null;
-        }
-
-        const age = (index + 1) / count;
-        const from = Math.min(origin, at(value));
-        const length = Math.abs(at(value) - origin);
-
-        const d =
-          orientation === 'vertical' ? `M0 ${1 - from - length}h1v${length}h-1Z` : `M${from} 0h${length}v1h-${length}Z`;
-
-        return (
-          <Box className={styles.glow} d={d} fillOpacity={0.05 * age * age} key={points.x[index]} tagName='path' />
-        );
-      })}
-    </Box>
-  );
-}
-
-/**
- * Temporary: a sketch of the Bar's redesign (0018), to compare ways to show its history and its
- * thresholds side by side. The fill runs from zero when the scale includes it, so a scale from −5 to
- * 10 fills either way from a third of the way along; otherwise from the low end.
+ * Temporary: a sketch of the Bar's redesign (0018). The fill runs from zero when the scale includes
+ * it, so a scale from −5 to 10 fills either way from a third of the way along; otherwise from the
+ * low end. A vertical bar's end labels sit above and below it, and room for the recent range and
+ * the thresholds is kept on either side whether they show or not, so bars of one size are equally
+ * thick, whatever their labels say and whatever they show.
  */
 export function BarSketch({
   ends,
-  history,
-  historyLook = 'none',
+  falling = false,
   label,
-  marks = 'off',
+  marks = false,
   max,
   min,
   orientation = 'vertical',
+  recent,
+  recentSeconds = 10,
   state = 'normal',
   thresholds,
-  value
+  value,
+  valueText
 }: BarSketchProps) {
   const span = max - min || 1;
   const at = (point: number) => Math.min(1, Math.max(0, (point - min) / span));
   const origin = at(Math.min(max, Math.max(min, 0)));
   const level = value === null ? origin : at(value);
-  const look = history ? historyLook : 'none';
-  const zones = marks === 'off' ? [] : zonesOf(thresholds, at);
-  const side = marks === 'ticks' || marks === 'band';
-  const recentLow = history ? lowest(history.value) : undefined;
-  const recentHigh = history ? highest(history.value) : undefined;
-  const trace = history ? <Trace max={max} min={min} points={history} thresholds={thresholds} /> : null;
+  const zones = zonesOf(thresholds, at);
+  const range = recent ? rangeOf(recent, recentSeconds, falling, at) : undefined;
 
   return (
     <Frame className={styles.bar} data-state={state} display='grid'>
-      <Name>{label}</Name>
-      <Box className={styles.plot[orientation][look]} display='grid' minHeight='none' minWidth='none'>
-        {look === 'strip' ? (
-          <Box
-            className={styles.history}
-            containerType='size'
-            minHeight='none'
-            minWidth='none'
-            overflow='hidden'
-            position='relative'
-          >
-            {orientation === 'vertical' ? trace : <Box className={styles.turned}>{trace}</Box>}
+      <Box alignItems='center' display='flex' gap='1x' justifyContent='space-between' minWidth='none'>
+        <Name>{label}</Name>
+        {valueText ? (
+          <Box className={styles.value} flexShrink='0' tagName='span' whiteSpace='nowrap'>
+            {valueText}
           </Box>
         ) : null}
-        {look === 'range' ? (
-          <Box className={styles.rail} position='relative'>
-            {recentLow === undefined || recentHigh === undefined ? null : (
-              <Box
-                className={[styles.span[orientation], styles.recent]}
-                cssVariables={spanVars(at(recentLow), at(recentHigh))}
-                position='absolute'
-              />
-            )}
+      </Box>
+      <Box className={styles.plot[orientation]} display='grid' minHeight='none' minWidth='none'>
+        {ends ? (
+          <>
+            <Box className={[styles.end, styles.high[orientation]]} tagName='span' whiteSpace='nowrap'>
+              {ends[1]}
+            </Box>
+            <Box className={[styles.end, styles.low[orientation]]} tagName='span' whiteSpace='nowrap'>
+              {ends[0]}
+            </Box>
+          </>
+        ) : null}
+        {recent ? (
+          <Box className={[styles.track, styles.rail[orientation]]} position='relative'>
+            {range ? (
+              <>
+                <Box
+                  className={[styles.span[orientation], styles.recent]}
+                  cssVariables={spanVars(range.low, range.high)}
+                  position='absolute'
+                />
+                {zones.map(zone => {
+                  const from = Math.max(range.low, zone.from);
+                  const to = Math.min(range.high, zone.to);
+
+                  return to > from ? (
+                    <Box
+                      className={[styles.span[orientation], styles.mark[zone.state]]}
+                      cssVariables={spanVars(from, to)}
+                      key={`${zone.state}-${zone.from}`}
+                      position='absolute'
+                    />
+                  ) : null;
+                })}
+              </>
+            ) : null}
           </Box>
         ) : null}
         <Box
@@ -177,36 +171,18 @@ export function BarSketch({
           aria-valuemax={max}
           aria-valuemin={min}
           aria-valuenow={value ?? undefined}
-          className={styles.track}
+          className={[styles.track, styles.main]}
           minHeight='none'
           minWidth='none'
           overflow='hidden'
           position='relative'
           role='meter'
         >
-          {marks === 'zones'
-            ? zones.map(zone => (
-                <Box
-                  className={[styles.span[orientation], styles.zone[zone.state]]}
-                  cssVariables={spanVars(zone.from, zone.to)}
-                  key={`${zone.state}-${zone.from}`}
-                  position='absolute'
-                />
-              ))
-            : null}
-          {look === 'afterglow' && history ? (
-            <Afterglow at={at} orientation={orientation} origin={origin} points={history} />
-          ) : null}
           <Box
-            className={[styles.span[orientation], styles.fill, look === 'behind' ? styles.faintFill : undefined]}
+            className={[styles.span[orientation], styles.fill]}
             cssVariables={spanVars(origin, level)}
             position='absolute'
           />
-          {look === 'behind' ? (
-            <Box className={[styles.layer, styles.history]} inset='none' position='absolute'>
-              {trace}
-            </Box>
-          ) : null}
           {origin > 0 && origin < 1 ? (
             <Box
               className={[styles.line[orientation], styles.zero]}
@@ -214,48 +190,17 @@ export function BarSketch({
               position='absolute'
             />
           ) : null}
-          {marks === 'lines'
-            ? zones.map(zone => (
-                <Box
-                  className={[styles.line[orientation], styles.mark[zone.state]]}
-                  cssVariables={spanVars(zone.edge, zone.edge)}
-                  key={`${zone.state}-${zone.from}`}
-                  position='absolute'
-                />
-              ))
-            : null}
         </Box>
-        {ends || side ? (
-          <Box
-            className={[styles.ends, side ? styles.endsBeside[orientation] : undefined]}
-            display='flex'
-            flexDirection={orientation === 'vertical' ? 'column-reverse' : 'row'}
-            justifyContent='space-between'
-            position='relative'
-            whiteSpace='nowrap'
-          >
-            {marks === 'ticks'
-              ? zones.map(zone => (
-                  <Box
-                    className={[styles.tick[orientation], styles.mark[zone.state]]}
-                    cssVariables={spanVars(zone.edge, zone.edge)}
-                    key={`${zone.state}-${zone.from}`}
-                    position='absolute'
-                  />
-                ))
-              : null}
-            {marks === 'band'
-              ? zones.map(zone => (
-                  <Box
-                    className={[styles.band[orientation], styles.mark[zone.state]]}
-                    cssVariables={spanVars(zone.from, zone.to)}
-                    key={`${zone.state}-${zone.from}`}
-                    position='absolute'
-                  />
-                ))
-              : null}
-            <Box tagName='span'>{ends?.[0]}</Box>
-            <Box tagName='span'>{ends?.[1]}</Box>
+        {marks ? (
+          <Box className={styles.band[orientation]} position='relative'>
+            {zones.map(zone => (
+              <Box
+                className={[styles.span[orientation], styles.mark[zone.state]]}
+                cssVariables={spanVars(zone.from, zone.to)}
+                key={`${zone.state}-${zone.from}`}
+                position='absolute'
+              />
+            ))}
           </Box>
         ) : null}
       </Box>

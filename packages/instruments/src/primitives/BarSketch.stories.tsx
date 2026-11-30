@@ -3,23 +3,16 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { thresholdState, type Thresholds } from '@mfdiy/schema';
 import { useEffect, useState } from 'react';
 
+import { formatNumber } from '../widgets/format.js';
 import { HISTORY_COLUMNS, HISTORY_SECONDS, SignalHistory } from '../widgets/history.js';
 import { useTrace } from '../widgets/useTrace.js';
 
-import {
-  BarSketch,
-  barSketchHistoryLooks,
-  barSketchMarks,
-  barSketchOrientations,
-  barSketchStates,
-  type BarSketchProps
-} from './BarSketch.js';
+import { BarSketch, barSketchOrientations, barSketchStates, type BarSketchProps } from './BarSketch.js';
 import { Comparison } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
 import { mfdFrame } from './mfdFrame.js';
 
 const TICK_MS = 50;
-const SECONDS = 30;
 const FIXED_NOW = 1_000_000;
 
 function seeded(seed: number): () => number {
@@ -37,38 +30,47 @@ function seeded(seed: number): () => number {
 }
 
 type Signal = {
-  ends: readonly [string, string];
+  decimals?: number;
   label: string;
   max: number;
   min: number;
+  range: readonly [string, string];
   source: (random: () => number) => (seconds: number) => number;
   thresholds: Thresholds;
+  unit: string;
+  words?: readonly [string, string];
 };
 
 const signals = {
   fuel: {
-    ends: ['Empty', 'Full'],
     label: 'Quantum fuel',
     max: 100,
     min: 0,
+    range: ['0', '100 %'],
     source: random => seconds => 62 - (seconds % 70) * 0.8 + (random() - 0.5) * 0.4,
-    thresholds: { low: { critical: 10, warning: 25 } }
+    thresholds: { low: { critical: 10, warning: 25 } },
+    unit: '%',
+    words: ['Empty', 'Full']
   },
   temperature: {
-    ends: ['0', '100 °C'],
     label: 'Cooler temp',
     max: 100,
     min: 0,
+    range: ['0', '100 °C'],
     source: random => seconds => 58 + 30 * Math.sin(seconds / 5) + (random() - 0.5) * 3,
-    thresholds: { high: { critical: 85, warning: 70 } }
+    thresholds: { high: { critical: 85, warning: 70 } },
+    unit: '°C',
+    words: ['Cold', 'Hot']
   },
   gForce: {
-    ends: ['−5', '10 g'],
+    decimals: 1,
     label: 'G-force',
     max: 10,
     min: -5,
+    range: ['−5', '10 g'],
     source: random => seconds => 1.5 + 5.5 * Math.sin(seconds / 2.5) * Math.sin(seconds / 11) + (random() - 0.5) * 0.3,
-    thresholds: { high: { critical: 8, warning: 6 }, low: { critical: -3, warning: -2 } }
+    thresholds: { high: { critical: 8, warning: 6 }, low: { critical: -3, warning: -2 } },
+    unit: 'g'
   }
 } satisfies Record<string, Signal>;
 
@@ -76,7 +78,7 @@ type SignalName = keyof typeof signals;
 
 const signalNames = Object.keys(signals) as SignalName[];
 
-/** The last 30 s of a signal, the same every time, as a live history draws it, and its value at the end. */
+/** A signal's recorded history, the same every time, and its value at the end. */
 function fixed(name: SignalName) {
   const signal: Signal = signals[name];
   const next = signal.source(seeded(name.length));
@@ -88,14 +90,19 @@ function fixed(name: SignalName) {
     history.push(time, value);
   }
 
-  const to = FIXED_NOW - (SECONDS * 1000) / HISTORY_COLUMNS;
-
-  return { points: history.points(to - SECONDS * 1000, to), value };
+  return { history, value };
 }
 
-function barProps(signal: Signal, value: number | null): Omit<BarSketchProps, 'history' | 'historyLook'> {
+/** The last `seconds` of a history, as a live one draws it. */
+function pointsOf(history: SignalHistory, seconds: number) {
+  const to = FIXED_NOW - (seconds * 1000) / HISTORY_COLUMNS;
+
+  return history.points(to - seconds * 1000, to);
+}
+
+function barProps(signal: Signal, value: number | null): BarSketchProps {
   return {
-    ends: signal.ends,
+    ends: signal.range,
     label: signal.label,
     max: signal.max,
     min: signal.min,
@@ -106,27 +113,18 @@ function barProps(signal: Signal, value: number | null): Omit<BarSketchProps, 'h
 }
 
 type Orientation = (typeof barSketchOrientations)[number];
-type Marks = (typeof barSketchMarks)[number];
-type Look = (typeof barSketchHistoryLooks)[number];
 
-const lookNames: Record<Look, string> = {
-  afterglow: 'Afterglow',
-  behind: 'Behind the fill',
-  none: 'None',
-  range: 'Recent range',
-  strip: 'Strip chart'
-};
+type HistoryCase = { falling?: boolean; name: string; seconds?: number };
 
-const markNames: Record<Marks, string> = {
-  band: 'Band beside',
-  lines: 'Lines across',
-  off: 'No marks',
-  ticks: 'Ticks beside',
-  zones: 'Zones in the track'
-};
+const historyCases: HistoryCase[] = [
+  { name: 'No history' },
+  { name: 'Range, 30 s', seconds: 30 },
+  { name: 'Range, 10 s', seconds: 10 },
+  { falling: true, name: 'Range, 10 s, falling back', seconds: 10 }
+];
 
 const cells: Record<Orientation, { height: number; width: number }> = {
-  horizontal: { height: 110, width: 220 },
+  horizontal: { height: 120, width: 220 },
   vertical: { height: 220, width: 120 }
 };
 
@@ -136,29 +134,33 @@ const meta = {
   decorators: [mfdFrame],
   argTypes: {
     ends: { control: false },
-    history: { control: false },
-    historyLook: { control: 'select', options: barSketchHistoryLooks },
+    falling: { control: { type: 'boolean' } },
     label: { control: { type: 'text' } },
-    marks: { control: 'select', options: barSketchMarks },
+    marks: { control: { type: 'boolean' } },
     max: { control: { type: 'number' } },
     min: { control: { type: 'number' } },
     orientation: { control: 'select', options: barSketchOrientations },
+    recent: { control: false },
+    recentSeconds: { control: { type: 'number' } },
     state: { control: 'select', options: barSketchStates },
     thresholds: { control: false },
-    value: { control: { type: 'number' } }
+    value: { control: { type: 'number' } },
+    valueText: { control: { type: 'text' } }
   },
   args: {
     ends: undefined,
-    history: undefined,
-    historyLook: 'none',
+    falling: false,
     label: 'Bar',
-    marks: 'off',
+    marks: false,
     max: 100,
     min: 0,
     orientation: 'vertical',
+    recent: undefined,
+    recentSeconds: 10,
     state: 'normal',
     thresholds: undefined,
-    value: null
+    value: null,
+    valueText: undefined
   }
 } satisfies Meta<typeof BarSketch>;
 
@@ -168,33 +170,34 @@ type Story = StoryObj<typeof meta>;
 /** Temporary: a sketch of the Bar's redesign, with no value yet. */
 export const Default = {} satisfies Story;
 
-function FixedComparison({
+function HistoryComparison({
   marks,
   orientation,
   themeName
 }: {
-  marks: Marks;
+  marks: boolean;
   orientation: Orientation;
   themeName: string;
 }) {
   return (
     <Comparison
       cell={cells[orientation]}
-      columns={barSketchHistoryLooks.map(look => lookNames[look])}
+      columns={historyCases.map(entry => entry.name)}
       rows={signalNames.map(name => {
         const signal: Signal = signals[name];
-        const { points, value } = fixed(name);
+        const { history, value } = fixed(name);
 
         return {
           name: signal.label,
-          cells: barSketchHistoryLooks.map(look => (
-            <CornerBox key={look}>
+          cells: historyCases.map(entry => (
+            <CornerBox key={entry.name}>
               <BarSketch
                 {...barProps(signal, value)}
-                history={points}
-                historyLook={look}
+                falling={entry.falling}
                 marks={marks}
                 orientation={orientation}
+                recent={entry.seconds ? pointsOf(history, entry.seconds) : undefined}
+                recentSeconds={entry.seconds}
               />
             </CornerBox>
           ))
@@ -206,70 +209,145 @@ function FixedComparison({
 }
 
 /**
- * History on a vertical bar, the last 30 s, in four ways: a rail beside the track spanning its
- * recent low and high; an afterglow of where the fill has been, fading with age; a strip chart
- * running into the bar on the same scale; and the Readout's history behind a faint fill. G-force
- * fills either way from zero. Marks (a control) shows thresholds on the track.
+ * The recent range on a rail beside a vertical bar: over 30 s, over 10 s, and over 10 s with its
+ * high and low falling back after a second, like an audio meter's peaks. The parts of the range
+ * past a threshold take its colour. The band beside the bar shows the thresholds (Marks).
  */
 export const HistoryVertical: Story = {
   tags: ['!autodocs'],
   parameters: { mfdFrame: false },
-  args: { marks: 'ticks' },
+  args: { marks: true },
   render: (args, context) => (
-    <FixedComparison
-      marks={args.marks ?? 'off'}
+    <HistoryComparison
+      marks={args.marks ?? false}
       orientation='vertical'
       themeName={String(context.globals['theme'] ?? '')}
     />
   )
 };
 
-/**
- * The same on a horizontal bar. The strip chart turns a quarter: time runs down to the bar, oldest
- * at the top. Behind the fill, time runs across the bar's own scale, to show why it clashes.
- */
+/** The same on a horizontal bar, the rail above it and the band below. */
 export const HistoryHorizontal: Story = {
   tags: ['!autodocs'],
   parameters: { mfdFrame: false },
-  args: { marks: 'ticks' },
+  args: { marks: true },
   render: (args, context) => (
-    <FixedComparison
-      marks={args.marks ?? 'off'}
+    <HistoryComparison
+      marks={args.marks ?? false}
       orientation='horizontal'
       themeName={String(context.globals['theme'] ?? '')}
     />
   )
 };
 
+type ValueLook = 'number' | 'off' | 'percent';
+
+const valueLooks: { look: ValueLook; name: string }[] = [
+  { look: 'off', name: 'No value' },
+  { look: 'percent', name: 'Percent' },
+  { look: 'number', name: 'Number' }
+];
+
+/** A percentage of the way from zero to the end the value is on, so −2 g on −5 to 10 g is −40 %. */
+function percentOf(signal: Signal, value: number): string {
+  const end = value < 0 && signal.min < 0 ? -signal.min : signal.max - Math.max(0, signal.min);
+  const share = (value - Math.max(0, signal.min)) / (end || 1);
+  const { digits, sign } = formatNumber(Math.round(share * 100), { locale: 'en' });
+
+  return `${sign}${digits}%`;
+}
+
+function valueTextOf(signal: Signal, value: number, look: ValueLook): string | undefined {
+  if (look === 'off') {
+    return undefined;
+  }
+
+  if (look === 'percent') {
+    return percentOf(signal, value);
+  }
+
+  const { digits, sign } = formatNumber(value, { decimals: signal.decimals ?? 0, locale: 'en' });
+
+  return `${sign}${digits} ${signal.unit}`;
+}
+
+type EndsCase = { ends: 'none' | 'range' | 'words'; name: SignalName };
+
+const endsCases: EndsCase[] = [
+  { ends: 'range', name: 'fuel' },
+  { ends: 'range', name: 'temperature' },
+  { ends: 'range', name: 'gForce' },
+  { ends: 'words', name: 'fuel' },
+  { ends: 'words', name: 'temperature' },
+  { ends: 'none', name: 'gForce' }
+];
+
+const endsNames = { none: 'no ends', range: 'range', words: 'words' } as const;
+
+function ValueComparison({
+  marks,
+  orientation,
+  themeName
+}: {
+  marks: boolean;
+  orientation: Orientation;
+  themeName: string;
+}) {
+  return (
+    <Comparison
+      cell={orientation === 'vertical' ? cells.vertical : { height: 110, width: 170 }}
+      columns={endsCases.map(entry => `${signals[entry.name].label}, ${endsNames[entry.ends]}`)}
+      rows={valueLooks.map(({ look, name }) => ({
+        name,
+        cells: endsCases.map(entry => {
+          const signal: Signal = signals[entry.name];
+          const { value } = fixed(entry.name);
+
+          return (
+            <CornerBox key={`${entry.name}-${entry.ends}`}>
+              <BarSketch
+                {...barProps(signal, value)}
+                ends={entry.ends === 'none' ? undefined : entry.ends === 'range' ? signal.range : signal.words}
+                marks={marks}
+                orientation={orientation}
+                valueText={valueTextOf(signal, value, look)}
+              />
+            </CornerBox>
+          );
+        })
+      }))}
+      themeName={themeName}
+    />
+  );
+}
+
 /**
- * Thresholds on the scale: none; a line across the track where each starts; a tick beside the track
- * there; a band beside the track over each one's part of the scale, like a gauge's amber and red
- * arcs; or that part faint in the track, under the fill.
+ * The value on the top line, opposite the label: none, a percentage of the way from zero to the end
+ * it's on, or the number with its unit; with the scale's range at its ends, words (Empty, Full) or
+ * nothing.
  */
-export const Marks: Story = {
+export const ValuesVertical: Story = {
   tags: ['!autodocs'],
   parameters: { mfdFrame: false },
-  render: (_args, context) => (
-    <Comparison
-      cell={{ height: 220, width: 120 }}
-      columns={[
-        ...signalNames.map(name => signals[name].label),
-        ...signalNames.map(name => `${signals[name].label}, across`)
-      ]}
-      rows={barSketchMarks.map(marks => ({
-        name: markNames[marks],
-        cells: barSketchOrientations.flatMap(orientation =>
-          signalNames.map(name => {
-            const signal: Signal = signals[name];
+  args: { marks: true },
+  render: (args, context) => (
+    <ValueComparison
+      marks={args.marks ?? false}
+      orientation='vertical'
+      themeName={String(context.globals['theme'] ?? '')}
+    />
+  )
+};
 
-            return (
-              <CornerBox key={`${orientation}-${name}`}>
-                <BarSketch {...barProps(signal, fixed(name).value)} marks={marks} orientation={orientation} />
-              </CornerBox>
-            );
-          })
-        )
-      }))}
+/** The same on horizontal bars. */
+export const ValuesHorizontal: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  args: { marks: true },
+  render: (args, context) => (
+    <ValueComparison
+      marks={args.marks ?? false}
+      orientation='horizontal'
       themeName={String(context.globals['theme'] ?? '')}
     />
   )
@@ -314,29 +392,27 @@ function useLiveSignals(): Record<SignalName, Live> {
   return live;
 }
 
-function LiveBar({
-  live,
-  look,
-  marks,
-  orientation,
-  signal
-}: {
+type LiveBarProps = {
+  entry: HistoryCase;
   live: Live;
-  look: Look;
-  marks: Marks;
+  marks: boolean;
   orientation: Orientation;
   signal: Signal;
-}) {
-  const points = useTrace(live.history, SECONDS);
+};
+
+function LiveBar({ entry, live, marks, orientation, signal }: LiveBarProps) {
+  const points = useTrace(live.history, entry.seconds ?? 10);
 
   return (
     <CornerBox>
       <BarSketch
         {...barProps(signal, live.value)}
-        history={points}
-        historyLook={look}
+        falling={entry.falling}
         marks={marks}
         orientation={orientation}
+        recent={entry.seconds ? points : undefined}
+        recentSeconds={entry.seconds}
+        valueText={live.value === null ? undefined : valueTextOf(signal, live.value, 'number')}
       />
     </CornerBox>
   );
@@ -347,7 +423,7 @@ function LiveComparison({
   orientation,
   themeName
 }: {
-  marks: Marks;
+  marks: boolean;
   orientation: Orientation;
   themeName: string;
 }) {
@@ -356,14 +432,14 @@ function LiveComparison({
   return (
     <Comparison
       cell={cells[orientation]}
-      columns={barSketchHistoryLooks.map(look => lookNames[look])}
+      columns={historyCases.map(entry => entry.name)}
       rows={signalNames.map(name => ({
         name: signals[name].label,
-        cells: barSketchHistoryLooks.map(look => (
+        cells: historyCases.map(entry => (
           <LiveBar
-            key={look}
+            entry={entry}
+            key={entry.name}
             live={live[name]}
-            look={look}
             marks={marks}
             orientation={orientation}
             signal={signals[name]}
@@ -375,14 +451,14 @@ function LiveComparison({
   );
 }
 
-/** Live values, fed a value a tick like the game's feed, on vertical bars, over 30 s. */
+/** Live values, fed a value a tick like the game's feed, on vertical bars, with each recent range. */
 export const LiveVertical: Story = {
   tags: ['!autodocs', '!visual'],
   parameters: { mfdFrame: false },
-  args: { marks: 'ticks' },
+  args: { marks: true },
   render: (args, context) => (
     <LiveComparison
-      marks={args.marks ?? 'off'}
+      marks={args.marks ?? false}
       orientation='vertical'
       themeName={String(context.globals['theme'] ?? '')}
     />
@@ -393,10 +469,10 @@ export const LiveVertical: Story = {
 export const LiveHorizontal: Story = {
   tags: ['!autodocs', '!visual'],
   parameters: { mfdFrame: false },
-  args: { marks: 'ticks' },
+  args: { marks: true },
   render: (args, context) => (
     <LiveComparison
-      marks={args.marks ?? 'off'}
+      marks={args.marks ?? false}
       orientation='horizontal'
       themeName={String(context.globals['theme'] ?? '')}
     />
