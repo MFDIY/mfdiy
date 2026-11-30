@@ -1,11 +1,11 @@
 import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
-import { useState } from 'react';
+import { useRef, useState, type TransitionEvent } from 'react';
 
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
 import * as styles from './Readout.css.js';
-import { blurLevels, drumLines, drumReach } from './Readout.css.js';
+import { drumLines, drumReach, type BlurLevel } from './Readout.css.js';
 
 export const readoutStates = ['normal', 'warning', 'critical'] as const;
 
@@ -19,8 +19,8 @@ export type ReadoutNumber = {
   zeros: string;
 };
 
-/** Temporary: none; a CSS blur filter; or a strip of digits blurred only vertically, faded in (0018). */
-export const readoutMotionBlurs = ['none', 'filter', 'strip'] as const;
+/** Temporary: none, or a strip of digits blurred only vertically, faded in, in two strengths (0018). */
+export const readoutMotionBlurs = ['none', 'medium', 'strong'] as const;
 
 export type ReadoutMotionBlur = (typeof readoutMotionBlurs)[number];
 
@@ -45,8 +45,25 @@ export type ReadoutProps = {
 };
 
 const DRUM_TEXT = Array.from({ length: drumLines }, (_, index) => index % 10).join(' ');
-const SHARP_STEPS = 1;
-const STEPS_PER_BLUR_LEVEL = 3;
+/** How long a roll takes, the theme's `duration`, in seconds; a guess until themes change it. */
+const ROLL_SECONDS = 0.25;
+/**
+ * Rolls the same way in a row before a drum blurs, like steady numbers' ratchet (0018): a digit
+ * jittering back and forth turns back, and isn't going anywhere however fast it changes.
+ */
+const ROLLS_BEFORE_BLUR = 3;
+/** Digits a second at which a drum starts to blur, then blurs more, then most. */
+const BLUR_SPEEDS = [10, 20, 40] as const;
+
+/**
+ * How fast a drum rolls, in digits a second: a new number before the last roll ended keeps it
+ * moving at that pace, so one digit 20 times a second is as fast as four digits 5 times.
+ */
+function blurLevel(steps: number, seconds: number): 0 | BlurLevel {
+  const speed = steps / Math.max(0.001, Math.min(seconds, ROLL_SECONDS));
+
+  return BLUR_SPEEDS.filter(threshold => speed >= threshold).length as 0 | BlurLevel;
+}
 
 /**
  * Rolls the shortest way that keeps going the way the number went, at most one turn and a bit, so
@@ -62,34 +79,42 @@ function nextPosition(position: number, from: number, to: number): number {
 /**
  * One digit on a drum, like an odometer's: it rolls through the digits between, from wherever it is,
  * so a fast number still passes every digit on its way (0018). The strip repeats 0–9 and moves in
- * whole turns, so it covers the drum however far it lags behind. With motion blur, the digits blur
- * by how far the drum rolled and sharpen as it slows; only a filter and transforms change, which
- * the graphics card applies, so nothing is drawn again while it rolls.
+ * whole turns, so it covers the drum however far it lags behind. With motion blur, a copy of 0–9
+ * blurred only vertically shows over the digits by how fast the drum rolls, and fades as it stops.
  */
 function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionBlur: ReadoutMotionBlur }) {
-  const [drum, setDrum] = useState({ blur: 0, count, position: count % 10, turn: 0 });
+  const [drum, setDrum] = useState({ blur: 0 as 0 | BlurLevel, count, position: count % 10, steps: 0 });
+  const lastRoll = useRef({ at: 0, direction: 0, inARow: 0 });
 
   if (drum.count !== count) {
     const position = nextPosition(drum.position, drum.count, count);
-    const steps = Math.abs(position - drum.position);
 
-    setDrum({
-      blur: Math.min(blurLevels.length, Math.ceil((steps - SHARP_STEPS) / STEPS_PER_BLUR_LEVEL)),
-      count,
-      position,
-      turn: drum.turn + 1
-    });
+    setDrum({ ...drum, count, position, steps: position - drum.position });
+  }
+
+  function setBlur(blur: 0 | BlurLevel) {
+    setDrum(current => (current.blur === blur ? current : { ...current, blur }));
+  }
+
+  function onRollStart(event: TransitionEvent<HTMLElement>) {
+    if (event.target === event.currentTarget) {
+      const direction = Math.sign(drum.steps);
+      const previous = lastRoll.current;
+      const inARow = direction === previous.direction ? previous.inARow + 1 : 1;
+
+      lastRoll.current = { at: event.timeStamp, direction, inARow };
+      setBlur(inARow < ROLLS_BEFORE_BLUR ? 0 : blurLevel(Math.abs(drum.steps), (event.timeStamp - previous.at) / 1000));
+    }
+  }
+
+  function onRollEnd(event: TransitionEvent<HTMLElement>) {
+    if (event.target === event.currentTarget) {
+      setBlur(0);
+    }
   }
 
   const start = Math.floor((drum.position - drumReach) / 10) * 10;
-  const level = blurLevels.find(candidate => candidate === drum.blur);
-  const fade = level ? (`${level}-${drum.turn % 2 === 0 ? 'even' : 'odd'}` as const) : undefined;
-  const sharpFade =
-    fade && motionBlur === 'filter'
-      ? styles.blurFade[fade]
-      : fade && motionBlur === 'strip'
-        ? styles.sharpFade[fade]
-        : undefined;
+  const blur = motionBlur === 'none' ? 0 : drum.blur;
 
   return (
     <Box
@@ -110,11 +135,13 @@ function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionB
           [styles.position]: String(drum.position)
         })}
         inset='none'
+        onTransitionEnd={onRollEnd}
+        onTransitionRun={onRollStart}
         position='absolute'
         tagName='span'
       >
         <Box
-          className={[styles.drumDigits, sharpFade]}
+          className={styles.drumDigits}
           left='none'
           position='absolute'
           right='none'
@@ -123,15 +150,15 @@ function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionB
         >
           {DRUM_TEXT}
         </Box>
-        {motionBlur === 'strip' ? (
+        {motionBlur === 'none' ? null : (
           <Box
-            className={[styles.drumDigits, styles.blurredDigits, fade ? styles.blurredFade[fade] : undefined]}
+            className={[styles.drumDigits, styles.blurredDigits[motionBlur], styles.blurredOpacity[blur]]}
             left='none'
             position='absolute'
             right='none'
             tagName='span'
           />
-        ) : null}
+        )}
       </Box>
     </Box>
   );

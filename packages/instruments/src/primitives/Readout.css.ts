@@ -1,8 +1,8 @@
-import { createVar, keyframes, style } from '@vanilla-extract/css';
+import { createVar, style, styleVariants } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { drumBlurMask } from './drumBlur.js';
+import { drumBlurMasks } from './drumBlur.js';
 import { labelFontSize } from './shared.css.js';
 import { glow, transition } from './styleHelpers.js';
 
@@ -126,60 +126,30 @@ export const drumDigits = style({
   willChange: 'transform'
 });
 
-/** How strongly a roll blurs, by how far it went; fixed values, so the blur runs off the main thread. */
+/** How strongly a drum blurs, by how fast it rolls; fixed steps, so the fades run off the main thread. */
 export const blurLevels = [1, 2, 3] as const;
 
 export type BlurLevel = (typeof blurLevels)[number];
 
-const fade = (level: BlurLevel) =>
-  style({
-    animation: `${keyframes({
-      from: { filter: `blur(${(0.017 * level).toFixed(3)}em)` },
-      to: { filter: 'blur(0)' }
-    })} ${token('duration')} ease-out`,
-
-    '@media': {
-      '(prefers-reduced-motion: reduce)': { animation: 'none' }
-    }
-  });
-
-/*
- * Two identical animations per level, swapped on every roll, so a new roll restarts the fade without
- * remounting anything.
- */
-export const blurFade = Object.fromEntries(
-  blurLevels.flatMap(level => [
-    [`${level}-even`, fade(level)],
-    [`${level}-odd`, fade(level)]
-  ])
-) as Record<`${BlurLevel}-${'even' | 'odd'}`, string>;
-
-export const blurredDigits = style({
+const blurredDigitsBase = style({
   backgroundColor: 'currentColor',
   height: `${drumLines}em`,
-  maskImage: `url(${drumBlurMask})`,
   maskPosition: '0 0',
   maskRepeat: 'repeat-y',
-  maskSize: '100% 10em',
-  opacity: 0
+  maskSize: '100% 10em'
 });
 
-const opacityFade = (from: number, to: number) =>
-  style({
-    animation: `${keyframes({ from: { opacity: from }, to: { opacity: to } })} ${token('duration')} ease-out`,
+export const blurredDigits = styleVariants(drumBlurMasks, mask => [blurredDigitsBase, { maskImage: `url(${mask})` }]);
+
+/** Opacity held while a drum rolls at a level, easing back when it changes, e.g. as the drum stops. */
+const blurOpacity = (opacities: Record<0 | BlurLevel, number>) =>
+  styleVariants(opacities, opacity => ({
+    opacity,
+    transition: `opacity ${token('duration')} ease-out`,
 
     '@media': {
-      '(prefers-reduced-motion: reduce)': { animation: 'none' }
+      '(prefers-reduced-motion: reduce)': { transition: 'none' }
     }
-  });
+  }));
 
-const opacityFades = (from: (level: BlurLevel) => number, to: number) =>
-  Object.fromEntries(
-    blurLevels.flatMap(level => [
-      [`${level}-even`, opacityFade(from(level), to)],
-      [`${level}-odd`, opacityFade(from(level), to)]
-    ])
-  ) as Record<`${BlurLevel}-${'even' | 'odd'}`, string>;
-
-export const blurredFade = opacityFades(level => level / blurLevels.length, 0);
-export const sharpFade = opacityFades(level => 1 - (0.85 * level) / blurLevels.length, 1);
+export const blurredOpacity = blurOpacity({ 0: 0, 1: 0.5, 2: 0.8, 3: 1 });

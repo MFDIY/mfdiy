@@ -10,8 +10,9 @@ import { chromium } from 'playwright';
  * per line, line height 1), and blurred around from 9 back to 0, so it repeats without a seam.
  * Run `npm run drum-blur -w @mfdiy/instruments` after changing the font or the blur.
  */
-const PIXELS_PER_EM = 100;
-const SIGMA_EM = 0.12;
+const PIXELS_PER_EM = 64;
+/** Temporary: two strengths, compared side by side (0018). */
+const STRENGTHS = { medium: 0.18, strong: 0.3 } as const;
 const STRETCH = 'semi-condensed';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -24,70 +25,81 @@ await page.setContent(
   `<style>@font-face { font-family: 'Martian Mono'; font-stretch: 75% 112.5%; font-weight: 100 800; src: url(data:font/woff2;base64,${font.toString('base64')}) format('woff2'); }</style><span style="font-family: 'Martian Mono'">0</span>`
 );
 
-const png = await page.evaluate(
-  async ({ pixelsPerEm, sigmaEm, stretch }) => {
-    await document.fonts.load(`${pixelsPerEm}px "Martian Mono"`);
+async function draw(sigmaEm: number) {
+  return await page.evaluate(
+    async ({ pixelsPerEm, sigmaEm, stretch }) => {
+      await document.fonts.load(`${pixelsPerEm}px "Martian Mono"`);
 
-    const probe = document.createElement('canvas').getContext('2d')!;
+      const probe = document.createElement('canvas').getContext('2d')!;
 
-    probe.font = `${pixelsPerEm}px "Martian Mono"`;
-    probe.fontStretch = stretch as CanvasFontStretch;
+      probe.font = `${pixelsPerEm}px "Martian Mono"`;
+      probe.fontStretch = stretch as CanvasFontStretch;
 
-    const metrics = probe.measureText('0');
-    const width = Math.round(metrics.width);
-    const height = pixelsPerEm * 10;
-    const baseline =
-      (pixelsPerEm - (metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent)) / 2 +
-      metrics.fontBoundingBoxAscent;
-    const canvas = document.createElement('canvas');
+      const metrics = probe.measureText('0');
+      const width = Math.round(metrics.width);
+      const height = pixelsPerEm * 10;
+      const baseline =
+        (pixelsPerEm - (metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent)) / 2 +
+        metrics.fontBoundingBoxAscent;
+      const canvas = document.createElement('canvas');
 
-    canvas.width = width;
-    canvas.height = height;
+      canvas.width = width;
+      canvas.height = height;
 
-    const context = canvas.getContext('2d')!;
+      const context = canvas.getContext('2d')!;
 
-    context.font = probe.font;
-    context.fontStretch = probe.fontStretch;
-    context.fillStyle = '#fff';
+      context.font = probe.font;
+      context.fontStretch = probe.fontStretch;
+      context.fillStyle = '#fff';
 
-    for (let digit = 0; digit < 10; digit += 1) {
-      context.fillText(String(digit), 0, digit * pixelsPerEm + baseline);
-    }
-
-    const image = context.getImageData(0, 0, width, height);
-    const sigma = sigmaEm * pixelsPerEm;
-    const radius = Math.ceil(sigma * 3);
-    const kernel = Array.from({ length: radius * 2 + 1 }, (_, index) =>
-      Math.exp(-((index - radius) ** 2) / (2 * sigma ** 2))
-    );
-    const total = kernel.reduce((sum, weight) => sum + weight, 0);
-    const blurred = new Uint8ClampedArray(image.data.length);
-
-    for (let x = 0; x < width; x += 1) {
-      for (let y = 0; y < height; y += 1) {
-        let alpha = 0;
-
-        for (let index = 0; index < kernel.length; index += 1) {
-          const source = (((y + index - radius) % height) + height) % height;
-
-          alpha += image.data[(source * width + x) * 4 + 3]! * kernel[index]!;
-        }
-
-        const offset = (y * width + x) * 4;
-
-        blurred[offset] = 255;
-        blurred[offset + 1] = 255;
-        blurred[offset + 2] = 255;
-        blurred[offset + 3] = alpha / total;
+      for (let digit = 0; digit < 10; digit += 1) {
+        context.fillText(String(digit), 0, digit * pixelsPerEm + baseline);
       }
-    }
 
-    context.putImageData(new ImageData(blurred, width, height), 0, 0);
+      const image = context.getImageData(0, 0, width, height);
+      const sigma = sigmaEm * pixelsPerEm;
+      const radius = Math.ceil(sigma * 3);
+      const kernel = Array.from({ length: radius * 2 + 1 }, (_, index) =>
+        Math.exp(-((index - radius) ** 2) / (2 * sigma ** 2))
+      );
+      const total = kernel.reduce((sum, weight) => sum + weight, 0);
+      const blurred = new Uint8ClampedArray(image.data.length);
 
-    return { advance: metrics.width / pixelsPerEm, url: canvas.toDataURL('image/png') };
-  },
-  { pixelsPerEm: PIXELS_PER_EM, sigmaEm: SIGMA_EM, stretch: STRETCH }
-);
+      for (let x = 0; x < width; x += 1) {
+        for (let y = 0; y < height; y += 1) {
+          let alpha = 0;
+
+          for (let index = 0; index < kernel.length; index += 1) {
+            const source = (((y + index - radius) % height) + height) % height;
+
+            alpha += image.data[(source * width + x) * 4 + 3]! * kernel[index]!;
+          }
+
+          const offset = (y * width + x) * 4;
+
+          blurred[offset] = 255;
+          blurred[offset + 1] = 255;
+          blurred[offset + 2] = 255;
+          blurred[offset + 3] = alpha / total;
+        }
+      }
+
+      context.putImageData(new ImageData(blurred, width, height), 0, 0);
+
+      return { advance: metrics.width / pixelsPerEm, url: canvas.toDataURL('image/png') };
+    },
+    { pixelsPerEm: PIXELS_PER_EM, sigmaEm, stretch: STRETCH }
+  );
+}
+
+const masks = [];
+
+for (const [name, sigma] of Object.entries(STRENGTHS)) {
+  const png = await draw(sigma);
+
+  masks.push(`  /** Blurred vertically by ${sigma} em. */\n  ${name}: '${png.url}'`);
+  console.log(`${name}: ${Math.round(png.url.length / 1024)} kB, advance ${png.advance} em`);
+}
 
 await browser.close();
 
@@ -95,10 +107,10 @@ writeFileSync(
   join(here, '../src/primitives/drumBlur.ts'),
   `/*
  * Generated by \`npm run drum-blur -w @mfdiy/instruments\` (scripts/generate-drum-blur.ts): Martian
- * Mono's 0–9 at 87.5 % width, one per em, blurred vertically by ${SIGMA_EM} em. Advance: ${png.advance} em.
+ * Mono's 0–9 at 87.5 % width, one per em, blurred vertically, as alpha masks.
  */
-export const drumBlurMask = '${png.url}';
+export const drumBlurMasks = {
+${masks.join(',\n')}
+} as const;
 `
 );
-
-console.log(`drumBlur.ts: ${Math.round(png.url.length / 1024)} kB, advance ${png.advance} em`);

@@ -190,8 +190,8 @@ export const UpdatesPerSecond: StoryObj = {
 
 /**
  * Temporary: motion blur on the rolling drums (0018), on steady numbers up to 2 m/s, by how far a
- * drum rolled: none for a step, most for a turn. The blur filter softens the digits every way; the
- * blurred strip fades in a copy of 0–9 blurred only vertically, drawn once at build time.
+ * drum rolls: a copy of 0–9 blurred only vertically, drawn once at build time, fades in over the
+ * digits, from 10 digits a second. Two strengths: blurred by 0.18 em and by 0.3 em.
  */
 export const MotionBlur: StoryObj = {
   render: function Render(_args, context) {
@@ -204,8 +204,8 @@ export const MotionBlur: StoryObj = {
         values={[signals.simulator, signals.speedingUp, signals.ramp]}
         ways={[
           { name: 'Drum', options: { limit: 2 } },
-          { motionBlur: 'filter', name: 'Blur filter', options: { limit: 2 } },
-          { motionBlur: 'strip', name: 'Blurred strip', options: { limit: 2 } }
+          { motionBlur: 'medium', name: 'Medium', options: { limit: 2 } },
+          { motionBlur: 'strong', name: 'Strong', options: { limit: 2 } }
         ]}
       />
     );
