@@ -1,4 +1,4 @@
-import type { ButtonStatus } from '../primitives/Button.js';
+import type { PressStatus } from '../primitives/Pressable.js';
 import type { ComponentType } from 'react';
 
 import {
@@ -19,6 +19,8 @@ export type InputSpec = {
   accepts: readonly SignalKind[];
   /** Only numbers whose range means something, e.g. for a gauge (0023). */
   bounded?: boolean | undefined;
+  /** Bound to a page's "shown" signal when the widget is given a page action with no data yet, so a page button lights while its page is shown (0018). */
+  pageShown?: boolean | undefined;
   required: boolean;
 };
 
@@ -37,13 +39,18 @@ export type OptionValue = string | number | boolean;
 
 /**
  * A bound input as the widget receives it: the signal's definition, its current value, and how much
- * attention that value needs by the binding's thresholds. Widgets colour themselves by `state` and
- * never work it out; `thresholds` is there for those that mark them, like a gauge's red line (0023).
+ * attention that value needs by the binding's thresholds, judged on the value as it comes, never on
+ * a steadied number. Widgets colour themselves by `state` and never work it out; `thresholds` is
+ * there for those that mark them, like a gauge's red line (0023).
  */
 export type ResolvedInput = {
   signal: SignalDefinition;
   state: SignalState;
+  /** Steady numbers' limit, in the signal's unit, for widgets that show the value as a number (0018). */
+  steadyUpTo?: number | undefined;
   thresholds: Thresholds | undefined;
+  /** At most this many new numbers a second, for widgets that show the value as a number (0018). */
+  updatesPerSecond?: number | undefined;
   value: SignalValue;
 };
 
@@ -53,7 +60,14 @@ export function resolveInput(
   value: SignalValue,
   binding: Binding | undefined
 ): ResolvedInput {
-  return { signal, state: thresholdState(value, binding?.thresholds), thresholds: binding?.thresholds, value };
+  return {
+    signal,
+    state: thresholdState(value, binding?.thresholds),
+    steadyUpTo: binding?.steadyUpTo,
+    thresholds: binding?.thresholds,
+    updatesPerSecond: binding?.updatesPerSecond,
+    value
+  };
 }
 
 export type WidgetAction = {
@@ -61,7 +75,7 @@ export type WidgetAction = {
   /** A page button's page is shown (0018). */
   current?: boolean | undefined;
   label: string;
-  status: ButtonStatus;
+  status: PressStatus;
   trigger: () => void;
 };
 

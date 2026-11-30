@@ -21,12 +21,15 @@ Help text called the same thing a screen, a display and a profile, and the landi
 | The program on the gaming PC                                                     | **bridge**                                                             |                                          |
 | Stopping a device's screen from turning off (0005)                               | **keep the screen on** ("Screen stays on")                             | keep awake, wake lock, no sleep          |
 | The tap that starts it                                                           | **tap to engage**                                                      | start, unlock                            |
+| Keeping a fast-changing number readable (0018)                                   | **steady numbers** ("Steady numbers, up to 2 m/s")                     | smoothing, damping, filter, deadband     |
+| How often a number may change (0018)                                             | **updates per second**                                                 | refresh rate, throttle                   |
 
 - **Page** is the MFD term, kept even though people also know web pages. Where the browser page is meant, say something else ("Reload and try again").
 - **Screen** and **device** are different things: a device is what you hold and connect; its screen is the part with a shape.
 - **Library** is a code word for the saved profiles; the interface says "profiles" ("There's no room for more profiles").
 - The game and its simulator are told apart in words, not in brackets: "Connected to Star Citizen", "Simulating Star Citizen".
 - "Multi-function display" is fine where it spells out what MFD stands for.
+- **Jitter** (a value that flickers while it holds) is fine in help text about steady numbers; settings don't use it.
 
 ## Why
 

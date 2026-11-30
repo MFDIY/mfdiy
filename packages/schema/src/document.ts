@@ -20,17 +20,22 @@ export const AreaSchema = v.object({
 
 export type Area = v.InferOutput<typeof AreaSchema>;
 
-/** Connects a widget input to a signal, with its own thresholds (0023). */
+/** Connects a widget input to a signal, with its own thresholds (0023) and steadying (0018). */
 export const BindingSchema = v.object({
   /** How long a state is held after the value is back before it falls, in seconds (0023). */
   holdSeconds: v.optional(v.pipe(v.number(), v.minValue(0), v.maxValue(60))),
   signal: IdSchema,
-  thresholds: v.optional(ThresholdsSchema)
+  /** Steady numbers: the furthest a number shown may be from the value, in the signal's unit; left out, off (0018). */
+  steadyUpTo: v.optional(v.pipe(v.number(), v.gtValue(0))),
+  thresholds: v.optional(ThresholdsSchema),
+  /** Shows a new number at most this many times a second; left out, every value as it comes (0018). */
+  updatesPerSecond: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(20)))
 });
 
 export type Binding = v.InferOutput<typeof BindingSchema>;
 
-export const PageIdSchema = v.pipe(v.string(), v.minLength(1), v.maxLength(64));
+/** Shaped like a signal id, and short enough to be part of one: each page has a signal of its own (0018). */
+export const PageIdSchema = v.pipe(IdSchema, v.maxLength(48));
 
 export const WidgetActionSchema = v.union([IdSchema, v.object({ page: PageIdSchema })]);
 
