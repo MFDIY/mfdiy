@@ -16,7 +16,7 @@ export {
   traceAppearances,
   traceThresholdLooks,
   type TraceAppearance,
-  type TraceColumns,
+  type TracePoints,
   type TraceProps,
   type TraceThresholdLook
 } from './primitives/Trace.js';
@@ -33,10 +33,10 @@ export { token } from './theme/token.js';
 
 export { formatNumber, formatValue, longestValue, normalise, type NumberFormat } from './widgets/format.js';
 export { acceptsSignal, resolveInput } from './widgets/manifest.js';
-export { HISTORY_SECONDS, SignalHistory } from './widgets/history.js';
+export { HISTORY_SECONDS, SignalHistory, traceMethods, type TraceMethod } from './widgets/history.js';
 export { useHeldStates } from './widgets/useHeldStates.js';
 export { useSteadyNumber } from './widgets/useSteadyNumber.js';
-export { TRACE_COLUMNS, useTrace } from './widgets/useTrace.js';
+export { useTrace } from './widgets/useTrace.js';
 export type { SteadyOptions } from './widgets/steady.js';
 export type {
   InputSpec,

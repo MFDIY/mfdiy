@@ -33,11 +33,3 @@ export const level = styleVariants(
   },
   colour => [colour, { strokeDasharray: '3 3', strokeWidth: '1px', opacity: 0.8 }]
 );
-
-export const band = styleVariants(
-  {
-    critical: { fill: token('status.critical') },
-    warning: { fill: token('status.warning') }
-  },
-  colour => [colour, { opacity: 0.18 }]
-);

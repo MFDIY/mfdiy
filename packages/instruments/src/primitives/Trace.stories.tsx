@@ -8,8 +8,8 @@ import { applyTokens } from '../theme/applyTokens.js';
 import { root } from '../theme/root.css.js';
 import { builtInThemes } from '../theme/themes.js';
 import { formatNumber } from '../widgets/format.js';
-import { HISTORY_SECONDS, SignalHistory } from '../widgets/history.js';
-import { TRACE_COLUMNS, useTrace } from '../widgets/useTrace.js';
+import { HISTORY_SECONDS, SignalHistory, traceMethods, type TraceMethod } from '../widgets/history.js';
+import { useTrace } from '../widgets/useTrace.js';
 
 import { Comparison } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
@@ -19,7 +19,7 @@ import {
   traceAppearances,
   traceThresholdLooks,
   type TraceAppearance,
-  type TraceColumns,
+  type TracePoints,
   type TraceThresholdLook
 } from './Trace.js';
 import { mfdFrame } from './mfdFrame.js';
@@ -141,21 +141,21 @@ function recorded(signal: Signal, now: number, seed: number): { history: SignalH
   return { history, next };
 }
 
-function lastValue(columns: TraceColumns): number | null {
-  const value = columns.last[columns.last.length - 1] ?? Number.NaN;
+function lastValue(points: TracePoints): number | null {
+  const value = points.value.at(-1) ?? Number.NaN;
 
   return Number.isNaN(value) ? null : value;
 }
 
 type TraceReadoutProps = {
   appearance?: TraceAppearance | undefined;
-  columns: TraceColumns;
+  points: TracePoints;
   signal: Signal;
   thresholdLook?: TraceThresholdLook | undefined;
 };
 
-function TraceReadout({ appearance, columns, signal, thresholdLook }: TraceReadoutProps) {
-  const value = lastValue(columns);
+function TraceReadout({ appearance, points, signal, thresholdLook }: TraceReadoutProps) {
+  const value = lastValue(points);
 
   return (
     <CornerBox>
@@ -167,9 +167,9 @@ function TraceReadout({ appearance, columns, signal, thresholdLook }: TraceReado
         surface={
           <Trace
             appearance={appearance}
-            columns={columns}
             max={signal.max}
             min={signal.min}
+            points={points}
             thresholdLook={thresholdLook}
             thresholds={signal.thresholds}
           />
@@ -183,11 +183,11 @@ function TraceReadout({ appearance, columns, signal, thresholdLook }: TraceReado
 
 const FIXED_NOW = 1_000_000;
 
-/** The last 30 s of a signal, the same every time. */
-function fixedColumns(name: SignalName, seconds = 30): TraceColumns {
+/** The last 10 s of a signal, every value as it came, the same every time. */
+function fixedPoints(name: SignalName): TracePoints {
   const { history } = recorded(signals[name], FIXED_NOW, name.length);
 
-  return history.columns(FIXED_NOW - seconds * 1000, FIXED_NOW, TRACE_COLUMNS);
+  return history.points(FIXED_NOW - 10_000, FIXED_NOW);
 }
 
 const meta = {
@@ -196,17 +196,17 @@ const meta = {
   decorators: [mfdFrame],
   argTypes: {
     appearance: { control: 'select', options: traceAppearances },
-    columns: { control: false },
     max: { control: { type: 'number' } },
     min: { control: { type: 'number' } },
+    points: { control: false },
     thresholdLook: { control: 'select', options: traceThresholdLooks },
     thresholds: { control: false }
   },
   args: {
     appearance: undefined,
-    columns: fixedColumns('temperature'),
     max: 100,
     min: 0,
+    points: fixedPoints('temperature'),
     thresholdLook: undefined,
     thresholds: undefined
   }
@@ -215,13 +215,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The last 30 s of a value, on its range, in the colour of its container. */
+/** The last 10 s of a value, on its range, in the colour of its container. */
 export const Default = {} satisfies Story;
 
 const lookCases: SignalName[] = ['speed', 'speedingUp', 'temperature', 'seated'];
 
 /**
- * How the history could be drawn under a readout's number, over the last 30 s on the signal's range
+ * How the history could be drawn under a readout's number, over the last 10 s on the signal's range
  * (speeding up on a range set to 390–440 m/s, so its jitter shows). Altitude has no value for a while.
  */
 export const Looks: Story = {
@@ -234,7 +234,7 @@ export const Looks: Story = {
       rows={traceAppearances.map(appearance => ({
         name: appearance,
         cells: lookCases.map(name => (
-          <TraceReadout appearance={appearance} columns={fixedColumns(name)} key={name} signal={signals[name]} />
+          <TraceReadout appearance={appearance} key={name} points={fixedPoints(name)} signal={signals[name]} />
         ))
       }))}
       themeName={String(context.globals['theme'] ?? '')}
@@ -258,8 +258,8 @@ export const ThresholdLooks: Story = {
           (['line', 'area'] as const).map(appearance => (
             <TraceReadout
               appearance={appearance}
-              columns={fixedColumns(name)}
               key={`${name}-${appearance}`}
+              points={fixedPoints(name)}
               signal={signals[name]}
               thresholdLook={thresholdLook}
             />
@@ -309,21 +309,29 @@ function useLiveSignals(names: readonly SignalName[]): Record<string, LiveSignal
 type LiveTraceProps = {
   appearance?: TraceAppearance | undefined;
   history: SignalHistory | undefined;
+  method?: TraceMethod | undefined;
   seconds: number;
   signal: Signal;
   thresholdLook?: TraceThresholdLook | undefined;
 };
 
 /** A trace that redraws on the shared clock, apart from the readout around it, which redraws when its value changes. */
-const LiveTrace = memo(function LiveTrace({ appearance, history, seconds, signal, thresholdLook }: LiveTraceProps) {
-  const columns = useTrace(history, seconds);
+const LiveTrace = memo(function LiveTrace({
+  appearance,
+  history,
+  method,
+  seconds,
+  signal,
+  thresholdLook
+}: LiveTraceProps) {
+  const points = useTrace(history, seconds, method);
 
-  return columns ? (
+  return points ? (
     <Trace
       appearance={appearance}
-      columns={columns}
       max={signal.max}
       min={signal.min}
+      points={points}
       thresholdLook={thresholdLook}
       thresholds={signal.thresholds}
     />
@@ -337,7 +345,7 @@ type LiveReadoutProps = Omit<LiveTraceProps, 'history' | 'seconds'> & {
   traceless?: boolean | undefined;
 };
 
-function LiveReadout({ live, seconds = 30, signal, traceless = false, ...trace }: LiveReadoutProps) {
+function LiveReadout({ live, seconds = 10, signal, traceless = false, ...trace }: LiveReadoutProps) {
   const value = live?.value ?? null;
 
   return (
@@ -359,7 +367,59 @@ function LiveReadout({ live, seconds = 30, signal, traceless = false, ...trace }
 
 const liveCases: SignalName[] = ['speed', 'speedingUp', 'temperature', 'gForce'];
 
-/** The looks on live values, with thresholds as lines. */
+const methodNames: Record<TraceMethod, string> = {
+  average: 'Average, fixed',
+  columns: 'Columns (before)',
+  every: 'Every value',
+  fixed: 'Columns, fixed'
+};
+
+const drawingCases: { name: SignalName; seconds: number }[] = [
+  { name: 'speedingUp', seconds: 10 },
+  { name: 'gForce', seconds: 10 },
+  { name: 'speed', seconds: 60 },
+  { name: 'gForce', seconds: 300 }
+];
+
+/**
+ * Ways to turn the values into a line, live: the lowest and highest value in columns counted back
+ * from now, as before; the same in columns fixed in time; the average in those; or every value as it
+ * came. Speeding up is on a range of 390–440 m/s, so its jitter shows.
+ */
+export const Drawing: Story = {
+  tags: ['!autodocs', '!visual'],
+  parameters: { mfdFrame: false },
+  render: function Render(_args, context) {
+    const live = useLiveSignals(['speedingUp', 'gForce', 'speed']);
+
+    return (
+      <Comparison
+        cell={{ height: 110, width: 190 }}
+        columns={drawingCases.map(
+          entry =>
+            `${signals[entry.name].label}, ${entry.seconds < 60 ? `${entry.seconds} s` : `${entry.seconds / 60} min`}`
+        )}
+        rows={traceMethods.map(method => ({
+          name: methodNames[method],
+          cells: drawingCases.map(entry => (
+            <LiveReadout
+              appearance='area'
+              key={`${entry.name}-${entry.seconds}`}
+              live={live[entry.name]}
+              method={method}
+              seconds={entry.seconds}
+              signal={signals[entry.name]}
+              thresholdLook='colour'
+            />
+          ))
+        }))}
+        themeName={String(context.globals['theme'] ?? '')}
+      />
+    );
+  }
+};
+
+/** The looks on live values, every value as it came, with thresholds as lines. */
 export const Live: Story = {
   tags: ['!autodocs', '!visual'],
   parameters: { mfdFrame: false },
@@ -395,7 +455,7 @@ const windows = [
   { name: '5 min', seconds: 300 }
 ] as const;
 
-/** How much history to show: the same live values over four windows. */
+/** How much history to show: the same live values over four windows, every value as it came. */
 export const Windows: Story = {
   tags: ['!autodocs', '!visual'],
   parameters: { mfdFrame: false },
@@ -410,11 +470,12 @@ export const Windows: Story = {
           name: window.name,
           cells: liveCases.map(name => (
             <LiveReadout
+              appearance='area'
               key={name}
               live={live[name]}
               seconds={window.seconds}
               signal={signals[name]}
-              thresholdLook='lines'
+              thresholdLook='colour'
             />
           ))
         }))}
@@ -472,11 +533,11 @@ function ManyReadouts({ themeName, traceless }: { themeName: unknown; traceless:
 
           return (
             <LiveReadout
-              appearance={traceAppearances[index % traceAppearances.length]}
+              appearance='area'
               key={index}
               live={live[name]}
               signal={signals[name]}
-              thresholdLook='lines'
+              thresholdLook='colour'
               traceless={traceless}
             />
           );
