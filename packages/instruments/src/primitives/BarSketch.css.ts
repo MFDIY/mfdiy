@@ -36,9 +36,11 @@ export const bar = style({
   padding
 });
 
+/** The unit after the value, at half its size, so at its largest it matches the label. */
 export const unit = style({
   color: token('readout.unit'),
-  fontSize: labelFontSize
+  fontSize: '0.5em',
+  paddingLeft: '0.5em'
 });
 
 /** The value, as wide as the bar for the most characters it can show, at most twice the label's size. */

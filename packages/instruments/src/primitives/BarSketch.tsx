@@ -14,6 +14,8 @@ export const barSketchOrientations = ['vertical', 'horizontal'] as const;
 
 export const barSketchStates = ['normal', 'warning', 'critical'] as const;
 
+export const barSketchUnitPlaces = ['value', 'ends', 'both'] as const;
+
 export type BarSketchProps = {
   /** How many characters the value is sized for, e.g. the most its signal can show. */
   characters?: number | undefined;
@@ -32,6 +34,8 @@ export type BarSketchProps = {
   state?: (typeof barSketchStates)[number] | undefined;
   thresholds?: Thresholds | undefined;
   unit?: string | undefined;
+  /** Temporary: where the unit goes: after the value, after the numbers at the scale's ends, or both. */
+  unitAt?: (typeof barSketchUnitPlaces)[number] | undefined;
   /** The value, for the fill, or `null` with no value yet. */
   value: number | null;
 };
@@ -69,9 +73,15 @@ function lengthOf(number: ReadoutNumber | null): number {
   return number ? (number.sign + number.zeros + number.digits).length : 0;
 }
 
+/** The unit's size after the value, as a share of the value's. */
+const UNIT_SIZE = 0.5;
+
+/** An end label that is a number, which can take the unit. */
+const NUMBER = /^[−+\-\d.,\s]+$/;
+
 /**
- * Temporary: a sketch of the Bar's redesign (0018). The label and unit share the top line, the
- * label cut short when it doesn't fit, and the value sits under them on drums, as on a Readout. The
+ * Temporary: a sketch of the Bar's redesign (0018). The label has the top line to itself, cut short
+ * when it doesn't fit, and the value sits under it on drums, as on a Readout. The
  * fill runs from zero when the scale includes it, cut by a hairline there, so a scale from −5 to 10
  * fills either way from a third of the way along; otherwise from the low end. A vertical bar's end
  * labels sit above and below it, right-aligned with the value, and room for the recent range and the
@@ -91,6 +101,7 @@ export function BarSketch({
   state = 'normal',
   thresholds,
   unit,
+  unitAt = 'value',
   value
 }: BarSketchProps) {
   const span = max - min || 1;
@@ -101,20 +112,16 @@ export function BarSketch({
   const range = recent ? rangeOf(recent, at) : undefined;
   const size = Math.max(characters ?? 0, lengthOf(number), 1);
   const cut = origin > 0 && origin < 1;
+  const unitShare = unit && unitAt !== 'ends' ? (unit.length + 1) * UNIT_SIZE : 0;
+  const endText = (text: string) => (unit && unitAt !== 'value' && NUMBER.test(text) ? `${text} ${unit}` : text);
 
   return (
     <Frame className={styles.bar} data-state={state} display='grid'>
-      <Box alignItems='center' display='flex' gap='1x' justifyContent='space-between' minWidth='none'>
-        <Name>{label}</Name>
-        {unit ? (
-          <Box className={styles.unit} flexShrink='0' tagName='span' whiteSpace='nowrap'>
-            {unit}
-          </Box>
-        ) : null}
-      </Box>
+      <Name>{label}</Name>
       <Box
+        alignItems='flex-end'
         className={styles.value}
-        cssVariables={assignInlineVars({ [styles.characters]: String(size) })}
+        cssVariables={assignInlineVars({ [styles.characters]: String(size + unitShare) })}
         display='flex'
         justifyContent='flex-end'
         overflow='hidden'
@@ -127,15 +134,20 @@ export function BarSketch({
             {'-'.repeat(size)}
           </Box>
         )}
+        {unit && unitAt !== 'ends' ? (
+          <Box className={styles.unit} tagName='span'>
+            {unit}
+          </Box>
+        ) : null}
       </Box>
       <Box className={styles.plot[orientation]} display='grid' minHeight='none' minWidth='none'>
         {ends ? (
           <>
             <Box className={[styles.end, styles.high[orientation]]} tagName='span' whiteSpace='nowrap'>
-              {ends[1]}
+              {endText(ends[1])}
             </Box>
             <Box className={[styles.end, styles.low[orientation]]} tagName='span' whiteSpace='nowrap'>
-              {ends[0]}
+              {endText(ends[0])}
             </Box>
           </>
         ) : null}

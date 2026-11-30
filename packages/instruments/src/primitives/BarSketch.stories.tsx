@@ -9,7 +9,13 @@ import { useHeldStates } from '../widgets/useHeldStates.js';
 import { useSteadyNumber } from '../widgets/useSteadyNumber.js';
 import { useTrace } from '../widgets/useTrace.js';
 
-import { BarSketch, barSketchOrientations, barSketchStates, type BarSketchProps } from './BarSketch.js';
+import {
+  BarSketch,
+  barSketchOrientations,
+  barSketchStates,
+  barSketchUnitPlaces,
+  type BarSketchProps
+} from './BarSketch.js';
 import { Comparison } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
 import { mfdFrame } from './mfdFrame.js';
@@ -153,6 +159,7 @@ const meta = {
     state: { control: 'select', options: barSketchStates },
     thresholds: { control: false },
     unit: { control: { type: 'text' } },
+    unitAt: { control: 'select', options: barSketchUnitPlaces },
     value: { control: { type: 'number' } }
   },
   args: {
@@ -168,6 +175,7 @@ const meta = {
     state: 'normal',
     thresholds: undefined,
     unit: undefined,
+    unitAt: 'value',
     value: null
   }
 } satisfies Meta<typeof BarSketch>;
@@ -284,8 +292,8 @@ function SizeComparison({
 }
 
 /**
- * A vertical bar 120 px wide: the label and unit on the top line, the label cut short when it
- * doesn't fit; the value under them on drums, its leading zeros dim (fuel is padded to three
+ * A vertical bar 120 px wide: the label on the top line, cut short when it doesn't fit; the value
+ * under it on drums, the unit after it, its leading zeros dim (fuel is padded to three
  * digits); the end labels right-aligned with the value, as numbers or words (G-force has none).
  */
 export const Vertical: Story = {
@@ -319,6 +327,91 @@ export const Horizontal: Story = {
   parameters: { mfdFrame: false },
   render: (_args, context) => (
     <SizeComparison
+      cell={{ height: 150, width: 200 }}
+      orientation='horizontal'
+      themeName={String(context.globals['theme'] ?? '')}
+    />
+  )
+};
+
+const unitNames: Record<(typeof barSketchUnitPlaces)[number], string> = {
+  both: 'Unit in both places',
+  ends: 'Unit at the ends',
+  value: 'Unit after the value'
+};
+
+function UnitComparison({
+  cell,
+  orientation,
+  themeName
+}: {
+  cell: { height: number; width: number };
+  orientation: Orientation;
+  themeName: string;
+}) {
+  return (
+    <Comparison
+      cell={cell}
+      columns={signalNames.map(name => signals[name].label)}
+      rows={barSketchUnitPlaces.map(unitAt => ({
+        name: unitNames[unitAt],
+        cells: signalNames.map(name => {
+          const signal: Signal = signals[name];
+          const { history, value } = fixed(name);
+
+          return (
+            <CornerBox key={name}>
+              <BarSketch
+                {...barProps(signal, value)}
+                marks
+                orientation={orientation}
+                recent={pointsOf(history, RECENT_SECONDS)}
+                unitAt={unitAt}
+              />
+            </CornerBox>
+          );
+        })
+      }))}
+      themeName={themeName}
+    />
+  );
+}
+
+/**
+ * Where the unit goes on a vertical bar 120 px wide: after the value, at half its size; after the
+ * numbers at the scale's ends; or both. The label has the top line to itself.
+ */
+export const UnitsVertical: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <UnitComparison
+      cell={{ height: 240, width: 120 }}
+      orientation='vertical'
+      themeName={String(context.globals['theme'] ?? '')}
+    />
+  )
+};
+
+/** The same, 72 px wide. */
+export const UnitsNarrow: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <UnitComparison
+      cell={{ height: 240, width: 72 }}
+      orientation='vertical'
+      themeName={String(context.globals['theme'] ?? '')}
+    />
+  )
+};
+
+/** The same on horizontal bars. */
+export const UnitsHorizontal: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <UnitComparison
       cell={{ height: 150, width: 200 }}
       orientation='horizontal'
       themeName={String(context.globals['theme'] ?? '')}
