@@ -5,7 +5,7 @@ import { token } from '../theme/token.js';
 export const trace = style({
   display: 'block',
   height: '100%',
-  overflow: 'visible',
+  overflow: 'hidden',
   width: '100%'
 });
 

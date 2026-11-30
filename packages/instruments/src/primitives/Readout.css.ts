@@ -17,6 +17,10 @@ const gap = '4cqmin';
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
 const labelShare = '40cqi';
+/** The value's size, and so its height: the most characters it's sized for across, up to the height under the label. */
+const valueSize = `min(${insideWidth} / (${ADVANCE} * ${characters}), ${insideHeight} - ${gap} - 1.2 * ${labelFontSize})`;
+/** The value's size in a wide cell, next to the label. */
+const wideValueSize = `min((${insideWidth} - ${labelShare} - ${gap}) / (${ADVANCE} * ${characters}), ${insideHeight})`;
 
 export const readout = style({
   border: `${token('border.width')} solid ${token('line')}`,
@@ -50,10 +54,28 @@ export const header = style({
   }
 });
 
+/**
+ * Behind the value, as high as its digits and as far again above them as the readout's edge is below
+ * them, so the label and unit always stay clear of it. In a wide cell it starts after the label.
+ */
 export const surface = style({
+  bottom: 0,
   color: token('history'),
+  height: `calc(${valueSize} + 2 * ${padding})`,
+  left: 0,
   opacity: 0.85,
+  position: 'absolute',
+  right: 0,
   transition: transition('color'),
+
+  '@container': {
+    [WIDE]: {
+      bottom: 'auto',
+      height: `calc(${wideValueSize} + 2 * ${padding})`,
+      left: `calc(${padding} + ${labelShare} + ${gap})`,
+      top: `calc(50% - ${wideValueSize} / 2 - ${padding})`
+    }
+  },
 
   selectors: {
     [`${readout}[data-state="critical"] &`]: { color: token('status.critical.text') }
@@ -85,7 +107,7 @@ export const value = style({
   color: token('readout.value'),
   flex: '0 1 auto',
   fontFamily: fontFamily('font.numeric'),
-  fontSize: `min(${insideWidth} / (${ADVANCE} * ${characters}), ${insideHeight} - ${gap} - 1.2 * ${labelFontSize})`,
+  fontSize: valueSize,
   fontVariantNumeric: 'tabular-nums',
   lineHeight: 1,
   transition: transition('color'),
@@ -98,7 +120,7 @@ export const value = style({
   '@container': {
     [WIDE]: {
       flex: '1 1 0',
-      fontSize: `min((${insideWidth} - ${labelShare} - ${gap}) / (${ADVANCE} * ${characters}), ${insideHeight})`
+      fontSize: wideValueSize
     }
   }
 });

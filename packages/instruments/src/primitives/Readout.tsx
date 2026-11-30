@@ -213,7 +213,7 @@ export function Readout({ boxed = false, characters, label, state = 'normal', su
       justifyContent='space-between'
     >
       {surface ? (
-        <Box className={styles.surface} inset='none' position='absolute'>
+        <Box className={styles.surface} cssVariables={assignInlineVars({ [styles.characters]: String(size) })}>
           {surface}
         </Box>
       ) : null}

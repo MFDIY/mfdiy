@@ -7,8 +7,8 @@ export const HISTORY_SECONDS = Math.max(...historyWindows);
 
 const INITIAL_CAPACITY = 256;
 
-/** How many columns a history is averaged in, whatever its window. */
-const COLUMNS = 120;
+/** How many columns a history is averaged in, whatever its window (0018). */
+export const HISTORY_COLUMNS = 120;
 
 /**
  * The recent history of one number signal, as the moments it changed: a value holds until the next
@@ -57,14 +57,16 @@ export class SignalHistory {
    * value there, `NaN` for a gap. Each point is the average of a column of equal time, weighted by how
    * long each value held in it. Columns are fixed in time, starting at whole multiples of their width,
    * so a value stays in its column as the window slides and the line already drawn never changes
-   * (0018). At 10 s a column is under two of the game's frames, so it shows every value.
+   * (0018). At 10 s a column is under two of the game's frames, so it shows every value. One more
+   * column is averaged on each side, so the line always runs past both edges and its ends never show;
+   * the one after `to` ends a column after it, which must not be in the future.
    */
-  points(from: number, to: number, count = COLUMNS): TracePoints {
+  points(from: number, to: number, count = HISTORY_COLUMNS): TracePoints {
     const width = (to - from) / count;
     const points: TracePoints = { value: [], x: [] };
 
-    for (let start = Math.floor(from / width) * width; start < to; start += width) {
-      const end = Math.min(start + width, to);
+    for (let start = Math.floor(from / width) * width - width; start < to + width; start += width) {
+      const end = Math.min(start + width, to + width);
       let sum = 0;
       let held = 0;
 

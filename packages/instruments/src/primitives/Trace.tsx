@@ -20,7 +20,7 @@ export type TraceProps = {
   /** The value at the bottom; lower values stay at the bottom. */
   min: number;
   points: TracePoints;
-  /** Parts of the trace beyond a warning or critical level, while the value was there, take its colour (0023). */
+  /** The parts of the trace in a warning or critical band take its colour (0023). */
   thresholds?: Thresholds | undefined;
 };
 
@@ -107,33 +107,17 @@ function areaPath(runs: Point[][], base: number): string {
     .join('');
 }
 
-/**
- * Where on the trace a threshold's colour shows: its band between the levels, only while the value
- * was in it or beyond, so an area that fills up through a low level isn't coloured while the value
- * is high. Each point stands for a column as wide as the space between points.
- */
-function beyondPath(region: Region, points: TracePoints, toY: (value: number) => number): string {
-  const half = ((points.x[1] ?? 1) - (points.x[0] ?? 0)) / 2;
-  const top = region.from === 0;
-  let path = '';
-
-  points.x.forEach((x, index) => {
-    const value = points.value[index] ?? Number.NaN;
-
-    if (!Number.isNaN(value) && (top ? toY(value) < region.to : toY(value) > region.from)) {
-      path += `M${x - half} ${region.from}H${x + half}V${region.to}H${x - half}Z`;
-    }
-  });
-
-  return path;
+function bandPath(region: Region): string {
+  return `M-1 ${region.from}H2V${region.to}H-1Z`;
 }
 
 /**
  * A value's recent history, drawn as the surface of a widget, under its value (0018): a line over
  * a faint area, filled from zero, or from the bottom or top when the range doesn't include zero.
- * Fills its container, in the container's `color`, so a widget tints it by state; parts beyond a
- * threshold, while the value was beyond it, take its colour. On a fixed range, so a steady value draws a steady line; values beyond
- * it stay at its edge.
+ * Fills its container, in the container's `color`, so a widget tints it by state; the parts in a
+ * threshold's band take its colour. On a fixed range, so a steady value draws a steady line; values
+ * beyond it stay at its edge. Points beyond either side are clipped, so a line that runs past both
+ * edges never shows its ends.
  */
 export function Trace({ max, min, points, thresholds }: TraceProps) {
   const id = useId().replaceAll(/[^\w-]/g, '');
@@ -142,42 +126,31 @@ export function Trace({ max, min, points, thresholds }: TraceProps) {
   const runs = runsOf(points, toY);
   const line = linePath(runs);
   const area = areaPath(runs, toY(0));
-  const beyond = regionsOf(thresholds, toY)
-    .filter(region => region.state !== 'normal')
-    .map(region => ({ ...region, path: beyondPath(region, points, toY) }))
-    .filter(region => region.path !== '');
-  const normal = `M-1 -1H2V2H-1Z${beyond.map(region => region.path).join('')}`;
-
-  function drawing(clip: string, state: Level) {
-    return (
-      <Box
-        className={state === 'normal' ? undefined : styles.stateColour[state]}
-        clipPath={beyond.length > 0 ? `url(#${clip})` : undefined}
-        key={clip}
-        tagName='g'
-      >
-        <Box className={styles.fill} d={area} tagName='path' />
-        <Box className={styles.line} d={line} tagName='path' vectorEffect='non-scaling-stroke' />
-      </Box>
-    );
-  }
+  const regions = regionsOf(thresholds, toY);
+  const clipped = regions.length > 1;
 
   return (
     <Box aria-hidden className={styles.trace} preserveAspectRatio='none' tagName='svg' viewBox='0 0 1 1'>
-      {beyond.length > 0 ? (
+      {clipped ? (
         <Box tagName='defs'>
-          <Box id={`${id}-normal`} tagName='clipPath'>
-            <Box clipRule='evenodd' d={normal} tagName='path' />
-          </Box>
-          {beyond.map(region => (
+          {regions.map(region => (
             <Box id={`${id}-${region.from}`} key={region.from} tagName='clipPath'>
-              <Box d={region.path} tagName='path' />
+              <Box d={bandPath(region)} tagName='path' />
             </Box>
           ))}
         </Box>
       ) : null}
-      {drawing(`${id}-normal`, 'normal')}
-      {beyond.map(region => drawing(`${id}-${region.from}`, region.state))}
+      {regions.map(region => (
+        <Box
+          className={region.state === 'normal' ? undefined : styles.stateColour[region.state]}
+          clipPath={clipped ? `url(#${id}-${region.from})` : undefined}
+          key={region.from}
+          tagName='g'
+        >
+          <Box className={styles.fill} d={area} tagName='path' />
+          <Box className={styles.line} d={line} tagName='path' vectorEffect='non-scaling-stroke' />
+        </Box>
+      ))}
     </Box>
   );
 }

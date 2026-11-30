@@ -25,7 +25,7 @@ export { token } from './theme/token.js';
 
 export { formatNumber, formatValue, longestValue, normalise, type NumberFormat } from './widgets/format.js';
 export { acceptsSignal, resolveInput } from './widgets/manifest.js';
-export { HISTORY_SECONDS, SignalHistory } from './widgets/history.js';
+export { HISTORY_COLUMNS, HISTORY_SECONDS, SignalHistory } from './widgets/history.js';
 export { HistoryTrace, type HistoryTraceProps } from './widgets/HistoryTrace.js';
 export { useHeldStates } from './widgets/useHeldStates.js';
 export { useSteadyNumber } from './widgets/useSteadyNumber.js';

@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import { HISTORY_SECONDS, SignalHistory } from './history.js';
 
+/** The columns inside the window, without the one past each edge. */
+const inside = (values: number[]) => values.slice(1, -1);
+
 function history(changes: [number, number | null][]): SignalHistory {
   const result = new SignalHistory();
 
@@ -31,8 +34,16 @@ describe('SignalHistory', () => {
       [750, 20]
     ]).points(0, 1000, 1);
 
-    expect(points.value).toEqual([12.5]);
-    expect(points.x).toEqual([0.5]);
+    expect(inside(points.value)).toEqual([12.5]);
+    expect(inside(points.x)).toEqual([0.5]);
+  });
+
+  it('averages a column past each edge, so the line runs past both', () => {
+    const points = history([[0, 1]]).points(1000, 2000, 4);
+
+    expect(points.x[0]).toBeLessThan(0);
+    expect(points.x.at(-1)).toBeGreaterThan(1);
+    expect(points.x).toHaveLength(6);
   });
 
   it('holds a value until the next change, with nothing before the first', () => {
@@ -41,7 +52,7 @@ describe('SignalHistory', () => {
       [3000, 20]
     ]).points(0, 4000, 4);
 
-    expect(points.value).toEqual([Number.NaN, 10, 10, 20]);
+    expect(inside(points.value)).toEqual([Number.NaN, 10, 10, 20]);
   });
 
   it('averages only the time with a value, and shows a column without one as a gap', () => {
@@ -51,7 +62,7 @@ describe('SignalHistory', () => {
       [2000, 20]
     ]).points(0, 3000, 3);
 
-    expect(points.value).toEqual([10, Number.NaN, 20]);
+    expect(inside(points.value)).toEqual([10, Number.NaN, 20]);
   });
 
   it('keeps a value in its column as the window slides', () => {
@@ -63,8 +74,8 @@ describe('SignalHistory', () => {
     const before = recorded.points(0, 4000, 4);
     const after = recorded.points(30, 4030, 4);
 
-    expect(after.value.slice(0, 4)).toEqual(before.value);
-    expect(after.x[1]).toBeCloseTo((before.x[1] ?? 0) - 30 / 4000);
+    expect(after.value.slice(0, 5)).toEqual(before.value.slice(0, 5));
+    expect(after.x[2]).toBeCloseTo((before.x[2] ?? 0) - 30 / 4000);
   });
 
   it('forgets what is older than its window, keeping the value that holds into it', () => {
@@ -76,7 +87,7 @@ describe('SignalHistory', () => {
     ]);
 
     expect(recorded.length).toBe(2);
-    expect(recorded.points(window + 1000, window + 3000, 2).value).toEqual([2, 3]);
+    expect(inside(recorded.points(window + 1000, window + 3000, 2).value)).toEqual([2, 3]);
   });
 
   it('keeps its order after forgetting and growing', () => {
@@ -89,6 +100,6 @@ describe('SignalHistory', () => {
     const end = 20_000 * 50;
 
     expect(recorded.length).toBeLessThanOrEqual(HISTORY_SECONDS * 20 + 1);
-    expect(recorded.points(end - 1000, end, 1).value).toEqual([5]);
+    expect(inside(recorded.points(end - 2000, end - 1000, 1).value)).toEqual([5]);
   });
 });

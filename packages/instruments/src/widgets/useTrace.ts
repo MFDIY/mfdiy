@@ -1,7 +1,8 @@
-import type { SignalHistory } from './history.js';
 import type { TracePoints } from '../primitives/Trace.js';
 
 import { useSyncExternalStore } from 'react';
+
+import { HISTORY_COLUMNS, type SignalHistory } from './history.js';
 
 /** How often traces redraw, at most: one clock for all of them, so they move together. */
 const REDRAWS_PER_SECOND = 15;
@@ -39,11 +40,13 @@ function subscribe(listener: () => void): () => void {
 const getNow = () => now;
 
 /**
- * The last `seconds` of a signal's history as points for a `Trace`, moving on with one clock shared
- * by every trace, at most 15 times a second, and only while the browser shows it (0018).
+ * The last `seconds` of a signal's history as points for a `Trace`, ending a column behind now, as
+ * the column past its right edge ends now. Moves on with one clock shared by every trace, at most 15
+ * times a second, and only while the browser shows it (0018).
  */
 export function useTrace(history: SignalHistory | undefined, seconds: number): TracePoints | undefined {
   const time = useSyncExternalStore(subscribe, getNow, getNow);
+  const to = time - (seconds * 1000) / HISTORY_COLUMNS;
 
-  return history?.points(time - seconds * 1000, time);
+  return history?.points(to - seconds * 1000, to);
 }

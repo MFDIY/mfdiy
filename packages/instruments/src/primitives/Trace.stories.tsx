@@ -9,7 +9,7 @@ import { root } from '../theme/root.css.js';
 import { builtInThemes } from '../theme/themes.js';
 import { HistoryTrace } from '../widgets/HistoryTrace.js';
 import { formatNumber } from '../widgets/format.js';
-import { HISTORY_SECONDS, SignalHistory } from '../widgets/history.js';
+import { HISTORY_COLUMNS, HISTORY_SECONDS, SignalHistory } from '../widgets/history.js';
 
 import { Comparison } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
@@ -149,7 +149,7 @@ function formatted(signal: Signal, value: number | null) {
 
 const FIXED_NOW = 1_000_000;
 
-/** The last `seconds` of a signal, the same every time, and its value at the end. */
+/** The last `seconds` of a signal, the same every time, as a live trace draws it, and its value at the end. */
 function fixed(name: SignalName, seconds: number): { points: TracePoints; value: number | null } {
   const signal: Signal = signals[name];
   const next = signal.source(seeded(name.length));
@@ -161,7 +161,9 @@ function fixed(name: SignalName, seconds: number): { points: TracePoints; value:
     history.push(time, value);
   }
 
-  return { points: history.points(FIXED_NOW - seconds * 1000, FIXED_NOW), value };
+  const to = FIXED_NOW - (seconds * 1000) / HISTORY_COLUMNS;
+
+  return { points: history.points(to - seconds * 1000, to), value };
 }
 
 function FixedReadout({ name, seconds }: { name: SignalName; seconds: number }) {
@@ -230,6 +232,41 @@ export const States: Story = {
       themeName={String(context.globals['theme'] ?? '')}
     />
   )
+};
+
+const shapes = [
+  { name: 'Small', height: 96, width: 120 },
+  { name: 'Square', height: 160, width: 160 },
+  { name: 'Tall', height: 240, width: 120 },
+  { name: 'Strip', height: 64, width: 400 },
+  { name: 'Large', height: 280, width: 440 }
+] as const;
+
+/**
+ * The history keeps clear of the label and unit, whatever the cell's shape: as high as the digits
+ * and as far again above them as the edge is below them; in a wide cell, after the label.
+ */
+export const CellShapes: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => {
+    const theme = builtInThemes.find(candidate => candidate.name === context.globals['theme']) ?? builtInThemes[0];
+
+    return (
+      <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+        <div style={{ alignItems: 'start', display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+          {shapes.map(shape => (
+            <div key={shape.name} style={{ display: 'grid', gap: '4px' }}>
+              <div style={{ font: '12px monospace', opacity: 0.7 }}>{shape.name}</div>
+              <div style={{ height: `${shape.height}px`, width: `${shape.width}px` }}>
+                <FixedReadout name='temperature' seconds={60} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </Box>
+    );
+  }
 };
 
 type LiveSignal = { history: SignalHistory; value: number | null };
