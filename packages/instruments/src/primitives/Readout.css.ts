@@ -50,6 +50,16 @@ export const header = style({
   }
 });
 
+export const surface = style({
+  color: token('text.dim'),
+  opacity: 0.85,
+  transition: transition('color'),
+
+  selectors: {
+    [`${readout}[data-state="critical"] &`]: { color: token('status.critical.text') }
+  }
+});
+
 export const label = style({
   color: token('readout.label'),
   transition: transition('color'),

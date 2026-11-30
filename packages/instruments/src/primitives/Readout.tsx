@@ -1,6 +1,6 @@
 import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
-import { useRef, useState, type TransitionEvent } from 'react';
+import { useRef, useState, type ReactNode, type TransitionEvent } from 'react';
 
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
@@ -29,6 +29,8 @@ export type ReadoutProps = {
   characters?: number | undefined;
   label: string;
   state?: ReadoutState | undefined;
+  /** Drawn as the readout's surface, under its label and value, e.g. the value's history (`Trace`). */
+  surface?: ReactNode | undefined;
   unit?: string | undefined;
   /**
    * Text, left-aligned; a number, right-aligned so its last digit stays put (0022); or `null` for a
@@ -198,7 +200,7 @@ function lengthOf(value: ReadoutNumber | string | null): number {
  * gets the whole width, and the value sits at the bottom, so a row of readouts lines up; in a wide,
  * low cell the label moves to its left. Digits roll into place on drums (0018).
  */
-export function Readout({ boxed = false, characters, label, state = 'normal', unit, value }: ReadoutProps) {
+export function Readout({ boxed = false, characters, label, state = 'normal', surface, unit, value }: ReadoutProps) {
   const size = Math.max(characters ?? 0, lengthOf(value), 1);
   const kind = value === null || typeof value === 'object' ? 'number' : 'text';
 
@@ -210,7 +212,18 @@ export function Readout({ boxed = false, characters, label, state = 'normal', un
       display='flex'
       justifyContent='space-between'
     >
-      <Box className={styles.header} display='flex' justifyContent='space-between' minWidth='none'>
+      {surface ? (
+        <Box className={styles.surface} inset='none' position='absolute'>
+          {surface}
+        </Box>
+      ) : null}
+      <Box
+        className={styles.header}
+        display='flex'
+        justifyContent='space-between'
+        minWidth='none'
+        position={surface ? 'relative' : undefined}
+      >
         <Name className={styles.label}>{label}</Name>
         {unit ? (
           <Box className={styles.unit} flexShrink='0' tagName='span' whiteSpace='nowrap'>
@@ -227,6 +240,7 @@ export function Readout({ boxed = false, characters, label, state = 'normal', un
         minHeight='none'
         minWidth='none'
         overflow='hidden'
+        position={surface ? 'relative' : undefined}
         whiteSpace='nowrap'
       >
         {value === null ? (

@@ -11,6 +11,15 @@ export {
   type ReadoutProps,
   type ReadoutState
 } from './primitives/Readout.js';
+export {
+  Trace,
+  traceAppearances,
+  traceThresholdLooks,
+  type TraceAppearance,
+  type TraceColumns,
+  type TraceProps,
+  type TraceThresholdLook
+} from './primitives/Trace.js';
 export { EngageScreen, type EngageScreenProps } from './screens/EngageScreen.js';
 
 export { LayoutArea, LayoutGrid } from './layout/Layout.js';
@@ -24,8 +33,10 @@ export { token } from './theme/token.js';
 
 export { formatNumber, formatValue, longestValue, normalise, type NumberFormat } from './widgets/format.js';
 export { acceptsSignal, resolveInput } from './widgets/manifest.js';
+export { HISTORY_SECONDS, SignalHistory } from './widgets/history.js';
 export { useHeldStates } from './widgets/useHeldStates.js';
 export { useSteadyNumber } from './widgets/useSteadyNumber.js';
+export { TRACE_COLUMNS, useTrace } from './widgets/useTrace.js';
 export type { SteadyOptions } from './widgets/steady.js';
 export type {
   InputSpec,

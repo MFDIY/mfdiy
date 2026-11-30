@@ -1,3 +1,4 @@
+import { SignalHistory } from '@mfdiy/instruments';
 import {
   PROTOCOL_VERSION,
   ServerMessageSchema,
@@ -41,6 +42,7 @@ export class TelemetryStore {
   #versions = new Map<string, number>();
   #signalListeners = new Map<string, Set<() => void>>();
   #selections = new Map<string, { versions: number[]; values: SignalValue[] }>();
+  #histories = new Map<string, SignalHistory>();
 
   #pendingActions = new Map<string, (outcome: ActionOutcome) => void>();
   #nextRequestId = 0;
@@ -107,6 +109,12 @@ export class TelemetryStore {
     return values;
   }
 
+  /**
+   * The recent history of a number signal, kept for every number signal from its first value,
+   * whether or not anything shows it, so a trace is full as soon as its page is shown (0018).
+   */
+  getHistory = (id: string): SignalHistory | undefined => this.#histories.get(id);
+
   subscribeSignals(ids: readonly string[], listener: () => void): () => void {
     for (const id of ids) {
       let listeners = this.#signalListeners.get(id);
@@ -172,6 +180,8 @@ export class TelemetryStore {
         settle('disconnected');
       }
 
+      this.#recordGap();
+
       if (this.#connection.status !== 'incompatible') {
         this.#setConnection({ status: 'closed', hello: this.#connection.hello });
       }
@@ -231,6 +241,7 @@ export class TelemetryStore {
 
   #applyValues(values: Record<string, SignalValue>) {
     const notify = new Set<() => void>();
+    const now = performance.now();
 
     for (const [id, value] of Object.entries(values)) {
       if (this.#values.get(id) === value) {
@@ -239,6 +250,7 @@ export class TelemetryStore {
 
       this.#values.set(id, value);
       this.#versions.set(id, (this.#versions.get(id) ?? 0) + 1);
+      this.#record(id, value, now);
 
       for (const listener of this.#signalListeners.get(id) ?? []) {
         notify.add(listener);
@@ -247,6 +259,25 @@ export class TelemetryStore {
 
     for (const listener of notify) {
       listener();
+    }
+  }
+
+  #record(id: string, value: SignalValue, time: number) {
+    let history = this.#histories.get(id);
+
+    if (typeof value === 'number' && !history) {
+      history = new SignalHistory();
+      this.#histories.set(id, history);
+    }
+
+    history?.push(time, typeof value === 'number' ? value : null);
+  }
+
+  #recordGap() {
+    const now = performance.now();
+
+    for (const history of this.#histories.values()) {
+      history.push(now, null);
     }
   }
 
