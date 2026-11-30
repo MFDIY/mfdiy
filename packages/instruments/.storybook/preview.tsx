@@ -2,9 +2,9 @@ import type { Preview } from '@storybook/react-vite';
 
 import '@mfdiy/ui';
 
-import { builtInThemes } from '../src/theme/themes.js';
+import { storybookThemes } from '../src/theme/exploration/storybookThemes.js';
 
-/** Theme playground: switch between built-in themes from the toolbar. */
+/** Theme playground: switch between built-in themes, and the manufacturers' exploration themes, from the toolbar. */
 export default {
   tags: ['autodocs', 'visual'],
   globalTypes: {
@@ -13,13 +13,13 @@ export default {
       toolbar: {
         title: 'Theme',
         icon: 'paintbrush',
-        items: builtInThemes.map(theme => ({ value: theme.name, title: theme.name })),
+        items: storybookThemes.map(theme => ({ value: theme.name, title: theme.name })),
         dynamicTitle: true
       }
     }
   },
   initialGlobals: {
-    theme: builtInThemes[0]?.name
+    theme: storybookThemes[0]?.name
   },
   parameters: {
     layout: 'fullscreen'

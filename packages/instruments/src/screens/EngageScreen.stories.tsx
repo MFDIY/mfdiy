@@ -4,14 +4,14 @@ import { Box } from '@mfdiy/ui/components';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { applyTokens } from '../theme/applyTokens.js';
+import { findStorybookTheme } from '../theme/exploration/storybookThemes.js';
 import { root } from '../theme/root.css.js';
-import { builtInThemes } from '../theme/themes.js';
 
 import { EngageScreen } from './EngageScreen.js';
 
 /** Draws the screen at the size of a profile on a tablet, in the theme picked in the toolbar. */
 const screenFrame: Decorator = (Story, context) => {
-  const theme = builtInThemes.find(candidate => candidate.name === context.globals['theme']) ?? builtInThemes[0];
+  const theme = findStorybookTheme(context.globals['theme']);
 
   return (
     <Box className={root} cssVariables={applyTokens(theme?.tokens)}>

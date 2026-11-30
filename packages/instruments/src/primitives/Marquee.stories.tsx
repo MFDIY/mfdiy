@@ -4,8 +4,8 @@ import { Box } from '@mfdiy/ui/components';
 import { useState } from 'react';
 
 import { applyTokens } from '../theme/applyTokens.js';
+import { findStorybookTheme } from '../theme/exploration/storybookThemes.js';
 import { root } from '../theme/root.css.js';
-import { builtInThemes } from '../theme/themes.js';
 import { formatNumber } from '../widgets/format.js';
 
 import { Bar } from './Bar.js';
@@ -72,7 +72,7 @@ const bars = [
 
 /** A phone's page, four columns of about 80 px, with labels that fit and labels that don't. */
 function PhonePage({ themeName }: { themeName: string }) {
-  const theme = builtInThemes.find(candidate => candidate.name === themeName) ?? builtInThemes[0];
+  const theme = findStorybookTheme(themeName);
   const [opened, setOpened] = useState(0);
 
   return (

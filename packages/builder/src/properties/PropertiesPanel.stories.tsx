@@ -3,7 +3,7 @@ import type { Catalogue } from '../palette/choices.js';
 import type { Layout, Page as PageData } from '@mfdiy/schema';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { builtInThemes } from '@mfdiy/instruments';
+import { findStorybookTheme } from '@mfdiy/instruments/exploration';
 import { Box } from '@mfdiy/ui/components';
 import { useState } from 'react';
 import { expect, screen, within } from 'storybook/test';
@@ -178,7 +178,7 @@ function Demo({
       <Box backgroundColor='surface' height='full' padding='4x'>
         <PropertiesPanel
           catalogue={catalogue}
-          documentTokens={builtInThemes.find(theme => theme.name === themeName)?.tokens}
+          documentTokens={findStorybookTheme(themeName)?.tokens}
           focusPageName={focusPageName}
           layout={currentLayout}
           onChange={setCurrent}

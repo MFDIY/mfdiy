@@ -3,7 +3,8 @@ import type { ProfileSettings } from './properties/ProfileProperties.js';
 import type { Copied, CopiedWidget, Page, SharedSubgrid, WidgetInstance } from '@mfdiy/schema';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { builtInThemes, resolveInput, widgetManifests } from '@mfdiy/instruments';
+import { resolveInput, widgetManifests } from '@mfdiy/instruments';
+import { findStorybookTheme } from '@mfdiy/instruments/exploration';
 import { addWidget, createBlankDocument, gameActionOf, shapeRatio } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
 import { useState } from 'react';
@@ -135,7 +136,7 @@ function Demo({
           aspectRatio={shapeRatio(profile.shape)}
           catalogue={catalogue}
           copied={copied}
-          documentTokens={builtInThemes.find(theme => theme.name === themeName)?.tokens}
+          documentTokens={findStorybookTheme(themeName)?.tokens}
           enteredSubgridId={entered}
           focusPageName={focusPageName}
           layout={layout}

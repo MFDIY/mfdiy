@@ -8,7 +8,8 @@
     "**/*.css.ts"
   ],
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./exploration": "./src/theme/exploration/storybookThemes.ts"
   },
   "scripts": {
     "dev": "storybook dev -p 6007",

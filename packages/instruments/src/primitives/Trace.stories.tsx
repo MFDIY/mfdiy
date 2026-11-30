@@ -5,8 +5,8 @@ import { Box } from '@mfdiy/ui/components';
 import { useEffect, useRef, useState } from 'react';
 
 import { applyTokens } from '../theme/applyTokens.js';
+import { findStorybookTheme } from '../theme/exploration/storybookThemes.js';
 import { root } from '../theme/root.css.js';
-import { builtInThemes } from '../theme/themes.js';
 import { HistoryTrace } from '../widgets/HistoryTrace.js';
 import { formatNumber } from '../widgets/format.js';
 import { HISTORY_COLUMNS, HISTORY_SECONDS, SignalHistory } from '../widgets/history.js';
@@ -255,7 +255,7 @@ export const CellShapes: Story = {
   tags: ['!autodocs'],
   parameters: { mfdFrame: false },
   render: (_args, context) => {
-    const theme = builtInThemes.find(candidate => candidate.name === context.globals['theme']) ?? builtInThemes[0];
+    const theme = findStorybookTheme(context.globals['theme']);
 
     return (
       <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
@@ -404,7 +404,7 @@ function useFrameRate(): number {
 function ManyReadouts({ themeName, traceless }: { themeName: unknown; traceless: boolean }) {
   const live = useLiveSignals(manyNames);
   const rate = useFrameRate();
-  const theme = builtInThemes.find(candidate => candidate.name === themeName) ?? builtInThemes[0];
+  const theme = findStorybookTheme(themeName);
 
   return (
     <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>

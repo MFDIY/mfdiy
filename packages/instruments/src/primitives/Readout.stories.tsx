@@ -5,8 +5,8 @@ import { Box } from '@mfdiy/ui/components';
 import { Fragment } from 'react';
 
 import { applyTokens } from '../theme/applyTokens.js';
+import { findStorybookTheme } from '../theme/exploration/storybookThemes.js';
 import { root } from '../theme/root.css.js';
-import { builtInThemes } from '../theme/themes.js';
 import { formatNumber } from '../widgets/format.js';
 
 import { Comparison } from './Comparison.js';
@@ -96,7 +96,7 @@ const shapes = [
 ] as const;
 
 function Shapes({ readout, themeName }: { readout: ReadoutProps; themeName: string }) {
-  const theme = builtInThemes.find(candidate => candidate.name === themeName) ?? builtInThemes[0];
+  const theme = findStorybookTheme(themeName);
 
   return (
     <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>

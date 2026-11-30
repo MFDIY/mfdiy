@@ -50,7 +50,7 @@ Next: **the first public beta (0020)**. Its scope, order and gates are agreed; d
    - Postponed: a split Save button (0008).
    - Not built yet from 0008: a keyboard shortcut that focuses the library's search; dragging from the library on touch (long-press).
 3. **Windows download and QR code.** Both are built; `/connect` is checked, the download and the bridge's console QR code **not yet** (see "Waiting on the maintainer"). The download is a zip for now (0003); a single `.exe` comes later. Tap to engage and keep-awake are built and checked on Android; they still need testing on current iOS, over the LAN (plain HTTP), as 0005 asks.
-4. **Starter profiles and built-in themes.** Where the choice of theme is kept is still open (0020).
+4. **Starter profiles and built-in themes.** Where the choice of theme is kept is still open (0020). An exploration, not yet reviewed with the maintainer: one theme per ship manufacturer in the game, in its brand colours (`packages/instruments/src/theme/exploration`: `manufacturers.ts`, scales built in OKLCH by `scales.ts`, contrast and step checks in `manufacturers.test.ts`), offered in both Storybooks' theme toolbars and side by side in `Exploration/Manufacturers`. Storybook only, through `@mfdiy/instruments/exploration`; never shipped under the manufacturers' names, which are placeholders for names that nod to them.
 
 The repository is public in the `MFDIY` org, and the landing page is live at https://mfdiy.app (HTTPS enforced).
 
