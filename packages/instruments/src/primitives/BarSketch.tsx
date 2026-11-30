@@ -12,31 +12,33 @@ export const barSketchOrientations = ['vertical', 'horizontal'] as const;
 
 export const barSketchStates = ['normal', 'warning', 'critical'] as const;
 
-/** How long a recent high or low holds before it falls back, in seconds. */
-const HOLD_SECONDS = 1;
-/** How fast a recent high or low falls back, as a share of the scale a second. */
-const FALL_PER_SECOND = 0.1;
+export const barSketchLayouts = ['shared', 'stacked', 'below', 'tag'] as const;
 
 export type BarSketchProps = {
+  /** How many characters the value is sized for, e.g. the most its signal can show. */
+  characters?: number | undefined;
   /** Labels at the low and high ends of the scale, e.g. `Empty` and `Full`. */
   ends?: readonly [low: string, high: string] | undefined;
-  /** Temporary: the recent high and low fall back after a moment, like an audio meter's peaks. */
-  falling?: boolean | undefined;
   label: string;
-  /** Temporary: a band beside the track over each threshold's part of the scale. */
+  /**
+   * Temporary: where the value goes. `shared`: on the label's line; `stacked`: under the label;
+   * `below`: under the bar; `tag`: riding the fill's edge. All but `shared` let the label wrap
+   * onto a second line.
+   */
+  layout?: (typeof barSketchLayouts)[number] | undefined;
+  /** A band on a track of its own beside the bar, over each threshold's part of the scale. */
   marks?: boolean | undefined;
   max: number;
   min: number;
   orientation?: (typeof barSketchOrientations)[number] | undefined;
   /** The value's recent history, shown as its range on a rail beside the track. */
   recent?: TracePoints | undefined;
-  /** How many seconds `recent` covers. */
-  recentSeconds?: number | undefined;
   state?: (typeof barSketchStates)[number] | undefined;
   thresholds?: Thresholds | undefined;
+  unit?: string | undefined;
   value: number | null;
-  /** The value as text on the top line, e.g. `34%` or `6.6 g`. */
-  valueText?: string | undefined;
+  /** The value as text, steadied as its binding asks (0018), or `null` with no value yet. */
+  valueText: string | null;
 };
 
 type Level = 'critical' | 'warning';
@@ -57,58 +59,65 @@ function zonesOf(thresholds: Thresholds | undefined, at: (value: number) => numb
   });
 }
 
-/**
- * The recent low and high, on the scale. Falling, each point counts for less with its age once it
- * has held a moment, so an extreme falls back towards the value instead of dropping out at once.
- */
-function rangeOf(
-  points: TracePoints,
-  seconds: number,
-  falling: boolean,
-  at: (value: number) => number
-): { high: number; low: number } | undefined {
-  let high = Number.NEGATIVE_INFINITY;
-  let low = Number.POSITIVE_INFINITY;
+/** The recent low and high, on the scale. */
+function rangeOf(points: TracePoints, at: (value: number) => number): { high: number; low: number } | undefined {
+  const known = points.value.filter(value => !Number.isNaN(value)).map(at);
 
-  points.value.forEach((value, index) => {
-    if (Number.isNaN(value)) {
-      return;
-    }
-
-    const age = (1 - (points.x[index] ?? 1)) * seconds;
-    const fall = falling ? Math.max(0, age - HOLD_SECONDS) * FALL_PER_SECOND : 0;
-    const point = at(value);
-
-    high = Math.max(high, point - fall);
-    low = Math.min(low, point + fall);
-  });
-
-  return high >= low ? { high, low } : undefined;
+  return known.length > 0 ? { high: Math.max(...known), low: Math.min(...known) } : undefined;
 }
 
 function spanVars(from: number, to: number) {
   return assignInlineVars({ [styles.from]: String(Math.min(from, to)), [styles.to]: String(Math.max(from, to)) });
 }
 
+function Value({
+  characters,
+  unit,
+  valueText
+}: {
+  characters: number;
+  unit: string | undefined;
+  valueText: string | null;
+}) {
+  return (
+    <Box
+      className={styles.value}
+      cssVariables={assignInlineVars({
+        [styles.characters]: String(characters + (unit ? (unit.length + 1) * 0.5 : 0))
+      })}
+      overflow='hidden'
+      whiteSpace='nowrap'
+    >
+      {valueText ?? '-'.repeat(characters)}
+      {unit ? (
+        <Box className={styles.unit} tagName='span'>
+          {` ${unit}`}
+        </Box>
+      ) : null}
+    </Box>
+  );
+}
+
 /**
  * Temporary: a sketch of the Bar's redesign (0018). The fill runs from zero when the scale includes
- * it, so a scale from −5 to 10 fills either way from a third of the way along; otherwise from the
- * low end. A vertical bar's end labels sit above and below it, and room for the recent range and
- * the thresholds is kept on either side whether they show or not, so bars of one size are equally
- * thick, whatever their labels say and whatever they show.
+ * it, cut by a hairline there, so a scale from −5 to 10 fills either way from a third of the way
+ * along; otherwise from the low end. A vertical bar's end labels sit above and below it, and room for
+ * the recent range and the thresholds is kept on either side whether they show or not, so bars of
+ * one size are equally thick, whatever their labels say and whatever they show.
  */
 export function BarSketch({
+  characters,
   ends,
-  falling = false,
   label,
+  layout = 'shared',
   marks = false,
   max,
   min,
   orientation = 'vertical',
   recent,
-  recentSeconds = 10,
   state = 'normal',
   thresholds,
+  unit,
   value,
   valueText
 }: BarSketchProps) {
@@ -117,18 +126,26 @@ export function BarSketch({
   const origin = at(Math.min(max, Math.max(min, 0)));
   const level = value === null ? origin : at(value);
   const zones = zonesOf(thresholds, at);
-  const range = recent ? rangeOf(recent, recentSeconds, falling, at) : undefined;
+  const range = recent ? rangeOf(recent, at) : undefined;
+  const size = Math.max(characters ?? 0, valueText?.length ?? 0, 1);
+  const cut = origin > 0 && origin < 1;
 
   return (
-    <Frame className={styles.bar} data-state={state} display='grid'>
-      <Box alignItems='center' display='flex' gap='1x' justifyContent='space-between' minWidth='none'>
-        <Name>{label}</Name>
-        {valueText ? (
-          <Box className={styles.value} flexShrink='0' tagName='span' whiteSpace='nowrap'>
-            {valueText}
+    <Frame className={[styles.bar, styles.rows[layout]]} data-state={state} display='grid'>
+      {layout === 'shared' ? (
+        <Box alignItems='center' display='flex' gap='1x' justifyContent='space-between' minWidth='none'>
+          <Name>{label}</Name>
+          <Box className={styles.sharedValue} flexShrink='0' tagName='span' whiteSpace='nowrap'>
+            {valueText ?? '-'.repeat(size)}
+            {unit ? ` ${unit}` : ''}
           </Box>
-        ) : null}
-      </Box>
+        </Box>
+      ) : (
+        <Box className={styles.wrappingLabel} overflow='hidden'>
+          {label}
+        </Box>
+      )}
+      {layout === 'stacked' ? <Value characters={size} unit={unit} valueText={valueText} /> : null}
       <Box className={styles.plot[orientation]} display='grid' minHeight='none' minWidth='none'>
         {ends ? (
           <>
@@ -171,7 +188,8 @@ export function BarSketch({
           aria-valuemax={max}
           aria-valuemin={min}
           aria-valuenow={value ?? undefined}
-          className={[styles.track, styles.main]}
+          className={[styles.track, styles.main, cut ? styles.cut[orientation] : undefined]}
+          cssVariables={assignInlineVars({ [styles.zero]: String(origin) })}
           minHeight='none'
           minWidth='none'
           overflow='hidden'
@@ -183,16 +201,22 @@ export function BarSketch({
             cssVariables={spanVars(origin, level)}
             position='absolute'
           />
-          {origin > 0 && origin < 1 ? (
-            <Box
-              className={[styles.line[orientation], styles.zero]}
-              cssVariables={spanVars(origin, origin)}
-              position='absolute'
-            />
-          ) : null}
         </Box>
+        {layout === 'tag' ? (
+          <Box className={styles.tagLane} minHeight='none' minWidth='none' position='relative'>
+            <Box
+              className={[styles.tag[orientation], styles.sharedValue]}
+              cssVariables={spanVars(level, level)}
+              position='absolute'
+              whiteSpace='nowrap'
+            >
+              {valueText ?? '-'.repeat(size)}
+              {unit ? ` ${unit}` : ''}
+            </Box>
+          </Box>
+        ) : null}
         {marks ? (
-          <Box className={styles.band[orientation]} position='relative'>
+          <Box className={[styles.track, styles.band[orientation]]} position='relative'>
             {zones.map(zone => (
               <Box
                 className={[styles.span[orientation], styles.mark[zone.state]]}
@@ -204,6 +228,7 @@ export function BarSketch({
           </Box>
         ) : null}
       </Box>
+      {layout === 'below' ? <Value characters={size} unit={unit} valueText={valueText} /> : null}
     </Frame>
   );
 }
