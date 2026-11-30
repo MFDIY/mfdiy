@@ -2,7 +2,8 @@ import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/c
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { label as labelStyle, labelFontSize } from './shared.css.js';
+import { zeros } from './Digits.css.js';
+import { labelFontSize } from './shared.css.js';
 import { glow as glowOf, transition } from './styleHelpers.js';
 
 /** Where a part starts along the scale, from 0 (low end) to 1 (high end). */
@@ -31,27 +32,14 @@ export const bar = style({
   border: `${token('border.width')} solid ${token('line')}`,
   borderRadius: token('radius'),
   gap: '4cqmin',
+  gridTemplateRows: 'auto auto minmax(0, 1fr)',
   padding
 });
 
-export const rows = styleVariants({
-  below: { gridTemplateRows: 'auto minmax(0, 1fr) auto' },
-  shared: { gridTemplateRows: 'auto minmax(0, 1fr)' },
-  stacked: { gridTemplateRows: 'auto auto minmax(0, 1fr)' },
-  tag: { gridTemplateRows: 'auto minmax(0, 1fr)' }
+export const unit = style({
+  color: token('readout.unit'),
+  fontSize: labelFontSize
 });
-
-/** The label on up to two lines, so a narrow bar still says what it shows. */
-export const wrappingLabel = style([
-  labelStyle,
-  {
-    display: '-webkit-box',
-    lineHeight: 1.15,
-    overflowWrap: 'anywhere',
-    WebkitBoxOrient: 'vertical',
-    WebkitLineClamp: 2
-  }
-]);
 
 /** The value, as wide as the bar for the most characters it can show, at most twice the label's size. */
 export const value = style({
@@ -60,18 +48,23 @@ export const value = style({
   fontSize: `min(${insideWidth} / (${ADVANCE} * ${characters}), 2 * ${labelFontSize})`,
   fontVariantNumeric: 'tabular-nums',
   lineHeight: 1,
-  textAlign: 'right',
-  transition: transition('color')
+  transition: transition('color'),
+
+  selectors: {
+    [`${bar}[data-state="warning"] &`]: { color: token('bar.fill.warning') },
+    [`${bar}[data-state="critical"] &`]: { color: token('bar.fill.critical') }
+  }
 });
 
-export const unit = style({
-  color: token('text.dim'),
-  fontSize: '0.5em'
+/** Under warning and critical, leading zeros take the value's colour, dimmed, as on a Readout (0022). */
+globalStyle(`${bar}:is([data-state="warning"], [data-state="critical"]) ${zeros}`, {
+  color: 'inherit',
+  opacity: 0.5
 });
 
 export const plot = styleVariants({
   vertical: {
-    gridTemplateAreas: '". high ." "rail track band" ". low ."',
+    gridTemplateAreas: '"high high high" "rail track band" "low low low"',
     gridTemplateColumns: `${lane} minmax(0, 1fr) ${lane}`,
     gridTemplateRows: 'auto minmax(0, 1fr) auto'
   },
@@ -82,28 +75,23 @@ export const plot = styleVariants({
   }
 });
 
-/** The value at the label's size, on its line or on a tag. */
-export const sharedValue = style({
-  color: token('bar.value'),
-  fontFamily: fontFamily('font.numeric'),
-  fontSize: labelFontSize,
-  fontVariantNumeric: 'tabular-nums',
-  transition: transition('color')
-});
-
 export const end = style({
   color: token('text.dim'),
   fontSize: `calc(${labelFontSize} * 0.85)`,
   lineHeight: 1
 });
 
+/**
+ * A vertical bar's end labels run across it, right-aligned, so they line up with the value; a
+ * horizontal bar's sit at the ends they name.
+ */
 export const high = styleVariants({
-  vertical: { gridArea: 'high', marginBottom: gap },
+  vertical: { gridArea: 'high', justifySelf: 'end', marginBottom: gap },
   horizontal: { gridArea: 'high', justifySelf: 'end', marginTop: gap }
 });
 
 export const low = styleVariants({
-  vertical: { gridArea: 'low', marginTop: gap },
+  vertical: { gridArea: 'low', justifySelf: 'end', marginTop: gap },
   horizontal: { gridArea: 'low', marginTop: gap }
 });
 
@@ -180,38 +168,3 @@ export const cut = styleVariants({
     maskImage: `linear-gradient(to right, #000 calc(${zero} * 100% - ${hairline} / 2), transparent 0, transparent calc(${zero} * 100% + ${hairline} / 2), #000 0)`
   }
 });
-
-export const tagLane = style({
-  gridArea: 'track'
-});
-
-/** The value on a tag that rides the fill's edge, kept inside the track at either end. */
-export const tag = styleVariants({
-  vertical: {
-    bottom: `calc(${from} * 100%)`,
-    left: 0,
-    right: 0,
-    transform: `translateY(calc(${from} * 100%))`
-  },
-  horizontal: {
-    left: `calc(${from} * 100%)`,
-    top: '50%',
-    transform: `translate(calc(${from} * -100%), -50%)`
-  }
-});
-
-globalStyle(`${tag.vertical}, ${tag.horizontal}`, {
-  backgroundColor: token('surface'),
-  border: `${token('border.width')} solid currentColor`,
-  lineHeight: 1.4,
-  padding: '0 0.3em',
-  textAlign: 'center',
-  transition: transition('bottom', 'left', 'transform', 'color')
-});
-
-for (const [name, colour] of [
-  ['warning', token('bar.fill.warning')],
-  ['critical', token('bar.fill.critical')]
-] as const) {
-  globalStyle(`${bar}[data-state="${name}"] :is(${value}, ${sharedValue})`, { color: colour });
-}

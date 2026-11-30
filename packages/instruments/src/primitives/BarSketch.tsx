@@ -5,6 +5,8 @@ import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 
 import * as styles from './BarSketch.css.js';
+import { zeros } from './Digits.css.js';
+import { Digits, type ReadoutNumber } from './Digits.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
 
@@ -12,33 +14,26 @@ export const barSketchOrientations = ['vertical', 'horizontal'] as const;
 
 export const barSketchStates = ['normal', 'warning', 'critical'] as const;
 
-export const barSketchLayouts = ['shared', 'stacked', 'below', 'tag'] as const;
-
 export type BarSketchProps = {
   /** How many characters the value is sized for, e.g. the most its signal can show. */
   characters?: number | undefined;
   /** Labels at the low and high ends of the scale, e.g. `Empty` and `Full`. */
   ends?: readonly [low: string, high: string] | undefined;
   label: string;
-  /**
-   * Temporary: where the value goes. `shared`: on the label's line; `stacked`: under the label;
-   * `below`: under the bar; `tag`: riding the fill's edge. All but `shared` let the label wrap
-   * onto a second line.
-   */
-  layout?: (typeof barSketchLayouts)[number] | undefined;
   /** A band on a track of its own beside the bar, over each threshold's part of the scale. */
   marks?: boolean | undefined;
   max: number;
   min: number;
+  /** The value as shown, steadied and padded as its binding and options ask (0018), or `null`. */
+  number: ReadoutNumber | null;
   orientation?: (typeof barSketchOrientations)[number] | undefined;
   /** The value's recent history, shown as its range on a rail beside the track. */
   recent?: TracePoints | undefined;
   state?: (typeof barSketchStates)[number] | undefined;
   thresholds?: Thresholds | undefined;
   unit?: string | undefined;
+  /** The value, for the fill, or `null` with no value yet. */
   value: number | null;
-  /** The value as text, steadied as its binding asks (0018), or `null` with no value yet. */
-  valueText: string | null;
 };
 
 type Level = 'critical' | 'warning';
@@ -70,56 +65,33 @@ function spanVars(from: number, to: number) {
   return assignInlineVars({ [styles.from]: String(Math.min(from, to)), [styles.to]: String(Math.max(from, to)) });
 }
 
-function Value({
-  characters,
-  unit,
-  valueText
-}: {
-  characters: number;
-  unit: string | undefined;
-  valueText: string | null;
-}) {
-  return (
-    <Box
-      className={styles.value}
-      cssVariables={assignInlineVars({
-        [styles.characters]: String(characters + (unit ? (unit.length + 1) * 0.5 : 0))
-      })}
-      overflow='hidden'
-      whiteSpace='nowrap'
-    >
-      {valueText ?? '-'.repeat(characters)}
-      {unit ? (
-        <Box className={styles.unit} tagName='span'>
-          {` ${unit}`}
-        </Box>
-      ) : null}
-    </Box>
-  );
+function lengthOf(number: ReadoutNumber | null): number {
+  return number ? (number.sign + number.zeros + number.digits).length : 0;
 }
 
 /**
- * Temporary: a sketch of the Bar's redesign (0018). The fill runs from zero when the scale includes
- * it, cut by a hairline there, so a scale from −5 to 10 fills either way from a third of the way
- * along; otherwise from the low end. A vertical bar's end labels sit above and below it, and room for
- * the recent range and the thresholds is kept on either side whether they show or not, so bars of
- * one size are equally thick, whatever their labels say and whatever they show.
+ * Temporary: a sketch of the Bar's redesign (0018). The label and unit share the top line, the
+ * label cut short when it doesn't fit, and the value sits under them on drums, as on a Readout. The
+ * fill runs from zero when the scale includes it, cut by a hairline there, so a scale from −5 to 10
+ * fills either way from a third of the way along; otherwise from the low end. A vertical bar's end
+ * labels sit above and below it, right-aligned with the value, and room for the recent range and the
+ * thresholds is kept on either side whether they show or not, so bars of one size are equally thick,
+ * whatever their labels say and whatever they show.
  */
 export function BarSketch({
   characters,
   ends,
   label,
-  layout = 'shared',
   marks = false,
   max,
   min,
+  number,
   orientation = 'vertical',
   recent,
   state = 'normal',
   thresholds,
   unit,
-  value,
-  valueText
+  value
 }: BarSketchProps) {
   const span = max - min || 1;
   const at = (point: number) => Math.min(1, Math.max(0, (point - min) / span));
@@ -127,25 +99,35 @@ export function BarSketch({
   const level = value === null ? origin : at(value);
   const zones = zonesOf(thresholds, at);
   const range = recent ? rangeOf(recent, at) : undefined;
-  const size = Math.max(characters ?? 0, valueText?.length ?? 0, 1);
+  const size = Math.max(characters ?? 0, lengthOf(number), 1);
   const cut = origin > 0 && origin < 1;
 
   return (
-    <Frame className={[styles.bar, styles.rows[layout]]} data-state={state} display='grid'>
-      {layout === 'shared' ? (
-        <Box alignItems='center' display='flex' gap='1x' justifyContent='space-between' minWidth='none'>
-          <Name>{label}</Name>
-          <Box className={styles.sharedValue} flexShrink='0' tagName='span' whiteSpace='nowrap'>
-            {valueText ?? '-'.repeat(size)}
-            {unit ? ` ${unit}` : ''}
+    <Frame className={styles.bar} data-state={state} display='grid'>
+      <Box alignItems='center' display='flex' gap='1x' justifyContent='space-between' minWidth='none'>
+        <Name>{label}</Name>
+        {unit ? (
+          <Box className={styles.unit} flexShrink='0' tagName='span' whiteSpace='nowrap'>
+            {unit}
           </Box>
-        </Box>
-      ) : (
-        <Box className={styles.wrappingLabel} overflow='hidden'>
-          {label}
-        </Box>
-      )}
-      {layout === 'stacked' ? <Value characters={size} unit={unit} valueText={valueText} /> : null}
+        ) : null}
+      </Box>
+      <Box
+        className={styles.value}
+        cssVariables={assignInlineVars({ [styles.characters]: String(size) })}
+        display='flex'
+        justifyContent='flex-end'
+        overflow='hidden'
+        whiteSpace='nowrap'
+      >
+        {number ? (
+          <Digits number={number} />
+        ) : (
+          <Box className={zeros} tagName='span'>
+            {'-'.repeat(size)}
+          </Box>
+        )}
+      </Box>
       <Box className={styles.plot[orientation]} display='grid' minHeight='none' minWidth='none'>
         {ends ? (
           <>
@@ -202,19 +184,6 @@ export function BarSketch({
             position='absolute'
           />
         </Box>
-        {layout === 'tag' ? (
-          <Box className={styles.tagLane} minHeight='none' minWidth='none' position='relative'>
-            <Box
-              className={[styles.tag[orientation], styles.sharedValue]}
-              cssVariables={spanVars(level, level)}
-              position='absolute'
-              whiteSpace='nowrap'
-            >
-              {valueText ?? '-'.repeat(size)}
-              {unit ? ` ${unit}` : ''}
-            </Box>
-          </Box>
-        ) : null}
         {marks ? (
           <Box className={[styles.track, styles.band[orientation]]} position='relative'>
             {zones.map(zone => (
@@ -228,7 +197,6 @@ export function BarSketch({
           </Box>
         ) : null}
       </Box>
-      {layout === 'below' ? <Value characters={size} unit={unit} valueText={valueText} /> : null}
     </Frame>
   );
 }
