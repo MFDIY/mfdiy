@@ -2,7 +2,7 @@ import type { NumberSignal } from '@mfdiy/schema';
 
 import { describe, expect, it } from 'vitest';
 
-import { atDefaults, inputSummary } from './inputs.js';
+import { atDefaults, defaultBinding, inputSummary } from './inputs.js';
 
 const fuel: NumberSignal = {
   id: 'fuel',
@@ -39,5 +39,19 @@ describe('atDefaults', () => {
     expect(atDefaults({ signal: 'fuel', thresholds: { low: { warning: 30, critical: 10 } } }, fuel)).toBe(false);
     expect(atDefaults({ signal: 'fuel', thresholds: fuel.thresholds, holdSeconds: 1 }, fuel)).toBe(false);
     expect(atDefaults({ signal: 'fuel' }, fuel)).toBe(false);
+  });
+});
+
+describe('defaultBinding', () => {
+  it("starts from the signal's thresholds, with the input's history window if it has one", () => {
+    expect(defaultBinding(fuel)).toEqual({ signal: 'fuel', thresholds: fuel.thresholds });
+    expect(defaultBinding(fuel, 10)).toEqual({ signal: 'fuel', thresholds: fuel.thresholds, history: { seconds: 10 } });
+  });
+
+  it('is at its defaults, and a different window or none is not', () => {
+    expect(atDefaults(defaultBinding(fuel, 10), fuel, 10)).toBe(true);
+    expect(atDefaults({ signal: 'fuel', thresholds: fuel.thresholds }, fuel, 10)).toBe(false);
+    expect(atDefaults({ signal: 'fuel', thresholds: fuel.thresholds, history: { seconds: 30 } }, fuel, 10)).toBe(false);
+    expect(atDefaults(defaultBinding(fuel, 10), fuel)).toBe(false);
   });
 });

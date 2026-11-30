@@ -18,8 +18,8 @@ export function useRestProps(
   restProps: Record<string, unknown>,
   { styleProps = {}, nativeProps = {} }: ParseRestPropsOptions = {}
 ): ParsedRestProps {
-  const clonedStyleProps = structuredClone(styleProps);
-  const clonedNativeProps = structuredClone(nativeProps);
+  const clonedStyleProps = { ...styleProps };
+  const clonedNativeProps = { ...nativeProps };
 
   for (const key in restProps) {
     if (designSystem.properties.has(key as keyof DesignSystem)) {

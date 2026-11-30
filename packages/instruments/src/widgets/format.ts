@@ -2,17 +2,6 @@ import type { ResolvedInput } from './manifest.js';
 import type { ReadoutNumber } from '../primitives/Readout.js';
 import type { SignalDefinition } from '@mfdiy/schema';
 
-/** Normalises a number signal to 0–1 using its declared range. */
-export function normalise(input: ResolvedInput | undefined): number | null {
-  if (!input || typeof input.value !== 'number' || input.signal.kind !== 'number') {
-    return null;
-  }
-
-  const { min, max } = input.signal;
-
-  return max === min ? 0 : (input.value - min) / (max - min);
-}
-
 export type NumberFormat = {
   decimals?: number | undefined;
   /** Pads the whole part with leading zeros to this many digits; 0 for none. */

@@ -83,5 +83,5 @@ The panel avoids layout shifts: a message never appears or disappears below a fi
 
 - `BindingSchema` gains optional thresholds (`low` and `high`, each with `warning` and `critical`); signal definitions gain default thresholds; `ResolvedInput` gains `state` and the thresholds.
 - Bar's `warningBelow` and `criticalBelow` options, stored as fractions of the range, are replaced by its binding's thresholds.
-- `OptionSpec` gains a choice type (a `SegmentedControl`) when an option first needs one; with Light's colour option gone, none does yet.
+- `OptionSpec` gains a choice type (`choice`, a `SegmentedControl`), first for the Bar's Orientation (0018, 2026-11-30); a choice equal to its default isn't stored. Options can carry a description, shown in a toggletip by their label.
 - Light accepts number signals: off when normal, amber (`warning`) at its warning threshold, red (`critical`) at critical. On an on/off signal it lights in `primary`; its "colour when lit" option goes.

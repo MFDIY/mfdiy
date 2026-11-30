@@ -60,7 +60,16 @@ export const AllWidgets: Story = {
       <Light key='on' label='Gear' state='on' />,
       <Light key='critical' label='Hull' state='critical' />,
       <Readout key='readout' label='SCM speed' unit='m/s' value={speed} />,
-      <Bar displayValue='62%' key='bar' label='Shield front' state='normal' value={0.62} />
+      <Bar
+        key='bar'
+        label='Shield front'
+        max={100}
+        min={0}
+        number={{ digits: '62', sign: '', value: 62, zeros: '' }}
+        orientation='horizontal'
+        unit='%'
+        value={62}
+      />
     ];
 
     return (

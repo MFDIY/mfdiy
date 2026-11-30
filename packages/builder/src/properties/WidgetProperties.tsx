@@ -4,7 +4,7 @@ import type { Catalogue } from '../palette/choices.js';
 import type { Area, Layout, Page, TokenValues, WidgetInstance } from '@mfdiy/schema';
 
 import { acceptsSignal, widgetManifests, type OptionSpec, type WidgetManifest } from '@mfdiy/instruments';
-import { bindingFor, duplicateWidget, gameActionOf, pageActionOf, pageSignalId, removeWidget } from '@mfdiy/schema';
+import { duplicateWidget, gameActionOf, pageActionOf, pageSignalId, removeWidget } from '@mfdiy/schema';
 import {
   Accordion,
   Bleed,
@@ -16,6 +16,7 @@ import {
   IconButton,
   NumberField,
   PanelTask,
+  SegmentedControl,
   Stack,
   Switch,
   Text,
@@ -31,7 +32,7 @@ import { InputFields } from './InputFields.js';
 import { PickList } from './PickList.js';
 import { placeWidget, swapType, updateWidget, withAction, withBinding, withOption, type TypeSwap } from './editing.js';
 import { OpensRow, Typing, useTyping } from './fields.js';
-import { inputSummary } from './inputs.js';
+import { defaultBinding, inputSummary } from './inputs.js';
 import { widgetTitle, type PageChoice } from './title.js';
 
 export type WidgetPropertiesProps = {
@@ -116,7 +117,7 @@ export function WidgetProperties({
     setPicking(null);
 
     if (signal && widget.bindings?.[input]?.signal !== id) {
-      change(current => withBinding(current, input, bindingFor(signal)));
+      change(current => withBinding(current, input, defaultBinding(signal, manifest.inputs[input]?.historyDefault)));
     }
   }
 
@@ -253,6 +254,7 @@ export function WidgetProperties({
         return (
           <Switch
             checked={value === true}
+            description={spec.description}
             key={key}
             label={spec.label}
             onChange={checked => change(current => withOption(current, key, checked))}
@@ -262,6 +264,7 @@ export function WidgetProperties({
         return (
           <Typing key={key} onBlur={typing.onBlur}>
             <NumberField
+              description={spec.description}
               label={spec.label}
               max={spec.max}
               min={spec.min}
@@ -270,11 +273,23 @@ export function WidgetProperties({
             />
           </Typing>
         );
+      case 'choice':
+        return (
+          <SegmentedControl
+            description={spec.description}
+            items={spec.choices}
+            key={key}
+            label={spec.label}
+            onChange={next => change(current => withOption(current, key, next === spec.default ? undefined : next))}
+            value={typeof value === 'string' ? value : spec.default}
+          />
+        );
       case 'string':
         return (
           <Typing key={key} onBlur={typing.onBlur}>
             <TextField
               clearable
+              description={spec.description}
               label={spec.label}
               maxLength={64}
               onChange={next => change(current => withOption(current, key, next || undefined), merge(key))}
@@ -362,6 +377,7 @@ export function WidgetProperties({
                         <InputFields
                           binding={binding}
                           history={spec.history}
+                          historyDefault={spec.historyDefault}
                           input={name}
                           merge={typing.merge}
                           onBlur={typing.onBlur}

@@ -32,10 +32,30 @@ function Showcase({ themeName }: { themeName: string }) {
       <Light label='QT Low' state='warning' />
       <Light label='Hull' state='critical' />
       <Box style={{ gridColumn: 'span 2' }}>
-        <Bar displayValue='92%' label='Shield front' state='normal' value={0.92} />
+        <Bar
+          ends={['0', '100']}
+          label='Shield front'
+          max={100}
+          min={0}
+          number={{ digits: '92', sign: '', value: 92, zeros: '' }}
+          orientation='horizontal'
+          unit='%'
+          value={92}
+        />
       </Box>
       <Box style={{ gridColumn: 'span 2' }}>
-        <Bar displayValue='18%' label='Quantum fuel' state='warning' value={0.18} />
+        <Bar
+          ends={['0', '100']}
+          label='Quantum fuel'
+          max={100}
+          min={0}
+          number={{ digits: '18', sign: '', value: 18, zeros: '' }}
+          orientation='horizontal'
+          state='warning'
+          thresholds={{ low: { critical: 10, warning: 25 } }}
+          unit='%'
+          value={18}
+        />
       </Box>
       <Box style={{ gridColumn: 'span 2' }}>
         <Readout label='SCM speed' unit='m/s' value={{ digits: '212', sign: '', value: 212, zeros: '0' }} />

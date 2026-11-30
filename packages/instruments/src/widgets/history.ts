@@ -84,6 +84,21 @@ export class SignalHistory {
     return points;
   }
 
+  /** The lowest and highest values held between `from` and `to`, or `undefined` without any (0018). */
+  range(from: number, to: number): { high: number; low: number } | undefined {
+    let high = Number.NEGATIVE_INFINITY;
+    let low = Number.POSITIVE_INFINITY;
+
+    this.#held(from, to, (value, duration) => {
+      if (!Number.isNaN(value) && duration > 0) {
+        high = Math.max(high, value);
+        low = Math.min(low, value);
+      }
+    });
+
+    return high >= low ? { high, low } : undefined;
+  }
+
   /** Each value held between `from` and `to`, with how long it held there. */
   #held(from: number, to: number, visit: (value: number, duration: number) => void) {
     let index = this.#firstAfter(from);

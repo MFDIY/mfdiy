@@ -1,20 +1,21 @@
 import type { Merge } from './fields.js';
-import type { Binding, SignalDefinition } from '@mfdiy/schema';
+import type { Binding, HistoryWindow, SignalDefinition } from '@mfdiy/schema';
 import type { FocusEvent } from 'react';
 
-import { bindingFor } from '@mfdiy/schema';
 import { Box, Button, Inline, NumberField, Stack, Text, Toggletip } from '@mfdiy/ui/components';
 
 import { HistoryFields } from './HistoryFields.js';
 import { SteadyFields } from './SteadyFields.js';
 import { ThresholdFields } from './ThresholdFields.js';
 import { OpensRow, Typing } from './fields.js';
-import { atDefaults } from './inputs.js';
+import { atDefaults, defaultBinding } from './inputs.js';
 
 type InputFieldsProps = {
   binding: Binding | undefined;
-  /** Whether the widget can show this input's history (0018). */
-  history?: boolean | undefined;
+  /** How the widget shows this input's history, if it can (0018): a line, or a bar's recent range. */
+  history?: 'range' | 'trace' | undefined;
+  /** The history window a new binding starts with, and Reset goes back to (0018). */
+  historyDefault?: HistoryWindow | undefined;
   /** Names the input's fields apart from other inputs', for undo. */
   input: string;
   merge: Merge;
@@ -33,7 +34,8 @@ type InputFieldsProps = {
  */
 export function InputFields({
   binding,
-  history = false,
+  history,
+  historyDefault,
   input,
   merge,
   onBlur,
@@ -70,6 +72,7 @@ export function InputFields({
               merge={merge}
               onBlur={onBlur}
               onChange={onChange}
+              range={history === 'range'}
               signal={numeric}
             />
           ) : null}
@@ -108,12 +111,16 @@ export function InputFields({
           </Typing>
           <Inline alignItems='center' spacing='1x'>
             <Box>
-              <Button disabled={atDefaults(binding, numeric)} icon='undo' onClick={() => onChange(bindingFor(numeric))}>
+              <Button
+                disabled={atDefaults(binding, numeric, historyDefault)}
+                icon='undo'
+                onClick={() => onChange(defaultBinding(numeric, historyDefault))}
+              >
                 Reset
               </Button>
             </Box>
             <Toggletip label='About Reset'>
-              {`Puts this input's settings back to ${numeric.label}'s defaults: steady numbers, updates per second and history off, its thresholds, and Hold state for.`}
+              {`Puts this input's settings back to their defaults: steady numbers and updates per second off, history ${historyDefault ? `at ${historyDefault} s` : 'off'}, ${numeric.label}'s thresholds, and Hold state for.`}
             </Toggletip>
           </Inline>
         </>

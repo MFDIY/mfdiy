@@ -46,18 +46,35 @@ export function WidgetPreview({ documentTokens, label, manifest, pageTokens, sig
     return [name, resolveInput(shown, sampleValue(shown), bindingFor(shown))];
   });
 
+  const widget = (
+    <manifest.Component
+      action={undefined}
+      inputs={Object.fromEntries(inputs)}
+      options={{
+        ...Object.fromEntries(Object.entries(manifest.options).map(([name, spec]) => [name, spec.default])),
+        ...manifest.previewOptions,
+        label: label ?? manifest.label
+      }}
+    />
+  );
+
   return (
     // Page tokens on top of the document's, as on the canvas.
     <Box className={mfdRoot} cssVariables={applyTokens(documentTokens)} height='full'>
-      <Box className={styles.surface} cssVariables={applyTokens(pageTokens)} height='full'>
-        <manifest.Component
-          action={undefined}
-          inputs={Object.fromEntries(inputs)}
-          options={{
-            ...Object.fromEntries(Object.entries(manifest.options).map(([name, spec]) => [name, spec.default])),
-            label: label ?? manifest.label
-          }}
-        />
+      <Box
+        className={styles.surface}
+        cssVariables={applyTokens(pageTokens)}
+        height='full'
+        overflow={manifest.previewShrunk ? 'hidden' : undefined}
+        position={manifest.previewShrunk ? 'relative' : undefined}
+      >
+        {manifest.previewShrunk ? (
+          <Box className={styles.shrunk} position='absolute'>
+            {widget}
+          </Box>
+        ) : (
+          widget
+        )}
       </Box>
     </Box>
   );

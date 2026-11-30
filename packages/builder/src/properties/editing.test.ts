@@ -28,13 +28,13 @@ describe('swapType', () => {
     const readout = {
       id: 'r',
       type: 'readout',
-      options: { label: 'Gear', decimals: 1 },
+      options: { label: 'Gear', boxed: false },
       bindings: { value: { signal: 'gear' } }
     };
 
     expect(swapType(readout, readoutManifest, barManifest, catalogue)).toEqual({
       widget: { id: 'r', type: 'bar', options: { label: 'Gear' } },
-      lost: ['Decimals', 'Value: Gear']
+      lost: ['Boxed', 'Value: Gear']
     });
   });
 
