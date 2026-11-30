@@ -22,7 +22,7 @@ export { root as mfdRoot } from './theme/root.css.js';
 export { amberCrt, builtInThemes, phosphor, type PrimitiveTokenValues } from './theme/themes.js';
 export { token } from './theme/token.js';
 
-export { formatNumber, formatValue, normalise, type NumberFormat } from './widgets/format.js';
+export { formatNumber, formatValue, longestValue, normalise, type NumberFormat } from './widgets/format.js';
 export { acceptsSignal, resolveInput } from './widgets/manifest.js';
 export { useHeldStates } from './widgets/useHeldStates.js';
 export { useSteadyNumber } from './widgets/useSteadyNumber.js';

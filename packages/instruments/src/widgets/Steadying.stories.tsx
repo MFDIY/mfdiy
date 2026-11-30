@@ -83,7 +83,7 @@ function useSignals(): Signals {
 function SteadyReadout({ options, value }: { options: SteadyOptions; value: number }) {
   const shown = useSteadyNumber(value, options) ?? value;
 
-  return <Readout label='Speed' unit='m/s' value={formatNumber(shown, { digits: 4 })} />;
+  return <Readout boxed characters={4} label='Speed' unit='m/s' value={formatNumber(shown, { digits: 4 })} />;
 }
 
 type Way = { name: string; options: SteadyOptions };
@@ -159,6 +159,25 @@ export const UpdatesPerSecond: StoryObj = {
           { name: '4 a second', options: { perSecond: 4 } },
           { name: '2 a second', options: { perSecond: 2 } }
         ]}
+      />
+    );
+  }
+};
+
+/**
+ * Digits roll on drums, like an odometer, and blur only vertically while a drum rolls fast the same
+ * way, on steady numbers up to 2 m/s (0018). With reduced motion, nothing rolls or blurs.
+ */
+export const RollingDigits: StoryObj = {
+  render: function Render(_args, context) {
+    const signals = useSignals();
+
+    return (
+      <Steadying
+        columns={['Simulator', 'Speeding up slowly', 'Speeding up, braking']}
+        themeName={String(context.globals['theme'] ?? '')}
+        values={[signals.simulator, signals.speedingUp, signals.ramp]}
+        ways={[{ name: 'Up to 2 m/s', options: { limit: 2 } }]}
       />
     );
   }

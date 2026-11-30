@@ -1,77 +1,155 @@
-import { keyframes, style } from '@vanilla-extract/css';
+import { createVar, style, styleVariants } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { transition } from './styleHelpers.js';
+import { drumBlurMask } from './drumBlur.js';
+import { labelFontSize } from './shared.css.js';
+import { glow, transition } from './styleHelpers.js';
+
+/** How many characters the value is sized for, so it fills the width without changing size as it changes. */
+export const characters = createVar();
+
+/** Martian Mono's advance at the MFD's width (87.5 %), as a share of its size. */
+const ADVANCE = 0.65;
+const WIDE = '(min-aspect-ratio: 3 / 1)';
+const padding = '6cqmin';
+const gap = '4cqmin';
+const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
+const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
+const labelShare = '40cqi';
 
 export const readout = style({
   border: `${token('border.width')} solid ${token('line')}`,
   borderRadius: token('radius'),
-  gap: '4cqmin',
-  padding: '6cqmin'
-});
-
-export const label = style({
-  color: token('readout.label')
-});
-
-export const value = style({
-  alignItems: 'baseline',
-  color: token('readout.value'),
-  fontFamily: fontFamily('font.numeric'),
-  // Bounded by width too, so long values shrink instead of truncating in narrow cells.
-  fontSize: 'clamp(14px, min(32cqmin, 16cqi), 64px)',
-  fontVariantNumeric: 'tabular-nums',
-  lineHeight: 1,
-  transition: transition('color'),
-  whiteSpace: 'nowrap',
+  flexDirection: 'column',
+  gap,
+  padding,
+  transition: transition('background-color', 'border-color', 'box-shadow'),
 
   selectors: {
-    [`${readout}[data-state="warning"] &`]: { color: token('status.warning') },
-    [`${readout}[data-state="critical"] &`]: { color: token('status.critical') }
+    '&[data-boxed="false"]': { borderColor: 'transparent' },
+    '&[data-state="critical"]': {
+      backgroundColor: token('status.critical'),
+      borderColor: token('status.critical'),
+      boxShadow: glow(token('status.critical'))
+    }
+  },
+
+  '@container': {
+    [WIDE]: { alignItems: 'center', flexDirection: 'row' }
   }
 });
 
-export const zeros = style({
-  color: token('readout.zeros')
+export const header = style({
+  alignItems: 'center',
+  fontSize: labelFontSize,
+  gap: '0.6em',
+
+  '@container': {
+    [WIDE]: { alignItems: 'flex-start', flexDirection: 'column', gap: 0, maxWidth: labelShare }
+  }
+});
+
+export const label = style({
+  color: token('readout.label'),
+  transition: transition('color'),
+
+  selectors: {
+    [`${readout}[data-state="critical"] &`]: { color: token('status.critical.text') }
+  }
 });
 
 export const unit = style({
   color: token('readout.unit'),
-  fontSize: '0.45em',
-  marginInlineStart: '0.3em'
-});
-
-const inFromBelow = keyframes({ from: { transform: 'translateY(100%)' } });
-const inFromAbove = keyframes({ from: { transform: 'translateY(-100%)' } });
-const outUpwards = keyframes({ to: { transform: 'translateY(-100%)' } });
-const outDownwards = keyframes({ to: { transform: 'translateY(100%)' } });
-
-export const cell = style({
-  height: '1em',
-  verticalAlign: 'bottom'
-});
-
-export const rollIn = style({
-  animation: `${inFromBelow} ${token('duration')} ease-out`,
+  transition: transition('color'),
 
   selectors: {
-    [`${cell}[data-direction="down"] > &`]: { animationName: inFromAbove }
-  },
-
-  '@media': {
-    '(prefers-reduced-motion: reduce)': { animation: 'none' }
+    [`${readout}[data-state="critical"] &`]: { color: token('status.critical.text') }
   }
 });
 
-export const rollOut = style({
-  animation: `${outUpwards} ${token('duration')} ease-out forwards`,
+export const value = style({
+  color: token('readout.value'),
+  flex: '0 1 auto',
+  fontFamily: fontFamily('font.numeric'),
+  fontSize: `min(${insideWidth} / (${ADVANCE} * ${characters}), ${insideHeight} - ${gap} - 1.2 * ${labelFontSize})`,
+  fontVariantNumeric: 'tabular-nums',
+  lineHeight: 1,
+  transition: transition('color'),
 
   selectors: {
-    [`${cell}[data-direction="down"] > &`]: { animationName: outDownwards }
+    [`${readout}[data-state="warning"] &`]: { color: token('status.warning') },
+    [`${readout}[data-state="critical"] &`]: { color: token('status.critical.text') }
   },
+
+  '@container': {
+    [WIDE]: {
+      flex: '1 1 0',
+      fontSize: `min((${insideWidth} - ${labelShare} - ${gap}) / (${ADVANCE} * ${characters}), ${insideHeight})`
+    }
+  }
+});
+
+export const zeros = style({
+  color: token('readout.zeros'),
+
+  selectors: {
+    [`${readout}:is([data-state="warning"], [data-state="critical"]) &`]: { color: 'inherit', opacity: 0.5 }
+  }
+});
+
+export const cell = style({
+  height: '1em'
+});
+
+/** The drum's position, in digits: the digit shown is this, modulo 10. */
+export const position = createVar();
+
+/** Where the drum's digits start, in digits: always whole turns, so moving them changes nothing in view. */
+export const offset = createVar();
+
+export const strip = style({
+  transform: `translateY(calc(-1em * ${position}))`,
+  transition: `transform ${token('duration')} ease-out`,
+
+  '@media': {
+    '(prefers-reduced-motion: reduce)': { transition: 'none' }
+  }
+});
+
+/** How far a drum may lag behind its number, in digits, and so how many digits its strip holds. */
+export const drumReach = 40;
+export const drumLines = drumReach * 2 + 20;
+
+export const drumDigits = style({
+  transform: `translateY(calc(1em * ${offset}))`,
+  willChange: 'transform'
+});
+
+/** How strongly a drum blurs, by how fast it rolls; fixed steps, so the fades run off the main thread. */
+export const blurLevels = [1, 2, 3] as const;
+
+export type BlurLevel = (typeof blurLevels)[number];
+
+/** The drum's digits blurred only vertically, in their own colour; never drawn with reduced motion. */
+export const blurredDigits = style({
+  backgroundColor: 'currentColor',
+  height: `${drumLines}em`,
+  maskImage: `url(${drumBlurMask})`,
+  maskPosition: '0 0',
+  maskRepeat: 'repeat-y',
+  maskSize: '100% 10em',
 
   '@media': {
     '(prefers-reduced-motion: reduce)': { display: 'none' }
   }
 });
+
+/** Opacity held while a drum rolls at a level, easing back when it changes, e.g. as the drum stops. */
+const blurOpacity = (opacities: Record<0 | BlurLevel, number>) =>
+  styleVariants(opacities, opacity => ({
+    opacity,
+    transition: `opacity ${token('duration')} ease-out`
+  }));
+
+export const blurredOpacity = blurOpacity({ 0: 0, 1: 0.5, 2: 0.8, 3: 1 });

@@ -1,5 +1,6 @@
 import type { ResolvedInput } from './manifest.js';
 import type { ReadoutNumber } from '../primitives/Readout.js';
+import type { SignalDefinition } from '@mfdiy/schema';
 
 /** Normalises a number signal to 0–1 using its declared range. */
 export function normalise(input: ResolvedInput | undefined): number | null {
@@ -19,12 +20,13 @@ export type NumberFormat = {
   locale?: string | undefined;
 };
 
-/** Formats a number in the viewer's locale, padded with leading zeros if asked. */
+/** Formats a number in the viewer's locale, without grouping its digits, padded with leading zeros if asked (0022). */
 export function formatNumber(value: number, { decimals = 0, digits = 0, locale }: NumberFormat = {}): ReadoutNumber {
   const parts = new Intl.NumberFormat(locale, {
     maximumFractionDigits: decimals,
     minimumFractionDigits: decimals,
-    minimumIntegerDigits: Math.min(21, Math.max(1, digits))
+    minimumIntegerDigits: Math.min(21, Math.max(1, digits)),
+    useGrouping: false
   }).formatToParts(value);
   const lastInteger = parts.findLastIndex(part => part.type === 'integer');
   const result: ReadoutNumber = { digits: '', sign: '', value, zeros: '' };
@@ -33,8 +35,6 @@ export function formatNumber(value: number, { decimals = 0, digits = 0, locale }
   parts.forEach((part, index) => {
     if (part.type === 'minusSign' || part.type === 'plusSign') {
       result.sign += part.value;
-    } else if (leading && part.type === 'group') {
-      result.zeros += part.value;
     } else if (leading && part.type === 'integer') {
       const keep = index === lastInteger ? 1 : 0;
       const zeros = part.value.length - part.value.replace(/^0+/, '').length;
@@ -53,6 +53,29 @@ export function formatNumber(value: number, { decimals = 0, digits = 0, locale }
   });
 
   return result;
+}
+
+/**
+ * How many characters a signal's values can take, so a widget can size for the longest rather than
+ * the one it shows: a number's range as formatted, the longest option, or nothing for free text.
+ */
+export function longestValue(signal: SignalDefinition, format: NumberFormat = {}): number | undefined {
+  switch (signal.kind) {
+    case 'number':
+      return Math.max(
+        ...[signal.min, signal.max].map(bound => {
+          const parts = formatNumber(bound, format);
+
+          return (parts.sign + parts.zeros + parts.digits).length;
+        })
+      );
+    case 'boolean':
+      return Math.max('ON'.length, 'OFF'.length);
+    case 'enum':
+      return Math.max(...signal.options.map(option => option.label.length));
+    case 'string':
+      return undefined;
+  }
 }
 
 /** Formats any signal value for display. */

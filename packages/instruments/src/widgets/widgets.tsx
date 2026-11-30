@@ -7,7 +7,7 @@ import { Light, type LightState } from '../primitives/Light.js';
 import { Pressable } from '../primitives/Pressable.js';
 import { Readout } from '../primitives/Readout.js';
 
-import { formatNumber, formatValue, normalise } from './format.js';
+import { formatNumber, formatValue, longestValue, normalise } from './format.js';
 import { readOption, type ResolvedInput, type WidgetManifest, type WidgetProps } from './manifest.js';
 import { useSteadyNumber } from './useSteadyNumber.js';
 
@@ -70,23 +70,28 @@ function BarWidget(props: WidgetProps) {
 function ReadoutWidget(props: WidgetProps) {
   const input = props.inputs['value'];
   const unit = input?.signal.kind === 'number' ? input.signal.unit : undefined;
-  const decimals = readOption(props, 'decimals', 0);
+  const format = { decimals: readOption(props, 'decimals', 0), digits: readOption(props, 'digits', 0) };
   const shown = useSteadyNumber(typeof input?.value === 'number' ? input.value : null, {
     limit: input?.steadyUpTo,
     perSecond: input?.updatesPerSecond,
-    step: 10 ** -decimals
+    step: 10 ** -format.decimals
   });
+  const characters = input ? longestValue(input.signal, format) : undefined;
 
   return pressable(
     props,
     <Readout
+      boxed={readOption(props, 'boxed', true)}
+      characters={characters}
       label={inputLabel(props, 'value', 'Readout')}
       state={input?.state ?? 'normal'}
       unit={unit}
       value={
         shown !== null
-          ? formatNumber(shown, { decimals, digits: readOption(props, 'digits', 0) })
-          : formatValue(input, decimals)
+          ? formatNumber(shown, format)
+          : input?.signal.kind === 'number'
+            ? null
+            : formatValue(input, format.decimals)
       }
     />
   );
@@ -144,7 +149,8 @@ export const readoutManifest: WidgetManifest = {
   options: {
     label: labelOption,
     decimals: { label: 'Decimals', type: 'number', default: 0, min: 0, max: 3 },
-    digits: { label: 'Pad to digits', type: 'number', default: 0, min: 0, max: 9 }
+    digits: { label: 'Pad to digits', type: 'number', default: 0, min: 0, max: 9 },
+    boxed: { label: 'Boxed', type: 'boolean', default: true }
   },
   actionable: true,
   defaultSize: { width: 1 / 6, height: 1 / 4 },
@@ -156,6 +162,7 @@ export const readoutManifest: WidgetManifest = {
     'readout.zeros',
     'status.warning',
     'status.critical',
+    'status.critical.text',
     ...pressTokens
   ],
   Component: ReadoutWidget

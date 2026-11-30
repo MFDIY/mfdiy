@@ -1,8 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ReactNode } from 'react';
 
+import { Box } from '@mfdiy/ui/components';
+import { Fragment } from 'react';
+
+import { applyTokens } from '../theme/applyTokens.js';
+import { root } from '../theme/root.css.js';
+import { builtInThemes } from '../theme/themes.js';
 import { formatNumber } from '../widgets/format.js';
 
-import { Readout, readoutStates } from './Readout.js';
+import { Comparison } from './Comparison.js';
+import { CornerBox } from './CornerBox.js';
+import { Pressable } from './Pressable.js';
+import { Readout, readoutStates, type ReadoutProps } from './Readout.js';
 import { mfdFrame } from './mfdFrame.js';
 
 const meta = {
@@ -10,15 +20,17 @@ const meta = {
   component: Readout,
   decorators: [mfdFrame],
   argTypes: {
+    boxed: { control: { type: 'boolean' } },
+    characters: { control: { type: 'number', min: 0, max: 16 } },
     label: { control: { type: 'text' } },
-    rolling: { control: { type: 'boolean' } },
     state: { control: 'select', options: readoutStates },
     unit: { control: { type: 'text' } },
     value: { control: false }
   },
   args: {
+    boxed: false,
+    characters: undefined,
     label: 'Readout',
-    rolling: false,
     state: undefined,
     unit: undefined,
     value: '—'
@@ -28,26 +40,128 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const en = (value: number, options: { decimals?: number; digits?: number } = {}) =>
+  formatNumber(value, { ...options, locale: 'en' });
+
 /** A value as text, with no value yet. */
 export const Default = {} satisfies Story;
 
-/** Numbers are right-aligned, with their unit after them, so the last digit never moves (0022). */
+/**
+ * Numbers are right-aligned so the last digit never moves (0022). The unit shares the top line with
+ * the label, so the number gets the whole width, sized for the most its signal can show (`1400`).
+ */
 export const WithUnit = {
-  args: { label: 'SCM speed', unit: 'm/s', value: formatNumber(212, { locale: 'en' }) }
+  args: { boxed: true, characters: 4, label: 'SCM speed', unit: 'm/s', value: en(212) }
 } satisfies Story;
 
 /** Padded to four digits: the leading zeros are dimmer than the digits that count (0022). */
 export const LeadingZeros = {
-  args: { label: 'SCM speed', unit: 'm/s', value: formatNumber(212, { digits: 4, locale: 'en' }) }
+  args: { boxed: true, characters: 4, label: 'SCM speed', unit: 'm/s', value: en(212, { digits: 4 }) }
 } satisfies Story;
 
 export const Negative = {
-  args: { label: 'G-force', unit: 'G', value: formatNumber(-1.5, { decimals: 1, digits: 2, locale: 'en' }) }
+  args: { boxed: true, characters: 5, label: 'G-force', unit: 'g', value: en(-1.5, { decimals: 1 }) }
 } satisfies Story;
 
-/** Text is left-aligned. */
-export const Text = { args: { label: 'Master mode', value: 'SCM' } } satisfies Story;
+/** Text is left-aligned, sized for the longest option. */
+export const Text = { args: { boxed: true, characters: 3, label: 'Master mode', value: 'SCM' } } satisfies Story;
 
+/** No value yet: a dash in each place, so nothing jumps when one arrives. */
+export const NoValue = {
+  args: { boxed: true, characters: 4, label: 'SCM speed', unit: 'm/s', value: null }
+} satisfies Story;
+
+/** Warning: the whole number turns amber, its leading zeros dimmer. */
+export const Warning = {
+  args: { boxed: true, characters: 3, label: 'Quantum fuel', state: 'warning', unit: '%', value: en(18, { digits: 3 }) }
+} satisfies Story;
+
+/** Critical: the whole readout turns red, like an annunciator, as red digits on black are hard to read. */
 export const Critical = {
-  args: { label: 'Hull', state: 'critical', unit: '%', value: formatNumber(9, { digits: 3, locale: 'en' }) }
+  args: { boxed: true, characters: 3, label: 'Hull', state: 'critical', unit: '%', value: en(9, { digits: 3 }) }
 } satisfies Story;
+
+/** Without a box, only the value and its label show. */
+export const Bare = {
+  args: { characters: 4, label: 'SCM speed', unit: 'm/s', value: en(212) }
+} satisfies Story;
+
+const shapes = [
+  { name: 'Small', height: 96, width: 120 },
+  { name: 'Square', height: 160, width: 160 },
+  { name: 'Default', height: 120, width: 240 },
+  { name: 'Tall', height: 240, width: 120 },
+  { name: 'Strip', height: 64, width: 400 },
+  { name: 'Large', height: 280, width: 440 }
+] as const;
+
+function Shapes({ readout, themeName }: { readout: ReadoutProps; themeName: string }) {
+  const theme = builtInThemes.find(candidate => candidate.name === themeName) ?? builtInThemes[0];
+
+  return (
+    <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+      <div style={{ alignItems: 'start', display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+        {shapes.map(shape => (
+          <div key={shape.name} style={{ display: 'grid', gap: '4px' }}>
+            <div style={{ font: '12px monospace', opacity: 0.7 }}>{shape.name}</div>
+            <div style={{ height: `${shape.height}px`, width: `${shape.width}px` }}>
+              <CornerBox>
+                <Readout {...readout} />
+              </CornerBox>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Box>
+  );
+}
+
+/**
+ * The number fills the width for the characters it's sized for, up to the height left under the
+ * label. In a cell at least three times as wide as it's high, the label moves to its left.
+ */
+export const CellShapes: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  args: { boxed: true, characters: 4, label: 'SCM speed', unit: 'm/s', value: en(212, { digits: 4 }) },
+  render: (args, context) => <Shapes readout={args} themeName={String(context.globals['theme'] ?? '')} />
+};
+
+const cases: { name: string; props: ReadoutProps }[] = [
+  { name: 'Normal', props: { characters: 4, label: 'SCM speed', unit: 'm/s', value: en(212, { digits: 4 }) } },
+  {
+    name: 'Warning',
+    props: { characters: 3, label: 'Fuel', state: 'warning', unit: '%', value: en(18, { digits: 3 }) }
+  },
+  {
+    name: 'Critical',
+    props: { characters: 3, label: 'Hull', state: 'critical', unit: '%', value: en(9, { digits: 3 }) }
+  },
+  { name: 'No value', props: { characters: 4, label: 'Altitude', unit: 'm', value: null } },
+  { name: 'Text', props: { characters: 3, label: 'Mode', value: 'SCM' } }
+];
+
+function inCornerBox(content: ReactNode, pressable: boolean) {
+  return pressable ? <Pressable onPress={() => undefined}>{content}</Pressable> : <CornerBox>{content}</CornerBox>;
+}
+
+/** Every state, boxed and bare, without and with an action; a row of readouts lines up on label and value. */
+export const States: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <Comparison
+      cell={{ height: 96, width: 150 }}
+      columns={cases.map(entry => entry.name)}
+      rows={[true, false].flatMap(boxed =>
+        [false, true].map(pressable => ({
+          name: `${boxed ? 'Boxed' : 'Bare'}${pressable ? ', with an action' : ''}`,
+          cells: cases.map(entry => (
+            <Fragment key={entry.name}>{inCornerBox(<Readout {...entry.props} boxed={boxed} />, pressable)}</Fragment>
+          ))
+        }))
+      )}
+      themeName={String(context.globals['theme'] ?? '')}
+    />
+  )
+};
