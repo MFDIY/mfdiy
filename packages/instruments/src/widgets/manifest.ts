@@ -1,3 +1,4 @@
+import type { SignalHistory } from './history.js';
 import type { PressStatus } from '../primitives/Pressable.js';
 import type { ComponentType } from 'react';
 
@@ -19,6 +20,8 @@ export type InputSpec = {
   accepts: readonly SignalKind[];
   /** Only numbers whose range means something, e.g. for a gauge (0023). */
   bounded?: boolean | undefined;
+  /** Can show a number's recent history under the widget's value (0018). */
+  history?: boolean | undefined;
   /** Bound to a page's "shown" signal when the widget is given a page action with no data yet, so a page button lights while its page is shown (0018). */
   pageShown?: boolean | undefined;
   required: boolean;
@@ -44,6 +47,10 @@ export type OptionValue = string | number | boolean;
  * there for those that mark them, like a gauge's red line (0023).
  */
 export type ResolvedInput = {
+  /** The number's history to show, with the signal's range where the binding leaves it out (0018). */
+  history?: { max: number; min: number; seconds: number } | undefined;
+  /** The number's recorded history, from the telemetry store. */
+  recorded?: SignalHistory | undefined;
   signal: SignalDefinition;
   state: SignalState;
   /** Steady numbers' limit, in the signal's unit, for widgets that show the value as a number (0018). */
@@ -54,13 +61,21 @@ export type ResolvedInput = {
   value: SignalValue;
 };
 
-/** What a widget receives for a binding, given the signal it names and that signal's value. */
+/** What a widget receives for a binding, given the signal it names, its value and its recorded history. */
 export function resolveInput(
   signal: SignalDefinition,
   value: SignalValue,
-  binding: Binding | undefined
+  binding: Binding | undefined,
+  recorded?: SignalHistory
 ): ResolvedInput {
+  const history = binding?.history;
+
   return {
+    history:
+      history && signal.kind === 'number'
+        ? { max: history.max ?? signal.max, min: history.min ?? signal.min, seconds: history.seconds }
+        : undefined,
+    recorded,
     signal,
     state: thresholdState(value, binding?.thresholds),
     steadyUpTo: binding?.steadyUpTo,

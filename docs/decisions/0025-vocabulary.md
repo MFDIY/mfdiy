@@ -23,6 +23,7 @@ Help text called the same thing a screen, a display and a profile, and the landi
 | The tap that starts it                                                           | **tap to engage**                                                      | start, unlock                            |
 | Keeping a fast-changing number readable (0018)                                   | **steady numbers** ("Steady numbers, up to 2 m/s")                     | smoothing, damping, filter, deadband     |
 | How often a number may change (0018)                                             | **updates per second**                                                 | refresh rate, throttle                   |
+| A number's recent history, drawn under a widget's value (0018)                   | **history** ("History: 10 s")                                          | graph, sparkline, trend, chart           |
 | The hairline around a widget such as a Readout (0018)                            | **box** ("Boxed")                                                      | frame, border, outline                   |
 
 - **Page** is the MFD term, kept even though people also know web pages. Where the browser page is meant, say something else ("Reload and try again").

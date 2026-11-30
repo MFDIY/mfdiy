@@ -193,6 +193,12 @@ export const tokens = {
     fallback: 'neutral.5',
     description: 'Readout: leading zeros, dimmer than the digits that count.'
   },
+  history: {
+    tier: 'component',
+    type: 'color',
+    fallback: 'text.dim',
+    description: "A value's history under a widget's value; beyond a threshold, it takes the status colour."
+  },
   'press.cue': {
     tier: 'component',
     type: 'color',

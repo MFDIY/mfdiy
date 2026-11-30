@@ -3,12 +3,28 @@ import { describe, expect, it } from 'vitest';
 
 import { createBlankDocument } from './blankDocument.js';
 import {
+  BindingSchema,
   gameActionOf,
   MfdDocumentSchema,
   pageActionOf,
   WidgetInstanceSchema,
   type WidgetInstance
 } from './document.js';
+
+describe('history (0018)', () => {
+  const valid = (history: unknown) => v.safeParse(BindingSchema, { signal: 'speed', history }).success;
+
+  it('takes one of the windows, with or without a range', () => {
+    expect(valid({ seconds: 10 })).toBe(true);
+    expect(valid({ max: 400, min: 100, seconds: 300 })).toBe(true);
+    expect(valid({ seconds: 20 })).toBe(false);
+  });
+
+  it('keeps its bottom below its top', () => {
+    expect(valid({ max: 100, min: 100, seconds: 30 })).toBe(false);
+    expect(valid({ max: 50, min: 100, seconds: 30 })).toBe(false);
+  });
+});
 
 describe('widget actions (0018)', () => {
   const button = (action: unknown) => v.safeParse(WidgetInstanceSchema, { id: 'button-1', type: 'label', action });

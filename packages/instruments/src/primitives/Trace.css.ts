@@ -25,11 +25,3 @@ export const stateColour = styleVariants({
   critical: { color: token('status.critical') },
   warning: { color: token('status.warning') }
 });
-
-export const level = styleVariants(
-  {
-    critical: { stroke: token('status.critical') },
-    warning: { stroke: token('status.warning') }
-  },
-  colour => [colour, { strokeDasharray: '3 3', strokeWidth: '1px', opacity: 0.8 }]
-);

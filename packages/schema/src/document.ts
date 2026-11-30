@@ -20,8 +20,33 @@ export const AreaSchema = v.object({
 
 export type Area = v.InferOutput<typeof AreaSchema>;
 
-/** Connects a widget input to a signal, with its own thresholds (0023) and steadying (0018). */
+/** How far back a widget can show a number's history, in seconds: 10 s, 30 s, 1 min or 5 min (0018). */
+export const historyWindows = [10, 30, 60, 300] as const;
+
+export type HistoryWindow = (typeof historyWindows)[number];
+
+/**
+ * A number's recent history, drawn under a widget's value (0018): how far back, and the values at
+ * the bottom and top, each left out for the signal's own range.
+ */
+export const HistorySchema = v.pipe(
+  v.object({
+    max: v.optional(v.number()),
+    min: v.optional(v.number()),
+    seconds: v.picklist(historyWindows)
+  }),
+  v.check(
+    history => history.min === undefined || history.max === undefined || history.min < history.max,
+    'The bottom of a history must be below its top.'
+  )
+);
+
+export type History = v.InferOutput<typeof HistorySchema>;
+
+/** Connects a widget input to a signal, with its own thresholds (0023), steadying and history (0018). */
 export const BindingSchema = v.object({
+  /** The value's recent history under the widget's value; left out, off (0018). */
+  history: v.optional(HistorySchema),
   /** How long a state is held after the value is back before it falls, in seconds (0023). */
   holdSeconds: v.optional(v.pipe(v.number(), v.minValue(0), v.maxValue(60))),
   signal: IdSchema,

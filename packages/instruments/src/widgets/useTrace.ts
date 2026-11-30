@@ -1,4 +1,4 @@
-import type { SignalHistory, TraceMethod } from './history.js';
+import type { SignalHistory } from './history.js';
 import type { TracePoints } from '../primitives/Trace.js';
 
 import { useSyncExternalStore } from 'react';
@@ -42,12 +42,8 @@ const getNow = () => now;
  * The last `seconds` of a signal's history as points for a `Trace`, moving on with one clock shared
  * by every trace, at most 15 times a second, and only while the browser shows it (0018).
  */
-export function useTrace(
-  history: SignalHistory | undefined,
-  seconds: number,
-  method?: TraceMethod
-): TracePoints | undefined {
+export function useTrace(history: SignalHistory | undefined, seconds: number): TracePoints | undefined {
   const time = useSyncExternalStore(subscribe, getNow, getNow);
 
-  return history?.points(time - seconds * 1000, time, method);
+  return history?.points(time - seconds * 1000, time);
 }

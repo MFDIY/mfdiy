@@ -7,6 +7,7 @@ import { Light, type LightState } from '../primitives/Light.js';
 import { Pressable } from '../primitives/Pressable.js';
 import { Readout } from '../primitives/Readout.js';
 
+import { HistoryTrace } from './HistoryTrace.js';
 import { formatNumber, formatValue, longestValue, normalise } from './format.js';
 import { readOption, type ResolvedInput, type WidgetManifest, type WidgetProps } from './manifest.js';
 import { useSteadyNumber } from './useSteadyNumber.js';
@@ -67,6 +68,19 @@ function BarWidget(props: WidgetProps) {
   );
 }
 
+/** The input's history as a widget's surface, when its binding shows one and it's recorded (0018). */
+function historyOf(input: ResolvedInput | undefined): ReactElement | undefined {
+  return input?.history && input.recorded ? (
+    <HistoryTrace
+      max={input.history.max}
+      min={input.history.min}
+      recorded={input.recorded}
+      seconds={input.history.seconds}
+      thresholds={input.thresholds}
+    />
+  ) : undefined;
+}
+
 function ReadoutWidget(props: WidgetProps) {
   const input = props.inputs['value'];
   const unit = input?.signal.kind === 'number' ? input.signal.unit : undefined;
@@ -85,6 +99,7 @@ function ReadoutWidget(props: WidgetProps) {
       characters={characters}
       label={inputLabel(props, 'value', 'Readout')}
       state={input?.state ?? 'normal'}
+      surface={historyOf(input)}
       unit={unit}
       value={
         shown !== null
@@ -145,7 +160,9 @@ export const readoutManifest: WidgetManifest = {
   type: 'readout',
   label: 'Readout',
   description: 'Shows the value of any signal as text.',
-  inputs: { value: { label: 'Value', accepts: ['number', 'boolean', 'enum', 'string'], required: true } },
+  inputs: {
+    value: { label: 'Value', accepts: ['number', 'boolean', 'enum', 'string'], history: true, required: true }
+  },
   options: {
     label: labelOption,
     decimals: { label: 'Decimals', type: 'number', default: 0, min: 0, max: 3 },
@@ -160,6 +177,7 @@ export const readoutManifest: WidgetManifest = {
     'readout.value',
     'readout.unit',
     'readout.zeros',
+    'history',
     'status.warning',
     'status.critical',
     'status.critical.text',

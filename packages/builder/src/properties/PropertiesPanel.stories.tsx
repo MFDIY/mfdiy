@@ -106,6 +106,11 @@ const page: PageData = {
       type: 'readout',
       bindings: { value: { signal: 'speed', steadyUpTo: 2, updatesPerSecond: 4 } }
     },
+    {
+      id: 'speed-history',
+      type: 'readout',
+      bindings: { value: { signal: 'speed', history: { max: 400, seconds: 60 } } }
+    },
     { id: 'new-light', type: 'light' }
   ]
 };
@@ -241,6 +246,26 @@ export const SwitchingOnSteadyNumbers: Story = {
     await userEvent.click(panel.getByRole('button', { name: 'Reset' }));
     await expect(panel.getByRole('switch', { name: 'Steady numbers' })).not.toBeChecked();
     await expect(panel.getByRole('switch', { name: 'Limit updates per second' })).not.toBeChecked();
+  }
+};
+
+/** A readout with a minute of history, its top set to 400 m/s and its bottom the signal's own (0018). */
+export const ReadoutWithHistory: Story = { args: { selectedId: 'speed-history' } };
+
+/** Picking a window shows the range, from the signal's own; Reset turns history off again. */
+export const PickingHistory: Story = {
+  tags: ['!dev', '!visual'],
+  args: { selectedId: 'speed' },
+  play: async ({ canvasElement, userEvent }) => {
+    const panel = within(canvasElement);
+
+    await expect(panel.queryByRole('textbox', { name: 'Top' })).not.toBeInTheDocument();
+    await userEvent.click(panel.getByRole('combobox', { name: 'History' }));
+    await userEvent.click(await screen.findByRole('option', { name: '1 min' }));
+    await expect(panel.getByRole('textbox', { name: 'Bottom' })).toHaveValue('0');
+    await expect(panel.getByRole('textbox', { name: 'Top' })).toHaveValue('1,400');
+    await userEvent.click(panel.getByRole('button', { name: 'Reset' }));
+    await expect(panel.queryByRole('textbox', { name: 'Top' })).not.toBeInTheDocument();
   }
 };
 

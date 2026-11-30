@@ -1,4 +1,4 @@
-import { createVar, style, styleVariants } from '@vanilla-extract/css';
+import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
@@ -51,7 +51,7 @@ export const header = style({
 });
 
 export const surface = style({
-  color: token('text.dim'),
+  color: token('history'),
   opacity: 0.85,
   transition: transition('color'),
 
@@ -59,6 +59,9 @@ export const surface = style({
     [`${readout}[data-state="critical"] &`]: { color: token('status.critical.text') }
   }
 });
+
+/** On a critical readout's red, the whole surface takes the readout's text colour, as red on red can't be seen. */
+globalStyle(`${readout}[data-state="critical"] ${surface} *`, { color: 'inherit' });
 
 export const label = style({
   color: token('readout.label'),
