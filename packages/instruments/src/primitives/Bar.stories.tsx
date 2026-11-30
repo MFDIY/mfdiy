@@ -114,7 +114,13 @@ function fixed(name: SignalName) {
 }
 
 /** The recent range over the last `seconds` of a history, as a live one draws it. */
-function recentOf(signal: Signal, history: SignalHistory, seconds: number, orientation: BarOrientation) {
+function recentOf(
+  signal: Signal,
+  history: SignalHistory,
+  seconds: number,
+  orientation: BarOrientation,
+  reversed = false
+) {
   const range = history.range(FIXED_NOW - seconds * 1000, FIXED_NOW) ?? { high: signal.min, low: signal.min };
 
   return (
@@ -124,6 +130,7 @@ function recentOf(signal: Signal, history: SignalHistory, seconds: number, orien
       max={signal.max}
       min={signal.min}
       orientation={orientation}
+      reversed={reversed}
       thresholds={signal.thresholds}
     />
   );
@@ -265,10 +272,12 @@ function endsOf(signal: Signal, ends: Ends): BarProps['ends'] {
 function SizeComparison({
   cell,
   orientation,
+  reversed = false,
   themeName
 }: {
   cell: { height: number; width: number };
   orientation: BarOrientation;
+  reversed?: boolean;
   themeName: string;
 }) {
   return (
@@ -287,7 +296,8 @@ function SizeComparison({
                 {...barProps(signal, value)}
                 ends={endsOf(signal, row.ends)}
                 orientation={orientation}
-                recent={recentOf(signal, history, 10, orientation)}
+                recent={recentOf(signal, history, 10, orientation, reversed)}
+                reversed={reversed}
               />
             </CornerBox>
           );
@@ -332,6 +342,96 @@ export const Horizontal: Story = {
       themeName={String(context.globals['theme'] ?? '')}
     />
   )
+};
+
+/**
+ * Reversed vertical bars fill from the top: the end labels, the recent range, the thresholds and
+ * G-force's zero turn round with them.
+ */
+export const ReversedVertical: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <SizeComparison
+      cell={cells.vertical}
+      orientation='vertical'
+      reversed
+      themeName={String(context.globals['theme'] ?? '')}
+    />
+  )
+};
+
+/** Reversed horizontal bars fill from the right. */
+export const ReversedHorizontal: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <SizeComparison
+      cell={cells.horizontal}
+      orientation='horizontal'
+      reversed
+      themeName={String(context.globals['theme'] ?? '')}
+    />
+  )
+};
+
+type Counter = { label: string; max: number; value: number };
+
+const counters: Counter[] = [
+  { label: 'Missiles', max: 8, value: 5 },
+  { label: 'Decoys', max: 24, value: 14 }
+];
+
+const segmentSizes: { height: number; orientation: BarOrientation; width: number }[] = [
+  { height: 160, orientation: 'vertical', width: 72 },
+  { height: 240, orientation: 'vertical', width: 96 },
+  { height: 360, orientation: 'vertical', width: 120 },
+  { height: 120, orientation: 'horizontal', width: 200 },
+  { height: 120, orientation: 'horizontal', width: 480 }
+];
+
+/**
+ * Counted things, one segment each, at several sizes: the gaps show only while each segment is at
+ * least 8 px long, so 8 missiles are segmented at every size, and 24 decoys only once the bar is
+ * long enough.
+ */
+export const Segments: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => {
+    const theme = builtInThemes.find(candidate => candidate.name === context.globals['theme']) ?? builtInThemes[0];
+
+    return (
+      <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+        <div style={{ display: 'grid', gap: '16px' }}>
+          {counters.map(counter => (
+            <div key={counter.label} style={{ alignItems: 'start', display: 'flex', gap: '16px' }}>
+              {segmentSizes.map(size => (
+                <div
+                  key={`${size.width}-${size.height}`}
+                  style={{ height: `${size.height}px`, width: `${size.width}px` }}
+                >
+                  <CornerBox>
+                    <Bar
+                      characters={2}
+                      ends={['0', String(counter.max)]}
+                      label={counter.label}
+                      max={counter.max}
+                      min={0}
+                      number={formatNumber(counter.value, { locale: 'en' })}
+                      orientation={size.orientation}
+                      segments={counter.max}
+                      value={counter.value}
+                    />
+                  </CornerBox>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </Box>
+    );
+  }
 };
 
 const windows = [

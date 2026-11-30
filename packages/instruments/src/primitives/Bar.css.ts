@@ -161,6 +161,32 @@ export const mark = styleVariants({
   warning: { backgroundColor: token('status.warning') }
 });
 
+/** How many segments the track is cut into. */
+export const segments = createVar();
+
+/** The shortest a segment can be for segments to show; shorter, they'd only make the bar look striped. */
+const MIN_SEGMENT = '8px';
+const segmentGap = `calc(2 * ${hairline})`;
+
+/** A gap between segments: none while a segment along `length` would be shorter than `MIN_SEGMENT`. */
+const gapAlong = (length: string) => `clamp(0px, (${length} / ${segments} - ${MIN_SEGMENT}) * 1000, ${segmentGap})`;
+
+const segmentMask = (direction: string, length: string) => {
+  const step = `calc(${length} / ${segments})`;
+  const half = `calc(${gapAlong(length)} / 2)`;
+
+  return `repeating-linear-gradient(${direction}, transparent 0 ${half}, #000 0 calc(${step} - ${half}), transparent 0 ${step})`;
+};
+
+/**
+ * The track and fill cut into one segment per thing counted (0018), measured against the track
+ * itself (a size container), so the gaps close as the bar gets too short for them.
+ */
+export const segmented = styleVariants({
+  vertical: { maskImage: segmentMask('to top', '100cqh') },
+  horizontal: { maskImage: segmentMask('to right', '100cqw') }
+});
+
 /** Zero cut out of the track as a hairline, where a scale that runs below zero fills either way from. */
 export const cut = styleVariants({
   vertical: {

@@ -13,6 +13,7 @@ export type HistoryRangeProps = {
   min: number;
   orientation?: BarOrientation | undefined;
   recorded: SignalHistory;
+  reversed?: boolean | undefined;
   seconds: number;
   thresholds?: Thresholds | undefined;
 };
@@ -27,6 +28,7 @@ export const HistoryRange = memo(function HistoryRange({
   min,
   orientation,
   recorded,
+  reversed,
   seconds,
   thresholds
 }: HistoryRangeProps) {
@@ -39,6 +41,7 @@ export const HistoryRange = memo(function HistoryRange({
       max={max}
       min={min}
       orientation={orientation}
+      reversed={reversed}
       thresholds={thresholds}
     />
   ) : null;

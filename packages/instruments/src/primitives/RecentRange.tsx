@@ -17,6 +17,8 @@ export type RecentRangeProps = {
   /** The bar's scale, low end. */
   min: number;
   orientation?: BarOrientation | undefined;
+  /** The bar is reversed, its scale running from the top or the right (0018). */
+  reversed?: boolean | undefined;
   /** The parts of the range past a threshold take its colour (0023). */
   thresholds?: Thresholds | undefined;
 };
@@ -31,11 +33,12 @@ export const RecentRange = memo(function RecentRange({
   max,
   min,
   orientation = 'vertical',
+  reversed = false,
   thresholds
 }: RecentRangeProps) {
-  const at = barScale(min, max);
-  const from = at(low);
-  const to = at(high);
+  const at = barScale(min, max, reversed);
+  const from = Math.min(at(low), at(high));
+  const to = Math.max(at(low), at(high));
 
   return (
     <>
@@ -45,9 +48,9 @@ export const RecentRange = memo(function RecentRange({
         inset='none'
         position='absolute'
       />
-      {barZones(thresholds, at).map(zone => {
-        const start = Math.max(from, zone.from);
-        const end = Math.min(to, zone.to);
+      {barZones(thresholds, at, min, max).map(zone => {
+        const start = Math.max(from, Math.min(zone.from, zone.to));
+        const end = Math.min(to, Math.max(zone.from, zone.to));
 
         return end > start ? (
           <Box

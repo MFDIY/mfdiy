@@ -35,6 +35,13 @@ export type BarProps = {
   orientation?: BarOrientation | undefined;
   /** The value's recent history, on a rail beside the bar: a `RecentRange` (0018). */
   recent?: ReactNode | undefined;
+  /** Fills from the top or the right, such as a value counting down; the scale runs the other way. */
+  reversed?: boolean | undefined;
+  /**
+   * How many segments the bar shows, one per thing a counting signal counts, such as missiles (0018);
+   * they only show while each is long enough to see at the bar's size.
+   */
+  segments?: number | undefined;
   state?: BarState | undefined;
   /** Shown as a band on a track of its own beside the bar, over each threshold's part of the scale. */
   thresholds?: Thresholds | undefined;
@@ -63,7 +70,9 @@ const Ends = memo(function Ends({
   low,
   orientation
 }: {
+  /** The label at the end the bar fills towards: the top or the right. */
   high: string | undefined;
+  /** The label at the end the bar fills from: the bottom or the left. */
   low: string | undefined;
   orientation: BarOrientation;
 }) {
@@ -84,14 +93,16 @@ const Band = memo(function Band({
   max,
   min,
   orientation,
+  reversed,
   thresholds
 }: {
   max: number;
   min: number;
   orientation: BarOrientation;
+  reversed: boolean;
   thresholds: Thresholds | undefined;
 }) {
-  const zones = barZones(thresholds, barScale(min, max));
+  const zones = barZones(thresholds, barScale(min, max, reversed), min, max);
 
   return zones.length > 0 ? (
     <Box className={[styles.track, styles.band[orientation]]} position='relative'>
@@ -120,7 +131,8 @@ function lengthOf(number: ReadoutNumber | null): number {
  * vertical bar's end labels sit above and below it, right-aligned with the value; a horizontal bar's
  * at the ends they name. Their rows, and the lanes for the recent range and the thresholds, are kept
  * whether they show or not, so bars of one size line up and are equally thick. Warning and critical
- * turn the fill amber or red and tint the empty track.
+ * turn the fill amber or red and tint the empty track. A reversed bar runs the other way; segments
+ * are cut out of the track while each is at least 8 px long.
  */
 export function Bar({
   characters,
@@ -131,12 +143,14 @@ export function Bar({
   number,
   orientation = 'vertical',
   recent,
+  reversed = false,
+  segments,
   state = 'normal',
   thresholds,
   unit,
   value
 }: BarProps) {
-  const at = barScale(min, max);
+  const at = barScale(min, max, reversed);
   const origin = at(Math.min(max, Math.max(min, 0)));
   const level = value === null ? origin : at(value);
   const size = Math.max(characters ?? 0, lengthOf(number), 1);
@@ -162,7 +176,11 @@ export function Bar({
         )}
       </Box>
       <Box className={styles.plot[orientation]} display='grid' minHeight='none' minWidth='none'>
-        <Ends high={ends?.[1]} low={ends?.[0]} orientation={orientation} />
+        <Ends
+          high={reversed ? ends?.[0] : ends?.[1]}
+          low={reversed ? ends?.[1] : ends?.[0]}
+          orientation={orientation}
+        />
         {recent ? (
           <Box className={[styles.track, styles.rail[orientation]]} position='relative'>
             {recent}
@@ -173,7 +191,8 @@ export function Bar({
           aria-valuemax={max}
           aria-valuemin={min}
           aria-valuenow={value ?? undefined}
-          className={[styles.track, styles.main, cut ? styles.cut[orientation] : undefined]}
+          className={[styles.main, cut ? styles.cut[orientation] : undefined]}
+          containerType='size'
           cssVariables={assignInlineVars({ [styles.zero]: String(origin) })}
           minHeight='none'
           minWidth='none'
@@ -182,13 +201,23 @@ export function Bar({
           role='meter'
         >
           <Box
-            className={[styles.span[orientation], styles.fill]}
-            cssVariables={barSpan(origin, level)}
+            className={[styles.track, segments && segments > 1 ? styles.segmented[orientation] : undefined]}
+            cssVariables={
+              segments && segments > 1 ? assignInlineVars({ [styles.segments]: String(segments) }) : undefined
+            }
             inset='none'
+            overflow='hidden'
             position='absolute'
-          />
+          >
+            <Box
+              className={[styles.span[orientation], styles.fill]}
+              cssVariables={barSpan(origin, level)}
+              inset='none'
+              position='absolute'
+            />
+          </Box>
         </Box>
-        <Band max={max} min={min} orientation={orientation} thresholds={thresholds} />
+        <Band max={max} min={min} orientation={orientation} reversed={reversed} thresholds={thresholds} />
       </Box>
     </Frame>
   );

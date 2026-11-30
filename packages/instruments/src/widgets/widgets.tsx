@@ -69,6 +69,8 @@ function BarWidget(props: WidgetProps) {
   const orientation = readOption<string>(props, 'orientation', 'vertical') === 'horizontal' ? 'horizontal' : 'vertical';
   const min = signal?.min ?? 0;
   const max = signal?.max ?? 100;
+  const reversed = readOption(props, 'reversed', false);
+  const counted = signal?.counts && Number.isInteger(min) && Number.isInteger(max) ? max - min : undefined;
   const ends = readOption(props, 'ends', true)
     ? ([
         readOption(props, 'lowEnd', '') || endOf(min, format.decimals),
@@ -93,11 +95,14 @@ function BarWidget(props: WidgetProps) {
             min={min}
             orientation={orientation}
             recorded={input.recorded}
+            reversed={reversed}
             seconds={input.history.seconds}
             thresholds={input.thresholds}
           />
         ) : undefined
       }
+      reversed={reversed}
+      segments={counted}
       state={input?.state ?? 'normal'}
       thresholds={input?.thresholds}
       unit={signal?.unit}
@@ -180,7 +185,7 @@ export const barManifest: WidgetManifest = {
   type: 'bar',
   label: 'Bar',
   description:
-    'A linear gauge for a number signal: how much of its range it uses, with its value, thresholds and recent range.',
+    'A linear gauge for a number signal: how much of its range it uses, with its value, thresholds and recent range. Counted things, such as missiles, show as segments.',
   inputs: {
     value: { label: 'Value', accepts: ['number'], bounded: true, history: 'range', historyDefault: 10, required: true }
   },
@@ -194,6 +199,12 @@ export const barManifest: WidgetManifest = {
         { label: 'Vertical', value: 'vertical' },
         { label: 'Horizontal', value: 'horizontal' }
       ]
+    },
+    reversed: {
+      label: 'Reversed',
+      type: 'boolean',
+      default: false,
+      description: 'Fills from the top, or from the right, such as a value counting down.'
     },
     decimals: decimalsOption,
     digits: digitsOption,
@@ -216,6 +227,8 @@ export const barManifest: WidgetManifest = {
       description: 'Words for the high end, such as Full. Leave it blank to show the number.'
     }
   },
+  previewOptions: { orientation: 'horizontal' },
+  previewShrunk: true,
   actionable: true,
   defaultSize: { width: 1 / 6, height: 1 / 4 },
   minSize: { columns: 1, rows: 1 },

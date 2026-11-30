@@ -129,6 +129,13 @@ export type WidgetManifest = {
   description: string;
   inputs: Record<string, InputSpec>;
   options: Record<string, OptionSpec>;
+  /** Options the widget library's wide, low preview shows it with, e.g. a horizontal Bar. */
+  previewOptions?: Record<string, OptionValue> | undefined;
+  /**
+   * The widget library draws its preview twice as large, then shrinks it, for a widget that needs
+   * more room than the small preview has, like a Bar, whose track would get none.
+   */
+  previewShrunk?: boolean | undefined;
   /** Whether the widget can trigger an action when pressed: a game action, or showing a page (0018). */
   actionable: boolean;
   /** Size of a new widget as a share of the page, so it looks the same on any grid density (0006). */
