@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 
 import { Comparison } from '../primitives/Comparison.js';
-import { Readout } from '../primitives/Readout.js';
+import { Readout, type ReadoutRolling } from '../primitives/Readout.js';
 
 import { formatNumber } from './format.js';
 import { useSteadyNumber } from './useSteadyNumber.js';
@@ -80,13 +80,23 @@ function useSignals(): Signals {
   return signals;
 }
 
-function SteadyReadout({ options, value }: { options: SteadyOptions; value: number }) {
+function SteadyReadout({
+  options,
+  rolling,
+  value
+}: {
+  options: SteadyOptions;
+  rolling: ReadoutRolling;
+  value: number;
+}) {
   const shown = useSteadyNumber(value, options) ?? value;
 
-  return <Readout label='Speed' unit='m/s' value={formatNumber(shown, { digits: 4 })} />;
+  return (
+    <Readout characters={5} label='Speed' rolling={rolling} unit='m/s' value={formatNumber(shown, { digits: 4 })} />
+  );
 }
 
-type Way = { name: string; options: SteadyOptions };
+type Way = { name: string; options: SteadyOptions; rolling?: ReadoutRolling };
 
 function Steadying({
   columns,
@@ -105,7 +115,9 @@ function Steadying({
       columns={columns}
       rows={ways.map(way => ({
         name: way.name,
-        cells: values.map((value, index) => <SteadyReadout key={columns[index]} options={way.options} value={value} />)
+        cells: values.map((value, index) => (
+          <SteadyReadout key={columns[index]} options={way.options} rolling={way.rolling ?? 'off'} value={value} />
+        ))
       }))}
       themeName={themeName}
     />
@@ -158,6 +170,30 @@ export const UpdatesPerSecond: StoryObj = {
           { name: '10 a second', options: { perSecond: 10 } },
           { name: '4 a second', options: { perSecond: 4 } },
           { name: '2 a second', options: { perSecond: 2 } }
+        ]}
+      />
+    );
+  }
+};
+
+/**
+ * Temporary: rolling digits (0018), on steady numbers up to 2 m/s. Slide moves each digit that
+ * changes out and the new one in, starting over with every new number; the drum rolls through the
+ * digits between, like an odometer, and carries on from wherever it is when a new number comes.
+ */
+export const RollingDigits: StoryObj = {
+  render: function Render(_args, context) {
+    const signals = useSignals();
+
+    return (
+      <Steadying
+        columns={['Simulator', 'Speeding up slowly', 'Speeding up, braking']}
+        themeName={String(context.globals['theme'] ?? '')}
+        values={[signals.simulator, signals.speedingUp, signals.ramp]}
+        ways={[
+          { name: 'Off', options: { limit: 2 }, rolling: 'off' },
+          { name: 'Slide', options: { limit: 2 }, rolling: 'slide' },
+          { name: 'Drum', options: { limit: 2 }, rolling: 'drum' }
         ]}
       />
     );

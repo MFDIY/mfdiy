@@ -1,5 +1,6 @@
 import type { ResolvedInput } from './manifest.js';
 import type { ReadoutNumber } from '../primitives/Readout.js';
+import type { SignalDefinition } from '@mfdiy/schema';
 
 /** Normalises a number signal to 0–1 using its declared range. */
 export function normalise(input: ResolvedInput | undefined): number | null {
@@ -53,6 +54,29 @@ export function formatNumber(value: number, { decimals = 0, digits = 0, locale }
   });
 
   return result;
+}
+
+/**
+ * How many characters a signal's values can take, so a widget can size for the longest rather than
+ * the one it shows: a number's range as formatted, the longest option, or nothing for free text.
+ */
+export function longestValue(signal: SignalDefinition, format: NumberFormat = {}): number | undefined {
+  switch (signal.kind) {
+    case 'number':
+      return Math.max(
+        ...[signal.min, signal.max].map(bound => {
+          const parts = formatNumber(bound, format);
+
+          return (parts.sign + parts.zeros + parts.digits).length;
+        })
+      );
+    case 'boolean':
+      return Math.max('ON'.length, 'OFF'.length);
+    case 'enum':
+      return Math.max(...signal.options.map(option => option.label.length));
+    case 'string':
+      return undefined;
+  }
 }
 
 /** Formats any signal value for display. */

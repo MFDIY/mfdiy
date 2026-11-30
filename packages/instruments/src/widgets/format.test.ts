@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatNumber } from './format.js';
+import { formatNumber, longestValue } from './format.js';
 
 const en = (value: number, options: { decimals?: number; digits?: number } = {}) =>
   formatNumber(value, { ...options, locale: 'en' });
@@ -32,5 +32,32 @@ describe('formatNumber', () => {
 
   it('never pads past what the value already has', () => {
     expect(en(12345, { digits: 2 })).toMatchObject({ digits: '12,345', zeros: '' });
+  });
+});
+
+describe('longestValue', () => {
+  const speed = { group: 'Flight', id: 'speed', kind: 'number', label: 'Speed', max: 1400, min: 0 } as const;
+
+  it("takes the longer end of a number's range, as formatted", () => {
+    expect(longestValue(speed, { locale: 'en' })).toBe('1,400'.length);
+    expect(longestValue({ ...speed, max: 15, min: -10 }, { locale: 'en' })).toBe('-10'.length);
+    expect(longestValue({ ...speed, max: 15, min: -10 }, { decimals: 1, locale: 'en' })).toBe('-10.0'.length);
+  });
+
+  it('counts the zeros a number is padded with', () => {
+    expect(longestValue({ ...speed, max: 100 }, { digits: 5, locale: 'en' })).toBe('00,100'.length);
+  });
+
+  it('takes the longest option of a list of values', () => {
+    const options = [
+      { label: 'SCM', value: 'scm' },
+      { label: 'Quantum', value: 'quantum' }
+    ];
+
+    expect(longestValue({ group: 'Flight', id: 'mode', kind: 'enum', label: 'Mode', options })).toBe(7);
+  });
+
+  it('has no longest for free text', () => {
+    expect(longestValue({ group: 'Player', id: 'location', kind: 'string', label: 'Location' })).toBeUndefined();
   });
 });
