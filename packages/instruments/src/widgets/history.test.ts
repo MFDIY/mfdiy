@@ -16,6 +16,20 @@ function history(changes: [number, number | null][]): SignalHistory {
 }
 
 describe('SignalHistory', () => {
+  it('finds the lowest and highest values held in a window, gaps aside', () => {
+    const changes = history([
+      [0, 50],
+      [100, 80],
+      [200, null],
+      [300, 20],
+      [400, 60]
+    ]);
+
+    expect(changes.range(50, 450)).toEqual({ high: 80, low: 20 });
+    expect(changes.range(320, 450)).toEqual({ high: 60, low: 20 });
+    expect(changes.range(210, 290)).toBeUndefined();
+  });
+
   it('keeps only changes', () => {
     expect(
       history([

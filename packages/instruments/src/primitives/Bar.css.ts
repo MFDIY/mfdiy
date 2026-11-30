@@ -129,30 +129,31 @@ export const band = styleVariants({
   horizontal: { alignSelf: 'end', gridArea: 'band', height: laneThickness }
 });
 
+/**
+ * A part along the bar, from `from` to `to` on the scale: the whole track, scaled down to its share
+ * and moved into place, so moving it never lays the page out again and its transitions run on the
+ * compositor.
+ */
 export const span = styleVariants({
   vertical: {
-    bottom: `calc(${from} * 100%)`,
-    left: 0,
-    right: 0,
-    top: `calc((1 - ${to}) * 100%)`
+    transform: `translateY(calc(${from} * -100%)) scaleY(calc(${to} - ${from}))`,
+    transformOrigin: 'bottom'
   },
   horizontal: {
-    bottom: 0,
-    left: `calc(${from} * 100%)`,
-    right: `calc((1 - ${to}) * 100%)`,
-    top: 0
+    transform: `translateX(calc(${from} * 100%)) scaleX(calc(${to} - ${from}))`,
+    transformOrigin: 'left'
   }
 });
 
 export const fill = style({
   backgroundColor: 'currentColor',
   boxShadow: glow('currentColor'),
-  transition: transition('top', 'bottom', 'left', 'right')
+  transition: transition('transform', 'background-color')
 });
 
 export const recent = style({
   backgroundColor: token('history'),
-  transition: transition('top', 'bottom', 'left', 'right')
+  transition: transition('transform')
 });
 
 export const mark = styleVariants({

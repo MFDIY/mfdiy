@@ -50,3 +50,16 @@ export function useTrace(history: SignalHistory | undefined, seconds: number): T
 
   return history?.points(to - seconds * 1000, to);
 }
+
+/**
+ * A signal's lowest and highest values over the last `seconds`, up to now, for a Bar's recent range
+ * (0018). Moves on with the clock every history shares.
+ */
+export function useRecentRange(
+  history: SignalHistory | undefined,
+  seconds: number
+): { high: number; low: number } | undefined {
+  const time = useSyncExternalStore(subscribe, getNow, getNow);
+
+  return history?.range(time - seconds * 1000, time);
+}

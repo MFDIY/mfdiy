@@ -1,6 +1,6 @@
 import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
-import { useRef, useState, type TransitionEvent } from 'react';
+import { memo, useRef, useState, type TransitionEvent } from 'react';
 
 import * as styles from './Digits.css.js';
 import { drumLines, drumReach, type BlurLevel } from './Digits.css.js';
@@ -53,7 +53,7 @@ function nextPosition(position: number, from: number, to: number): number {
  * blurred only vertically shows over the digits by how fast the drum rolls, and fades as it stops.
  * With reduced motion, nothing rolls or blurs.
  */
-function Drum({ count, dim }: { count: number; dim: boolean }) {
+const Drum = memo(function Drum({ count, dim }: { count: number; dim: boolean }) {
   const [drum, setDrum] = useState({ blur: 0 as 0 | BlurLevel, count, position: count % 10, steps: 0 });
   const lastRoll = useRef({ at: 0, direction: 0 });
 
@@ -131,7 +131,7 @@ function Drum({ count, dim }: { count: number; dim: boolean }) {
       </Box>
     </Box>
   );
-}
+});
 
 /**
  * A number's digits on drums, its leading zeros dim (0022), as the Readout and the Bar show them

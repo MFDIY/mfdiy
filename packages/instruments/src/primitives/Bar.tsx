@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
+import { memo } from 'react';
 
 import * as styles from './Bar.css.js';
 import { zeros } from './Digits.css.js';
@@ -42,6 +43,71 @@ export type BarProps = {
   value: number | null;
 };
 
+/** The label and unit on the top line; apart from the value, so a new value doesn't redraw them. */
+const Header = memo(function Header({ label, unit }: { label: string; unit: string | undefined }) {
+  return (
+    <Box alignItems='center' display='flex' gap='1x' justifyContent='space-between' minWidth='none'>
+      <Name>{label}</Name>
+      {unit ? (
+        <Box className={styles.unit} flexShrink='0' tagName='span' whiteSpace='nowrap'>
+          {unit}
+        </Box>
+      ) : null}
+    </Box>
+  );
+});
+
+/** The end labels, whose rows keep their room when there are none. */
+const Ends = memo(function Ends({
+  high,
+  low,
+  orientation
+}: {
+  high: string | undefined;
+  low: string | undefined;
+  orientation: BarOrientation;
+}) {
+  return (
+    <>
+      <Box className={[styles.end, styles.high[orientation]]} tagName='span' whiteSpace='nowrap'>
+        {high || '\u00a0'}
+      </Box>
+      <Box className={[styles.end, styles.low[orientation]]} tagName='span' whiteSpace='nowrap'>
+        {low || '\u00a0'}
+      </Box>
+    </>
+  );
+});
+
+/** The thresholds' band on its own track, over each threshold's part of the scale. */
+const Band = memo(function Band({
+  max,
+  min,
+  orientation,
+  thresholds
+}: {
+  max: number;
+  min: number;
+  orientation: BarOrientation;
+  thresholds: Thresholds | undefined;
+}) {
+  const zones = barZones(thresholds, barScale(min, max));
+
+  return zones.length > 0 ? (
+    <Box className={[styles.track, styles.band[orientation]]} position='relative'>
+      {zones.map(zone => (
+        <Box
+          className={[styles.span[orientation], styles.mark[zone.state]]}
+          cssVariables={barSpan(zone.from, zone.to)}
+          inset='none'
+          key={`${zone.state}-${zone.from}`}
+          position='absolute'
+        />
+      ))}
+    </Box>
+  ) : null;
+});
+
 function lengthOf(number: ReadoutNumber | null): number {
   return number ? (number.sign + number.zeros + number.digits).length : 0;
 }
@@ -73,20 +139,12 @@ export function Bar({
   const at = barScale(min, max);
   const origin = at(Math.min(max, Math.max(min, 0)));
   const level = value === null ? origin : at(value);
-  const zones = barZones(thresholds, at);
   const size = Math.max(characters ?? 0, lengthOf(number), 1);
   const cut = origin > 0 && origin < 1;
 
   return (
     <Frame className={styles.bar} data-state={state} display='grid'>
-      <Box alignItems='center' display='flex' gap='1x' justifyContent='space-between' minWidth='none'>
-        <Name>{label}</Name>
-        {unit ? (
-          <Box className={styles.unit} flexShrink='0' tagName='span' whiteSpace='nowrap'>
-            {unit}
-          </Box>
-        ) : null}
-      </Box>
+      <Header label={label} unit={unit} />
       <Box
         className={styles.value}
         cssVariables={assignInlineVars({ [styles.characters]: String(size) })}
@@ -104,12 +162,7 @@ export function Bar({
         )}
       </Box>
       <Box className={styles.plot[orientation]} display='grid' minHeight='none' minWidth='none'>
-        <Box className={[styles.end, styles.high[orientation]]} tagName='span' whiteSpace='nowrap'>
-          {ends?.[1] || ' '}
-        </Box>
-        <Box className={[styles.end, styles.low[orientation]]} tagName='span' whiteSpace='nowrap'>
-          {ends?.[0] || ' '}
-        </Box>
+        <Ends high={ends?.[1]} low={ends?.[0]} orientation={orientation} />
         {recent ? (
           <Box className={[styles.track, styles.rail[orientation]]} position='relative'>
             {recent}
@@ -131,21 +184,11 @@ export function Bar({
           <Box
             className={[styles.span[orientation], styles.fill]}
             cssVariables={barSpan(origin, level)}
+            inset='none'
             position='absolute'
           />
         </Box>
-        {zones.length > 0 ? (
-          <Box className={[styles.track, styles.band[orientation]]} position='relative'>
-            {zones.map(zone => (
-              <Box
-                className={[styles.span[orientation], styles.mark[zone.state]]}
-                cssVariables={barSpan(zone.from, zone.to)}
-                key={`${zone.state}-${zone.from}`}
-                position='absolute'
-              />
-            ))}
-          </Box>
-        ) : null}
+        <Band max={max} min={min} orientation={orientation} thresholds={thresholds} />
       </Box>
     </Frame>
   );

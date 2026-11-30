@@ -6,7 +6,7 @@ import { memo } from 'react';
 
 import { RecentRange } from '../primitives/RecentRange.js';
 
-import { useTrace } from './useTrace.js';
+import { useRecentRange } from './useTrace.js';
 
 export type HistoryRangeProps = {
   max: number;
@@ -20,7 +20,7 @@ export type HistoryRangeProps = {
 /**
  * A number's live recent range for a Bar (0018): its lowest and highest over the window, moving on
  * with the clock every history shares, apart from the bar around it, which redraws only when its
- * value changes.
+ * value changes. The range itself redraws only when a lowest or highest enters or leaves the window.
  */
 export const HistoryRange = memo(function HistoryRange({
   max,
@@ -30,12 +30,12 @@ export const HistoryRange = memo(function HistoryRange({
   seconds,
   thresholds
 }: HistoryRangeProps) {
-  const known = useTrace(recorded, seconds)?.value.filter(value => !Number.isNaN(value)) ?? [];
+  const range = useRecentRange(recorded, seconds);
 
-  return known.length > 0 ? (
+  return range ? (
     <RecentRange
-      high={Math.max(...known)}
-      low={Math.min(...known)}
+      high={range.high}
+      low={range.low}
       max={max}
       min={min}
       orientation={orientation}

@@ -1,11 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { thresholdState, type Thresholds } from '@mfdiy/schema';
-import { useEffect, useState } from 'react';
+import { Box } from '@mfdiy/ui/components';
+import { useEffect, useRef, useState } from 'react';
 
+import { applyTokens } from '../theme/applyTokens.js';
+import { root } from '../theme/root.css.js';
+import { builtInThemes } from '../theme/themes.js';
 import { HistoryRange } from '../widgets/HistoryRange.js';
 import { formatNumber } from '../widgets/format.js';
-import { HISTORY_COLUMNS, HISTORY_SECONDS, SignalHistory } from '../widgets/history.js';
+import { HISTORY_SECONDS, SignalHistory } from '../widgets/history.js';
 import { useHeldStates } from '../widgets/useHeldStates.js';
 import { useSteadyNumber } from '../widgets/useSteadyNumber.js';
 
@@ -111,13 +115,12 @@ function fixed(name: SignalName) {
 
 /** The recent range over the last `seconds` of a history, as a live one draws it. */
 function recentOf(signal: Signal, history: SignalHistory, seconds: number, orientation: BarOrientation) {
-  const to = FIXED_NOW - (seconds * 1000) / HISTORY_COLUMNS;
-  const known = history.points(to - seconds * 1000, to).value.filter(value => !Number.isNaN(value));
+  const range = history.range(FIXED_NOW - seconds * 1000, FIXED_NOW) ?? { high: signal.min, low: signal.min };
 
   return (
     <RecentRange
-      high={Math.max(...known)}
-      low={Math.min(...known)}
+      high={range.high}
+      low={range.low}
       max={signal.max}
       min={signal.min}
       orientation={orientation}
@@ -411,6 +414,8 @@ function useLiveSignals(): Record<SignalName, Live> {
 type LiveBarProps = {
   live: Live;
   orientation: BarOrientation;
+  /** Without a recent range, to compare what one costs. */
+  rangeless?: boolean | undefined;
   signal: Signal;
   steady: boolean;
 };
@@ -419,7 +424,7 @@ type LiveBarProps = {
  * A live bar, its state held for a second as the app holds a binding's state (0023), its number
  * steadied when asked (0018); the fill always follows the value.
  */
-function LiveBar({ live, orientation, signal, steady }: LiveBarProps) {
+function LiveBar({ live, orientation, rangeless = false, signal, steady }: LiveBarProps) {
   const shown = useSteadyNumber(live.value, {
     limit: steady ? signal.steadyUpTo : undefined,
     perSecond: undefined,
@@ -434,20 +439,100 @@ function LiveBar({ live, orientation, signal, steady }: LiveBarProps) {
         {...bar}
         orientation={orientation}
         recent={
-          <HistoryRange
-            max={signal.max}
-            min={signal.min}
-            orientation={orientation}
-            recorded={live.history}
-            seconds={10}
-            thresholds={signal.thresholds}
-          />
+          rangeless ? undefined : (
+            <HistoryRange
+              max={signal.max}
+              min={signal.min}
+              orientation={orientation}
+              recorded={live.history}
+              seconds={10}
+              thresholds={signal.thresholds}
+            />
+          )
         }
         state={held['value']}
       />
     </CornerBox>
   );
 }
+
+const MANY = 24;
+
+/** How many frames a second the browser manages. */
+function useFrameRate(): number {
+  const [rate, setRate] = useState(0);
+  const frames = useRef(0);
+
+  useEffect(() => {
+    let frame = requestAnimationFrame(function count() {
+      frames.current++;
+      frame = requestAnimationFrame(count);
+    });
+    const timer = setInterval(() => {
+      setRate(frames.current);
+      frames.current = 0;
+    }, 1000);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      clearInterval(timer);
+    };
+  }, []);
+
+  return rate;
+}
+
+function ManyBars({ rangeless, themeName }: { rangeless: boolean; themeName: unknown }) {
+  const live = useLiveSignals();
+  const rate = useFrameRate();
+  const theme = builtInThemes.find(candidate => candidate.name === themeName) ?? builtInThemes[0];
+
+  return (
+    <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+      <div style={{ font: '12px monospace', marginBottom: '8px', opacity: 0.7 }}>{rate} frames a second</div>
+      <div
+        style={{
+          display: 'grid',
+          gap: '8px',
+          gridAutoRows: '200px',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))'
+        }}
+      >
+        {Array.from({ length: MANY }, (_, index) => {
+          const name = signalNames[index % signalNames.length] ?? 'fuel';
+
+          return (
+            <LiveBar
+              key={index}
+              live={live[name]}
+              orientation='vertical'
+              rangeless={rangeless}
+              signal={signals[name]}
+              steady={false}
+            />
+          );
+        })}
+      </div>
+    </Box>
+  );
+}
+
+/**
+ * Load: 24 live Bars with a 10 s recent range each, more than a page on a tablet shows, with the
+ * browser's frames a second, to try on a phone or tablet.
+ */
+export const Many: Story = {
+  tags: ['!autodocs', '!visual'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => <ManyBars rangeless={false} themeName={context.globals['theme']} />
+};
+
+/** The same 24 live Bars without recent ranges, to compare what the ranges cost. */
+export const ManyWithoutRanges: Story = {
+  tags: ['!autodocs', '!visual'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => <ManyBars rangeless themeName={context.globals['theme']} />
+};
 
 function LiveComparison({ orientation, themeName }: { orientation: BarOrientation; themeName: string }) {
   const live = useLiveSignals();

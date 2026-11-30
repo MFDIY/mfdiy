@@ -2,6 +2,7 @@ import type { BarOrientation } from './Bar.js';
 import type { Thresholds } from '@mfdiy/schema';
 
 import { Box } from '@mfdiy/ui/components';
+import { memo } from 'react';
 
 import * as styles from './Bar.css.js';
 import { barScale, barSpan, barZones } from './barScale.js';
@@ -24,14 +25,26 @@ export type RecentRangeProps = {
  * A value's recent history as a Bar shows it (0018): the span from its lowest to its highest over the
  * binding's window, on a rail beside the bar, like an audio meter's peaks. Goes in a Bar's `recent`.
  */
-export function RecentRange({ high, low, max, min, orientation = 'vertical', thresholds }: RecentRangeProps) {
+export const RecentRange = memo(function RecentRange({
+  high,
+  low,
+  max,
+  min,
+  orientation = 'vertical',
+  thresholds
+}: RecentRangeProps) {
   const at = barScale(min, max);
   const from = at(low);
   const to = at(high);
 
   return (
     <>
-      <Box className={[styles.span[orientation], styles.recent]} cssVariables={barSpan(from, to)} position='absolute' />
+      <Box
+        className={[styles.span[orientation], styles.recent]}
+        cssVariables={barSpan(from, to)}
+        inset='none'
+        position='absolute'
+      />
       {barZones(thresholds, at).map(zone => {
         const start = Math.max(from, zone.from);
         const end = Math.min(to, zone.to);
@@ -40,6 +53,7 @@ export function RecentRange({ high, low, max, min, orientation = 'vertical', thr
           <Box
             className={[styles.span[orientation], styles.mark[zone.state]]}
             cssVariables={barSpan(start, end)}
+            inset='none'
             key={`${zone.state}-${zone.from}`}
             position='absolute'
           />
@@ -47,4 +61,4 @@ export function RecentRange({ high, low, max, min, orientation = 'vertical', thr
       })}
     </>
   );
-}
+});
