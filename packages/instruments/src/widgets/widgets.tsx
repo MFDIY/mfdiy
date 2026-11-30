@@ -7,10 +7,11 @@ import { Light, type LightState } from '../primitives/Light.js';
 import { Pressable } from '../primitives/Pressable.js';
 import { Readout } from '../primitives/Readout.js';
 
+import { HistoryRange } from './HistoryRange.js';
 import { HistoryTrace } from './HistoryTrace.js';
-import { formatNumber, formatValue, longestValue, normalise } from './format.js';
+import { formatNumber, formatValue, longestValue } from './format.js';
 import { readOption, type ResolvedInput, type WidgetManifest, type WidgetProps } from './manifest.js';
-import { useSteadyNumber } from './useSteadyNumber.js';
+import { useShownNumber } from './useShownNumber.js';
 
 /*
  * Widgets connect pure primitives to data: they turn resolved inputs and options into primitive
@@ -53,17 +54,54 @@ function LightWidget(props: WidgetProps) {
   );
 }
 
+/** An end of a bar's scale as a number: whole when it is, otherwise with the value's decimals. */
+function endOf(bound: number, decimals: number): string {
+  const { digits, sign } = formatNumber(bound, { decimals: Number.isInteger(bound) ? 0 : decimals });
+
+  return `${sign}${digits}`;
+}
+
 function BarWidget(props: WidgetProps) {
   const input = props.inputs['value'];
-  const level = normalise(input);
+  const signal = input?.signal.kind === 'number' ? input.signal : undefined;
+  const format = { decimals: readOption(props, 'decimals', 0), digits: readOption(props, 'digits', 0) };
+  const number = useShownNumber(input, format);
+  const orientation = readOption<string>(props, 'orientation', 'vertical') === 'horizontal' ? 'horizontal' : 'vertical';
+  const min = signal?.min ?? 0;
+  const max = signal?.max ?? 100;
+  const ends = readOption(props, 'ends', true)
+    ? ([
+        readOption(props, 'lowEnd', '') || endOf(min, format.decimals),
+        readOption(props, 'highEnd', '') || endOf(max, format.decimals)
+      ] as const)
+    : undefined;
 
   return pressable(
     props,
     <Bar
-      displayValue={level === null ? '—' : `${Math.round(level * 100)}%`}
+      characters={signal ? longestValue(signal, format) : undefined}
+      ends={ends}
       label={inputLabel(props, 'value', 'Bar')}
+      max={max}
+      min={min}
+      number={number}
+      orientation={orientation}
+      recent={
+        input?.history && input.recorded ? (
+          <HistoryRange
+            max={max}
+            min={min}
+            orientation={orientation}
+            recorded={input.recorded}
+            seconds={input.history.seconds}
+            thresholds={input.thresholds}
+          />
+        ) : undefined
+      }
       state={input?.state ?? 'normal'}
-      value={level}
+      thresholds={input?.thresholds}
+      unit={signal?.unit}
+      value={typeof input?.value === 'number' ? input.value : null}
     />
   );
 }
@@ -86,11 +124,7 @@ function ReadoutWidget(props: WidgetProps) {
   const input = props.inputs['value'];
   const unit = input?.signal.kind === 'number' ? input.signal.unit : undefined;
   const format = { decimals: readOption(props, 'decimals', 0), digits: readOption(props, 'digits', 0) };
-  const shown = useSteadyNumber(typeof input?.value === 'number' ? input.value : null, {
-    limit: input?.steadyUpTo,
-    perSecond: input?.updatesPerSecond,
-    step: 10 ** -format.decimals
-  });
+  const shown = useShownNumber(input, format);
   const characters = input ? longestValue(input.signal, format) : undefined;
 
   return pressable(
@@ -102,13 +136,7 @@ function ReadoutWidget(props: WidgetProps) {
       state={input?.state ?? 'normal'}
       surface={historyOf(input)}
       unit={unit}
-      value={
-        shown !== null
-          ? formatNumber(shown, format)
-          : input?.signal.kind === 'number'
-            ? null
-            : formatValue(input, format.decimals)
-      }
+      value={shown !== null ? shown : input?.signal.kind === 'number' ? null : formatValue(input, format.decimals)}
     />
   );
 }
@@ -144,16 +172,66 @@ export const lightManifest: WidgetManifest = {
   Component: LightWidget
 };
 
+const decimalsOption = { label: 'Decimals', type: 'number', default: 0, min: 0, max: 3 } as const;
+
+const digitsOption = { label: 'Pad to digits', type: 'number', default: 0, min: 0, max: 9 } as const;
+
 export const barManifest: WidgetManifest = {
   type: 'bar',
   label: 'Bar',
-  description: 'A linear gauge for a number signal, with warning and critical thresholds.',
-  inputs: { value: { label: 'Value', accepts: ['number'], bounded: true, required: true } },
-  options: { label: labelOption },
+  description:
+    'A linear gauge for a number signal: how much of its range it uses, with its value, thresholds and recent range.',
+  inputs: {
+    value: { label: 'Value', accepts: ['number'], bounded: true, history: 'range', historyDefault: 10, required: true }
+  },
+  options: {
+    label: labelOption,
+    orientation: {
+      label: 'Orientation',
+      type: 'choice',
+      default: 'vertical',
+      choices: [
+        { label: 'Vertical', value: 'vertical' },
+        { label: 'Horizontal', value: 'horizontal' }
+      ]
+    },
+    decimals: decimalsOption,
+    digits: digitsOption,
+    ends: {
+      label: 'Ends',
+      type: 'boolean',
+      default: true,
+      description: "Shows the bar's range at its ends. Off, the room stays, so bars side by side still line up."
+    },
+    lowEnd: {
+      label: 'Low end',
+      type: 'string',
+      default: '',
+      description: 'Words for the low end, such as Empty. Leave it blank to show the number.'
+    },
+    highEnd: {
+      label: 'High end',
+      type: 'string',
+      default: '',
+      description: 'Words for the high end, such as Full. Leave it blank to show the number.'
+    }
+  },
   actionable: true,
   defaultSize: { width: 1 / 6, height: 1 / 4 },
   minSize: { columns: 1, rows: 1 },
-  tokens: ['bar.fill', 'bar.fill.warning', 'bar.fill.critical', 'bar.track', 'bar.value', ...pressTokens],
+  tokens: [
+    'bar.fill',
+    'bar.fill.warning',
+    'bar.fill.critical',
+    'bar.track',
+    'bar.value',
+    'readout.unit',
+    'readout.zeros',
+    'history',
+    'status.warning',
+    'status.critical',
+    ...pressTokens
+  ],
   Component: BarWidget
 };
 
@@ -162,12 +240,12 @@ export const readoutManifest: WidgetManifest = {
   label: 'Readout',
   description: 'Shows the value of any signal as text.',
   inputs: {
-    value: { label: 'Value', accepts: ['number', 'boolean', 'enum', 'string'], history: true, required: true }
+    value: { label: 'Value', accepts: ['number', 'boolean', 'enum', 'string'], history: 'trace', required: true }
   },
   options: {
     label: labelOption,
-    decimals: { label: 'Decimals', type: 'number', default: 0, min: 0, max: 3 },
-    digits: { label: 'Pad to digits', type: 'number', default: 0, min: 0, max: 9 },
+    decimals: decimalsOption,
+    digits: digitsOption,
     boxed: { label: 'Boxed', type: 'boolean', default: true }
   },
   actionable: true,

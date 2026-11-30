@@ -5,6 +5,7 @@ import type { ComponentType } from 'react';
 import {
   thresholdState,
   type Binding,
+  type HistoryWindow,
   type SignalDefinition,
   type SignalKind,
   type SignalState,
@@ -20,8 +21,13 @@ export type InputSpec = {
   accepts: readonly SignalKind[];
   /** Only numbers whose range means something, e.g. for a gauge (0023). */
   bounded?: boolean | undefined;
-  /** Can show a number's recent history under the widget's value (0018). */
-  history?: boolean | undefined;
+  /**
+   * How the widget shows a number's recent history (0018): a line under its value (`trace`), with
+   * Fill, Top and Bottom, or its lowest and highest on a rail beside a bar (`range`).
+   */
+  history?: 'range' | 'trace' | undefined;
+  /** The history window a new binding starts with (0018); without one, history starts Off. */
+  historyDefault?: HistoryWindow | undefined;
   /** Bound to a page's "shown" signal when the widget is given a page action with no data yet, so a page button lights while its page is shown (0018). */
   pageShown?: boolean | undefined;
   required: boolean;
@@ -32,11 +38,18 @@ export function acceptsSignal(spec: InputSpec, signal: SignalDefinition): boolea
   return spec.accepts.includes(signal.kind) && !(spec.bounded && signal.kind === 'number' && signal.unbounded);
 }
 
-/** A static widget setting the user fills in, e.g. a label override. */
+/** One of a choice option's values, as the builder offers it. */
+export type OptionChoice = { label: string; value: string };
+
+/**
+ * A static widget setting the user fills in, e.g. a label override, with an optional `description`
+ * the builder shows in a toggletip by its label. A `choice` is a few values, all in view (0023).
+ */
 export type OptionSpec =
-  | { label: string; type: 'string'; default: string }
-  | { label: string; type: 'number'; default: number; min?: number; max?: number }
-  | { label: string; type: 'boolean'; default: boolean };
+  | { label: string; type: 'string'; default: string; description?: string }
+  | { label: string; type: 'number'; default: number; description?: string; min?: number; max?: number }
+  | { label: string; type: 'boolean'; default: boolean; description?: string }
+  | { label: string; type: 'choice'; default: string; choices: readonly OptionChoice[]; description?: string };
 
 export type OptionValue = string | number | boolean;
 

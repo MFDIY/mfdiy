@@ -14,6 +14,8 @@ type HistoryFieldsProps = {
   merge: Merge;
   onBlur: (event: FocusEvent<HTMLElement>) => void;
   onChange: (binding: Binding, merge?: string) => void;
+  /** Shown as a bar's recent range, which has only a window: no Fill, Top or Bottom (0018). */
+  range?: boolean | undefined;
   signal: NumberSignal;
 };
 
@@ -39,11 +41,11 @@ function withHistory(binding: Binding, history: History | undefined): Binding {
 }
 
 /**
- * A number's history under the widget's value (0018): Off, or how far back it goes, whether its area
- * is filled, and the values at its bottom and top, which start at the signal's range and are only
- * saved once they differ.
+ * A number's history (0018): Off, or how far back it goes; under the widget's value, also whether its
+ * area is filled and the values at its bottom and top, which start at the signal's range and are only
+ * saved once they differ. A bar's recent range has only the window.
  */
-export function HistoryFields({ binding, input, merge, onBlur, onChange, signal }: HistoryFieldsProps) {
+export function HistoryFields({ binding, input, merge, onBlur, onChange, range = false, signal }: HistoryFieldsProps) {
   const history = binding.history;
   const step = signal.max - signal.min <= 10 ? 0.1 : 1;
   const bottom = history?.min ?? signal.min;
@@ -66,7 +68,11 @@ export function HistoryFields({ binding, input, merge, onBlur, onChange, signal 
   return (
     <Stack spacing='3x'>
       <Select
-        description="Shows the value's recent history under it, so you can see where it's heading."
+        description={
+          range
+            ? "Shows the value's lowest and highest over this time beside the bar, so you can see how far it has swung."
+            : "Shows the value's recent history under it, so you can see where it's heading."
+        }
         items={items}
         label='History'
         onChange={value => {
@@ -76,7 +82,7 @@ export function HistoryFields({ binding, input, merge, onBlur, onChange, signal 
         }}
         value={history ? String(history.seconds) : OFF}
       />
-      {history ? (
+      {history && !range ? (
         <>
           <Switch
             checked={history.fill === true}

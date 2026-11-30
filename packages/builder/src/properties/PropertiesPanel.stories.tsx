@@ -111,7 +111,15 @@ const page: PageData = {
       type: 'readout',
       bindings: { value: { signal: 'speed', history: { max: 400, seconds: 60 } } }
     },
-    { id: 'new-light', type: 'light' }
+    { id: 'new-light', type: 'light' },
+    {
+      id: 'fuel-across',
+      type: 'bar',
+      options: { orientation: 'horizontal', lowEnd: 'Empty', highEnd: 'Full' },
+      bindings: {
+        value: { signal: 'fuel', history: { seconds: 10 }, thresholds: { low: { warning: 25, critical: 10 } } }
+      }
+    }
   ]
 };
 
@@ -267,6 +275,31 @@ export const PickingHistory: Story = {
     await expect(panel.getByRole('textbox', { name: 'Top' })).toHaveValue('1,400');
     await userEvent.click(panel.getByRole('button', { name: 'Reset' }));
     await expect(panel.queryByRole('textbox', { name: 'Top' })).not.toBeInTheDocument();
+  }
+};
+
+/**
+ * A horizontal Bar with words at its ends: Orientation is a choice of two, all in view; its History
+ * is a recent range, so it has only a window, no Fill, Top or Bottom (0018).
+ */
+export const BarAcross: Story = { args: { selectedId: 'fuel-across' } };
+
+/** A Bar's History starts at 10 s, and Reset goes back to that rather than Off (0018). */
+export const BarHistoryDefault: Story = {
+  tags: ['!dev', '!visual'],
+  args: { selectedId: 'empty' },
+  play: async ({ canvasElement, userEvent }) => {
+    const panel = within(canvasElement);
+
+    await userEvent.click(panel.getByRole('button', { name: 'Signal: Not connected' }));
+    await userEvent.click(await panel.findByRole('option', { name: /^G-force/ }));
+    await expect(panel.getByRole('combobox', { name: 'History' })).toHaveTextContent('10 s');
+    await expect(panel.queryByRole('switch', { name: 'Fill' })).not.toBeInTheDocument();
+    await expect(panel.getByRole('button', { name: 'Reset' })).toBeDisabled();
+    await userEvent.click(panel.getByRole('combobox', { name: 'History' }));
+    await userEvent.click(await screen.findByRole('option', { name: 'Off' }));
+    await userEvent.click(panel.getByRole('button', { name: 'Reset' }));
+    await expect(panel.getByRole('combobox', { name: 'History' })).toHaveTextContent('10 s');
   }
 };
 

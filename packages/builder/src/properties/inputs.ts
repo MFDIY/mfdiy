@@ -1,17 +1,33 @@
-import type { Binding, SignalDefinition, Thresholds } from '@mfdiy/schema';
+import type { Binding, HistoryWindow, SignalDefinition, Thresholds } from '@mfdiy/schema';
 
 import { bindingFor } from '@mfdiy/schema';
 
 const levelsOf = (thresholds: Thresholds | undefined) =>
   (['low', 'high'] as const).flatMap(side => [thresholds?.[side]?.warning, thresholds?.[side]?.critical]);
 
-/** Whether an input's settings are its signal's defaults, so Reset has nothing to do. */
-export function atDefaults(binding: Binding, signal: SignalDefinition): boolean {
-  const defaults = bindingFor(signal);
+/**
+ * A new binding to a signal: its signal's default thresholds (0023), and the history window its input
+ * starts with, such as a Bar's 10 s (0018).
+ */
+export function defaultBinding(signal: SignalDefinition, historyDefault?: HistoryWindow): Binding {
+  const binding = bindingFor(signal);
+
+  return historyDefault && signal.kind === 'number' ? { ...binding, history: { seconds: historyDefault } } : binding;
+}
+
+/** Whether an input's settings are its defaults, so Reset has nothing to do. */
+export function atDefaults(binding: Binding, signal: SignalDefinition, historyDefault?: HistoryWindow): boolean {
+  const defaults = defaultBinding(signal, historyDefault);
   const ours = levelsOf(binding.thresholds);
+  const history = binding.history;
 
   return (
-    !binding.history &&
+    (history
+      ? history.seconds === defaults.history?.seconds &&
+        !history.fill &&
+        history.min === undefined &&
+        history.max === undefined
+      : !defaults.history) &&
     !binding.holdSeconds &&
     !binding.steadyUpTo &&
     !binding.updatesPerSecond &&

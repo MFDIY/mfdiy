@@ -1,46 +1,151 @@
+import type { Thresholds } from '@mfdiy/schema';
+import type { ReactNode } from 'react';
+
 import { Box } from '@mfdiy/ui/components';
+import { assignInlineVars } from '@vanilla-extract/dynamic';
 
 import * as styles from './Bar.css.js';
+import { zeros } from './Digits.css.js';
+import { Digits, type ReadoutNumber } from './Digits.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
+import { barScale, barSpan, barZones } from './barScale.js';
+
+export const barOrientations = ['vertical', 'horizontal'] as const;
+
+export type BarOrientation = (typeof barOrientations)[number];
 
 export const barStates = ['normal', 'warning', 'critical'] as const;
 
 export type BarState = (typeof barStates)[number];
 
 export type BarProps = {
+  /** How many characters the value is sized for, e.g. the most its signal can show. */
+  characters?: number | undefined;
+  /** Labels at the low and high ends of the scale, e.g. `0` and `100`, or `Empty` and `Full`. */
+  ends?: readonly [low: string, high: string] | undefined;
   label: string;
-  /** Fill level from 0 to 1, or `null` when there is no value. */
+  /** The value at the high end of the scale. */
+  max: number;
+  /** The value at the low end of the scale. */
+  min: number;
+  /** The value as shown, steadied and padded as its binding and options ask (0018), or `null`. */
+  number: ReadoutNumber | null;
+  orientation?: BarOrientation | undefined;
+  /** The value's recent history, on a rail beside the bar: a `RecentRange` (0018). */
+  recent?: ReactNode | undefined;
+  state?: BarState | undefined;
+  /** Shown as a band on a track of its own beside the bar, over each threshold's part of the scale. */
+  thresholds?: Thresholds | undefined;
+  unit?: string | undefined;
+  /** The value, for the fill, or `null` with no value yet. */
   value: number | null;
-  /** Text shown above the bar, e.g. `74%`. */
-  displayValue: string;
-  state: BarState;
 };
 
-/** A linear gauge. */
-export function Bar({ label, value, displayValue, state }: BarProps) {
-  const level = value === null ? 0 : Math.min(1, Math.max(0, value));
+function lengthOf(number: ReadoutNumber | null): number {
+  return number ? (number.sign + number.zeros + number.digits).length : 0;
+}
+
+/**
+ * A linear gauge (0018): how much of its range a value uses, at a glance. The label and unit share
+ * the top line, the label cut short when it doesn't fit, and the value sits under them on drums, as
+ * on a Readout. The fill runs from zero when the scale includes it, cut by a hairline there, so a
+ * scale from −5 to 10 fills either way from a third of the way along; otherwise from the low end. A
+ * vertical bar's end labels sit above and below it, right-aligned with the value; a horizontal bar's
+ * at the ends they name. Their rows, and the lanes for the recent range and the thresholds, are kept
+ * whether they show or not, so bars of one size line up and are equally thick. Warning and critical
+ * turn the fill amber or red and tint the empty track.
+ */
+export function Bar({
+  characters,
+  ends,
+  label,
+  max,
+  min,
+  number,
+  orientation = 'vertical',
+  recent,
+  state = 'normal',
+  thresholds,
+  unit,
+  value
+}: BarProps) {
+  const at = barScale(min, max);
+  const origin = at(Math.min(max, Math.max(min, 0)));
+  const level = value === null ? origin : at(value);
+  const zones = barZones(thresholds, at);
+  const size = Math.max(characters ?? 0, lengthOf(number), 1);
+  const cut = origin > 0 && origin < 1;
 
   return (
     <Frame className={styles.bar} data-state={state} display='grid'>
-      <Name>{label}</Name>
-      <Box className={styles.value}>{displayValue}</Box>
+      <Box alignItems='center' display='flex' gap='1x' justifyContent='space-between' minWidth='none'>
+        <Name>{label}</Name>
+        {unit ? (
+          <Box className={styles.unit} flexShrink='0' tagName='span' whiteSpace='nowrap'>
+            {unit}
+          </Box>
+        ) : null}
+      </Box>
       <Box
-        alignSelf='flex-end'
-        aria-label={label}
-        aria-valuemax={100}
-        aria-valuemin={0}
-        aria-valuenow={Math.round(level * 100)}
-        className={styles.track}
+        className={styles.value}
+        cssVariables={assignInlineVars({ [styles.characters]: String(size) })}
+        display='flex'
+        justifyContent='flex-end'
         overflow='hidden'
-        role='meter'
+        whiteSpace='nowrap'
       >
+        {number ? (
+          <Digits number={number} />
+        ) : (
+          <Box className={zeros} tagName='span'>
+            {'-'.repeat(size)}
+          </Box>
+        )}
+      </Box>
+      <Box className={styles.plot[orientation]} display='grid' minHeight='none' minWidth='none'>
+        <Box className={[styles.end, styles.high[orientation]]} tagName='span' whiteSpace='nowrap'>
+          {ends?.[1] || ' '}
+        </Box>
+        <Box className={[styles.end, styles.low[orientation]]} tagName='span' whiteSpace='nowrap'>
+          {ends?.[0] || ' '}
+        </Box>
+        {recent ? (
+          <Box className={[styles.track, styles.rail[orientation]]} position='relative'>
+            {recent}
+          </Box>
+        ) : null}
         <Box
-          className={styles.fill}
-          height='full'
-          style={{ transform: `scaleX(${level})` }}
-          transformOrigin='left center'
-        />
+          aria-label={label}
+          aria-valuemax={max}
+          aria-valuemin={min}
+          aria-valuenow={value ?? undefined}
+          className={[styles.track, styles.main, cut ? styles.cut[orientation] : undefined]}
+          cssVariables={assignInlineVars({ [styles.zero]: String(origin) })}
+          minHeight='none'
+          minWidth='none'
+          overflow='hidden'
+          position='relative'
+          role='meter'
+        >
+          <Box
+            className={[styles.span[orientation], styles.fill]}
+            cssVariables={barSpan(origin, level)}
+            position='absolute'
+          />
+        </Box>
+        {zones.length > 0 ? (
+          <Box className={[styles.track, styles.band[orientation]]} position='relative'>
+            {zones.map(zone => (
+              <Box
+                className={[styles.span[orientation], styles.mark[zone.state]]}
+                cssVariables={barSpan(zone.from, zone.to)}
+                key={`${zone.state}-${zone.from}`}
+                position='absolute'
+              />
+            ))}
+          </Box>
+        ) : null}
       </Box>
     </Frame>
   );

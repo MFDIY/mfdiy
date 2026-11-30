@@ -47,14 +47,14 @@ const demo: MfdDocument = {
         {
           id: 'hydrogen',
           type: 'bar',
-
-          bindings: { value: { signal: 'fuel.hydrogen' } }
+          options: { orientation: 'horizontal' },
+          bindings: { value: { signal: 'fuel.hydrogen', history: { seconds: 10 } } }
         },
         {
           id: 'quantum',
           type: 'bar',
-
-          bindings: { value: { signal: 'fuel.quantum' } }
+          options: { orientation: 'horizontal' },
+          bindings: { value: { signal: 'fuel.quantum', history: { seconds: 10 } } }
         },
         {
           id: 'gear',
@@ -124,32 +124,30 @@ const demo: MfdDocument = {
         {
           id: 'front',
           type: 'bar',
-
-          bindings: { value: { signal: 'shields.front' } }
+          options: { orientation: 'horizontal' },
+          bindings: { value: { signal: 'shields.front', history: { seconds: 10 } } }
         },
         {
           id: 'left',
           type: 'bar',
-
-          bindings: { value: { signal: 'shields.left' } }
+          bindings: { value: { signal: 'shields.left', history: { seconds: 10 } } }
         },
         {
           id: 'right',
           type: 'bar',
-
-          bindings: { value: { signal: 'shields.right' } }
+          bindings: { value: { signal: 'shields.right', history: { seconds: 10 } } }
         },
         {
           id: 'rear',
           type: 'bar',
-
-          bindings: { value: { signal: 'shields.rear' } }
+          options: { orientation: 'horizontal' },
+          bindings: { value: { signal: 'shields.rear', history: { seconds: 10 } } }
         },
         {
           id: 'hull',
           type: 'bar',
-
-          bindings: { value: { signal: 'hull' } }
+          options: { orientation: 'horizontal' },
+          bindings: { value: { signal: 'hull', history: { seconds: 10 } } }
         }
       ],
       tokens: { 'primary.8': '#5ad8ff', 'neutral.7': '#1f5a73', line: '#1f5a73', 'primary.2': '#0a1c24' }

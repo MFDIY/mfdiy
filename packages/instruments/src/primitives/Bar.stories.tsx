@@ -1,22 +1,186 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Bar, barStates } from './Bar.js';
+import { thresholdState, type Thresholds } from '@mfdiy/schema';
+import { useEffect, useState } from 'react';
+
+import { HistoryRange } from '../widgets/HistoryRange.js';
+import { formatNumber } from '../widgets/format.js';
+import { HISTORY_COLUMNS, HISTORY_SECONDS, SignalHistory } from '../widgets/history.js';
+import { useHeldStates } from '../widgets/useHeldStates.js';
+import { useSteadyNumber } from '../widgets/useSteadyNumber.js';
+
+import { Bar, barOrientations, barStates, type BarOrientation, type BarProps } from './Bar.js';
+import { Comparison } from './Comparison.js';
+import { CornerBox } from './CornerBox.js';
+import { RecentRange } from './RecentRange.js';
 import { mfdFrame } from './mfdFrame.js';
+
+const TICK_MS = 50;
+const FIXED_NOW = 1_000_000;
+/** How long the live stories hold a state, like a binding's Hold state for (0023). */
+const HOLD_SECONDS = 1;
+
+function seeded(seed: number): () => number {
+  let state = seed;
+
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+
+    let value = Math.imul(state ^ (state >>> 15), 1 | state);
+
+    value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value;
+
+    return ((value ^ (value >>> 14)) >>> 0) / 4_294_967_296;
+  };
+}
+
+type Signal = {
+  characters: number;
+  decimals?: number;
+  digits?: number;
+  label: string;
+  max: number;
+  min: number;
+  range: readonly [string, string];
+  source: (random: () => number) => (seconds: number) => number;
+  /** Steady numbers, up to this much, in the live stories (0018). */
+  steadyUpTo: number;
+  thresholds: Thresholds;
+  unit: string;
+  words?: readonly [string, string];
+};
+
+const signals = {
+  fuel: {
+    characters: 3,
+    digits: 3,
+    label: 'Quantum fuel',
+    max: 100,
+    min: 0,
+    range: ['0', '100'],
+    source: random => seconds => 62 - (seconds % 70) * 0.8 + (random() - 0.5) * 0.4,
+    steadyUpTo: 1,
+    thresholds: { low: { critical: 10, warning: 25 } },
+    unit: '%',
+    words: ['Empty', 'Full']
+  },
+  temperature: {
+    characters: 3,
+    label: 'Cooler temp',
+    max: 100,
+    min: 0,
+    range: ['0', '100'],
+    source: random => seconds => 58 + 30 * Math.sin(seconds / 5) + (random() - 0.5) * 3,
+    steadyUpTo: 2,
+    thresholds: { high: { critical: 85, warning: 70 } },
+    unit: '°C',
+    words: ['Cold', 'Hot']
+  },
+  gForce: {
+    characters: 4,
+    decimals: 1,
+    label: 'G-force',
+    max: 10,
+    min: -5,
+    range: ['-5', '10'],
+    source: random => seconds => 1.5 + 5.5 * Math.sin(seconds / 2.5) * Math.sin(seconds / 11) + (random() - 0.5) * 0.3,
+    steadyUpTo: 0.3,
+    thresholds: { high: { critical: 8, warning: 6 }, low: { critical: -3, warning: -2 } },
+    unit: 'g'
+  }
+} satisfies Record<string, Signal>;
+
+type SignalName = keyof typeof signals;
+
+const signalNames = Object.keys(signals) as SignalName[];
+
+/** A signal's recorded history, the same every time, and its value at the end. */
+function fixed(name: SignalName) {
+  const signal: Signal = signals[name];
+  const next = signal.source(seeded(name.length));
+  const history = new SignalHistory();
+  let value = 0;
+
+  for (let time = FIXED_NOW - HISTORY_SECONDS * 1000; time <= FIXED_NOW; time += TICK_MS) {
+    value = next(time / 1000 + HISTORY_SECONDS);
+    history.push(time, value);
+  }
+
+  return { history, value };
+}
+
+/** The recent range over the last `seconds` of a history, as a live one draws it. */
+function recentOf(signal: Signal, history: SignalHistory, seconds: number, orientation: BarOrientation) {
+  const to = FIXED_NOW - (seconds * 1000) / HISTORY_COLUMNS;
+  const known = history.points(to - seconds * 1000, to).value.filter(value => !Number.isNaN(value));
+
+  return (
+    <RecentRange
+      high={Math.max(...known)}
+      low={Math.min(...known)}
+      max={signal.max}
+      min={signal.min}
+      orientation={orientation}
+      thresholds={signal.thresholds}
+    />
+  );
+}
+
+function barProps(signal: Signal, value: number | null, shown: number | null = value): BarProps {
+  return {
+    characters: signal.characters,
+    ends: signal.range,
+    label: signal.label,
+    max: signal.max,
+    min: signal.min,
+    number:
+      shown === null
+        ? null
+        : formatNumber(shown, { decimals: signal.decimals ?? 0, digits: signal.digits ?? 0, locale: 'en' }),
+    state: thresholdState(value, signal.thresholds),
+    thresholds: signal.thresholds,
+    unit: signal.unit,
+    value
+  };
+}
+
+const cells: Record<BarOrientation | 'narrow', { height: number; width: number }> = {
+  horizontal: { height: 150, width: 200 },
+  narrow: { height: 240, width: 72 },
+  vertical: { height: 240, width: 120 }
+};
 
 const meta = {
   title: 'Primitives / Bar',
   component: Bar,
   decorators: [mfdFrame],
+  parameters: { mfdFrameSize: { height: 240, width: 120 } },
   argTypes: {
-    displayValue: { control: { type: 'text' } },
+    characters: { control: { type: 'number' } },
+    ends: { control: false },
     label: { control: { type: 'text' } },
+    max: { control: { type: 'number' } },
+    min: { control: { type: 'number' } },
+    number: { control: false },
+    orientation: { control: 'select', options: barOrientations },
+    recent: { control: false },
     state: { control: 'select', options: barStates },
-    value: { control: { type: 'range', min: 0, max: 1, step: 0.01 } }
+    thresholds: { control: false },
+    unit: { control: { type: 'text' } },
+    value: { control: { type: 'number' } }
   },
   args: {
-    displayValue: '—',
+    characters: undefined,
+    ends: undefined,
     label: 'Bar',
+    max: 100,
+    min: 0,
+    number: null,
+    orientation: 'vertical',
+    recent: undefined,
     state: 'normal',
+    thresholds: undefined,
+    unit: undefined,
     value: null
   }
 } satisfies Meta<typeof Bar>;
@@ -24,13 +188,302 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A linear gauge with no value yet. */
+/** A linear gauge with no value yet: a dash where the value goes, an empty track. */
 export const Default = {} satisfies Story;
 
-export const Filled = { args: { displayValue: '72%', label: 'Shield front', value: 0.72 } } satisfies Story;
-
-export const Warning = {
-  args: { displayValue: '18%', label: 'Quantum fuel', state: 'warning', value: 0.18 }
+/** Filled to its value from the low end, the value under the label on drums. */
+export const Filled = {
+  args: {
+    characters: 3,
+    ends: ['0', '100'],
+    label: 'Shield front',
+    number: { digits: '72', sign: '', value: 72, zeros: '' },
+    unit: '%',
+    value: 72
+  }
 } satisfies Story;
 
-export const Critical = { args: { displayValue: '6%', label: 'Hull', state: 'critical', value: 0.06 } } satisfies Story;
+/** Warning: an amber fill and value, the empty track tinted amber, the thresholds beside the bar. */
+export const Warning = {
+  args: {
+    characters: 3,
+    ends: ['0', '100'],
+    label: 'Quantum fuel',
+    number: { digits: '18', sign: '', value: 18, zeros: '' },
+    state: 'warning',
+    thresholds: { low: { critical: 10, warning: 25 } },
+    unit: '%',
+    value: 18
+  }
+} satisfies Story;
+
+/** Critical: red, the same way. */
+export const Critical = {
+  args: {
+    characters: 3,
+    ends: ['0', '100'],
+    label: 'Hull',
+    number: { digits: '6', sign: '', value: 6, zeros: '' },
+    state: 'critical',
+    thresholds: { low: { critical: 10, warning: 25 } },
+    unit: '%',
+    value: 6
+  }
+} satisfies Story;
+
+/** Centre-zero: the scale includes zero, so the fill runs from it, cut out of the track as a hairline. */
+export const CentreZero = {
+  args: {
+    characters: 4,
+    ends: ['-5', '10'],
+    label: 'G-force',
+    max: 10,
+    min: -5,
+    number: { digits: '2.4', sign: '-', value: -2.4, zeros: '' },
+    state: 'warning',
+    thresholds: { high: { critical: 8, warning: 6 }, low: { critical: -3, warning: -2 } },
+    unit: 'g',
+    value: -2.4
+  }
+} satisfies Story;
+
+type Ends = 'none' | 'range' | 'words';
+
+const endsRows: { ends: Ends; name: string }[] = [
+  { ends: 'range', name: 'Range at the ends' },
+  { ends: 'words', name: 'Words at the ends' },
+  { ends: 'none', name: 'No ends' }
+];
+
+function endsOf(signal: Signal, ends: Ends): BarProps['ends'] {
+  return ends === 'none' ? undefined : ends === 'words' ? (signal.words ?? signal.range) : signal.range;
+}
+
+function SizeComparison({
+  cell,
+  orientation,
+  themeName
+}: {
+  cell: { height: number; width: number };
+  orientation: BarOrientation;
+  themeName: string;
+}) {
+  return (
+    <Comparison
+      cell={cell}
+      columns={signalNames.map(name => signals[name].label)}
+      rows={endsRows.map(row => ({
+        name: row.name,
+        cells: signalNames.map(name => {
+          const signal: Signal = signals[name];
+          const { history, value } = fixed(name);
+
+          return (
+            <CornerBox key={name}>
+              <Bar
+                {...barProps(signal, value)}
+                ends={endsOf(signal, row.ends)}
+                orientation={orientation}
+                recent={recentOf(signal, history, 10, orientation)}
+              />
+            </CornerBox>
+          );
+        })
+      }))}
+      themeName={themeName}
+    />
+  );
+}
+
+/**
+ * Vertical bars 120 px wide: the label and unit on the top line, the label cut short when it doesn't
+ * fit; the value under them on drums, its leading zeros dim (fuel is padded to three digits); a 10 s
+ * recent range on the left, thresholds on the right; end labels right-aligned with the value, as
+ * numbers or words. Without ends, their rows keep their room, so bars side by side line up.
+ */
+export const Vertical: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <SizeComparison cell={cells.vertical} orientation='vertical' themeName={String(context.globals['theme'] ?? '')} />
+  )
+};
+
+/** The same, 72 px wide, about one column of a phone's page. */
+export const Narrow: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <SizeComparison cell={cells.narrow} orientation='vertical' themeName={String(context.globals['theme'] ?? '')} />
+  )
+};
+
+/** Horizontal bars: the recent range above, thresholds below, end labels at the ends they name. */
+export const Horizontal: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <SizeComparison
+      cell={cells.horizontal}
+      orientation='horizontal'
+      themeName={String(context.globals['theme'] ?? '')}
+    />
+  )
+};
+
+const windows = [
+  { name: 'No history', seconds: 0 },
+  { name: 'History, 10 s', seconds: 10 },
+  { name: 'History, 5 min', seconds: 300 }
+];
+
+/**
+ * History as a recent range: off, over 10 s (a new Bar's default) and over 5 min; its parts past a
+ * threshold take its colour.
+ */
+export const History: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <Comparison
+      cell={cells.vertical}
+      columns={windows.map(entry => entry.name)}
+      rows={signalNames.map(name => {
+        const signal: Signal = signals[name];
+        const { history, value } = fixed(name);
+
+        return {
+          name: signal.label,
+          cells: windows.map(entry => (
+            <CornerBox key={entry.name}>
+              <Bar
+                {...barProps(signal, value)}
+                recent={entry.seconds ? recentOf(signal, history, entry.seconds, 'vertical') : undefined}
+              />
+            </CornerBox>
+          ))
+        };
+      })}
+      themeName={String(context.globals['theme'] ?? '')}
+    />
+  )
+};
+
+type Live = { history: SignalHistory; next: (seconds: number) => number; value: number | null };
+
+function useLiveSignals(): Record<SignalName, Live> {
+  const [live] = useState(() => {
+    const now = performance.now();
+
+    return Object.fromEntries(
+      signalNames.map((name, index) => {
+        const history = new SignalHistory();
+        const next = signals[name].source(seeded(index + 1));
+
+        for (let time = now - HISTORY_SECONDS * 1000; time <= now; time += TICK_MS) {
+          history.push(time, next(time / 1000 + HISTORY_SECONDS));
+        }
+
+        return [name, { history, next, value: null }];
+      })
+    ) as Record<SignalName, Live>;
+  });
+  const [, setTick] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const now = performance.now();
+
+      for (const entry of Object.values(live)) {
+        entry.value = entry.next(now / 1000 + HISTORY_SECONDS);
+        entry.history.push(now, entry.value);
+      }
+
+      setTick(tick => tick + 1);
+    }, TICK_MS);
+
+    return () => clearInterval(timer);
+  }, [live]);
+
+  return live;
+}
+
+type LiveBarProps = {
+  live: Live;
+  orientation: BarOrientation;
+  signal: Signal;
+  steady: boolean;
+};
+
+/**
+ * A live bar, its state held for a second as the app holds a binding's state (0023), its number
+ * steadied when asked (0018); the fill always follows the value.
+ */
+function LiveBar({ live, orientation, signal, steady }: LiveBarProps) {
+  const shown = useSteadyNumber(live.value, {
+    limit: steady ? signal.steadyUpTo : undefined,
+    perSecond: undefined,
+    step: 10 ** -(signal.decimals ?? 0)
+  });
+  const bar = barProps(signal, live.value, shown);
+  const held = useHeldStates({ value: bar.state ?? 'normal' }, { value: HOLD_SECONDS });
+
+  return (
+    <CornerBox>
+      <Bar
+        {...bar}
+        orientation={orientation}
+        recent={
+          <HistoryRange
+            max={signal.max}
+            min={signal.min}
+            orientation={orientation}
+            recorded={live.history}
+            seconds={10}
+            thresholds={signal.thresholds}
+          />
+        }
+        state={held['value']}
+      />
+    </CornerBox>
+  );
+}
+
+function LiveComparison({ orientation, themeName }: { orientation: BarOrientation; themeName: string }) {
+  const live = useLiveSignals();
+
+  return (
+    <Comparison
+      cell={orientation === 'vertical' ? { height: 240, width: 96 } : cells.horizontal}
+      columns={signalNames.map(name => signals[name].label)}
+      rows={[false, true].map(steady => ({
+        name: steady ? 'Steady numbers' : 'Live',
+        cells: signalNames.map(name => (
+          <LiveBar key={name} live={live[name]} orientation={orientation} signal={signals[name]} steady={steady} />
+        ))
+      }))}
+      themeName={themeName}
+    />
+  );
+}
+
+/**
+ * Live values, fed a value a tick like the game's feed, with a 10 s recent range: as they come, and
+ * with steady numbers (up to 1 %, 2 °C and 0.3 g).
+ */
+export const LiveVertical: Story = {
+  tags: ['!autodocs', '!visual'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <LiveComparison orientation='vertical' themeName={String(context.globals['theme'] ?? '')} />
+  )
+};
+
+/** Live values on horizontal bars. */
+export const LiveHorizontal: Story = {
+  tags: ['!autodocs', '!visual'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <LiveComparison orientation='horizontal' themeName={String(context.globals['theme'] ?? '')} />
+  )
+};
