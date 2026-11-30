@@ -2,6 +2,7 @@ import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/c
 
 import { fontFamily, token } from '../theme/token.js';
 
+import { fill as traceFill } from './Trace.css.js';
 import { drumBlurMask } from './drumBlur.js';
 import { labelFontSize } from './shared.css.js';
 import { glow, transition } from './styleHelpers.js';
@@ -84,6 +85,9 @@ export const surface = style({
 
 /** On a critical readout's red, the whole surface takes the readout's text colour, as red on red can't be seen. */
 globalStyle(`${readout}[data-state="critical"] ${surface} *`, { color: 'inherit' });
+
+/** A critical readout shows only its history's line, never an area that would dim its red (0018). */
+globalStyle(`${readout}[data-state="critical"] ${surface} .${traceFill}`, { display: 'none' });
 
 export const label = style({
   color: token('readout.label'),
