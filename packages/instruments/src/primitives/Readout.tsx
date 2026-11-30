@@ -48,10 +48,11 @@ const DRUM_TEXT = Array.from({ length: drumLines }, (_, index) => index % 10).jo
 /** How long a roll takes, the theme's `duration`, in seconds; a guess until themes change it. */
 const ROLL_SECONDS = 0.25;
 /**
- * Rolls the same way in a row before a drum blurs, like steady numbers' ratchet (0018): a digit
- * jittering back and forth turns back, and isn't going anywhere however fast it changes.
+ * A ratchet, like steady numbers' (0018): a drum that keeps rolling the way it went blurs by its
+ * speed, but one that turns back blurs only past this many digits, as a digit jittering between two
+ * values turns back and barely moves, however often it changes.
  */
-const ROLLS_BEFORE_BLUR = 3;
+const REVERSAL_DEADBAND = 2;
 /** Digits a second at which a drum starts to blur, then blurs more, then most. */
 const BLUR_SPEEDS = [10, 20, 40] as const;
 
@@ -84,7 +85,7 @@ function nextPosition(position: number, from: number, to: number): number {
  */
 function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionBlur: ReadoutMotionBlur }) {
   const [drum, setDrum] = useState({ blur: 0 as 0 | BlurLevel, count, position: count % 10, steps: 0 });
-  const lastRoll = useRef({ at: 0, direction: 0, inARow: 0 });
+  const lastRoll = useRef({ at: 0, direction: 0 });
 
   if (drum.count !== count) {
     const position = nextPosition(drum.position, drum.count, count);
@@ -99,11 +100,12 @@ function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionB
   function onRollStart(event: TransitionEvent<HTMLElement>) {
     if (event.target === event.currentTarget) {
       const direction = Math.sign(drum.steps);
+      const steps = Math.abs(drum.steps);
       const previous = lastRoll.current;
-      const inARow = direction === previous.direction ? previous.inARow + 1 : 1;
+      const jitter = direction !== previous.direction && steps <= REVERSAL_DEADBAND;
 
-      lastRoll.current = { at: event.timeStamp, direction, inARow };
-      setBlur(inARow < ROLLS_BEFORE_BLUR ? 0 : blurLevel(Math.abs(drum.steps), (event.timeStamp - previous.at) / 1000));
+      lastRoll.current = { at: event.timeStamp, direction };
+      setBlur(jitter ? 0 : blurLevel(steps, (event.timeStamp - previous.at) / 1000));
     }
   }
 
