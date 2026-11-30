@@ -52,16 +52,7 @@ export type BarProps = {
 
 /** The label and unit on the top line; apart from the value, so a new value doesn't redraw them. */
 const Header = memo(function Header({ label, unit }: { label: string; unit: string | undefined }) {
-  return (
-    <Box alignItems='center' display='flex' gap='1x' justifyContent='space-between' minWidth='none'>
-      <Name>{label}</Name>
-      {unit ? (
-        <Box className={styles.unit} flexShrink='0' tagName='span' whiteSpace='nowrap'>
-          {unit}
-        </Box>
-      ) : null}
-    </Box>
-  );
+  return <Name alignItems='center' gap='1x' label={label} unit={unit} unitClassName={styles.unit} />;
 });
 
 /** The end labels, whose rows keep their room when there are none. */
