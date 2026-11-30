@@ -70,7 +70,7 @@ Primitives are the pure visual building blocks in `packages/instruments`; widget
   - **Reduced motion:** it never moves; the label stays cut.
   - **Light and Label** don't cut their text yet; whether they use the marquee is decided when those widgets are redesigned.
   - **How:** `Marquee` draws a line of text and its unit; `Name` gives it a label's look, and the Readout and the Bar draw their top line with it. It measures whether the text is cut and animates by `transform` (Web Animations), so scrolling costs no layout; the line and the label are clipped with `clip-path` while it runs, as switching `overflow` shifted the widget below by a fraction of a pixel. Story tests run with reduced motion, so the motion was checked in a browser.
-  - **Still open:** the builder saying when a label is cut short at its size, so a creator can shorten it (raised before, not agreed).
+  - **The builder doesn't flag cut labels** (the maintainer, 2026-11-30), and probably never will. Whether a label is cut depends on the screen it's shown on: its size is 12 % of the cell's shorter side but held between 9 and 18 px, the canvas lays the page out again at each zoom, a profile stores only its shape, not its size, and a stretched profile changes its cells on other screens. And with the marquee showing every cut label whole, with its unit, each time it appears, a cut label is a choice rather than a mistake.
 
 ### Next
 
