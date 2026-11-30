@@ -65,20 +65,14 @@ export function Readout({ boxed = false, characters, label, state = 'normal', su
           {surface}
         </Box>
       ) : null}
-      <Box
+      <Name
         className={styles.header}
-        display='flex'
-        justifyContent='space-between'
-        minWidth='none'
+        label={label}
+        labelClassName={styles.label}
         position={surface ? 'relative' : undefined}
-      >
-        <Name className={styles.label}>{label}</Name>
-        {unit ? (
-          <Box className={styles.unit} flexShrink='0' tagName='span' whiteSpace='nowrap'>
-            {unit}
-          </Box>
-        ) : null}
-      </Box>
+        unit={unit}
+        unitClassName={styles.unit}
+      />
       <Box
         alignItems='flex-end'
         className={styles.value}

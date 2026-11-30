@@ -1,17 +1,18 @@
-import { Box } from '@mfdiy/ui/components';
-
+import { Marquee, type MarqueeProps } from './Marquee.js';
 import * as styles from './shared.css.js';
 
-type NameProps = {
-  children: string;
-  className?: string | undefined;
+type NameProps = Omit<MarqueeProps, 'children'> & {
+  label: string;
 };
 
-/** The name of a value, cut off with an ellipsis when it doesn't fit. */
-export function Name({ children, className }: NameProps) {
+/**
+ * A value's name and unit on one line, in the look of a label; a name cut short scrolls once to
+ * show the rest, its unit with it (`Marquee`, 0018). Takes the line's layout as props.
+ */
+export function Name({ label, labelClassName, ...props }: NameProps) {
   return (
-    <Box className={[styles.label, className]} overflow='hidden' textOverflow='ellipsis' whiteSpace='nowrap'>
-      {children}
-    </Box>
+    <Marquee labelClassName={[styles.label, labelClassName]} {...props}>
+      {label}
+    </Marquee>
   );
 }
