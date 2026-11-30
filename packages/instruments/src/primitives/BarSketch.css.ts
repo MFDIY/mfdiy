@@ -18,6 +18,12 @@ export const zero = createVar();
 /** How many characters the value is sized for. */
 export const characters = createVar();
 
+/** The room the unit after the value takes, in characters of the value's size. */
+export const unitShare = createVar();
+
+/** A bar too narrow for its unit after the value; the marquee will carry it in the label (0018). */
+const NARROW = '(max-width: 100px)';
+
 /** Martian Mono's advance at the MFD's width (87.5 %), as a share of its size. */
 const ADVANCE = 0.65;
 const padding = '6cqmin';
@@ -37,17 +43,35 @@ export const bar = style({
 });
 
 /** The unit after the value, at half its size, so at its largest it matches the label. */
+/** The unit after a vertical bar's value, at half its size, so at its largest it matches the label. */
 export const unit = style({
   color: token('readout.unit'),
   fontSize: '0.5em',
-  paddingLeft: '0.5em'
+  paddingLeft: '0.5em',
+
+  '@container': {
+    [NARROW]: { display: 'none' }
+  }
 });
 
-/** The value, as wide as the bar for the most characters it can show, at most twice the label's size. */
+/** The unit on a horizontal bar's top line, opposite the label, as on a Readout. */
+export const unitOnLabel = style({
+  color: token('readout.unit'),
+  fontSize: labelFontSize
+});
+
+/**
+ * The value, as wide as the bar for the most characters it can show and the unit after it, at most
+ * twice the label's size. A narrow bar shows no unit, so its digits take the room.
+ */
 export const value = style({
   color: token('bar.value'),
   fontFamily: fontFamily('font.numeric'),
-  fontSize: `min(${insideWidth} / (${ADVANCE} * ${characters}), 2 * ${labelFontSize})`,
+  fontSize: `min(${insideWidth} / (${ADVANCE} * (${characters} + ${unitShare})), 2 * ${labelFontSize})`,
+
+  '@container': {
+    [NARROW]: { fontSize: `min(${insideWidth} / (${ADVANCE} * ${characters}), 2 * ${labelFontSize})` }
+  },
   fontVariantNumeric: 'tabular-nums',
   lineHeight: 1,
   transition: transition('color'),
