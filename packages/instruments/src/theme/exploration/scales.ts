@@ -140,3 +140,14 @@ export function scaleTokens(name: ScaleName, values: string[]): Record<ScaleToke
     string
   >;
 }
+
+/** How far apart two hex colours are in OKLab: about 0.02 is barely visible, 0.1 clearly different. */
+export function distance(first: string, second: string): number {
+  const [a, b] = [hexToOklch(first), hexToOklch(second)].map(({ c, h, l }) => [
+    l,
+    c * Math.cos((h * Math.PI) / 180),
+    c * Math.sin((h * Math.PI) / 180)
+  ]) as [[number, number, number], [number, number, number]];
+
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}

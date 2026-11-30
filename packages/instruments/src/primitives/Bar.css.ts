@@ -29,6 +29,7 @@ const hairline = token('border.width');
 const lane = `calc(${laneThickness} + ${gap})`;
 
 export const bar = style({
+  backgroundColor: token('surface'),
   border: `${token('border.width')} solid ${token('line')}`,
   borderRadius: token('radius'),
   gap: '4cqmin',

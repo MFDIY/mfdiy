@@ -46,26 +46,26 @@ function Cell({ at, children }: { at: ReturnType<typeof area>; children: ReactNo
   );
 }
 
+const pageGrid = (columns: number, rows: number) => ({
+  boxSizing: 'border-box' as const,
+  display: 'grid',
+  gap: token('gap'),
+  gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+  gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
+  height: '100%',
+  padding: token('gap')
+});
+
 /**
- * The starter profile's Flight page, with a widget in every state worth seeing: a value with its
- * history, a critical value, bars nominal and in warning, lights on, off, in warning and critical, press answers,
- * and page buttons.
+ * The starter profile's Flight page at rest, as it mostly looks in flight: values, their history,
+ * lights on and off, buttons and page buttons, and one warning.
  */
 function FlightPage() {
   return (
-    <div
-      style={{
-        display: 'grid',
-        gap: token('gap'),
-        gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-        gridTemplateRows: 'repeat(5, minmax(0, 1fr))',
-        height: '100%',
-        padding: token('gap'),
-        boxSizing: 'border-box'
-      }}
-    >
+    <div style={pageGrid(4, 5)}>
       <Cell at={area(1, 1, 2)}>
         <Readout
+          boxed
           characters={4}
           label='SCM speed'
           surface={<Trace max={400} min={0} points={speedHistory} />}
@@ -74,7 +74,7 @@ function FlightPage() {
         />
       </Cell>
       <Cell at={area(3, 1, 2)}>
-        <Readout characters={3} label='Hull' state='critical' unit='%' value={en(9, 3)} />
+        <Readout boxed characters={3} label='Mode' value='SCM' />
       </Cell>
       <Cell at={area(1, 2, 2)}>
         <Bar
@@ -93,15 +93,15 @@ function FlightPage() {
           label='Quantum'
           max={100}
           min={0}
-          number={en(18)}
+          number={en(22)}
           orientation='horizontal'
           recent={
-            <RecentRange high={22} low={18} max={100} min={0} orientation='horizontal' thresholds={fuelThresholds} />
+            <RecentRange high={26} low={22} max={100} min={0} orientation='horizontal' thresholds={fuelThresholds} />
           }
           state='warning'
           thresholds={fuelThresholds}
           unit='%'
-          value={18}
+          value={22}
         />
       </Cell>
       <Cell at={area(1, 3)}>
@@ -115,20 +115,22 @@ function FlightPage() {
         </Pressable>
       </Cell>
       <Cell at={area(3, 3)}>
-        <Pressable onPress={() => {}} status='ok'>
-          <Light label='ESP' state='warning' />
+        <Pressable onPress={() => {}}>
+          <Light label='ESP' state='on' />
         </Pressable>
       </Cell>
       <Cell at={area(4, 3)}>
-        <Light label='Fire' state='critical' />
+        <Pressable onPress={() => {}}>
+          <Light label='G-safe' state='on' />
+        </Pressable>
       </Cell>
       <Cell at={area(1, 4, 2)}>
-        <Pressable onPress={() => {}} status='pending'>
+        <Pressable onPress={() => {}} status='ok'>
           <Label text='Lights' />
         </Pressable>
       </Cell>
       <Cell at={area(3, 4, 2)}>
-        <Pressable onPress={() => {}} status='failed'>
+        <Pressable onPress={() => {}}>
           <Label text='Doors' />
         </Pressable>
       </Cell>
@@ -146,18 +148,51 @@ function FlightPage() {
   );
 }
 
-/** An MFD the size of a page on a small tablet, in a theme. */
-function Mfd({ height, theme, width }: { height: number; theme: Theme | undefined; width: number }) {
+/** Everything that should shout: a critical value and bar, lights in warning and critical, a refused press. */
+function Alarms() {
+  return (
+    <div style={pageGrid(4, 2)}>
+      <Cell at={area(1, 1, 2)}>
+        <Readout boxed characters={3} label='Hull' state='critical' unit='%' value={en(9, 3)} />
+      </Cell>
+      <Cell at={area(3, 1, 2)}>
+        <Readout boxed characters={4} label='Temp' state='warning' unit='°C' value={en(412, 4)} />
+      </Cell>
+      <Cell at={area(1, 2)}>
+        <Light label='QT' state='warning' />
+      </Cell>
+      <Cell at={area(2, 2)}>
+        <Light label='Fire' state='critical' />
+      </Cell>
+      <Cell at={area(3, 2, 2)}>
+        <Pressable onPress={() => {}} status='failed'>
+          <Label text='Doors' />
+        </Pressable>
+      </Cell>
+    </div>
+  );
+}
+
+/** An MFD in a theme, at the size given. */
+function Mfd({
+  children,
+  height,
+  theme,
+  width
+}: {
+  children: ReactNode;
+  height: number;
+  theme: Theme | undefined;
+  width: number;
+}) {
   return (
     <Box className={root} cssVariables={applyTokens(theme?.tokens)}>
-      <div style={{ containerType: 'size', height: `${height}px`, width: `${width}px` }}>
-        <FlightPage />
-      </div>
+      <div style={{ containerType: 'size', height: `${height}px`, width: `${width}px` }}>{children}</div>
     </Box>
   );
 }
 
-function Gallery({ themes }: { themes: Theme[] }) {
+function Gallery({ alarms = false, themes }: { alarms?: boolean; themes: Theme[] }) {
   return (
     <div
       style={{
@@ -171,7 +206,9 @@ function Gallery({ themes }: { themes: Theme[] }) {
       {themes.map(theme => (
         <div key={theme.name} style={{ display: 'grid', gap: '8px' }}>
           <div style={{ color: '#ccc', font: '12px monospace' }}>{theme.name}</div>
-          <Mfd height={410} theme={theme} width={360} />
+          <Mfd height={alarms ? 180 : 410} theme={theme} width={360}>
+            {alarms ? <Alarms /> : <FlightPage />}
+          </Mfd>
         </div>
       ))}
     </div>
@@ -186,8 +223,8 @@ export default {
 } satisfies Meta;
 
 /**
- * Every manufacturer's theme on the same page, side by side: what changes is only the look. Never
- * shipped under these names.
+ * Every manufacturer's theme on the same page at rest, side by side: what changes is only the
+ * look. Never shipped under these names.
  */
 export const AllThemes: StoryObj = {
   // Taller than the test's viewport, which doesn't screenshot reliably; the parts below are tested.
@@ -213,7 +250,38 @@ export const ThemesMToT: StoryObj = {
   render: () => <Gallery themes={manufacturerThemes.slice(12)} />
 };
 
-/** The page in the theme picked in the toolbar, at the size of a tablet's screen. */
+/** Everything that should shout, in every theme: alarms must stand out on brand (0022). */
+export const AllAlarms: StoryObj = {
+  tags: ['!test'],
+  render: () => <Gallery alarms themes={manufacturerThemes} />
+};
+
+/** Aegis to Esperia's alarms, for the screenshot tests. */
+export const AlarmsAToE: StoryObj = {
+  tags: ['!dev'],
+  render: () => <Gallery alarms themes={manufacturerThemes.slice(0, 9)} />
+};
+
+/** Gatac to Tumbril's alarms, for the screenshot tests. */
+export const AlarmsGToT: StoryObj = {
+  tags: ['!dev'],
+  render: () => <Gallery alarms themes={manufacturerThemes.slice(9)} />
+};
+
+/** The page and its alarms in the theme picked in the toolbar, at the size of a tablet's screen. */
 export const OnePage: StoryObj = {
-  render: (_args, context) => <Mfd height={760} theme={findStorybookTheme(context.globals['theme'])} width={600} />
+  render: (_args, context) => {
+    const theme = findStorybookTheme(context.globals['theme']);
+
+    return (
+      <div style={{ display: 'grid', gap: '16px' }}>
+        <Mfd height={760} theme={theme} width={600}>
+          <FlightPage />
+        </Mfd>
+        <Mfd height={300} theme={theme} width={600}>
+          <Alarms />
+        </Mfd>
+      </div>
+    );
+  }
 };

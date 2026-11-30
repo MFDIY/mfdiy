@@ -54,8 +54,8 @@ const scaleDescriptions: Record<ScaleName, string> = {
   neutral: 'Neutral: backgrounds, lines and text.',
   primary: 'Primary: the accent, and whatever is on.',
   secondary: 'Secondary: a second accent.',
-  warning: 'Warning (amber): needs attention soon.',
-  critical: 'Critical (red): act now.'
+  warning: 'Warning: needs attention soon (amber by default).',
+  critical: 'Critical: act now (red by default).'
 };
 
 const stepRoles: Record<ScaleStep, string> = {
@@ -125,7 +125,18 @@ export const tokens = {
   duration: { tier: 'primitive', type: 'duration', description: 'Duration of value and state transitions.' },
 
   /* ---------------- Semantic ---------------- */
-  surface: { tier: 'semantic', type: 'color', fallback: 'neutral.1', description: 'Widget surfaces.' },
+  background: {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'neutral.1',
+    description: 'Behind the widgets: the MFD itself, and the gaps between widgets.'
+  },
+  surface: {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'background',
+    description: "Widget surfaces: inside a widget's outline. Unless set, widgets sit on the background."
+  },
   text: { tier: 'semantic', type: 'color', fallback: 'neutral.9', description: 'Text.' },
   'text.dim': { tier: 'semantic', type: 'color', fallback: 'neutral.7', description: 'Labels and secondary text.' },
   line: { tier: 'semantic', type: 'color', fallback: 'neutral.4', description: 'Outlines.' },

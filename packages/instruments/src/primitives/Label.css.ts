@@ -14,6 +14,6 @@ export const label = style({
   textTransform: token('label.case') as 'uppercase',
 
   selectors: {
-    [`${pressable} &`]: { borderColor: token('line') }
+    [`${pressable} &`]: { backgroundColor: token('surface'), borderColor: token('line') }
   }
 });

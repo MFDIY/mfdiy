@@ -8,7 +8,7 @@ const breathe = keyframes({
 });
 
 export const screen = style({
-  backgroundColor: token('surface'),
+  backgroundColor: token('background'),
   border: 'none',
   color: token('text.dim'),
   font: 'inherit',

@@ -24,6 +24,7 @@ const valueSize = `min(${insideWidth} / (${ADVANCE} * ${characters}), ${insideHe
 const wideValueSize = `min((${insideWidth} - ${labelShare} - ${gap}) / (${ADVANCE} * ${characters}), ${insideHeight})`;
 
 export const readout = style({
+  backgroundColor: token('surface'),
   border: `${token('border.width')} solid ${token('line')}`,
   borderRadius: token('radius'),
   flexDirection: 'column',
@@ -32,7 +33,7 @@ export const readout = style({
   transition: transition('background-color', 'border-color', 'box-shadow'),
 
   selectors: {
-    '&[data-boxed="false"]': { borderColor: 'transparent' },
+    '&[data-boxed="false"]': { backgroundColor: 'transparent', borderColor: 'transparent' },
     '&[data-state="critical"]': {
       backgroundColor: token('status.critical'),
       borderColor: token('status.critical'),

@@ -7,7 +7,7 @@ const padding = '4px';
 const SCALE = 2;
 
 export const surface = style({
-  backgroundColor: token('surface'),
+  backgroundColor: token('background'),
   padding
 });
 

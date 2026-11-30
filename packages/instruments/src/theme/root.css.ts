@@ -9,7 +9,7 @@ export const root = style({
   vars: Object.fromEntries(
     Object.entries(phosphor).map(([name, value]) => [vars[name as keyof typeof phosphor], value])
   ),
-  backgroundColor: token('surface'),
+  backgroundColor: token('background'),
   color: token('text'),
   fontFamily: fontFamily('font.text'),
   // The Readout sizes numbers by their width at 87.5 %, so the host page's width mustn't reach the MFD.
