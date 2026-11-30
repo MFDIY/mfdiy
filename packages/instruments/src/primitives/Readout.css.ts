@@ -83,23 +83,6 @@ export const surface = style({
   }
 });
 
-/** Temporary: from the top of the digits down to the readout's bottom edge, and out to its sides. */
-export const surfaceToEdges = style({
-  bottom: 0,
-  height: `calc(${valueSize} + ${padding})`,
-  left: 0,
-  right: 0,
-
-  '@container': {
-    [WIDE]: {
-      bottom: 0,
-      height: 'auto',
-      left: `calc(${padding} + ${labelShare} + ${gap})`,
-      right: 0
-    }
-  }
-});
-
 /** On a critical readout's red, the whole surface takes the readout's text colour, as red on red can't be seen. */
 globalStyle(`${readout}[data-state="critical"] ${surface} *`, { color: 'inherit' });
 

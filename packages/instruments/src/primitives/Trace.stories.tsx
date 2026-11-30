@@ -13,7 +13,7 @@ import { HISTORY_COLUMNS, HISTORY_SECONDS, SignalHistory } from '../widgets/hist
 
 import { Comparison } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
-import { Readout, surfaceBounds, type SurfaceBounds } from './Readout.js';
+import { Readout } from './Readout.js';
 import { Trace, type TracePoints } from './Trace.js';
 import { mfdFrame } from './mfdFrame.js';
 
@@ -166,27 +166,18 @@ function fixed(name: SignalName, seconds: number): { points: TracePoints; value:
   return { points: history.points(to - seconds * 1000, to), value };
 }
 
-type FixedReadoutProps = {
-  boxed?: boolean;
-  fill?: boolean;
-  name: SignalName;
-  seconds: number;
-  surfaceBounds?: SurfaceBounds;
-};
-
-function FixedReadout({ boxed = true, fill = false, name, seconds, surfaceBounds }: FixedReadoutProps) {
+function FixedReadout({ fill = false, name, seconds }: { fill?: boolean; name: SignalName; seconds: number }) {
   const signal: Signal = signals[name];
   const { points, value } = fixed(name, seconds);
 
   return (
     <CornerBox>
       <Readout
-        boxed={boxed}
+        boxed
         characters={signal.characters}
         label={signal.label}
         state={thresholdState(value, signal.thresholds)}
         surface={<Trace fill={fill} max={signal.max} min={signal.min} points={points} thresholds={signal.thresholds} />}
-        surfaceBounds={surfaceBounds}
         unit={signal.unit}
         value={formatted(signal, value)}
       />
@@ -281,45 +272,6 @@ export const CellShapes: Story = {
       </Box>
     );
   }
-};
-
-const boundsCases: { boxed: boolean; name: SignalName }[] = [
-  { boxed: true, name: 'temperature' },
-  { boxed: false, name: 'temperature' },
-  { boxed: true, name: 'gForce' },
-  { boxed: false, name: 'gForce' },
-  { boxed: true, name: 'hull' }
-];
-
-/**
- * Temporary: where the history ends, inside the Readout's margins or at its bottom and sides, as a
- * line and filled, boxed and bare. Both start at the top of the digits.
- */
-export const Bounds: Story = {
-  tags: ['!autodocs'],
-  parameters: { mfdFrame: false },
-  render: (_args, context) => (
-    <Comparison
-      cell={{ height: 110, width: 170 }}
-      columns={boundsCases.map(entry => `${signals[entry.name].label}, ${entry.boxed ? 'boxed' : 'bare'}`)}
-      rows={surfaceBounds.flatMap(bounds =>
-        [false, true].map(fill => ({
-          name: `${bounds === 'margins' ? 'Margins' : 'Edges'}${fill ? ', filled' : ''}`,
-          cells: boundsCases.map(entry => (
-            <FixedReadout
-              boxed={entry.boxed}
-              fill={fill}
-              key={`${entry.name}-${entry.boxed}`}
-              name={entry.name}
-              seconds={60}
-              surfaceBounds={bounds}
-            />
-          ))
-        }))
-      )}
-      themeName={String(context.globals['theme'] ?? '')}
-    />
-  )
 };
 
 type LiveSignal = { history: SignalHistory; value: number | null };
