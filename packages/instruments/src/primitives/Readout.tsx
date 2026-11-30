@@ -5,20 +5,11 @@ import { useState } from 'react';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
 import * as styles from './Readout.css.js';
+import { blurLevels } from './Readout.css.js';
 
 export const readoutStates = ['normal', 'warning', 'critical'] as const;
 
 export type ReadoutState = (typeof readoutStates)[number];
-
-/** Temporary: boxed in a hairline, or bare, while the two are compared (0018). */
-export const readoutAppearances = ['bare', 'boxed'] as const;
-
-export type ReadoutAppearance = (typeof readoutAppearances)[number];
-
-/** Temporary: how digits that change move into place, while the ways are compared (0018). */
-export const readoutRollings = ['off', 'slide', 'drum'] as const;
-
-export type ReadoutRolling = (typeof readoutRollings)[number];
 
 /** A number split for display: its sign, the leading zeros drawn dim, then the digits that count (0022). */
 export type ReadoutNumber = {
@@ -29,14 +20,16 @@ export type ReadoutNumber = {
 };
 
 export type ReadoutProps = {
-  appearance?: ReadoutAppearance | undefined;
+  /** In a hairline box; without one, only the value and its label show (0018). */
+  boxed?: boolean | undefined;
   /**
    * How many characters the value is sized for, e.g. the most its signal can show, so it fills the
    * width without shrinking or growing as the value changes. A longer value still fits; it shrinks.
    */
   characters?: number | undefined;
   label: string;
-  rolling?: ReadoutRolling | undefined;
+  /** Temporary: digits rolling fast blur, while it's compared with none (0018). */
+  motionBlur?: boolean | undefined;
   state?: ReadoutState | undefined;
   unit?: string | undefined;
   /**
@@ -46,50 +39,10 @@ export type ReadoutProps = {
   value: ReadoutNumber | string | null;
 };
 
-type Direction = 'down' | 'up';
-
-function SlidingCharacter({ character, direction, dim }: { character: string; dim: boolean; direction: Direction }) {
-  const [roll, setRoll] = useState({ character, direction, previous: undefined as string | undefined, turn: 0 });
-
-  if (roll.character !== character) {
-    setRoll({ character, direction, previous: roll.character, turn: roll.turn + 1 });
-  }
-
-  return (
-    <Box
-      className={[styles.cell, dim ? styles.zeros : undefined]}
-      data-direction={roll.direction}
-      display='inline-block'
-      overflow='hidden'
-      position='relative'
-      tagName='span'
-    >
-      {roll.previous === undefined ? null : (
-        <Box
-          aria-hidden
-          className={styles.rollOut}
-          inset='none'
-          key={`out-${roll.turn}`}
-          position='absolute'
-          tagName='span'
-        >
-          {roll.previous}
-        </Box>
-      )}
-      <Box
-        className={roll.turn > 0 ? styles.rollIn : undefined}
-        display='inline-block'
-        key={`in-${roll.turn}`}
-        tagName='span'
-      >
-        {roll.character}
-      </Box>
-    </Box>
-  );
-}
-
-const DRUM_REACH = 80;
+const DRUM_REACH = 40;
 const DRUM_TEXT = Array.from({ length: DRUM_REACH * 2 + 20 }, (_, index) => index % 10).join(' ');
+const SHARP_STEPS = 1;
+const STEPS_PER_BLUR_LEVEL = 3;
 
 /**
  * Rolls the shortest way that keeps going the way the number went, at most one turn and a bit, so
@@ -103,17 +56,30 @@ function nextPosition(position: number, from: number, to: number): number {
 }
 
 /**
- * One digit on a drum, like an odometer's: it rolls through the digits between, from wherever it is.
- * The strip repeats 0–9 and moves in whole turns, so it covers the drum however far it lags behind.
+ * One digit on a drum, like an odometer's: it rolls through the digits between, from wherever it is,
+ * so a fast number still passes every digit on its way (0018). The strip repeats 0–9 and moves in
+ * whole turns, so it covers the drum however far it lags behind. With motion blur, the digits blur
+ * by how far the drum rolled and sharpen as it slows; only a filter and transforms change, which
+ * the graphics card applies, so nothing is drawn again while it rolls.
  */
-function Drum({ count, dim }: { count: number; dim: boolean }) {
-  const [drum, setDrum] = useState({ count, position: count % 10 });
+function Drum({ count, dim, motionBlur }: { count: number; dim: boolean; motionBlur: boolean }) {
+  const [drum, setDrum] = useState({ blur: 0, count, position: count % 10, turn: 0 });
 
   if (drum.count !== count) {
-    setDrum({ count, position: nextPosition(drum.position, drum.count, count) });
+    const position = nextPosition(drum.position, drum.count, count);
+    const steps = Math.abs(position - drum.position);
+
+    setDrum({
+      blur: Math.min(blurLevels.length, Math.ceil((steps - SHARP_STEPS) / STEPS_PER_BLUR_LEVEL)),
+      count,
+      position,
+      turn: drum.turn + 1
+    });
   }
 
   const start = Math.floor((drum.position - DRUM_REACH) / 10) * 10;
+  const level = blurLevels.find(candidate => candidate === drum.blur);
+  const fade = level && motionBlur ? (`${level}-${drum.turn % 2 === 0 ? 'even' : 'odd'}` as const) : undefined;
 
   return (
     <Box
@@ -129,14 +95,16 @@ function Drum({ count, dim }: { count: number; dim: boolean }) {
       <Box
         aria-hidden
         className={styles.strip}
-        cssVariables={assignInlineVars({ [styles.position]: String(drum.position) })}
+        cssVariables={assignInlineVars({
+          [styles.offset]: String(start),
+          [styles.position]: String(drum.position)
+        })}
         inset='none'
         position='absolute'
         tagName='span'
       >
         <Box
-          className={styles.drumDigits}
-          cssVariables={assignInlineVars({ [styles.offset]: String(start) })}
+          className={[styles.drumDigits, fade ? styles.blurFade[fade] : undefined]}
           left='none'
           position='absolute'
           right='none'
@@ -150,16 +118,9 @@ function Drum({ count, dim }: { count: number; dim: boolean }) {
   );
 }
 
-function RollingNumber({ number, rolling }: { number: ReadoutNumber; rolling: 'drum' | 'slide' }) {
-  const [last, setLast] = useState({ direction: 'up' as Direction, value: number.value });
+function NumberValue({ motionBlur, number }: { motionBlur: boolean; number: ReadoutNumber }) {
   const characters = [...(number.zeros + number.digits)];
-  const places = characters.map(character => /\d/.test(character));
-  const allDigits = characters.filter((_, index) => places[index]).join('');
-
-  if (last.value !== number.value) {
-    setLast({ direction: number.value > last.value ? 'up' : 'down', value: number.value });
-  }
-
+  const digits = characters.filter(character => /\d/.test(character)).join('');
   let digitsSeen = 0;
 
   return (
@@ -167,15 +128,11 @@ function RollingNumber({ number, rolling }: { number: ReadoutNumber; rolling: 'd
       {number.sign}
       {characters.map((character, index) => {
         const dim = index < number.zeros.length;
-        const key = characters.length - index;
+        const place = characters.length - index;
 
-        if (rolling === 'slide') {
-          return <SlidingCharacter character={character} dim={dim} direction={last.direction} key={key} />;
-        }
-
-        if (!places[index]) {
+        if (!/\d/.test(character)) {
           return (
-            <Box className={dim ? styles.zeros : undefined} key={key} tagName='span'>
+            <Box className={dim ? styles.zeros : undefined} key={`mark-${place}`} tagName='span'>
               {character}
             </Box>
           );
@@ -183,24 +140,10 @@ function RollingNumber({ number, rolling }: { number: ReadoutNumber; rolling: 'd
 
         digitsSeen += 1;
 
-        return <Drum count={Number(allDigits.slice(0, digitsSeen))} dim={dim} key={`digit-${key}`} />;
+        return (
+          <Drum count={Number(digits.slice(0, digitsSeen))} dim={dim} key={`digit-${place}`} motionBlur={motionBlur} />
+        );
       })}
-    </>
-  );
-}
-
-function NumberValue({ number, rolling }: { number: ReadoutNumber; rolling: ReadoutRolling }) {
-  if (rolling !== 'off') {
-    return <RollingNumber number={number} rolling={rolling} />;
-  }
-
-  return (
-    <>
-      {number.sign}
-      <Box className={styles.zeros} tagName='span'>
-        {number.zeros}
-      </Box>
-      {number.digits}
     </>
   );
 }
@@ -215,13 +158,14 @@ function lengthOf(value: ReadoutNumber | string | null): number {
 
 /**
  * A labelled value, e.g. speed or aUEC balance. The label and unit share the top line, so the value
- * gets the whole width; in a wide, low cell the label moves to its left (0018).
+ * gets the whole width, and the value sits at the bottom, so a row of readouts lines up; in a wide,
+ * low cell the label moves to its left. Digits roll into place on drums (0018).
  */
 export function Readout({
-  appearance = 'bare',
+  boxed = false,
   characters,
   label,
-  rolling = 'off',
+  motionBlur = false,
   state = 'normal',
   unit,
   value
@@ -232,10 +176,10 @@ export function Readout({
   return (
     <Frame
       className={styles.readout}
-      data-appearance={appearance}
+      data-boxed={boxed}
       data-state={state}
       display='flex'
-      justifyContent='center'
+      justifyContent='space-between'
     >
       <Box className={styles.header} display='flex' justifyContent='space-between' minWidth='none'>
         <Name className={styles.label}>{label}</Name>
@@ -265,7 +209,7 @@ export function Readout({
             {value}
           </Box>
         ) : (
-          <NumberValue number={value} rolling={rolling} />
+          <NumberValue motionBlur={motionBlur} number={value} />
         )}
       </Box>
     </Frame>

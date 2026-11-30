@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 
 import { Comparison } from '../primitives/Comparison.js';
-import { Readout, type ReadoutRolling } from '../primitives/Readout.js';
+import { Readout } from '../primitives/Readout.js';
 
 import { formatNumber } from './format.js';
 import { useSteadyNumber } from './useSteadyNumber.js';
@@ -80,23 +80,22 @@ function useSignals(): Signals {
   return signals;
 }
 
-function SteadyReadout({
-  options,
-  rolling,
-  value
-}: {
-  options: SteadyOptions;
-  rolling: ReadoutRolling;
-  value: number;
-}) {
+function SteadyReadout({ motionBlur, options, value }: { motionBlur: boolean; options: SteadyOptions; value: number }) {
   const shown = useSteadyNumber(value, options) ?? value;
 
   return (
-    <Readout characters={5} label='Speed' rolling={rolling} unit='m/s' value={formatNumber(shown, { digits: 4 })} />
+    <Readout
+      boxed
+      characters={4}
+      label='Speed'
+      motionBlur={motionBlur}
+      unit='m/s'
+      value={formatNumber(shown, { digits: 4 })}
+    />
   );
 }
 
-type Way = { name: string; options: SteadyOptions; rolling?: ReadoutRolling };
+type Way = { motionBlur?: boolean; name: string; options: SteadyOptions };
 
 function Steadying({
   columns,
@@ -116,7 +115,12 @@ function Steadying({
       rows={ways.map(way => ({
         name: way.name,
         cells: values.map((value, index) => (
-          <SteadyReadout key={columns[index]} options={way.options} rolling={way.rolling ?? 'off'} value={value} />
+          <SteadyReadout
+            key={columns[index]}
+            motionBlur={way.motionBlur ?? false}
+            options={way.options}
+            value={value}
+          />
         ))
       }))}
       themeName={themeName}
@@ -177,11 +181,10 @@ export const UpdatesPerSecond: StoryObj = {
 };
 
 /**
- * Temporary: rolling digits (0018), on steady numbers up to 2 m/s. Slide moves each digit that
- * changes out and the new one in, starting over with every new number; the drum rolls through the
- * digits between, like an odometer, and carries on from wherever it is when a new number comes.
+ * Temporary: motion blur on the rolling drums (0018), on steady numbers up to 2 m/s. A smeared copy
+ * of each drum fades out as it slows, by how far it rolled: none for a step, fully for a turn.
  */
-export const RollingDigits: StoryObj = {
+export const MotionBlur: StoryObj = {
   render: function Render(_args, context) {
     const signals = useSignals();
 
@@ -191,9 +194,8 @@ export const RollingDigits: StoryObj = {
         themeName={String(context.globals['theme'] ?? '')}
         values={[signals.simulator, signals.speedingUp, signals.ramp]}
         ways={[
-          { name: 'Off', options: { limit: 2 }, rolling: 'off' },
-          { name: 'Slide', options: { limit: 2 }, rolling: 'slide' },
-          { name: 'Drum', options: { limit: 2 }, rolling: 'drum' }
+          { name: 'Drum', options: { limit: 2 } },
+          { motionBlur: true, name: 'Drum, motion blur', options: { limit: 2 } }
         ]}
       />
     );

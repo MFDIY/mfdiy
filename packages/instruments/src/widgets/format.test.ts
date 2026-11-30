@@ -17,13 +17,13 @@ describe('formatNumber', () => {
   });
 
   it('keeps the last whole digit of zero as one that counts', () => {
-    expect(en(0, { digits: 4 })).toMatchObject({ digits: '0', zeros: '0,00' });
+    expect(en(0, { digits: 4 })).toMatchObject({ digits: '0', zeros: '000' });
     expect(en(0.5, { decimals: 1, digits: 2 })).toMatchObject({ digits: '0.5', zeros: '0' });
   });
 
-  it('keeps group separators inside the zeros with them', () => {
-    expect(en(999, { digits: 5 })).toMatchObject({ digits: '999', zeros: '00,' });
-    expect(en(1234, { digits: 6 })).toMatchObject({ digits: '1,234', zeros: '00' });
+  it('never groups digits, in any locale (0022)', () => {
+    expect(en(1234, { digits: 6 })).toMatchObject({ digits: '1234', zeros: '00' });
+    expect(formatNumber(1234567.5, { decimals: 1, locale: 'de' })).toMatchObject({ digits: '1234567,5' });
   });
 
   it('puts the sign before the zeros', () => {
@@ -31,7 +31,7 @@ describe('formatNumber', () => {
   });
 
   it('never pads past what the value already has', () => {
-    expect(en(12345, { digits: 2 })).toMatchObject({ digits: '12,345', zeros: '' });
+    expect(en(12345, { digits: 2 })).toMatchObject({ digits: '12345', zeros: '' });
   });
 });
 
@@ -39,13 +39,13 @@ describe('longestValue', () => {
   const speed = { group: 'Flight', id: 'speed', kind: 'number', label: 'Speed', max: 1400, min: 0 } as const;
 
   it("takes the longer end of a number's range, as formatted", () => {
-    expect(longestValue(speed, { locale: 'en' })).toBe('1,400'.length);
+    expect(longestValue(speed, { locale: 'en' })).toBe('1400'.length);
     expect(longestValue({ ...speed, max: 15, min: -10 }, { locale: 'en' })).toBe('-10'.length);
     expect(longestValue({ ...speed, max: 15, min: -10 }, { decimals: 1, locale: 'en' })).toBe('-10.0'.length);
   });
 
   it('counts the zeros a number is padded with', () => {
-    expect(longestValue({ ...speed, max: 100 }, { digits: 5, locale: 'en' })).toBe('00,100'.length);
+    expect(longestValue({ ...speed, max: 100 }, { digits: 5, locale: 'en' })).toBe('00100'.length);
   });
 
   it('takes the longest option of a list of values', () => {

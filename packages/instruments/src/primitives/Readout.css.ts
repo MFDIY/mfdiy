@@ -26,7 +26,7 @@ export const readout = style({
   transition: transition('background-color', 'border-color', 'box-shadow'),
 
   selectors: {
-    '&[data-appearance="bare"]': { borderColor: 'transparent' },
+    '&[data-boxed="false"]': { borderColor: 'transparent' },
     '&[data-state="critical"]': {
       backgroundColor: token('status.critical'),
       borderColor: token('status.critical'),
@@ -93,45 +93,19 @@ export const zeros = style({
   color: token('readout.zeros'),
 
   selectors: {
-    [`${readout}[data-state="critical"] &`]: { color: 'inherit', opacity: 0.5 }
+    [`${readout}:is([data-state="warning"], [data-state="critical"]) &`]: { color: 'inherit', opacity: 0.5 }
   }
 });
-
-const inFromBelow = keyframes({ from: { transform: 'translateY(100%)' } });
-const inFromAbove = keyframes({ from: { transform: 'translateY(-100%)' } });
-const outUpwards = keyframes({ to: { transform: 'translateY(-100%)' } });
-const outDownwards = keyframes({ to: { transform: 'translateY(100%)' } });
 
 export const cell = style({
   height: '1em'
 });
 
-export const rollIn = style({
-  animation: `${inFromBelow} ${token('duration')} ease-out`,
-
-  selectors: {
-    [`${cell}[data-direction="down"] > &`]: { animationName: inFromAbove }
-  },
-
-  '@media': {
-    '(prefers-reduced-motion: reduce)': { animation: 'none' }
-  }
-});
-
-export const rollOut = style({
-  animation: `${outUpwards} ${token('duration')} ease-out forwards`,
-
-  selectors: {
-    [`${cell}[data-direction="down"] > &`]: { animationName: outDownwards }
-  },
-
-  '@media': {
-    '(prefers-reduced-motion: reduce)': { display: 'none' }
-  }
-});
-
 /** The drum's position, in digits: the digit shown is this, modulo 10. */
 export const position = createVar();
+
+/** Where the drum's digits start, in digits: always whole turns, so moving them changes nothing in view. */
+export const offset = createVar();
 
 export const strip = style({
   transform: `translateY(calc(-1em * ${position}))`,
@@ -142,9 +116,34 @@ export const strip = style({
   }
 });
 
-/** Where the drum's digits start, in digits: always whole turns, so moving them changes nothing in view. */
-export const offset = createVar();
-
 export const drumDigits = style({
-  top: `calc(1em * ${offset})`
+  transform: `translateY(calc(1em * ${offset}))`
 });
+
+/** How strongly a roll blurs, by how far it went; fixed values, so the blur runs off the main thread. */
+export const blurLevels = [1, 2, 3] as const;
+
+export type BlurLevel = (typeof blurLevels)[number];
+
+const fade = (level: BlurLevel) =>
+  style({
+    animation: `${keyframes({
+      from: { filter: `blur(${(0.017 * level).toFixed(3)}em)` },
+      to: { filter: 'blur(0)' }
+    })} ${token('duration')} ease-out`,
+
+    '@media': {
+      '(prefers-reduced-motion: reduce)': { animation: 'none' }
+    }
+  });
+
+/*
+ * Two identical animations per level, swapped on every roll, so a new roll restarts the fade without
+ * remounting anything.
+ */
+export const blurFade = Object.fromEntries(
+  blurLevels.flatMap(level => [
+    [`${level}-even`, fade(level)],
+    [`${level}-odd`, fade(level)]
+  ])
+) as Record<`${BlurLevel}-${'even' | 'odd'}`, string>;

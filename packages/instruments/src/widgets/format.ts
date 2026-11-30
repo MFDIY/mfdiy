@@ -20,12 +20,13 @@ export type NumberFormat = {
   locale?: string | undefined;
 };
 
-/** Formats a number in the viewer's locale, padded with leading zeros if asked. */
+/** Formats a number in the viewer's locale, without grouping its digits, padded with leading zeros if asked (0022). */
 export function formatNumber(value: number, { decimals = 0, digits = 0, locale }: NumberFormat = {}): ReadoutNumber {
   const parts = new Intl.NumberFormat(locale, {
     maximumFractionDigits: decimals,
     minimumFractionDigits: decimals,
-    minimumIntegerDigits: Math.min(21, Math.max(1, digits))
+    minimumIntegerDigits: Math.min(21, Math.max(1, digits)),
+    useGrouping: false
   }).formatToParts(value);
   const lastInteger = parts.findLastIndex(part => part.type === 'integer');
   const result: ReadoutNumber = { digits: '', sign: '', value, zeros: '' };
@@ -34,8 +35,6 @@ export function formatNumber(value: number, { decimals = 0, digits = 0, locale }
   parts.forEach((part, index) => {
     if (part.type === 'minusSign' || part.type === 'plusSign') {
       result.sign += part.value;
-    } else if (leading && part.type === 'group') {
-      result.zeros += part.value;
     } else if (leading && part.type === 'integer') {
       const keep = index === lastInteger ? 1 : 0;
       const zeros = part.value.length - part.value.replace(/^0+/, '').length;

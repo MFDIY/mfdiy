@@ -81,6 +81,7 @@ function ReadoutWidget(props: WidgetProps) {
   return pressable(
     props,
     <Readout
+      boxed={readOption(props, 'boxed', true)}
       characters={characters}
       label={inputLabel(props, 'value', 'Readout')}
       state={input?.state ?? 'normal'}
@@ -148,7 +149,8 @@ export const readoutManifest: WidgetManifest = {
   options: {
     label: labelOption,
     decimals: { label: 'Decimals', type: 'number', default: 0, min: 0, max: 3 },
-    digits: { label: 'Pad to digits', type: 'number', default: 0, min: 0, max: 9 }
+    digits: { label: 'Pad to digits', type: 'number', default: 0, min: 0, max: 9 },
+    boxed: { label: 'Boxed', type: 'boolean', default: true }
   },
   actionable: true,
   defaultSize: { width: 1 / 6, height: 1 / 4 },
