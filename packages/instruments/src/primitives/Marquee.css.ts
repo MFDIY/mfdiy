@@ -1,29 +1,29 @@
 import { style } from '@vanilla-extract/css';
 
-/** The space between the end of the text and its start coming round again, as a share of its size. */
-export const LOOP_GAP_EM = 3;
+/** The line; `data-running` is set on it while its text scrolls, and it clips the text and unit then. */
+export const line = style({
+  selectors: {
+    '&[data-running]': { clipPath: 'inset(-1em 0 -1em 0)' }
+  }
+});
 
-export const marquee = style({
+export const label = style({
+  overflow: 'hidden',
   textOverflow: 'ellipsis',
 
   selectors: {
-    '&[data-running="true"]': { textOverflow: 'clip' }
+    [`${line}[data-running] > &`]: { overflow: 'visible', textOverflow: 'clip' }
   }
 });
 
 export const track = style({
   selectors: {
-    [`${marquee}[data-running="true"] > &`]: { display: 'inline-block', willChange: 'transform, opacity' }
+    [`${line}[data-running] &`]: { display: 'inline-block', willChange: 'transform' }
   }
 });
 
-export const copy = style({
-  paddingLeft: `${LOOP_GAP_EM}em`
-});
-
-/** A unit that joins the text keeps its own case and spacing, in its own colour. */
-export const suffix = style({
-  letterSpacing: 'normal',
-  marginLeft: '0.6em',
-  textTransform: 'none'
+export const unit = style({
+  selectors: {
+    [`${line}[data-running] > &`]: { willChange: 'transform' }
+  }
 });
