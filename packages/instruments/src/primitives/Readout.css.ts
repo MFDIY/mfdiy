@@ -56,25 +56,25 @@ export const header = style({
 });
 
 /**
- * Behind the value, as high as its digits and as far again above them as the readout's edge is below
- * them, so the label and unit always stay clear of it. In a wide cell it starts after the label.
+ * Behind the value, exactly as high as its digits, inside the same margins as the label and digits,
+ * so the label and unit always stay clear of it. In a wide cell it starts after the label.
  */
 export const surface = style({
-  bottom: 0,
+  bottom: padding,
   color: token('history'),
-  height: `calc(${valueSize} + 2 * ${padding})`,
-  left: 0,
+  height: valueSize,
+  left: padding,
   opacity: 0.85,
   position: 'absolute',
-  right: 0,
+  right: padding,
   transition: transition('color'),
 
   '@container': {
     [WIDE]: {
       bottom: 'auto',
-      height: `calc(${wideValueSize} + 2 * ${padding})`,
+      height: wideValueSize,
       left: `calc(${padding} + ${labelShare} + ${gap})`,
-      top: `calc(50% - ${wideValueSize} / 2 - ${padding})`
+      top: `calc(50% - ${wideValueSize} / 2)`
     }
   },
 

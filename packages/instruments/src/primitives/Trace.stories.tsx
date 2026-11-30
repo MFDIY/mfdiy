@@ -248,8 +248,8 @@ const shapes = [
 ] as const;
 
 /**
- * The history keeps clear of the label and unit, whatever the cell's shape: as high as the digits
- * and as far again above them as the edge is below them; in a wide cell, after the label.
+ * The history keeps clear of the label and unit, whatever the cell's shape: exactly as high as the
+ * digits, inside the Readout's margins; in a wide cell, after the label.
  */
 export const CellShapes: Story = {
   tags: ['!autodocs'],
