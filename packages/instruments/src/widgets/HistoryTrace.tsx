@@ -8,6 +8,7 @@ import { Trace } from '../primitives/Trace.js';
 import { useTrace } from './useTrace.js';
 
 export type HistoryTraceProps = {
+  fill?: boolean | undefined;
   max: number;
   min: number;
   recorded: SignalHistory;
@@ -19,8 +20,15 @@ export type HistoryTraceProps = {
  * A number's live history for a widget's surface (0018): it moves on with the shared clock, apart
  * from the widget around it, which redraws only when its value changes.
  */
-export const HistoryTrace = memo(function HistoryTrace({ max, min, recorded, seconds, thresholds }: HistoryTraceProps) {
+export const HistoryTrace = memo(function HistoryTrace({
+  fill,
+  max,
+  min,
+  recorded,
+  seconds,
+  thresholds
+}: HistoryTraceProps) {
   const points = useTrace(recorded, seconds);
 
-  return points ? <Trace max={max} min={min} points={points} thresholds={thresholds} /> : null;
+  return points ? <Trace fill={fill} max={max} min={min} points={points} thresholds={thresholds} /> : null;
 });

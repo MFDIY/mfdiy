@@ -48,7 +48,7 @@ export type OptionValue = string | number | boolean;
  */
 export type ResolvedInput = {
   /** The number's history to show, with the signal's range where the binding leaves it out (0018). */
-  history?: { max: number; min: number; seconds: number } | undefined;
+  history?: { fill: boolean; max: number; min: number; seconds: number } | undefined;
   /** The number's recorded history, from the telemetry store. */
   recorded?: SignalHistory | undefined;
   signal: SignalDefinition;
@@ -73,7 +73,12 @@ export function resolveInput(
   return {
     history:
       history && signal.kind === 'number'
-        ? { max: history.max ?? signal.max, min: history.min ?? signal.min, seconds: history.seconds }
+        ? {
+            fill: history.fill ?? false,
+            max: history.max ?? signal.max,
+            min: history.min ?? signal.min,
+            seconds: history.seconds
+          }
         : undefined,
     recorded,
     signal,

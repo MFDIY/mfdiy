@@ -15,6 +15,8 @@ export type TracePoints = {
 };
 
 export type TraceProps = {
+  /** Fills the area between the line and zero, or the bottom or top when the range doesn't include zero. */
+  fill?: boolean | undefined;
   /** The value at the top; higher values stay at the top. */
   max: number;
   /** The value at the bottom; lower values stay at the bottom. */
@@ -112,20 +114,20 @@ function bandPath(region: Region): string {
 }
 
 /**
- * A value's recent history, drawn as the surface of a widget, under its value (0018): a line over
- * a faint area, filled from zero, or from the bottom or top when the range doesn't include zero.
+ * A value's recent history, drawn as the surface of a widget, under its value (0018): a line, over a
+ * faint area if filled, from zero, or from the bottom or top when the range doesn't include zero.
  * Fills its container, in the container's `color`, so a widget tints it by state; the parts in a
  * threshold's band take its colour. On a fixed range, so a steady value draws a steady line; values
  * beyond it stay at its edge. Points beyond either side are clipped, so a line that runs past both
  * edges never shows its ends.
  */
-export function Trace({ max, min, points, thresholds }: TraceProps) {
+export function Trace({ fill = false, max, min, points, thresholds }: TraceProps) {
   const id = useId().replaceAll(/[^\w-]/g, '');
   const span = max - min || 1;
   const toY = (value: number) => Math.min(1, Math.max(0, 1 - (value - min) / span));
   const runs = runsOf(points, toY);
   const line = linePath(runs);
-  const area = areaPath(runs, toY(0));
+  const area = fill ? areaPath(runs, toY(0)) : '';
   const regions = regionsOf(thresholds, toY);
   const clipped = regions.length > 1;
 
@@ -147,7 +149,7 @@ export function Trace({ max, min, points, thresholds }: TraceProps) {
           key={region.from}
           tagName='g'
         >
-          <Box className={styles.fill} d={area} tagName='path' />
+          {area ? <Box className={styles.fill} d={area} tagName='path' /> : null}
           <Box className={styles.line} d={line} tagName='path' vectorEffect='non-scaling-stroke' />
         </Box>
       ))}

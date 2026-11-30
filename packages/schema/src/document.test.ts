@@ -17,6 +17,7 @@ describe('history (0018)', () => {
   it('takes one of the windows, with or without a range', () => {
     expect(valid({ seconds: 10 })).toBe(true);
     expect(valid({ max: 400, min: 100, seconds: 300 })).toBe(true);
+    expect(valid({ fill: true, seconds: 60 })).toBe(true);
     expect(valid({ seconds: 20 })).toBe(false);
   });
 

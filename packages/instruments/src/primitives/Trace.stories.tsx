@@ -166,7 +166,7 @@ function fixed(name: SignalName, seconds: number): { points: TracePoints; value:
   return { points: history.points(to - seconds * 1000, to), value };
 }
 
-function FixedReadout({ name, seconds }: { name: SignalName; seconds: number }) {
+function FixedReadout({ fill = false, name, seconds }: { fill?: boolean; name: SignalName; seconds: number }) {
   const signal: Signal = signals[name];
   const { points, value } = fixed(name, seconds);
 
@@ -177,7 +177,7 @@ function FixedReadout({ name, seconds }: { name: SignalName; seconds: number }) 
         characters={signal.characters}
         label={signal.label}
         state={thresholdState(value, signal.thresholds)}
-        surface={<Trace max={signal.max} min={signal.min} points={points} thresholds={signal.thresholds} />}
+        surface={<Trace fill={fill} max={signal.max} min={signal.min} points={points} thresholds={signal.thresholds} />}
         unit={signal.unit}
         value={formatted(signal, value)}
       />
@@ -190,12 +190,14 @@ const meta = {
   component: Trace,
   decorators: [mfdFrame],
   argTypes: {
+    fill: { control: { type: 'boolean' } },
     max: { control: { type: 'number' } },
     min: { control: { type: 'number' } },
     points: { control: false },
     thresholds: { control: false }
   },
   args: {
+    fill: false,
     max: 100,
     min: 0,
     points: fixed('temperature', 10).points,
@@ -214,9 +216,10 @@ const windowNames: Record<HistoryWindow, string> = { 10: '10 s', 30: '30 s', 60:
 const stateCases: SignalName[] = ['speedingUp', 'temperature', 'fuel', 'gForce', 'hull', 'seated'];
 
 /**
- * Under a Readout, over 10 s, 1 min and 5 min: jitter on a range set to 390–440 m/s; high and low
- * thresholds colour the trace; G-force's range runs below zero, so its area fills from zero; a
- * critical Readout draws its trace in its text colour; altitude has no value for a while.
+ * Under a Readout, over 10 s, 1 min and 5 min, as a line and filled: jitter on a range set to
+ * 390–440 m/s; high and low thresholds colour the trace in their bands; G-force's range runs below
+ * zero, so its area fills from zero; a critical Readout inks its trace in its text colour; altitude
+ * has no value for a while.
  */
 export const States: Story = {
   tags: ['!autodocs'],
@@ -225,10 +228,12 @@ export const States: Story = {
     <Comparison
       cell={{ height: 110, width: 170 }}
       columns={stateCases.map(name => signals[name].label)}
-      rows={([10, 60, 300] as const).map(seconds => ({
-        name: windowNames[seconds],
-        cells: stateCases.map(name => <FixedReadout key={name} name={name} seconds={seconds} />)
-      }))}
+      rows={([10, 60, 300] as const).flatMap(seconds =>
+        [false, true].map(fill => ({
+          name: `${windowNames[seconds]}${fill ? ', filled' : ''}`,
+          cells: stateCases.map(name => <FixedReadout fill={fill} key={name} name={name} seconds={seconds} />)
+        }))
+      )}
       themeName={String(context.globals['theme'] ?? '')}
     />
   )
@@ -259,7 +264,7 @@ export const CellShapes: Story = {
             <div key={shape.name} style={{ display: 'grid', gap: '4px' }}>
               <div style={{ font: '12px monospace', opacity: 0.7 }}>{shape.name}</div>
               <div style={{ height: `${shape.height}px`, width: `${shape.width}px` }}>
-                <FixedReadout name='temperature' seconds={60} />
+                <FixedReadout fill name='temperature' seconds={60} />
               </div>
             </div>
           ))}
@@ -305,6 +310,7 @@ function useLiveSignals(names: readonly SignalName[]): Record<string, LiveSignal
 }
 
 type LiveReadoutProps = {
+  fill?: boolean | undefined;
   live: LiveSignal | undefined;
   seconds?: number | undefined;
   signal: Signal;
@@ -312,7 +318,7 @@ type LiveReadoutProps = {
   traceless?: boolean | undefined;
 };
 
-function LiveReadout({ live, seconds = 10, signal, traceless = false }: LiveReadoutProps) {
+function LiveReadout({ fill = false, live, seconds = 10, signal, traceless = false }: LiveReadoutProps) {
   const value = live?.value ?? null;
 
   return (
@@ -325,6 +331,7 @@ function LiveReadout({ live, seconds = 10, signal, traceless = false }: LiveRead
         surface={
           traceless || !live ? undefined : (
             <HistoryTrace
+              fill={fill}
               max={signal.max}
               min={signal.min}
               recorded={live.history}
@@ -342,7 +349,7 @@ function LiveReadout({ live, seconds = 10, signal, traceless = false }: LiveRead
 
 const liveCases: SignalName[] = ['speed', 'speedingUp', 'temperature', 'gForce', 'hull'];
 
-/** Live values over each window a player can pick, as they move on. */
+/** Live values over each window a player can pick, as a line and filled, as they move on. */
 export const Live: Story = {
   tags: ['!autodocs', '!visual'],
   parameters: { mfdFrame: false },
@@ -353,12 +360,14 @@ export const Live: Story = {
       <Comparison
         cell={{ height: 110, width: 170 }}
         columns={liveCases.map(name => signals[name].label)}
-        rows={historyWindows.map(seconds => ({
-          name: windowNames[seconds],
-          cells: liveCases.map(name => (
-            <LiveReadout key={name} live={live[name]} seconds={seconds} signal={signals[name]} />
-          ))
-        }))}
+        rows={historyWindows.flatMap(seconds =>
+          [false, true].map(fill => ({
+            name: `${windowNames[seconds]}${fill ? ', filled' : ''}`,
+            cells: liveCases.map(name => (
+              <LiveReadout fill={fill} key={name} live={live[name]} seconds={seconds} signal={signals[name]} />
+            ))
+          }))
+        )}
         themeName={String(context.globals['theme'] ?? '')}
       />
     );
@@ -413,6 +422,7 @@ function ManyReadouts({ themeName, traceless }: { themeName: unknown; traceless:
 
           return (
             <LiveReadout
+              fill
               key={index}
               live={live[name]}
               seconds={historyWindows[index % historyWindows.length]}

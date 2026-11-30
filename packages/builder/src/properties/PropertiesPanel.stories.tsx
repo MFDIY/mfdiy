@@ -262,6 +262,7 @@ export const PickingHistory: Story = {
     await expect(panel.queryByRole('textbox', { name: 'Top' })).not.toBeInTheDocument();
     await userEvent.click(panel.getByRole('combobox', { name: 'History' }));
     await userEvent.click(await screen.findByRole('option', { name: '1 min' }));
+    await expect(panel.getByRole('switch', { name: 'Fill' })).not.toBeChecked();
     await expect(panel.getByRole('textbox', { name: 'Bottom' })).toHaveValue('0');
     await expect(panel.getByRole('textbox', { name: 'Top' })).toHaveValue('1,400');
     await userEvent.click(panel.getByRole('button', { name: 'Reset' }));

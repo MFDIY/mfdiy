@@ -26,11 +26,14 @@ export const historyWindows = [10, 30, 60, 300] as const;
 export type HistoryWindow = (typeof historyWindows)[number];
 
 /**
- * A number's recent history, drawn under a widget's value (0018): how far back, and the values at
- * the bottom and top, each left out for the signal's own range.
+ * A number's recent history, drawn under a widget's value (0018): how far back, whether the area
+ * under its line is filled, and the values at the bottom and top, each left out for the signal's own
+ * range.
  */
 export const HistorySchema = v.pipe(
   v.object({
+    /** Fills the area between the line and zero; left out, only the line. */
+    fill: v.optional(v.boolean()),
     max: v.optional(v.number()),
     min: v.optional(v.number()),
     seconds: v.picklist(historyWindows)

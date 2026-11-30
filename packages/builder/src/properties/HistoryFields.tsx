@@ -3,7 +3,7 @@ import type { Binding, History, NumberSignal } from '@mfdiy/schema';
 import type { FocusEvent } from 'react';
 
 import { historyWindows } from '@mfdiy/schema';
-import { NumberField, Select, Stack } from '@mfdiy/ui/components';
+import { NumberField, Select, Stack, Switch } from '@mfdiy/ui/components';
 
 import { Typing } from './fields.js';
 
@@ -39,8 +39,9 @@ function withHistory(binding: Binding, history: History | undefined): Binding {
 }
 
 /**
- * A number's history under the widget's value (0018): Off, or how far back it goes, and the values
- * at its bottom and top, which start at the signal's range and are only saved once they differ.
+ * A number's history under the widget's value (0018): Off, or how far back it goes, whether its area
+ * is filled, and the values at its bottom and top, which start at the signal's range and are only
+ * saved once they differ.
  */
 export function HistoryFields({ binding, input, merge, onBlur, onChange, signal }: HistoryFieldsProps) {
   const history = binding.history;
@@ -77,6 +78,16 @@ export function HistoryFields({ binding, input, merge, onBlur, onChange, signal 
       />
       {history ? (
         <>
+          <Switch
+            checked={history.fill === true}
+            description="Fills the area between the line and zero. Off, only the line shows, so a threshold's colour only shows where the line reaches it: fuel doesn't show its low bands while it's full."
+            label='Fill'
+            onChange={checked => {
+              const { fill: _replaced, ...rest } = history;
+
+              onChange(withHistory(binding, checked ? { ...rest, fill: true } : rest));
+            }}
+          />
           <Typing onBlur={onBlur}>
             <NumberField
               description={`The value at the top of the history. Higher values stay at the top.${

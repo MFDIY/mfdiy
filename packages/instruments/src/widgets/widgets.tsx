@@ -72,6 +72,7 @@ function BarWidget(props: WidgetProps) {
 function historyOf(input: ResolvedInput | undefined): ReactElement | undefined {
   return input?.history && input.recorded ? (
     <HistoryTrace
+      fill={input.history.fill}
       max={input.history.max}
       min={input.history.min}
       recorded={input.recorded}
