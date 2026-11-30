@@ -5,6 +5,7 @@ import type { FocusEvent } from 'react';
 import { bindingFor } from '@mfdiy/schema';
 import { Box, Button, Inline, NumberField, Stack, Text, Toggletip } from '@mfdiy/ui/components';
 
+import { HistoryFields } from './HistoryFields.js';
 import { SteadyFields } from './SteadyFields.js';
 import { ThresholdFields } from './ThresholdFields.js';
 import { OpensRow, Typing } from './fields.js';
@@ -12,6 +13,8 @@ import { atDefaults } from './inputs.js';
 
 type InputFieldsProps = {
   binding: Binding | undefined;
+  /** Whether the widget can show this input's history (0018). */
+  history?: boolean | undefined;
   /** Names the input's fields apart from other inputs', for undo. */
   input: string;
   merge: Merge;
@@ -25,10 +28,20 @@ type InputFieldsProps = {
 };
 
 /**
- * Everything about one of a widget's inputs (0023): its signal, steady numbers and updates per second
- * (0018), thresholds, Hold state for and Reset.
+ * Everything about one of a widget's inputs (0023): its signal, steady numbers, updates per second and
+ * history (0018), thresholds, Hold state for and Reset.
  */
-export function InputFields({ binding, input, merge, onBlur, onChange, onPick, required, signal }: InputFieldsProps) {
+export function InputFields({
+  binding,
+  history = false,
+  input,
+  merge,
+  onBlur,
+  onChange,
+  onPick,
+  required,
+  signal
+}: InputFieldsProps) {
   const numeric = binding && signal?.kind === 'number' ? signal : undefined;
 
   return (
@@ -50,6 +63,16 @@ export function InputFields({ binding, input, merge, onBlur, onChange, onPick, r
             onChange={onChange}
             signal={numeric}
           />
+          {history ? (
+            <HistoryFields
+              binding={binding}
+              input={input}
+              merge={merge}
+              onBlur={onBlur}
+              onChange={onChange}
+              signal={numeric}
+            />
+          ) : null}
           <ThresholdFields
             input={input}
             merge={merge}
@@ -90,7 +113,7 @@ export function InputFields({ binding, input, merge, onBlur, onChange, onPick, r
               </Button>
             </Box>
             <Toggletip label='About Reset'>
-              {`Puts this input's settings back to ${numeric.label}'s defaults: steady numbers and updates per second off, its thresholds, and Hold state for.`}
+              {`Puts this input's settings back to ${numeric.label}'s defaults: steady numbers, updates per second and history off, its thresholds, and Hold state for.`}
             </Toggletip>
           </Inline>
         </>

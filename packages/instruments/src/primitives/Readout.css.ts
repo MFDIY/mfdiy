@@ -1,7 +1,8 @@
-import { createVar, style, styleVariants } from '@vanilla-extract/css';
+import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
+import { fill as traceFill } from './Trace.css.js';
 import { drumBlurMask } from './drumBlur.js';
 import { labelFontSize } from './shared.css.js';
 import { glow, transition } from './styleHelpers.js';
@@ -17,6 +18,10 @@ const gap = '4cqmin';
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
 const labelShare = '40cqi';
+/** The value's size, and so its height: the most characters it's sized for across, up to the height under the label. */
+const valueSize = `min(${insideWidth} / (${ADVANCE} * ${characters}), ${insideHeight} - ${gap} - 1.2 * ${labelFontSize})`;
+/** The value's size in a wide cell, next to the label. */
+const wideValueSize = `min((${insideWidth} - ${labelShare} - ${gap}) / (${ADVANCE} * ${characters}), ${insideHeight})`;
 
 export const readout = style({
   border: `${token('border.width')} solid ${token('line')}`,
@@ -50,6 +55,40 @@ export const header = style({
   }
 });
 
+/**
+ * Behind the value, exactly as high as its digits, inside the same margins as the label and digits,
+ * so the label and unit always stay clear of it. In a wide cell it starts after the label.
+ */
+export const surface = style({
+  bottom: padding,
+  color: token('history'),
+  height: valueSize,
+  left: padding,
+  opacity: 0.85,
+  position: 'absolute',
+  right: padding,
+  transition: transition('color'),
+
+  '@container': {
+    [WIDE]: {
+      bottom: 'auto',
+      height: wideValueSize,
+      left: `calc(${padding} + ${labelShare} + ${gap})`,
+      top: `calc(50% - ${wideValueSize} / 2)`
+    }
+  },
+
+  selectors: {
+    [`${readout}[data-state="critical"] &`]: { color: token('status.critical.text') }
+  }
+});
+
+/** On a critical readout's red, the whole surface takes the readout's text colour, as red on red can't be seen. */
+globalStyle(`${readout}[data-state="critical"] ${surface} *`, { color: 'inherit' });
+
+/** A critical readout shows only its history's line, never an area that would dim its red (0018). */
+globalStyle(`${readout}[data-state="critical"] ${surface} .${traceFill}`, { display: 'none' });
+
 export const label = style({
   color: token('readout.label'),
   transition: transition('color'),
@@ -72,7 +111,7 @@ export const value = style({
   color: token('readout.value'),
   flex: '0 1 auto',
   fontFamily: fontFamily('font.numeric'),
-  fontSize: `min(${insideWidth} / (${ADVANCE} * ${characters}), ${insideHeight} - ${gap} - 1.2 * ${labelFontSize})`,
+  fontSize: valueSize,
   fontVariantNumeric: 'tabular-nums',
   lineHeight: 1,
   transition: transition('color'),
@@ -85,7 +124,7 @@ export const value = style({
   '@container': {
     [WIDE]: {
       flex: '1 1 0',
-      fontSize: `min((${insideWidth} - ${labelShare} - ${gap}) / (${ADVANCE} * ${characters}), ${insideHeight})`
+      fontSize: wideValueSize
     }
   }
 });

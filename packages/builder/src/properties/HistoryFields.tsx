@@ -1,0 +1,119 @@
+import type { Merge } from './fields.js';
+import type { Binding, History, NumberSignal } from '@mfdiy/schema';
+import type { FocusEvent } from 'react';
+
+import { historyWindows } from '@mfdiy/schema';
+import { NumberField, Select, Stack, Switch } from '@mfdiy/ui/components';
+
+import { Typing } from './fields.js';
+
+type HistoryFieldsProps = {
+  binding: Binding;
+  /** Which input they belong to, to tell its fields apart. */
+  input: string;
+  merge: Merge;
+  onBlur: (event: FocusEvent<HTMLElement>) => void;
+  onChange: (binding: Binding, merge?: string) => void;
+  signal: NumberSignal;
+};
+
+const OFF = 'off';
+
+const windowLabels: Record<(typeof historyWindows)[number], string> = {
+  10: '10 s',
+  30: '30 s',
+  60: '1 min',
+  300: '5 min'
+};
+
+const items = [
+  { label: 'Off', value: OFF },
+  ...historyWindows.map(seconds => ({ label: windowLabels[seconds], value: String(seconds) }))
+];
+
+/** A binding with its history replaced, or without one. */
+function withHistory(binding: Binding, history: History | undefined): Binding {
+  const { history: _replaced, ...rest } = binding;
+
+  return history ? { ...rest, history } : rest;
+}
+
+/**
+ * A number's history under the widget's value (0018): Off, or how far back it goes, whether its area
+ * is filled, and the values at its bottom and top, which start at the signal's range and are only
+ * saved once they differ.
+ */
+export function HistoryFields({ binding, input, merge, onBlur, onChange, signal }: HistoryFieldsProps) {
+  const history = binding.history;
+  const step = signal.max - signal.min <= 10 ? 0.1 : 1;
+  const bottom = history?.min ?? signal.min;
+  const top = history?.max ?? signal.max;
+
+  function setEdge(edge: 'max' | 'min', value: number | null) {
+    if (!history) {
+      return;
+    }
+
+    const { [edge]: _replaced, ...rest } = history;
+    const fallback = edge === 'min' ? signal.min : signal.max;
+
+    onChange(
+      withHistory(binding, value === null || value === fallback ? rest : { ...rest, [edge]: value }),
+      merge(`${input} history ${edge}`)
+    );
+  }
+
+  return (
+    <Stack spacing='3x'>
+      <Select
+        description="Shows the value's recent history under it, so you can see where it's heading."
+        items={items}
+        label='History'
+        onChange={value => {
+          const seconds = historyWindows.find(candidate => String(candidate) === value);
+
+          onChange(withHistory(binding, seconds ? { ...history, seconds } : undefined));
+        }}
+        value={history ? String(history.seconds) : OFF}
+      />
+      {history ? (
+        <>
+          <Switch
+            checked={history.fill === true}
+            description="Fills the area between the line and zero. Off, only the line shows, so a threshold's colour only shows where the line reaches it: fuel doesn't show its low bands while it's full."
+            label='Fill'
+            onChange={checked => {
+              const { fill: _replaced, ...rest } = history;
+
+              onChange(withHistory(binding, checked ? { ...rest, fill: true } : rest));
+            }}
+          />
+          <Typing onBlur={onBlur}>
+            <NumberField
+              description={`The value at the top of the history. Higher values stay at the top.${
+                signal.unbounded ? ` ${signal.label} has no fixed range, so set this to what you usually see.` : ''
+              }`}
+              label='Top'
+              min={bottom + step}
+              onChange={value => setEdge('max', value)}
+              step={step}
+              unit={signal.unit}
+              value={top}
+            />
+          </Typing>
+          <Typing onBlur={onBlur}>
+            <NumberField
+              description='The value at the bottom of the history. Lower values stay at the bottom.'
+              label='Bottom'
+              max={top - step}
+              onChange={value => setEdge('min', value)}
+              step={step}
+              unit={signal.unit}
+              value={bottom}
+            />
+          </Typing>
+        </>
+      ) : null}
+    </Stack>
+  );
+}

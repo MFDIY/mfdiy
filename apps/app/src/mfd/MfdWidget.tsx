@@ -4,7 +4,7 @@ import { resolveInput, useHeldStates, widgetManifests, type ResolvedInput } from
 import { gameActionOf, pageActionOf, pageOfSignal, pageSignals } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
 
-import { useConnection, useSignalValues, useWidgetAction } from '../telemetry/TelemetryProvider.js';
+import { useConnection, useSignalValues, useTelemetryStore, useWidgetAction } from '../telemetry/TelemetryProvider.js';
 
 import * as styles from './MfdRenderer.css.js';
 import { usePageNavigation } from './PageNavigation.js';
@@ -12,6 +12,7 @@ import { usePageNavigation } from './PageNavigation.js';
 /** A widget connected to live data. Its position and theme tokens are up to whatever renders it. */
 export function MfdWidget({ widget }: { widget: WidgetInstance }) {
   const connection = useConnection();
+  const store = useTelemetryStore();
   const bindings = Object.entries(widget.bindings ?? {});
   const values = useSignalValues(bindings.map(([, binding]) => binding.signal));
   const gameAction = useWidgetAction(gameActionOf(widget));
@@ -43,7 +44,8 @@ export function MfdWidget({ widget }: { widget: WidgetInstance }) {
       resolved[input] = resolveInput(
         signal,
         page === undefined ? (values[index] ?? null) : page === navigation.pageId,
-        binding
+        binding,
+        binding.history ? store.getHistory(binding.signal) : undefined
       );
     }
   });

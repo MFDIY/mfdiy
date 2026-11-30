@@ -11,6 +11,7 @@ export function atDefaults(binding: Binding, signal: SignalDefinition): boolean 
   const ours = levelsOf(binding.thresholds);
 
   return (
+    !binding.history &&
     !binding.holdSeconds &&
     !binding.steadyUpTo &&
     !binding.updatesPerSecond &&

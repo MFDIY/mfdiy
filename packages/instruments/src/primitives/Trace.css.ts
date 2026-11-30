@@ -1,0 +1,27 @@
+import { style, styleVariants } from '@vanilla-extract/css';
+
+import { token } from '../theme/token.js';
+
+export const trace = style({
+  display: 'block',
+  height: '100%',
+  overflow: 'hidden',
+  width: '100%'
+});
+
+export const line = style({
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeLinejoin: 'round',
+  strokeWidth: 'max(1px, 1.2cqmin)'
+});
+
+export const fill = style({
+  fill: 'currentColor',
+  opacity: 0.35
+});
+
+export const stateColour = styleVariants({
+  critical: { color: token('status.critical') },
+  warning: { color: token('status.warning') }
+});

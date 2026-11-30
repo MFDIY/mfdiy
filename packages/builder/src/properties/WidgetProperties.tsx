@@ -361,6 +361,7 @@ export function WidgetProperties({
                       content: (
                         <InputFields
                           binding={binding}
+                          history={spec.history}
                           input={name}
                           merge={typing.merge}
                           onBlur={typing.onBlur}
