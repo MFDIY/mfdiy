@@ -128,11 +128,11 @@ export const fontPairings: Record<string, FontPairing> = {
     was: 'Chakra Petch labels, then Michroma'
   },
   'Anvil Aerospace': {
-    advance: 0.6,
+    advance: 0.48,
     labels: 'Barlow Condensed',
-    numbers: 'JetBrains Mono',
-    was: 'Big Shoulders Stencil labels',
-    weight: 600
+    numbers: 'Barlow Condensed',
+    weight: 600,
+    was: 'Barlow Condensed labels, JetBrains Mono numbers'
   },
   AopoA: { advance: 0.58, labels: 'Jost', numbers: 'Jost', was: 'Quicksand and Recursive' },
   'ARGO Astronautics': { advance: 0.457, labels: 'Barlow Condensed', numbers: 'Barlow Condensed', weight: 500 },
@@ -151,7 +151,7 @@ export const fontPairings: Record<string, FontPairing> = {
   'Greycat Industrial': { advance: 0.482, labels: 'Saira', numbers: 'Saira', stretch: '75%' },
   'Kruger Intergalactic': { advance: 0.6, labels: 'Azeret Mono', numbers: 'IBM Plex Mono', was: 'Michroma labels' },
   MISC: { advance: 0.65, labels: 'Saira', numbers: 'Azeret Mono' },
-  Mirai: { advance: 0.578, labels: 'Oxanium', numbers: 'Oxanium' },
+  Mirai: { advance: 0.76, labels: 'Saira', numbers: 'Saira', stretch: '125%', weight: 500, was: 'Oxanium' },
   'Origin Jumpworks': { advance: 0.568, labels: 'Jost', numbers: 'Jost', weight: 300 },
   'Roberts Space Industries': {
     advance: 0.65,
@@ -165,7 +165,12 @@ export const fontPairings: Record<string, FontPairing> = {
     numbers: 'JetBrains Mono',
     stretch: '125%',
     was: 'Share Tech Mono numbers'
-  }
+  },
+  Forge: { advance: 0.6, labels: 'Barlow Condensed', numbers: 'JetBrains Mono', weight: 600 },
+  Hauler: { advance: 0.65, labels: 'Saira', numbers: 'Azeret Mono', stretch: '100%', weight: 500 },
+  Concours: { advance: 0.568, labels: 'Jost', numbers: 'Jost', weight: 300 },
+  Watch: { advance: 0.578, labels: 'Saira', numbers: 'Oxanium', stretch: '112.5%', weight: 400 },
+  Cirrus: { advance: 0.6, labels: 'Saira', numbers: 'IBM Plex Mono', stretch: '100%', weight: 400 }
 };
 
 function familyOf(name: string): string {
