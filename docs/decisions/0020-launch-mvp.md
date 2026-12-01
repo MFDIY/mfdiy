@@ -15,7 +15,7 @@ Several telemetry tools for the game appeared within days of its telemetry becom
 2. **Actions:** only safe ones from the allowlist. Destructive actions stay out until the guarded button (0010) exists.
 3. **Editor:** add, delete, duplicate and label widgets; bind a signal or action; thresholds; pages; shared subgrids with page buttons, the way to switch pages, and a warning for pages that can't be reached (0026); one address to show and edit a profile (0009); at least one level of undo; panning and zooming the canvas (0024), which keeps the widget being edited in view above a sheet on a phone.
 4. **Widgets:** the four that exist (Light, Bar, Readout, Button), with the annunciators added as signals to bind.
-5. **Starting point:** three polished starter profiles and three built-in themes to pick from: Phosphor, Amber CRT, and a light theme inspired by e-ink screens (decided by the maintainer on 2026-12-01).
+5. **Starting point:** three polished starter profiles and three built-in themes to pick from: Phosphor, Amber CRT, and a light theme inspired by e-ink screens (decided by the maintainer on 2026-12-01). A theme is picked for a whole profile in the builder, with per-page overrides, Phosphor by default; the choice is the player's, never stored in the profile (0027).
 6. **Connecting a tablet:** QR code and IP address (0004), tap to engage and keep-awake (0005).
 7. **Windows download:** an unsigned zip with Node and a launcher (0003). An `.exe` replaces it later.
 
@@ -46,5 +46,4 @@ Several telemetry tools for the game appeared within days of its telemetry becom
 
 ## Open questions
 
-- **Where the choice of theme is kept.** For the beta, the maintainer wants a theme applied to a whole profile, with per-page overrides, Phosphor by default (2026-12-01); no choices per display device. Whether that choice is stored in the profile (shipped themes only, so an imported profile never breaks) or with the player, and how it meets the player's default and later theme rules, is being aligned.
 - Confirm that the maintainer's PC has PTU access; otherwise actions can't be tested (reported as 5.0 only).

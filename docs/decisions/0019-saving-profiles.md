@@ -24,7 +24,7 @@
 
 ### Themes stay separate
 
-- A profile has one or more **pages**. It can be used in any number of ships, with the theme depending on e.g. the ship's manufacturer, so **a profile never holds or points at a theme**, nor the other way around. Rules choosing a theme are separate from rules choosing a profile (0012).
+- A profile has one or more **pages**. It can be used in any number of ships, with the theme depending on e.g. the ship's manufacturer, so **a profile never holds or points at a theme**, nor the other way around. Rules choosing a theme are separate from rules choosing a profile (0012). The theme shown is the player's choice, kept beside their profiles in the library: per page, per profile, on foot or in a vehicle, and a default (0027).
 
 ### Name
 
