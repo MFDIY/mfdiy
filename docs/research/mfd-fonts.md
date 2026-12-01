@@ -45,29 +45,30 @@ Left out on purpose: Orbitron and similar "generic sci-fi" faces, which 0022 wan
 
 ## Narrowed (2026-12-01)
 
-The maintainer decided that every digit must be tabular, labels included, and that bundled fonts cover more than basic Latin (0022). That leaves twelve candidates, shown in `Exploration/Fonts` → All Specimens, with their scripts and digit widths measured from the Fontsource files:
+The maintainer decided (0022) that numbers need tabular digits, that the set favours fonts doing both text and numbers, and that fonts cover Latin Extended (Cyrillic isn't required). That leaves ten candidates, shown in `Exploration/Fonts` → All Specimens, with their scripts and digit widths measured from the Fontsource files:
 
 - **Out, digits not tabular:** Rajdhani, Chakra Petch, Quicksand, Big Shoulders Stencil, and **Michroma**: measured again, its 4, 7 and 9 are wider than its other digits, even with tabular figures asked for.
 - **Out, basic Latin only:** B612, B612 Mono, Share Tech Mono.
-- **Nearly tabular:** Exo 2, whose 4 is 0.5 % narrower than its other digits (0.005 em); kept for now, for the maintainer to judge.
-- **Russian:** only Martian Mono, JetBrains Mono, IBM Plex Mono, Exo 2 and Jost have Cyrillic; Recursive has only the extended Cyrillic letters. JetBrains Mono alone has Greek. Everything left covers Latin Extended.
+- **Out, nearly tabular:** Exo 2, whose 4 is 0.5 % narrower than its other digits (0.005 em): a 4 shifts the digits beside it by a fraction of a pixel. Choosing suitable fonts beats code to hide it.
+- **Out, by the maintainer's choice:** Recursive.
+- Everything left covers Latin Extended, and does text and numbers.
 - **Measured widths** that differ from the table above: Saira 0.62 at its normal width (0.482 at 75 %), Barlow Condensed 0.434 (0.457 at weight 500), Jost Light 0.568, Space Mono 0.612, Oxanium 0.578. Martian Mono is 0.70 at its normal width, 0.65 at the MFD's 87.5 %.
 
 ## Pairings
 
-Each manufacturer theme with a font for labels and one for numbers, in `Exploration/Fonts` → All Pairings; a theme's width, weight and axes apply to both. Where the first round's pairing used a font that's now out, the last column says what it replaces.
+Each manufacturer theme with a font for labels and one for numbers, in `Exploration/Fonts` → All Pairings; a theme's width and weight apply to both. Where the first round's pairing used a font that's now out, the last column says what it replaces.
 
 | Theme                | Labels                      | Numbers                     | Replaces                     |
 | -------------------- | --------------------------- | --------------------------- | ---------------------------- |
 | Aegis Dynamics       | Saira (112.5 % width)       | Oxanium                     | Chakra Petch labels          |
 | Anvil Aerospace      | Barlow Condensed (600)      | JetBrains Mono (600)        | Big Shoulders Stencil labels |
-| AopoA                | Jost                        | Recursive (mono, casual)    | Quicksand labels             |
+| AopoA                | Jost                        | Jost                        | Quicksand and Recursive      |
 | ARGO Astronautics    | Barlow Condensed (500)      | Barlow Condensed (500)      |                              |
-| Banu                 | Recursive (sans, casual)    | Recursive (sans, casual)    |                              |
+| Banu                 | Space Grotesk               | Space Grotesk               | Recursive                    |
 | Consolidated Outland | Space Grotesk               | Space Mono                  |                              |
 | Crusader Industries  | Saira                       | IBM Plex Mono               | B612 and B612 Mono           |
 | Drake Interplanetary | Barlow Condensed (700)      | Space Mono (700)            | Rajdhani and Share Tech Mono |
-| Esperia              | Exo 2                       | Exo 2                       |                              |
+| Esperia              | Saira                       | Saira                       | Exo 2                        |
 | Gatac Manufacture    | Jost                        | Azeret Mono                 | Quicksand labels             |
 | Greycat Industrial   | Saira (75 % width)          | Saira (75 % width)          |                              |
 | Kruger Intergalactic | Azeret Mono                 | IBM Plex Mono               | Michroma labels              |
@@ -79,8 +80,6 @@ Each manufacturer theme with a font for labels and one for numbers, in `Explorat
 
 ## Open questions
 
-- Which fonts to ship. The pairings use eleven fonts beside Martian Mono; Saira, Jost, JetBrains Mono and Azeret Mono each carry several themes.
-- How far script coverage must go beyond Latin Extended: Cyrillic rules out most of the list.
-- Whether Exo 2's nearly tabular digits are acceptable.
-- Whether a font's axes (Saira's width, Recursive's casual) are offered as separate bundled fonts ("Saira Condensed") or as theme tokens of their own; the exploration sets them per theme, for labels and numbers alike.
+- Which fonts to ship. The pairings use nine fonts beside Martian Mono; Saira, Jost, JetBrains Mono and Space Grotesk each carry several themes.
+- Whether a font's width (Saira's) and weight are offered as separate bundled fonts ("Saira Condensed") or as theme tokens of their own; the exploration sets them per theme, for labels and numbers alike.
 - A Light whose label doesn't fit is cut off (G-SAFE in wide fonts); Lights have no marquee yet.

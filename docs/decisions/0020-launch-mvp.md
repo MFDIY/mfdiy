@@ -46,5 +46,5 @@ Several telemetry tools for the game appeared within days of its telemetry becom
 
 ## Open questions
 
-- **Where the choice of theme is kept.** A profile never holds or points at a theme (0019). Per display device is the obvious candidate, but it isn't decided.
+- **Where the choice of theme is kept.** For the beta, the maintainer wants a theme applied to a whole profile, with per-page overrides, Phosphor by default (2026-12-01); no choices per display device. Whether that choice is stored in the profile (shipped themes only, so an imported profile never breaks) or with the player, and how it meets the player's default and later theme rules, is being aligned.
 - Confirm that the maintainer's PC has PTU access; otherwise actions can't be tested (reported as 5.0 only).

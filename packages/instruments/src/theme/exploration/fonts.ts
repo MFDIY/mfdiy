@@ -8,7 +8,7 @@ import { vars } from '../contract.css.js';
 /*
  * Exploration only, never shipped: fonts that could be bundled beside Martian Mono, and a pairing
  * for each manufacturer theme, to choose a set from (docs/research/mfd-fonts.md). Every font here
- * has tabular digits and covers more than basic Latin, as the maintainer asked on 2026-12-01; the
+ * does text and numbers (tabular digits) and covers Latin Extended, as the maintainer asked; the
  * fonts are Storybook-only dev dependencies from Fontsource (SIL Open Font License).
  */
 
@@ -66,14 +66,6 @@ export const fontCandidates: FontCandidate[] = [
     scripts: 'Latin Extended'
   },
   {
-    advance: 0.6,
-    character: 'strict mono to soft casual sans, in one heavy file',
-    family: 'Recursive Variable',
-    kind: 'mono↔sans, casual',
-    name: 'Recursive',
-    scripts: 'Latin Extended, Vietnamese; not Russian (extended Cyrillic only)'
-  },
-  {
     advance: 0.62,
     character: 'condensed industrial to expanded, in one file',
     family: 'Saira Variable',
@@ -112,22 +104,12 @@ export const fontCandidates: FontCandidate[] = [
     kind: 'sans, weight',
     name: 'Space Grotesk',
     scripts: 'Latin Extended, Vietnamese'
-  },
-  {
-    advance: 0.62,
-    character: 'soft sci-fi; its 4 is 0.5 % narrower than its other digits, so only nearly tabular',
-    family: 'Exo 2 Variable',
-    kind: 'sans, weight',
-    name: 'Exo 2',
-    scripts: 'Latin Extended, Cyrillic, Vietnamese'
   }
 ];
 
 export type FontPairing = {
-  /** Its number font's digits' width as this pairing sets it (width, weight, axes), measured. */
+  /** Its number font's digits' width as this pairing sets it (width, weight), measured. */
   advance: number;
-  /** Variable axes beyond width and weight, e.g. Recursive's casual. */
-  axes?: string;
   labels: string;
   numbers: string;
   stretch?: string;
@@ -152,9 +134,9 @@ export const fontPairings: Record<string, FontPairing> = {
     was: 'Big Shoulders Stencil labels',
     weight: 600
   },
-  AopoA: { advance: 0.6, axes: '"CASL" 1, "MONO" 1', labels: 'Jost', numbers: 'Recursive', was: 'Quicksand labels' },
+  AopoA: { advance: 0.58, labels: 'Jost', numbers: 'Jost', was: 'Quicksand and Recursive' },
   'ARGO Astronautics': { advance: 0.457, labels: 'Barlow Condensed', numbers: 'Barlow Condensed', weight: 500 },
-  Banu: { advance: 0.6, axes: '"CASL" 1', labels: 'Recursive', numbers: 'Recursive' },
+  Banu: { advance: 0.62, labels: 'Space Grotesk', numbers: 'Space Grotesk', was: 'Recursive' },
   'Consolidated Outland': { advance: 0.612, labels: 'Space Grotesk', numbers: 'Space Mono' },
   'Crusader Industries': { advance: 0.6, labels: 'Saira', numbers: 'IBM Plex Mono', was: 'B612 and B612 Mono' },
   'Drake Interplanetary': {
@@ -164,7 +146,7 @@ export const fontPairings: Record<string, FontPairing> = {
     was: 'Rajdhani and Share Tech Mono',
     weight: 700
   },
-  Esperia: { advance: 0.62, labels: 'Exo 2', numbers: 'Exo 2' },
+  Esperia: { advance: 0.62, labels: 'Saira', numbers: 'Saira', stretch: '100%', was: 'Exo 2' },
   'Gatac Manufacture': { advance: 0.65, labels: 'Jost', numbers: 'Azeret Mono', was: 'Quicksand labels' },
   'Greycat Industrial': { advance: 0.482, labels: 'Saira', numbers: 'Saira', stretch: '75%' },
   'Kruger Intergalactic': { advance: 0.6, labels: 'Azeret Mono', numbers: 'IBM Plex Mono', was: 'Michroma labels' },
@@ -190,12 +172,11 @@ function familyOf(name: string): string {
   return fontCandidates.find(font => font.name === name)?.family ?? name;
 }
 
-/** A pairing's fonts on an MFD: their variables, and the type settings the pairing needs. */
+/** A pairing's fonts on an MFD: their variables, and the width and weight the pairing sets. */
 export function pairingFonts(pairing: FontPairing): { type: CSSProperties; variables: Record<string, string> } {
   return {
     type: {
       fontStretch: pairing.stretch ?? '100%',
-      fontVariationSettings: pairing.axes ?? 'normal',
       fontWeight: pairing.weight ?? 400
     },
     variables: assignInlineVars({

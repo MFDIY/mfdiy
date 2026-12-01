@@ -169,7 +169,7 @@ export function Alarms() {
 
 /**
  * An MFD in a theme, at the size given. `fonts` sets fonts outside the theme contract, for the font
- * exploration: their variables on the MFD, and the type settings they need (width, weight, axes).
+ * exploration: their variables on the MFD, and the width and weight they need.
  */
 export function Mfd({
   children,

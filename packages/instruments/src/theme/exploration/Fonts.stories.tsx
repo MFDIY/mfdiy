@@ -2,11 +2,9 @@ import type { Theme } from '@mfdiy/schema';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import '@fontsource-variable/azeret-mono';
-import '@fontsource-variable/exo-2';
 import '@fontsource-variable/jetbrains-mono';
 import '@fontsource-variable/jost';
 import '@fontsource-variable/oxanium';
-import '@fontsource-variable/recursive/full';
 import '@fontsource-variable/saira/wdth';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/barlow-condensed';
@@ -95,7 +93,7 @@ export default {
 
 /**
  * Each manufacturer theme with a pair of fonts, for labels and for numbers, on the same page. Only
- * fonts with tabular digits and more than basic Latin; where the research's pairing used one that
+ * fonts that do text and numbers (tabular digits) and cover Latin Extended; where the research's pairing used one that
  * doesn't qualify, the caption says what it replaces. Never shipped under these names.
  */
 export const AllPairings: StoryObj = {
