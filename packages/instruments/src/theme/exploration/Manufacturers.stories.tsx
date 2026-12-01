@@ -8,7 +8,7 @@ import { Bar } from '../../primitives/Bar.js';
 import { CornerBox } from '../../primitives/CornerBox.js';
 import { Label } from '../../primitives/Label.js';
 import { Light } from '../../primitives/Light.js';
-import { Pressable } from '../../primitives/Pressable.js';
+import { Pressable, type PressableProps } from '../../primitives/Pressable.js';
 import { Readout } from '../../primitives/Readout.js';
 import { RecentRange } from '../../primitives/RecentRange.js';
 import { Trace, type TracePoints } from '../../primitives/Trace.js';
@@ -38,10 +38,21 @@ const area = (column: number, row: number, columns = 1, rows = 1) => ({
   gridRow: `${row} / span ${rows}`
 });
 
-function Cell({ at, children }: { at: ReturnType<typeof area>; children: ReactNode }) {
+const press = (props: Partial<PressableProps> = {}) => ({ onPress: () => {}, ...props });
+
+/** A widget in its cell: pressable, or keeping the same room in a corner box, as on the MFD (0018). */
+function Cell({
+  at,
+  children,
+  pressable
+}: {
+  at: ReturnType<typeof area>;
+  children: ReactNode;
+  pressable?: Omit<PressableProps, 'children'>;
+}) {
   return (
     <div style={{ ...at, minHeight: 0, minWidth: 0 }}>
-      <CornerBox>{children}</CornerBox>
+      {pressable ? <Pressable {...pressable}>{children}</Pressable> : <CornerBox>{children}</CornerBox>}
     </div>
   );
 }
@@ -73,7 +84,7 @@ function FlightPage() {
           value={en(212, 4)}
         />
       </Cell>
-      <Cell at={area(3, 1, 2)}>
+      <Cell at={area(3, 1, 2)} pressable={press()}>
         <Readout boxed characters={3} label='Mode' value='SCM' />
       </Cell>
       <Cell at={area(1, 2, 2)}>
@@ -104,45 +115,29 @@ function FlightPage() {
           value={22}
         />
       </Cell>
-      <Cell at={area(1, 3)}>
-        <Pressable onPress={() => {}}>
-          <Light label='Gear' state='on' />
-        </Pressable>
+      <Cell at={area(1, 3)} pressable={press()}>
+        <Light label='Gear' state='on' />
       </Cell>
-      <Cell at={area(2, 3)}>
-        <Pressable onPress={() => {}}>
-          <Light label='Decpl' state='off' />
-        </Pressable>
+      <Cell at={area(2, 3)} pressable={press()}>
+        <Light label='Decpl' state='off' />
       </Cell>
-      <Cell at={area(3, 3)}>
-        <Pressable onPress={() => {}}>
-          <Light label='ESP' state='on' />
-        </Pressable>
+      <Cell at={area(3, 3)} pressable={press()}>
+        <Light label='ESP' state='on' />
       </Cell>
-      <Cell at={area(4, 3)}>
-        <Pressable onPress={() => {}}>
-          <Light label='G-safe' state='on' />
-        </Pressable>
+      <Cell at={area(4, 3)} pressable={press()}>
+        <Light label='G-safe' state='on' />
       </Cell>
-      <Cell at={area(1, 4, 2)}>
-        <Pressable onPress={() => {}} status='ok'>
-          <Label text='Lights' />
-        </Pressable>
+      <Cell at={area(1, 4, 2)} pressable={press({ status: 'ok' })}>
+        <Label text='Lights' />
       </Cell>
-      <Cell at={area(3, 4, 2)}>
-        <Pressable onPress={() => {}}>
-          <Label text='Doors' />
-        </Pressable>
+      <Cell at={area(3, 4, 2)} pressable={press()}>
+        <Label text='Doors' />
       </Cell>
-      <Cell at={area(1, 5, 2)}>
-        <Pressable current onPress={() => {}}>
-          <Light label='Flight' state='on' />
-        </Pressable>
+      <Cell at={area(1, 5, 2)} pressable={press({ current: true })}>
+        <Light label='Flight' state='on' />
       </Cell>
-      <Cell at={area(3, 5, 2)}>
-        <Pressable onPress={() => {}}>
-          <Light label='Shields' state='off' />
-        </Pressable>
+      <Cell at={area(3, 5, 2)} pressable={press()}>
+        <Light label='Shields' state='off' />
       </Cell>
     </div>
   );
@@ -164,10 +159,8 @@ function Alarms() {
       <Cell at={area(2, 2)}>
         <Light label='Fire' state='critical' />
       </Cell>
-      <Cell at={area(3, 2, 2)}>
-        <Pressable onPress={() => {}} status='failed'>
-          <Label text='Doors' />
-        </Pressable>
+      <Cell at={area(3, 2, 2)} pressable={press({ status: 'failed' })}>
+        <Label text='Doors' />
       </Cell>
     </div>
   );
