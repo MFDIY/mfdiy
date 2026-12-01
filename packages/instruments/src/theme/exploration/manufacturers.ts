@@ -55,7 +55,6 @@ const aegis = theme('Aegis Dynamics', {
   secondary: '#e8414b',
   warning: '#ffc24a',
   tokens: {
-    'light.off.text': '#6b7fae',
     'press.cue': '#6b7fae',
     background: '#070b17',
     surface: '#111a31',
@@ -205,7 +204,6 @@ const crusader = theme('Crusader Industries', {
     'readout.label': '#9cc8ff',
     'readout.zeros': '#2f5fb3',
     'light.off': '#183a7a',
-    'light.off.text': '#7fa6e0',
     'bar.track': '#183a7a',
     history: '#9cc8ff',
     'status.on.text': '#0a1d45',
@@ -240,7 +238,6 @@ const drake = theme('Drake Interplanetary', {
     'bar.fill': '#141208',
     history: '#141208',
     'light.off': '#2a2306',
-    'light.off.text': '#a08a3a',
     'light.critical.text': '#141208',
     'press.cue': '#f5c400',
     'press.ripple': '#141208',
@@ -284,7 +281,6 @@ const gatac = theme('Gatac Manufacture', {
   secondary: '#e8c99a',
   warning: '#ffb347',
   tokens: {
-    'light.off.text': '#3f8f9e',
     background: '#17130c',
     surface: '#2e261a',
     line: '#2e261a',
@@ -311,7 +307,6 @@ const greycat = theme('Greycat Industrial', {
   secondary: '#c8ccd2',
   warning: '#ff8c1a',
   tokens: {
-    'light.off.text': '#8a8d92',
     background: '#33363a',
     surface: '#1a1b1d',
     line: '#ffd60a',

@@ -1,6 +1,6 @@
 # Brief: a manufacturer theme for MFDIY
 
-> **For the maintainer:** paste everything below the line into a new Claude session (with code execution on, so it can run the scale builder), then send brand guidance per manufacturer, e.g. "Mirai: white and red, sleek sports-car look; fonts: clean, wide". It returns a theme and a font pairing to paste over the entries in `packages/instruments/src/theme/exploration/manufacturers.ts` and `fonts.ts`; then `npm test -w @mfdiy/instruments` checks contrast, and `Exploration/Manufacturers` and `Exploration/Fonts` show it. Snapshot of commit `bafc1a7`; regenerate it if the token list changes.
+> **For the maintainer:** paste everything below the line into a new Claude session (with code execution on, so it can run the scale builder), then send brand guidance per manufacturer, e.g. "Mirai: white and red, sleek sports-car look; fonts: clean, wide". It returns a theme and a font pairing to paste over the entries in `packages/instruments/src/theme/exploration/manufacturers.ts` and `fonts.ts`; then `npm test -w @mfdiy/instruments` checks contrast, and `Exploration/Manufacturers` and `Exploration/Fonts` show it. Snapshot of commit `bafc1a7`, with the Light's tokens and look brought up to date by hand (theme contract version 3, 2026-12-01); regenerate it if the token list changes.
 
 ---
 
@@ -14,7 +14,7 @@ A page is a grid of widgets on a dark MFD. The page every theme is judged on (th
 
 - **Readout** "SCM speed 0212 m/s", boxed, with a line of its recent history drawn behind the digits; and a **Readout** "Mode SCM", which can be pressed.
 - **Bar** "Hydrogen 76 %" and **Bar** "Quantum 22 %" (in warning): a label and unit on top, the value on drums under it, then a horizontal track with the fill. A thin lane above the track shows the recent range (lowest to highest lately); a thin lane below shows the thresholds (amber and red parts of the scale).
-- **Lights** "Gear" (on), "Decpl" (off), "ESP" (on), "G-safe" (on): annunciator boxes, filled when on, dim when off, amber or red in warning or critical. All four can be pressed.
+- **Lights** "Gear" (on), "Decpl" (off), "ESP" (on), "G-safe" (on): annunciator boxes: when on, the legend and rim glow in the light's colour, nothing filled; when off, the legend shows faintly in the colour the light lights in first (mixed into the lens by `light.off.tint`); amber in warning; filled red in critical. All four can be pressed.
 - **Labels** "Lights" and "Doors": static text in an outline, used as buttons.
 - **Page buttons** "Flight" (current, so lit) and "Shields": Lights that switch pages.
 - **Alarms**, on a second page: a critical Readout (filled red), a warning Readout (amber digits), a warning Light and a critical Light, and a press the game refused.
@@ -55,6 +55,7 @@ Anything a theme doesn't set falls back to the default theme, Phosphor (green on
   'font.numeric': 'Martian Mono',
   'label.case': 'uppercase',
   'label.tracking': '0.12em',
+  'light.off.tint': '40%',
   gap: '1.5cqmin',
   radius: '0.5cqmin',
   'border.width': '1px',
@@ -72,6 +73,7 @@ Anything a theme doesn't set falls back to the default theme, Phosphor (green on
 | `font.numeric`         | primitive | font (Martian Mono)       |                        | Font for values.                                                                                                                |
 | `label.case`           | primitive | keyword (uppercase, none) |                        | Letter case of labels: `uppercase`, or `none` to show them as typed.                                                            |
 | `label.tracking`       | primitive | length                    |                        | Letter spacing of labels.                                                                                                       |
+| `light.off.tint`       | primitive | percentage                |                        | Light: how much of the colour it lights in an unlit legend shows, mixed into the lens.                                          |
 | `gap`                  | primitive | length                    |                        | Space between widgets, and around them. Relative units (`cqmin`) scale it with the display.                                     |
 | `radius`               | primitive | length                    |                        | Corner radius of widgets, and of their parts unless a part's own radius is set.                                                 |
 | `border.width`         | primitive | length                    |                        | Width of outlines.                                                                                                              |
@@ -94,13 +96,12 @@ Anything a theme doesn't set falls back to the default theme, Phosphor (green on
 | `status.warning.text`  | semantic  | color                     | `neutral.1`            | Text on warning.                                                                                                                |
 | `status.critical`      | semantic  | color                     | `critical.8`           | Critical.                                                                                                                       |
 | `status.critical.text` | semantic  | color                     | `neutral.1`            | Text on critical.                                                                                                               |
-| `light.on`             | component | color                     | `status.on`            | Light: on.                                                                                                                      |
-| `light.on.text`        | component | color                     | `status.on.text`       | Light: label when on.                                                                                                           |
-| `light.off`            | component | color                     | `status.off`           | Light: off.                                                                                                                     |
-| `light.off.text`       | component | color                     | `status.off.text`      | Light: label when off.                                                                                                          |
-| `light.warning`        | component | color                     | `status.warning`       | Light: warning.                                                                                                                 |
-| `light.warning.text`   | component | color                     | `status.warning.text`  | Light: label when warning.                                                                                                      |
-| `light.critical`       | component | color                     | `status.critical`      | Light: critical.                                                                                                                |
+| `light.on`             | component | color                     | `status.on`            | Light: legend and rim when on.                                                                                                  |
+| `light.on.text`        | component | color                     | `light.on`             | Light: legend when on, if not the colour of its rim.                                                                            |
+| `light.off`            | component | color                     | `surface`              | Light: lens when off.                                                                                                           |
+| `light.warning`        | component | color                     | `status.warning`       | Light: legend and rim when warning.                                                                                             |
+| `light.warning.text`   | component | color                     | `light.warning`        | Light: legend when warning, if not the colour of its rim.                                                                       |
+| `light.critical`       | component | color                     | `status.critical`      | Light: fill when critical.                                                                                                      |
 | `light.critical.text`  | component | color                     | `status.critical.text` | Light: label when critical.                                                                                                     |
 | `bar.fill`             | component | color                     | `status.on`            | Bar: fill.                                                                                                                      |
 | `bar.fill.warning`     | component | color                     | `status.warning`       | Bar: fill, warning.                                                                                                             |
@@ -140,10 +141,9 @@ const pairs: [front: TokenName, back: TokenName, least: number][] = [
   ['readout.label', 'surface', 3],
   ['status.warning', 'surface', 3],
   ['status.critical.text', 'status.critical', 4.5],
-  ['light.on.text', 'light.on', 4.5],
-  ['light.warning.text', 'light.warning', 4.5],
+  ['light.on.text', 'light.off', 3],
+  ['light.warning.text', 'light.off', 3],
   ['light.critical.text', 'light.critical', 4.5],
-  ['light.off.text', 'light.off', 3],
   ['light.on', 'background', 3],
   ['light.warning', 'background', 3],
   ['light.critical', 'background', 3],
@@ -336,7 +336,6 @@ const aegis = theme('Aegis Dynamics', {
   secondary: '#e8414b',
   warning: '#ffc24a',
   tokens: {
-    'light.off.text': '#6b7fae',
     'press.cue': '#6b7fae',
     background: '#070b17',
     surface: '#111a31',
@@ -477,7 +476,6 @@ const crusader = theme('Crusader Industries', {
     'readout.label': '#9cc8ff',
     'readout.zeros': '#2f5fb3',
     'light.off': '#183a7a',
-    'light.off.text': '#7fa6e0',
     'bar.track': '#183a7a',
     history: '#9cc8ff',
     'status.on.text': '#0a1d45',
@@ -512,7 +510,6 @@ const drake = theme('Drake Interplanetary', {
     'bar.fill': '#141208',
     history: '#141208',
     'light.off': '#2a2306',
-    'light.off.text': '#a08a3a',
     'light.critical.text': '#141208',
     'press.cue': '#f5c400',
     'press.ripple': '#141208',
@@ -556,7 +553,6 @@ const gatac = theme('Gatac Manufacture', {
   secondary: '#e8c99a',
   warning: '#ffb347',
   tokens: {
-    'light.off.text': '#3f8f9e',
     background: '#17130c',
     surface: '#2e261a',
     line: '#2e261a',
@@ -583,7 +579,6 @@ const greycat = theme('Greycat Industrial', {
   secondary: '#c8ccd2',
   warning: '#ff8c1a',
   tokens: {
-    'light.off.text': '#8a8d92',
     background: '#33363a',
     surface: '#1a1b1d',
     line: '#ffd60a',

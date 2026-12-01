@@ -52,8 +52,6 @@ describe('migrateTokenValuesV1', () => {
 
   it('splits tokens that served several parts', () => {
     expect(migrateTokenValuesV1({ 'light.text': '#000000', 'readout.value': '#ffffff' })).toEqual({
-      'light.on.text': '#000000',
-      'light.warning.text': '#000000',
       'light.critical.text': '#000000',
       'readout.value': '#ffffff',
       'bar.value': '#ffffff'
@@ -70,16 +68,26 @@ describe('migrateTheme', () => {
     const migrated = migrateTheme({ schema: 1, name: 'Amber CRT', tokens: { 'color.primary': '#ffb547' } });
 
     expect(v.parse(ThemeSchema, migrated)).toEqual({
-      schema: 2,
+      schema: 3,
       name: 'Amber CRT',
       tokens: { 'primary.8': '#ffb547' }
     });
   });
 
   it('leaves a current theme alone', () => {
-    const theme = { schema: 2, name: 'Current', tokens: { 'primary.8': '#ffb547' } };
+    const theme = { schema: 3, name: 'Current', tokens: { 'primary.8': '#ffb547' } };
 
     expect(migrateTheme(theme)).toBe(theme);
+  });
+
+  it('drops the tokens version 3 removed', () => {
+    const migrated = migrateTheme({
+      schema: 2,
+      name: 'Old',
+      tokens: { 'light.off.text': '#123456', 'light.on': '#ffffff' }
+    });
+
+    expect(v.parse(ThemeSchema, migrated)).toEqual({ schema: 3, name: 'Old', tokens: { 'light.on': '#ffffff' } });
   });
 });
 
@@ -121,7 +129,7 @@ describe('migrateDocument', () => {
     const migrated = v.parse(MfdDocumentSchema, migrateDocument(version1));
     const [page] = migrated.pages;
 
-    expect(migrated.schema).toBe(2);
+    expect(migrated.schema).toBe(3);
     expect(migrated.tokens).toEqual({ 'primary.8': '#5ad8ff' });
     expect(page?.tokens).toEqual({ 'primary.2': '#0a1c24' });
     expect(page?.widgets).toEqual([
@@ -136,8 +144,41 @@ describe('migrateDocument', () => {
     ]);
   });
 
+  it('drops the tokens version 3 removed, at every level', () => {
+    const removed = { 'light.off.text': '#123456' };
+    const version2 = {
+      schema: 2,
+      name: 'Old',
+      game: 'star-citizen',
+      tokens: { ...removed, 'primary.8': '#5ad8ff' },
+      pages: [
+        {
+          id: 'main',
+          name: 'Main',
+          tokens: removed,
+          widgets: [{ id: 'gear', type: 'light', options: {}, tokens: removed }],
+          layouts: [{ orientation: 'any', grid: { columns: 8, rows: 6 }, areas: { gear: area } }]
+        }
+      ],
+      subgrids: [
+        {
+          id: 'tabs',
+          grid: { columns: 4, rows: 2 },
+          place: { area, grid: { columns: 8, rows: 6 } },
+          widgets: [{ id: 'nav', type: 'light', options: {}, tokens: removed }],
+          areas: { nav: area }
+        }
+      ]
+    };
+
+    const migrated = migrateDocument(version2);
+
+    expect(JSON.stringify(migrated)).not.toContain('light.off.text');
+    expect(migrated).toMatchObject({ schema: 3, tokens: { 'primary.8': '#5ad8ff' } });
+  });
+
   it('leaves a current document alone', () => {
-    const current = { ...version1, schema: 2 };
+    const current = { ...version1, schema: 3 };
 
     expect(migrateDocument(current)).toBe(current);
   });

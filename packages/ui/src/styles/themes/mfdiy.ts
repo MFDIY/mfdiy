@@ -65,6 +65,7 @@ export const mfdiy: Record<PrimitiveTokenName, string> = {
   'font.numeric': 'Martian Mono',
   'label.case': 'uppercase',
   'label.tracking': '0.14em',
+  'light.off.tint': '40%',
   // MFD spacing; the interface has its own spacing scale.
   gap: '1.5cqmin',
   radius: '0',

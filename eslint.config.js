@@ -16,6 +16,7 @@ export default [
     name: 'Target Correct Source Files',
 
     ignores: [
+      '.claude/worktrees/',
       '**/*.d.ts',
       '**/*.tsbuildinfo',
       '**/.react-router/',

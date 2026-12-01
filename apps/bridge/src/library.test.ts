@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openLibrary, type Library, type LibraryChange } from './library.js';
 
 const document = (name: string): MfdDocument => ({
-  schema: 2,
+  schema: 3,
   fit: 'contain',
   name,
   game: 'test',
@@ -88,7 +88,7 @@ describe('openLibrary', () => {
     await writeFile(file, saved);
 
     expect((await openLibrary(data, [])).get('olddocument')?.document).toMatchObject({
-      schema: 2,
+      schema: 3,
       tokens: { 'warning.8': '#ffb547' }
     });
     expect(await readFile(file, 'utf8')).toBe(saved);

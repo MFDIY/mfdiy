@@ -38,10 +38,11 @@ type WidgetPreviewProps = {
   signal?: SignalDefinition | undefined;
 };
 
-/** What a widget looks like on the page it's about to be added to. */
+/** What a widget looks like on the page it's about to be added to, showing the first kind of signal it accepts. */
 export function WidgetPreview({ documentTokens, label, manifest, pageTokens, signal }: WidgetPreviewProps) {
   const inputs = Object.entries(manifest.inputs).map(([name, { accepts }]): [string, ResolvedInput] => {
-    const shown: SignalDefinition = signal ?? (accepts.includes('number') ? sample : { ...sample, kind: 'boolean' });
+    const shown: SignalDefinition =
+      signal ?? (accepts[0] !== 'boolean' && accepts.includes('number') ? sample : { ...sample, kind: 'boolean' });
 
     return [name, resolveInput(shown, sampleValue(shown), bindingFor(shown))];
   });

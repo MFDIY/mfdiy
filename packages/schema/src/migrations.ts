@@ -48,8 +48,8 @@ const tokenMoves: readonly (readonly [string, readonly TokenName[]])[] = [
 
   ['light.on', ['light.on']],
   ['light.off', ['light.off']],
-  // One colour used to serve every lit state.
-  ['light.text', ['light.on.text', 'light.warning.text', 'light.critical.text']],
+  // Text on every lit cap; a lit legend now glows in its light's colour, and only critical fills (0018).
+  ['light.text', ['light.critical.text']],
   ['bar.fill', ['bar.fill']],
   ['bar.track', ['bar.track']],
   // The bar's value used to share the readout's colour.
@@ -86,12 +86,16 @@ export function migrateTokenValuesV1(values: unknown): unknown {
   return migrated;
 }
 
-export function migrateTheme(theme: unknown): unknown {
+function migrateThemeV1(theme: unknown): unknown {
   if (isObject(theme) && theme['schema'] === 1) {
     return { ...theme, schema: 2, tokens: migrateTokenValuesV1(theme['tokens']) };
   }
 
   return theme;
+}
+
+export function migrateTheme(theme: unknown): unknown {
+  return migrateThemeV2(migrateThemeV1(theme));
 }
 
 /* ---------------- Documents: version 1 → 2 (0022) ---------------- */
@@ -155,7 +159,7 @@ function migratePageV1(page: unknown): unknown {
   return migrated;
 }
 
-export function migrateDocument(document: unknown): unknown {
+function migrateDocumentV1(document: unknown): unknown {
   if (!isObject(document) || document['schema'] !== 1) {
     return document;
   }
@@ -168,6 +172,71 @@ export function migrateDocument(document: unknown): unknown {
 
   if (Array.isArray(document['pages'])) {
     migrated['pages'] = document['pages'].map(migratePageV1);
+  }
+
+  return migrated;
+}
+
+export function migrateDocument(document: unknown): unknown {
+  return migrateDocumentV2(migrateDocumentV1(document));
+}
+
+/* ---------------- Themes and documents: version 2 → 3 (0018) ---------------- */
+
+/**
+ * Tokens version 3 removed: an unlit Light's legend is now its lit colour mixed into the lens, as
+ * strongly as `light.off.tint` says, rather than a colour of its own.
+ */
+const removedInV3: readonly string[] = ['light.off.text'];
+
+function withoutRemovedTokens(values: unknown): unknown {
+  if (!isObject(values)) {
+    return values;
+  }
+
+  return Object.fromEntries(Object.entries(values).filter(([name]) => !removedInV3.includes(name)));
+}
+
+/** Removes the tokens version 3 dropped from anything that holds tokens, and from its widgets. */
+function withoutRemovedTokensIn(holder: unknown): unknown {
+  if (!isObject(holder)) {
+    return holder;
+  }
+
+  const migrated: Json = { ...holder };
+
+  if ('tokens' in holder) {
+    migrated['tokens'] = withoutRemovedTokens(holder['tokens']);
+  }
+
+  if (Array.isArray(holder['widgets'])) {
+    migrated['widgets'] = holder['widgets'].map(withoutRemovedTokensIn);
+  }
+
+  return migrated;
+}
+
+function migrateThemeV2(theme: unknown): unknown {
+  if (isObject(theme) && theme['schema'] === 2) {
+    return { ...theme, schema: 3, tokens: withoutRemovedTokens(theme['tokens']) };
+  }
+
+  return theme;
+}
+
+function migrateDocumentV2(document: unknown): unknown {
+  if (!isObject(document) || document['schema'] !== 2) {
+    return document;
+  }
+
+  const migrated = withoutRemovedTokensIn({ ...document, schema: 3 }) as Json;
+
+  for (const key of ['pages', 'subgrids']) {
+    const list = document[key];
+
+    if (Array.isArray(list)) {
+      migrated[key] = list.map(withoutRemovedTokensIn);
+    }
   }
 
   return migrated;

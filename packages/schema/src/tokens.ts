@@ -19,9 +19,9 @@ import * as v from 'valibot';
  * primitive on one widget wouldn't reach them. Resolving the fallback chain at the point of use
  * (`token()`) keeps every level of override working.
  */
-export const THEME_SCHEMA_VERSION = 2;
+export const THEME_SCHEMA_VERSION = 3;
 
-export const tokenTypes = ['color', 'length', 'font', 'duration', 'keyword'] as const;
+export const tokenTypes = ['color', 'length', 'percentage', 'font', 'duration', 'keyword'] as const;
 
 export type TokenType = (typeof tokenTypes)[number];
 
@@ -99,6 +99,11 @@ export const tokens = {
     description: 'Letter case of labels: `uppercase`, or `none` to show them as typed.'
   },
   'label.tracking': { tier: 'primitive', type: 'length', description: 'Letter spacing of labels.' },
+  'light.off.tint': {
+    tier: 'primitive',
+    type: 'percentage',
+    description: 'Light: how much of the colour it lights in an unlit legend shows, mixed into the lens.'
+  },
   gap: {
     tier: 'primitive',
     type: 'length',
@@ -156,28 +161,37 @@ export const tokens = {
   'status.critical.text': { tier: 'semantic', type: 'color', fallback: 'neutral.1', description: 'Text on critical.' },
 
   /* ---------------- Component ---------------- */
-  'light.on': { tier: 'component', type: 'color', fallback: 'status.on', description: 'Light: on.' },
+  'light.on': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'status.on',
+    description: 'Light: legend and rim when on.'
+  },
   'light.on.text': {
     tier: 'component',
     type: 'color',
-    fallback: 'status.on.text',
-    description: 'Light: label when on.'
+    fallback: 'light.on',
+    description: 'Light: legend when on, if not the colour of its rim.'
   },
-  'light.off': { tier: 'component', type: 'color', fallback: 'status.off', description: 'Light: off.' },
-  'light.off.text': {
+  'light.off': { tier: 'component', type: 'color', fallback: 'surface', description: 'Light: lens when off.' },
+  'light.warning': {
     tier: 'component',
     type: 'color',
-    fallback: 'status.off.text',
-    description: 'Light: label when off.'
+    fallback: 'status.warning',
+    description: 'Light: legend and rim when warning.'
   },
-  'light.warning': { tier: 'component', type: 'color', fallback: 'status.warning', description: 'Light: warning.' },
   'light.warning.text': {
     tier: 'component',
     type: 'color',
-    fallback: 'status.warning.text',
-    description: 'Light: label when warning.'
+    fallback: 'light.warning',
+    description: 'Light: legend when warning, if not the colour of its rim.'
   },
-  'light.critical': { tier: 'component', type: 'color', fallback: 'status.critical', description: 'Light: critical.' },
+  'light.critical': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'status.critical',
+    description: 'Light: fill when critical.'
+  },
   'light.critical.text': {
     tier: 'component',
     type: 'color',
@@ -347,6 +361,9 @@ const HEX_COLOR_PATTERN = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
 const LENGTH_PATTERN = new RegExp(`^(?:0|${NUMBER}(?:px|rem|em|%|vmin|vmax|vw|vh|cqmin|cqmax|cqi|cqb))$`, 'i');
 
+/** A whole or decimal percentage from 0 to 100. */
+const PERCENTAGE_PATTERN = /^(?:100|\d{1,2}(?:\.\d+)?)%$/;
+
 const DURATION_PATTERN = new RegExp(`^${NUMBER}(?:ms|s)$`, 'i');
 
 export function isValidTokenValue(token: TokenName, value: string): boolean {
@@ -363,6 +380,8 @@ export function isValidTokenValue(token: TokenName, value: string): boolean {
       return HEX_COLOR_PATTERN.test(trimmed);
     case 'length':
       return LENGTH_PATTERN.test(trimmed);
+    case 'percentage':
+      return PERCENTAGE_PATTERN.test(trimmed);
     case 'duration':
       return DURATION_PATTERN.test(trimmed);
     case 'font':

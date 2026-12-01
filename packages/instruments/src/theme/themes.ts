@@ -63,6 +63,7 @@ export const phosphor: PrimitiveTokenValues = {
   'font.numeric': 'Martian Mono',
   'label.case': 'uppercase',
   'label.tracking': '0.12em',
+  'light.off.tint': '40%',
   gap: '1.5cqmin',
   radius: '0.5cqmin',
   'border.width': '1px',

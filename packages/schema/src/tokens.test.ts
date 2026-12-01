@@ -56,13 +56,13 @@ describe('isValidTokenValue', () => {
 
 describe('ThemeSchema', () => {
   it('rejects unknown tokens', () => {
-    const result = v.safeParse(ThemeSchema, { schema: 2, name: 'Bad', tokens: { 'not.a.token': '#fff' } });
+    const result = v.safeParse(ThemeSchema, { schema: 3, name: 'Bad', tokens: { 'not.a.token': '#fff' } });
 
     expect(result.success).toBe(false);
   });
 
   it('accepts a partial theme', () => {
-    const result = v.safeParse(ThemeSchema, { schema: 2, name: 'Amber', tokens: { 'primary.8': '#ffb547' } });
+    const result = v.safeParse(ThemeSchema, { schema: 3, name: 'Amber', tokens: { 'primary.8': '#ffb547' } });
 
     expect(result.success).toBe(true);
   });

@@ -3,7 +3,7 @@ import type { ReactElement } from 'react';
 import { Bar } from '../primitives/Bar.js';
 import { CornerBox } from '../primitives/CornerBox.js';
 import { Label } from '../primitives/Label.js';
-import { Light, type LightState } from '../primitives/Light.js';
+import { Light, type LightState, type LightTint } from '../primitives/Light.js';
 import { Pressable } from '../primitives/Pressable.js';
 import { Readout } from '../primitives/Readout.js';
 
@@ -44,12 +44,26 @@ function lightState(input: ResolvedInput | undefined): LightState {
   return input?.value === true ? 'on' : 'off';
 }
 
+/** A number lights amber first, or red when it has only critical thresholds; anything else, in its own colour. */
+function lightTint(input: ResolvedInput | undefined): LightTint {
+  if (input?.signal.kind !== 'number') {
+    return 'on';
+  }
+
+  const { high, low } = input.thresholds ?? {};
+  const warns = high?.warning !== undefined || low?.warning !== undefined;
+  const onlyCritical = !warns && (high?.critical !== undefined || low?.critical !== undefined);
+
+  return onlyCritical ? 'critical' : 'warning';
+}
+
 function LightWidget(props: WidgetProps) {
   return pressable(
     props,
     <Light
       label={inputLabel(props, 'value', props.action?.label ?? 'Light')}
       state={lightState(props.inputs['value'])}
+      tint={lightTint(props.inputs['value'])}
     />
   );
 }
@@ -167,7 +181,7 @@ export const lightManifest: WidgetManifest = {
     'light.on',
     'light.on.text',
     'light.off',
-    'light.off.text',
+    'light.off.tint',
     'light.warning',
     'light.warning.text',
     'light.critical',
