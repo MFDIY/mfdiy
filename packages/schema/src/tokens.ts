@@ -104,7 +104,11 @@ export const tokens = {
     type: 'length',
     description: 'Space between widgets, and around them. Relative units (`cqmin`) scale it with the display.'
   },
-  radius: { tier: 'primitive', type: 'length', description: 'Corner radius of frames and lights.' },
+  radius: {
+    tier: 'primitive',
+    type: 'length',
+    description: "Corner radius of widgets, and of their parts unless a part's own radius is set."
+  },
   'border.width': { tier: 'primitive', type: 'length', description: 'Width of outlines.' },
   'corner.width': {
     tier: 'primitive',
@@ -193,7 +197,19 @@ export const tokens = {
     fallback: 'status.critical',
     description: 'Bar: fill, critical.'
   },
+  'bar.fill.radius': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'bar.track.radius',
+    description: "Bar: corner radius of the fill's leading end. Unless set, as round as the track."
+  },
   'bar.track': { tier: 'component', type: 'color', fallback: 'status.off', description: 'Bar: empty track.' },
+  'bar.track.radius': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'radius',
+    description: "Bar: corner radius of its tracks, the bar's own and those beside it. Unless set, the theme's radius."
+  },
   'bar.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Bar: value.' },
   'readout.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Readout: value.' },
   'readout.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: unit.' },

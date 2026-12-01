@@ -110,6 +110,41 @@ const Band = memo(function Band({
   ) : null;
 });
 
+/** Where each side's window touches the track: across it, and at the end it fills towards. */
+const windowInsets = {
+  vertical: { ahead: { insetX: 'none', top: 'none' }, behind: { bottom: 'none', insetX: 'none' } },
+  horizontal: { ahead: { insetY: 'none', right: 'none' }, behind: { insetY: 'none', left: 'none' } }
+} as const;
+
+const across = { vertical: { insetX: 'none' }, horizontal: { insetY: 'none' } } as const;
+
+/**
+ * The fill on one side of zero, in a window that cuts it off at zero, so only its leading end is
+ * rounded. Drawn on both sides, as either can hold the fill, and slid out of sight on the other.
+ */
+const FillSide = memo(function FillSide({
+  orientation,
+  side
+}: {
+  orientation: BarOrientation;
+  side: 'ahead' | 'behind';
+}) {
+  return (
+    <Box
+      className={styles.windowPlace[orientation][side]}
+      {...windowInsets[orientation][side]}
+      overflow='hidden'
+      position='absolute'
+    >
+      <Box
+        className={[styles.fill, styles.fillPlace[orientation][side]]}
+        {...(side === 'behind' ? windowInsets[orientation][side] : across[orientation])}
+        position='absolute'
+      />
+    </Box>
+  );
+});
+
 function lengthOf(number: ReadoutNumber | null): number {
   return number ? (number.sign + number.zeros + number.digits).length : 0;
 }
@@ -148,7 +183,7 @@ export function Bar({
   const cut = origin > 0 && origin < 1;
 
   return (
-    <Frame className={styles.bar} data-state={state} display='grid'>
+    <Frame className={[styles.bar, styles.minimum[orientation]]} data-state={state} display='grid'>
       <Header label={label} unit={unit} />
       <Box
         className={styles.value}
@@ -193,19 +228,17 @@ export function Bar({
         >
           <Box
             className={[styles.track, segments && segments > 1 ? styles.segmented[orientation] : undefined]}
-            cssVariables={
-              segments && segments > 1 ? assignInlineVars({ [styles.segments]: String(segments) }) : undefined
-            }
+            cssVariables={assignInlineVars({
+              [styles.ahead]: String(Math.max(origin, level)),
+              [styles.behind]: String(Math.min(origin, level)),
+              ...(segments && segments > 1 ? { [styles.segments]: String(segments) } : {})
+            })}
             inset='none'
             overflow='hidden'
             position='absolute'
           >
-            <Box
-              className={[styles.span[orientation], styles.fill]}
-              cssVariables={barSpan(origin, level)}
-              inset='none'
-              position='absolute'
-            />
+            <FillSide orientation={orientation} side='behind' />
+            <FillSide orientation={orientation} side='ahead' />
           </Box>
         </Box>
         <Band max={max} min={min} orientation={orientation} reversed={reversed} thresholds={thresholds} />
