@@ -19,7 +19,7 @@ Exact field names and real values (display names or internal codes, how manufact
 
 - A **profile** (a saved MFD document, 0019) has **conditions** that say when it activates automatically. It never includes a theme.
 - The display switches to the best-matching profile whenever the game context changes: entering a ship, moving to a turret, getting out and walking around.
-- **Theme rules are separate from profile rules**: themes have conditions of their own, so one profile can be used in many ships and wear different colours and other token values per manufacturer or ship.
+- **Theme rules are separate from profile rules**: themes have conditions of their own, so one profile can be used in many ships and wear different colours and other token values per manufacturer or ship. They join the player's fallbacks for themes (0027); how they rank against a theme the player picked for a profile or page is open.
 
 ### Conditions are generic
 

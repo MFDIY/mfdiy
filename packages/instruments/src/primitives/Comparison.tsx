@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { Box } from '@mfdiy/ui/components';
 
 import { applyTokens } from '../theme/applyTokens.js';
+import { findStorybookTheme } from '../theme/exploration/storybookThemes.js';
 import { root } from '../theme/root.css.js';
-import { builtInThemes } from '../theme/themes.js';
 
 type ComparisonProps = {
   cell?: { height: number; width: number } | undefined;
@@ -18,7 +18,7 @@ type ComparisonProps = {
  * being compared, each cell about the size of a widget on a tablet. Narrower on a phone, so it fits.
  */
 export function Comparison({ cell = { height: 88, width: 150 }, columns, rows, themeName }: ComparisonProps) {
-  const theme = builtInThemes.find(candidate => candidate.name === themeName) ?? builtInThemes[0];
+  const theme = findStorybookTheme(themeName);
   const template = `minmax(72px, 112px) repeat(${columns.length}, minmax(0, ${cell.width}px))`;
 
   return (

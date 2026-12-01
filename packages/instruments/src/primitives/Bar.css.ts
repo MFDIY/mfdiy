@@ -3,7 +3,7 @@ import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/c
 import { fontFamily, token } from '../theme/token.js';
 
 import { zeros } from './Digits.css.js';
-import { labelFontSize } from './shared.css.js';
+import { advance, labelFontSize, radius } from './shared.css.js';
 import { glow, transition } from './styleHelpers.js';
 
 /** Where a part starts along the scale, from 0 (low end) to 1 (high end). */
@@ -15,45 +15,98 @@ export const to = createVar();
 /** Where zero is on the scale, from 0 (low end) to 1 (high end). */
 export const zero = createVar();
 
+/** Where the fill ends towards the high end: the value, or zero while the value is below it. */
+export const ahead = createVar();
+
+/** Where the fill ends towards the low end: the value, or zero while the value is above it. */
+export const behind = createVar();
+
+/** The tracks' radius and the fill's, worked out on the widget like `radius`, so they don't measure the track. */
+const trackRadius = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
+const fillRadius = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
+const rangeRadius = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
+const thresholdRadius = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
+
 /** How many characters the value is sized for. */
 export const characters = createVar();
 
-/** Martian Mono's advance at the MFD's width (87.5 %), as a share of its size. */
-const ADVANCE = 0.65;
 const padding = '6cqmin';
 const gap = '3cqmin';
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
+const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
 const laneThickness = 'max(3px, 3cqmin)';
 const hairline = token('border.width');
 /** The room kept beside the track for the recent range's rail and the thresholds' band, shown or not. */
 const lane = `calc(${laneThickness} + ${gap})`;
+const rowGap = '4cqmin';
+const endSize = `calc(${labelFontSize} * 0.85)`;
+/** An end label's row: its text, set solid, and the gap between it and the bar. */
+const endRow = `(${endSize} + ${gap})`;
+/** The least the track keeps across and along, however small the widget: twice a lane. */
+const trackMinimum = `calc(2 * ${laneThickness})`;
+
+/** The least room the plot keeps for its track, lanes and end labels, so the value gives way first. */
+const plotMinimum = createVar();
 
 export const bar = style({
+  vars: {
+    [radius]: token('radius'),
+    [trackRadius]: token('bar.track.radius'),
+    [fillRadius]: token('bar.fill.radius'),
+    [rangeRadius]: token('bar.range.radius'),
+    [thresholdRadius]: token('bar.threshold.radius')
+  },
+  backgroundColor: token('surface'),
   border: `${token('border.width')} solid ${token('line')}`,
-  borderRadius: token('radius'),
-  gap: '4cqmin',
-  gridTemplateRows: 'auto auto minmax(0, 1fr)',
-  padding
+  borderRadius: radius,
+  gap: rowGap,
+  gridTemplateRows: `auto auto minmax(${plotMinimum}, 1fr)`,
+  padding,
+  transition: transition('background-color', 'border-color', 'box-shadow'),
+
+  selectors: {
+    '&[data-state="critical"]': {
+      backgroundColor: token('status.critical'),
+      borderColor: token('status.critical'),
+      boxShadow: glow(token('status.critical'))
+    }
+  }
+});
+
+/** On a critical bar's red, everything on it takes the text colour, as red on red can't be seen. */
+const onCritical = (properties: Record<string, string>) => ({
+  selectors: { [`${bar}[data-state="critical"] &`]: properties }
+});
+
+/** The label, in the text colour on a critical bar. */
+export const label = style([{ transition: transition('color') }, onCritical({ color: token('status.critical.text') })]);
+
+export const minimum = styleVariants({
+  vertical: { vars: { [plotMinimum]: `calc(2 * ${endRow} + ${trackMinimum})` } },
+  horizontal: { vars: { [plotMinimum]: `calc(2 * ${lane} + ${trackMinimum} + ${endRow})` } }
 });
 
 /** The unit opposite the label, as on a Readout. */
-export const unit = style({
-  color: token('readout.unit'),
-  fontSize: labelFontSize
-});
+export const unit = style([
+  { color: token('readout.unit'), fontSize: labelFontSize, transition: transition('color') },
+  onCritical({ color: token('status.critical.text') })
+]);
 
-/** The value, as wide as the bar for the most characters it can show, at most twice the label's size. */
+/**
+ * The value, as wide as the bar for the most characters it can show, at most twice the label's size,
+ * and no taller than the room the label and the plot's minimum leave.
+ */
 export const value = style({
   color: token('bar.value'),
   fontFamily: fontFamily('font.numeric'),
-  fontSize: `min(${insideWidth} / (${ADVANCE} * ${characters}), 2 * ${labelFontSize})`,
+  fontSize: `max(0px, min(${insideWidth} / (${advance} * ${characters}), 2 * ${labelFontSize}, ${insideHeight} - 1.2 * ${labelFontSize} - 2 * ${rowGap} - ${plotMinimum}))`,
   fontVariantNumeric: 'tabular-nums',
   lineHeight: 1,
   transition: transition('color'),
 
   selectors: {
     [`${bar}[data-state="warning"] &`]: { color: token('bar.fill.warning') },
-    [`${bar}[data-state="critical"] &`]: { color: token('bar.fill.critical') }
+    [`${bar}[data-state="critical"] &`]: { color: token('status.critical.text') }
   }
 });
 
@@ -66,21 +119,20 @@ globalStyle(`${bar}:is([data-state="warning"], [data-state="critical"]) ${zeros}
 export const plot = styleVariants({
   vertical: {
     gridTemplateAreas: '"high high high" "rail track band" "low low low"',
-    gridTemplateColumns: `${lane} minmax(0, 1fr) ${lane}`,
-    gridTemplateRows: 'auto minmax(0, 1fr) auto'
+    gridTemplateColumns: `${lane} minmax(${trackMinimum}, 1fr) ${lane}`,
+    gridTemplateRows: `auto minmax(${trackMinimum}, 1fr) auto`
   },
   horizontal: {
     gridTemplateAreas: '"rail rail" "track track" "band band" "low high"',
     gridTemplateColumns: '1fr 1fr',
-    gridTemplateRows: `${lane} minmax(0, 1fr) ${lane} auto`
+    gridTemplateRows: `${lane} minmax(${trackMinimum}, 1fr) ${lane} auto`
   }
 });
 
-export const end = style({
-  color: token('text.dim'),
-  fontSize: `calc(${labelFontSize} * 0.85)`,
-  lineHeight: 1
-});
+export const end = style([
+  { color: token('text.dim'), fontSize: endSize, lineHeight: 1, transition: transition('color') },
+  onCritical({ color: token('status.critical.text') })
+]);
 
 /**
  * A vertical bar's end labels run across it, right-aligned, so they line up with the value; a
@@ -96,10 +148,13 @@ export const low = styleVariants({
   horizontal: { gridArea: 'low', marginTop: gap }
 });
 
-/** The empty track, tinted like a Readout's leading zeros when the bar turns amber or red (0022). */
+/**
+ * The empty track, as round as `bar.track.radius`, tinted like a Readout's leading zeros when the bar
+ * turns amber (0022). On a critical bar's red, the fill takes the text colour and the track a quarter of it.
+ */
 export const track = style({
   backgroundColor: token('bar.track'),
-  borderRadius: token('radius'),
+  borderRadius: trackRadius,
   color: token('bar.fill'),
   transition: transition('color', 'background-color'),
 
@@ -109,8 +164,8 @@ export const track = style({
       color: token('bar.fill.warning')
     },
     [`${bar}[data-state="critical"] &`]: {
-      backgroundColor: `color-mix(in srgb, ${token('bar.fill.critical')} 25%, ${token('bar.track')})`,
-      color: token('bar.fill.critical')
+      backgroundColor: `color-mix(in srgb, ${token('status.critical.text')} 25%, ${token('status.critical')})`,
+      color: token('status.critical.text')
     }
   }
 });
@@ -130,35 +185,83 @@ export const band = styleVariants({
 });
 
 /**
- * A part along the bar, from `from` to `to` on the scale: the whole track, scaled down to its share
- * and moved into place, so moving it never lays the page out again and its transitions run on the
- * compositor.
+ * Where the fill can show on either side of zero: from zero to the high end (`ahead`), and from the
+ * low end to zero (`behind`). Each clips its fill at zero, so a fill starts square there.
  */
-export const span = styleVariants({
-  vertical: {
-    transform: `translateY(calc(${from} * -100%)) scaleY(calc(${to} - ${from}))`,
-    transformOrigin: 'bottom'
-  },
-  horizontal: {
-    transform: `translateX(calc(${from} * 100%)) scaleX(calc(${to} - ${from}))`,
-    transformOrigin: 'left'
-  }
-});
+export const windowPlace = {
+  vertical: styleVariants({
+    ahead: { bottom: `calc(${zero} * 100%)` },
+    behind: { top: `calc((1 - ${zero}) * 100%)` }
+  }),
+  horizontal: styleVariants({
+    ahead: { left: `calc(${zero} * 100%)` },
+    behind: { right: `calc((1 - ${zero}) * 100%)` }
+  })
+};
 
+/**
+ * The fill: as long as the whole track, its leading end as round as `bar.fill.radius`, slid along
+ * by `transform` so its leading end sits at the value, on the compositor; its other end lies beyond
+ * zero, where its window cuts it off. A scaled fill would stretch its rounding.
+ */
 export const fill = style({
   backgroundColor: 'currentColor',
+  borderRadius: fillRadius,
   boxShadow: glow('currentColor'),
   transition: transition('transform', 'background-color')
 });
 
-export const recent = style({
-  backgroundColor: token('history'),
-  transition: transition('transform')
+export const fillPlace = {
+  vertical: styleVariants({
+    ahead: {
+      bottom: `calc(${zero} * -100cqh)`,
+      height: '100cqh',
+      transform: `translateY(calc((1 - ${ahead}) * 100%))`
+    },
+    behind: { height: '100cqh', transform: `translateY(calc(${behind} * -100%))` }
+  }),
+  horizontal: styleVariants({
+    ahead: {
+      left: `calc(${zero} * -100cqw)`,
+      transform: `translateX(calc((${ahead} - 1) * 100%))`,
+      width: '100cqw'
+    },
+    behind: { transform: `translateX(calc(${behind} * 100%))`, width: '100cqw' }
+  })
+};
+
+/**
+ * A part along a lane, from `from` to `to` on the scale: the whole lane, cut down to its share with
+ * rounded ends, so its rounding never stretches; a change repaints it without laying the page out.
+ */
+const cutAlong = (radius: string) => ({
+  vertical: { clipPath: `inset(calc((1 - ${to}) * 100%) 0 calc(${from} * 100%) 0 round ${radius})` },
+  horizontal: { clipPath: `inset(0 calc((1 - ${to}) * 100%) 0 calc(${from} * 100%) round ${radius})` }
 });
 
+/** The recent range, as round as `bar.range.radius`; its parts past a threshold are cut by its shape. */
+export const range = styleVariants(cutAlong(rangeRadius), along => [
+  along,
+  { backgroundColor: token('history'), transition: transition('clip-path', 'background-color') },
+  onCritical({ backgroundColor: token('status.critical.text') })
+]);
+
+/** A threshold's part, on the band or on the recent range, as round as `bar.threshold.radius`. */
+export const threshold = styleVariants(cutAlong(thresholdRadius), along => [
+  along,
+  { transition: transition('clip-path') }
+]);
+
+/** A threshold's colour; on a critical bar, the text colour, dimmed for warning. */
 export const mark = styleVariants({
-  critical: { backgroundColor: token('status.critical') },
-  warning: { backgroundColor: token('status.warning') }
+  critical: [
+    { backgroundColor: token('status.critical') },
+    onCritical({ backgroundColor: token('status.critical.text') })
+  ],
+  warning: [
+    { backgroundColor: token('status.warning') },
+    onCritical({ backgroundColor: token('status.critical.text'), opacity: '0.5' })
+  ]
 });
 
 /** How many segments the track is cut into. */

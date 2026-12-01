@@ -41,20 +41,14 @@ export const RecentRange = memo(function RecentRange({
   const to = Math.max(at(low), at(high));
 
   return (
-    <>
-      <Box
-        className={[styles.span[orientation], styles.recent]}
-        cssVariables={barSpan(from, to)}
-        inset='none'
-        position='absolute'
-      />
+    <Box className={styles.range[orientation]} cssVariables={barSpan(from, to)} inset='none' position='absolute'>
       {barZones(thresholds, at, min, max).map(zone => {
         const start = Math.max(from, Math.min(zone.from, zone.to));
         const end = Math.min(to, Math.max(zone.from, zone.to));
 
         return end > start ? (
           <Box
-            className={[styles.span[orientation], styles.mark[zone.state]]}
+            className={[styles.threshold[orientation], styles.mark[zone.state]]}
             cssVariables={barSpan(start, end)}
             inset='none'
             key={`${zone.state}-${zone.from}`}
@@ -62,6 +56,6 @@ export const RecentRange = memo(function RecentRange({
           />
         ) : null;
       })}
-    </>
+    </Box>
   );
 });

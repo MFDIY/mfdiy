@@ -52,7 +52,16 @@ export type BarProps = {
 
 /** The label and unit on the top line; apart from the value, so a new value doesn't redraw them. */
 const Header = memo(function Header({ label, unit }: { label: string; unit: string | undefined }) {
-  return <Name alignItems='center' gap='1x' label={label} unit={unit} unitClassName={styles.unit} />;
+  return (
+    <Name
+      alignItems='center'
+      gap='1x'
+      label={label}
+      labelClassName={styles.label}
+      unit={unit}
+      unitClassName={styles.unit}
+    />
+  );
 });
 
 /** The end labels, whose rows keep their room when there are none. */
@@ -96,10 +105,10 @@ const Band = memo(function Band({
   const zones = barZones(thresholds, barScale(min, max, reversed), min, max);
 
   return zones.length > 0 ? (
-    <Box className={[styles.track, styles.band[orientation]]} position='relative'>
+    <Box className={[styles.track, styles.band[orientation]]} overflow='hidden' position='relative'>
       {zones.map(zone => (
         <Box
-          className={[styles.span[orientation], styles.mark[zone.state]]}
+          className={[styles.threshold[orientation], styles.mark[zone.state]]}
           cssVariables={barSpan(zone.from, zone.to)}
           inset='none'
           key={`${zone.state}-${zone.from}`}
@@ -108,6 +117,41 @@ const Band = memo(function Band({
       ))}
     </Box>
   ) : null;
+});
+
+/** Where each side's window touches the track: across it, and at the end it fills towards. */
+const windowInsets = {
+  vertical: { ahead: { insetX: 'none', top: 'none' }, behind: { bottom: 'none', insetX: 'none' } },
+  horizontal: { ahead: { insetY: 'none', right: 'none' }, behind: { insetY: 'none', left: 'none' } }
+} as const;
+
+const across = { vertical: { insetX: 'none' }, horizontal: { insetY: 'none' } } as const;
+
+/**
+ * The fill on one side of zero, in a window that cuts it off at zero, so only its leading end is
+ * rounded. Drawn on both sides, as either can hold the fill, and slid out of sight on the other.
+ */
+const FillSide = memo(function FillSide({
+  orientation,
+  side
+}: {
+  orientation: BarOrientation;
+  side: 'ahead' | 'behind';
+}) {
+  return (
+    <Box
+      className={styles.windowPlace[orientation][side]}
+      {...windowInsets[orientation][side]}
+      overflow='hidden'
+      position='absolute'
+    >
+      <Box
+        className={[styles.fill, styles.fillPlace[orientation][side]]}
+        {...(side === 'behind' ? windowInsets[orientation][side] : across[orientation])}
+        position='absolute'
+      />
+    </Box>
+  );
 });
 
 function lengthOf(number: ReadoutNumber | null): number {
@@ -122,7 +166,7 @@ function lengthOf(number: ReadoutNumber | null): number {
  * vertical bar's end labels sit above and below it, right-aligned with the value; a horizontal bar's
  * at the ends they name. Their rows, and the lanes for the recent range and the thresholds, are kept
  * whether they show or not, so bars of one size line up and are equally thick. Warning and critical
- * turn the fill amber or red and tint the empty track. A reversed bar runs the other way; segments
+ * turn the fill amber or red and tint the empty track; critical fills the whole widget red, as on a Readout. A reversed bar runs the other way; segments
  * are cut out of the track while each is at least 8 px long.
  */
 export function Bar({
@@ -148,7 +192,7 @@ export function Bar({
   const cut = origin > 0 && origin < 1;
 
   return (
-    <Frame className={styles.bar} data-state={state} display='grid'>
+    <Frame className={[styles.bar, styles.minimum[orientation]]} data-state={state} display='grid'>
       <Header label={label} unit={unit} />
       <Box
         className={styles.value}
@@ -173,7 +217,7 @@ export function Bar({
           orientation={orientation}
         />
         {recent ? (
-          <Box className={[styles.track, styles.rail[orientation]]} position='relative'>
+          <Box className={[styles.track, styles.rail[orientation]]} overflow='hidden' position='relative'>
             {recent}
           </Box>
         ) : null}
@@ -193,19 +237,17 @@ export function Bar({
         >
           <Box
             className={[styles.track, segments && segments > 1 ? styles.segmented[orientation] : undefined]}
-            cssVariables={
-              segments && segments > 1 ? assignInlineVars({ [styles.segments]: String(segments) }) : undefined
-            }
+            cssVariables={assignInlineVars({
+              [styles.ahead]: String(Math.max(origin, level)),
+              [styles.behind]: String(Math.min(origin, level)),
+              ...(segments && segments > 1 ? { [styles.segments]: String(segments) } : {})
+            })}
             inset='none'
             overflow='hidden'
             position='absolute'
           >
-            <Box
-              className={[styles.span[orientation], styles.fill]}
-              cssVariables={barSpan(origin, level)}
-              inset='none'
-              position='absolute'
-            />
+            <FillSide orientation={orientation} side='behind' />
+            <FillSide orientation={orientation} side='ahead' />
           </Box>
         </Box>
         <Band max={max} min={min} orientation={orientation} reversed={reversed} thresholds={thresholds} />

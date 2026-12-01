@@ -1,7 +1,8 @@
 import type { Layout, Page, SignalDefinition, WidgetInstance } from '@mfdiy/schema';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { builtInThemes, resolveInput, widgetManifests } from '@mfdiy/instruments';
+import { resolveInput, widgetManifests } from '@mfdiy/instruments';
+import { findStorybookTheme } from '@mfdiy/instruments/exploration';
 import { DEFAULT_GRID } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
 import { useState } from 'react';
@@ -71,7 +72,7 @@ function Demo({ aspectRatio, initialLayout, initialSelectedId, themeName, widget
     <Box backgroundColor='surface' height='viewport' padding='5x'>
       <Canvas
         aspectRatio={aspectRatio}
-        documentTokens={builtInThemes.find(theme => theme.name === themeName)?.tokens}
+        documentTokens={findStorybookTheme(themeName)?.tokens}
         layout={page.layouts[0] ?? initialLayout}
         onChange={setPage}
         onSelect={setSelectedId}

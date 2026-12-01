@@ -54,8 +54,8 @@ const scaleDescriptions: Record<ScaleName, string> = {
   neutral: 'Neutral: backgrounds, lines and text.',
   primary: 'Primary: the accent, and whatever is on.',
   secondary: 'Secondary: a second accent.',
-  warning: 'Warning (amber): needs attention soon.',
-  critical: 'Critical (red): act now.'
+  warning: 'Warning: needs attention soon (amber by default).',
+  critical: 'Critical: act now (red by default).'
 };
 
 const stepRoles: Record<ScaleStep, string> = {
@@ -104,7 +104,11 @@ export const tokens = {
     type: 'length',
     description: 'Space between widgets, and around them. Relative units (`cqmin`) scale it with the display.'
   },
-  radius: { tier: 'primitive', type: 'length', description: 'Corner radius of frames and lights.' },
+  radius: {
+    tier: 'primitive',
+    type: 'length',
+    description: "Corner radius of widgets, and of their parts unless a part's own radius is set."
+  },
   'border.width': { tier: 'primitive', type: 'length', description: 'Width of outlines.' },
   'corner.width': {
     tier: 'primitive',
@@ -125,7 +129,18 @@ export const tokens = {
   duration: { tier: 'primitive', type: 'duration', description: 'Duration of value and state transitions.' },
 
   /* ---------------- Semantic ---------------- */
-  surface: { tier: 'semantic', type: 'color', fallback: 'neutral.1', description: 'Widget surfaces.' },
+  background: {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'neutral.1',
+    description: 'Behind the widgets: the MFD itself, and the gaps between widgets.'
+  },
+  surface: {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'background',
+    description: "Widget surfaces: inside a widget's outline. Unless set, widgets sit on the background."
+  },
   text: { tier: 'semantic', type: 'color', fallback: 'neutral.9', description: 'Text.' },
   'text.dim': { tier: 'semantic', type: 'color', fallback: 'neutral.7', description: 'Labels and secondary text.' },
   line: { tier: 'semantic', type: 'color', fallback: 'neutral.4', description: 'Outlines.' },
@@ -182,7 +197,36 @@ export const tokens = {
     fallback: 'status.critical',
     description: 'Bar: fill, critical.'
   },
-  'bar.track': { tier: 'component', type: 'color', fallback: 'status.off', description: 'Bar: empty track.' },
+  'bar.fill.radius': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'bar.track.radius',
+    description: "Bar: corner radius of the fill's leading end. Unless set, as round as the track."
+  },
+  'bar.range.radius': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'bar.fill.radius',
+    description: "Bar: corner radius of the recent range's ends. Unless set, as round as the fill."
+  },
+  'bar.threshold.radius': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'bar.fill.radius',
+    description: "Bar: corner radius of a threshold's part where it starts. Unless set, as round as the fill."
+  },
+  'bar.track': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'primary.3',
+    description: 'Bar: empty track. Unless set, a step brighter than off, so it stands out from the surface.'
+  },
+  'bar.track.radius': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'radius',
+    description: "Bar: corner radius of its tracks, the bar's own and those beside it. Unless set, the theme's radius."
+  },
   'bar.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Bar: value.' },
   'readout.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Readout: value.' },
   'readout.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: unit.' },

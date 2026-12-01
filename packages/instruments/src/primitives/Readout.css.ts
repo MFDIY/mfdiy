@@ -4,14 +4,12 @@ import { fontFamily, token } from '../theme/token.js';
 
 import { zeros } from './Digits.css.js';
 import { fill as traceFill } from './Trace.css.js';
-import { labelFontSize } from './shared.css.js';
+import { advance, labelFontSize } from './shared.css.js';
 import { glow, transition } from './styleHelpers.js';
 
 /** How many characters the value is sized for, so it fills the width without changing size as it changes. */
 export const characters = createVar();
 
-/** Martian Mono's advance at the MFD's width (87.5 %), as a share of its size. */
-const ADVANCE = 0.65;
 const WIDE = '(min-aspect-ratio: 3 / 1)';
 const padding = '6cqmin';
 const gap = '4cqmin';
@@ -19,11 +17,12 @@ const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
 const labelShare = '40cqi';
 /** The value's size, and so its height: the most characters it's sized for across, up to the height under the label. */
-const valueSize = `min(${insideWidth} / (${ADVANCE} * ${characters}), ${insideHeight} - ${gap} - 1.2 * ${labelFontSize})`;
+const valueSize = `min(${insideWidth} / (${advance} * ${characters}), ${insideHeight} - ${gap} - 1.2 * ${labelFontSize})`;
 /** The value's size in a wide cell, next to the label. */
-const wideValueSize = `min((${insideWidth} - ${labelShare} - ${gap}) / (${ADVANCE} * ${characters}), ${insideHeight})`;
+const wideValueSize = `min((${insideWidth} - ${labelShare} - ${gap}) / (${advance} * ${characters}), ${insideHeight})`;
 
 export const readout = style({
+  backgroundColor: token('surface'),
   border: `${token('border.width')} solid ${token('line')}`,
   borderRadius: token('radius'),
   flexDirection: 'column',
@@ -32,7 +31,7 @@ export const readout = style({
   transition: transition('background-color', 'border-color', 'box-shadow'),
 
   selectors: {
-    '&[data-boxed="false"]': { borderColor: 'transparent' },
+    '&[data-boxed="false"]': { backgroundColor: 'transparent', borderColor: 'transparent' },
     '&[data-state="critical"]': {
       backgroundColor: token('status.critical'),
       borderColor: token('status.critical'),

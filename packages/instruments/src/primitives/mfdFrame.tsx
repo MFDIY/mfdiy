@@ -3,8 +3,8 @@ import type { Decorator } from '@storybook/react-vite';
 import { Box } from '@mfdiy/ui/components';
 
 import { applyTokens } from '../theme/applyTokens.js';
+import { findStorybookTheme } from '../theme/exploration/storybookThemes.js';
 import { root } from '../theme/root.css.js';
-import { builtInThemes } from '../theme/themes.js';
 
 /**
  * Stories only: draws a primitive on an MFD in the theme picked in the toolbar, at roughly the size
@@ -17,7 +17,7 @@ export const mfdFrame: Decorator = (Story, context) => {
     return <Story />;
   }
 
-  const theme = builtInThemes.find(candidate => candidate.name === context.globals['theme']) ?? builtInThemes[0];
+  const theme = findStorybookTheme(context.globals['theme']);
   const size = (context.parameters['mfdFrameSize'] as { height: number; width: number } | undefined) ?? {
     height: 120,
     width: 240

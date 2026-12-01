@@ -32,6 +32,7 @@ Decision records live in [`docs/decisions/`](docs/decisions/). Read them before 
 - [0024: Panning and zooming the canvas](docs/decisions/0024-canvas-pan-and-zoom.md)
 - [0025: Vocabulary](docs/decisions/0025-vocabulary.md)
 - [0026: Shared subgrids](docs/decisions/0026-shared-subgrids.md)
+- [0027: Which theme is shown](docs/decisions/0027-which-theme-is-shown.md)
 
 ## Working with the maintainer
 
@@ -50,7 +51,7 @@ Next: **the first public beta (0020)**. Its scope, order and gates are agreed; d
    - Postponed: a split Save button (0008).
    - Not built yet from 0008: a keyboard shortcut that focuses the library's search; dragging from the library on touch (long-press).
 3. **Windows download and QR code.** Both are built; `/connect` is checked, the download and the bridge's console QR code **not yet** (see "Waiting on the maintainer"). The download is a zip for now (0003); a single `.exe` comes later. Tap to engage and keep-awake are built and checked on Android; they still need testing on current iOS, over the LAN (plain HTTP), as 0005 asks.
-4. **Starter profiles and built-in themes.** Where the choice of theme is kept is still open (0020).
+4. **Starter profiles and built-in themes.** The beta ships Phosphor, Amber CRT and a light theme inspired by e-ink screens (0020). Which theme is shown is the player's choice, never the profile's (0027): per page, per profile, on foot or in a vehicle (later), then a default, Phosphor; for the beta, a profile's theme and per-page overrides, picked in the builder. An exploration, in its second round with the maintainer: one dark theme per ship manufacturer in the game, in its brand colours (`packages/instruments/src/theme/exploration`: `manufacturers.ts`, scales built in OKLCH by `scales.ts`, contrast, alarm and step checks in `manufacturers.test.ts`), offered in both Storybooks' theme toolbars and side by side in `Exploration/Manufacturers`, as a page at rest and its alarms. Brands differ through the `background` token (added for this, 0022: the MFD behind its widgets; widgets fill with `surface`, which falls back to it), coloured lines, labels or digits, and their own warning and critical colours (0022: meanings, not hues). More fonts will ship, favouring ones that do text and numbers (tabular digits), with Latin Extended (0022); which ones isn't chosen. `Exploration/Fonts` shows a pairing for labels and numbers per manufacturer theme and a specimen of each candidate (`theme/exploration/fonts.ts`, Fontsource dev dependencies of instruments, Storybook only); the research is in [`docs/research/mfd-fonts.md`](docs/research/mfd-fonts.md). A font's digit width is the `digitAdvance` variable (Martian Mono's 0.65 unless set). The maintainer wants a light theme shipped, but not as a manufacturer, and alarms made more alarming than a colour (e.g. blinking), not designed yet. Storybook only, through `@mfdiy/instruments/exploration`; never shipped under the manufacturers' names, which are placeholders for names that nod to them.
 
 The repository is public in the `MFDIY` org, and the landing page is live at https://mfdiy.app (HTTPS enforced).
 

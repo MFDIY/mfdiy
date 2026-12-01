@@ -5,8 +5,9 @@ import { mfdiy } from '@mfdiy/ui';
 import { Box } from '@mfdiy/ui/components';
 
 import { applyTokens } from './theme/applyTokens.js';
+import { findStorybookTheme } from './theme/exploration/storybookThemes.js';
 import { root } from './theme/root.css.js';
-import { builtInThemes, phosphor } from './theme/themes.js';
+import { phosphor } from './theme/themes.js';
 
 type Values = Partial<Record<TokenName, string>>;
 
@@ -144,7 +145,7 @@ function Sheet({ title, values, className }: { title: string; values: Values; cl
 }
 
 function TokenSheets({ themeName }: { themeName: string }) {
-  const theme = builtInThemes.find(candidate => candidate.name === themeName) ?? builtInThemes[0];
+  const theme = findStorybookTheme(themeName);
 
   return (
     <Box
