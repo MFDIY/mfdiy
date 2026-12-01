@@ -7,6 +7,7 @@ import { withPageSignals, type Catalogue } from '../palette/choices.js';
 
 import { PageProperties, type PagePropertiesProps } from './PageProperties.js';
 import { ProfileProperties, type ProfileSettings } from './ProfileProperties.js';
+import { UnknownWidgetProperties } from './UnknownWidgetProperties.js';
 import { WidgetProperties } from './WidgetProperties.js';
 
 export type PropertiesPanelProps = Pick<PagePropertiesProps, 'onDelete' | 'onDuplicate'> & {
@@ -32,7 +33,8 @@ export type PropertiesPanelProps = Pick<PagePropertiesProps, 'onDelete' | 'onDup
 
 /**
  * The properties panel (0023): the selected widget's, generated from its manifest, or the page's
- * while nothing is selected, or the profile's after its label was pressed (0006). Fits any box, as a sidebar or in a sheet (0008).
+ * while nothing is selected, or the profile's after its label was pressed (0006). A widget of a type
+ * this version doesn't know can only be removed. Fits any box, as a sidebar or in a sheet (0008).
  */
 export function PropertiesPanel({
   focusPageName,
@@ -50,6 +52,18 @@ export function PropertiesPanel({
 
   if (!widget && profile && onProfileChange) {
     return <ProfileProperties onChange={onProfileChange} profile={profile} />;
+  }
+
+  if (widget && !manifest) {
+    return (
+      <UnknownWidgetProperties
+        key={widget.id}
+        onChange={onChange}
+        onSelect={props.onSelect}
+        page={page}
+        widget={widget}
+      />
+    );
   }
 
   return widget && manifest ? (

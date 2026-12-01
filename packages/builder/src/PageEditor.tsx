@@ -17,6 +17,7 @@ import {
   pasteWidget,
   placeArea,
   removeSubgrid,
+  removeWidget,
   subgridArea,
   subgridAsPage,
   withSubgrid
@@ -121,7 +122,10 @@ export type PageEditorProps = Omit<
   viewRef?: Ref<CanvasView> | undefined;
 };
 
-/** Copy and Paste, which the header's menu offers, as do Ctrl+C and Ctrl+V (⌘C and ⌘V on a Mac; 0006). */
+/**
+ * Copy and Paste, which the header's menu offers, as do Ctrl+C and Ctrl+V (⌘C and ⌘V on a Mac; 0006).
+ * Delete and Backspace remove the selection.
+ */
 export type PageEditorClipboard = {
   /** Copies the selected widget or shared subgrid, if any. */
   copy: () => void;
@@ -289,9 +293,25 @@ export function PageEditor({
 
   useImperativeHandle(clipboardRef, () => ({ copy, paste }));
 
-  const handleClipboardKey = useEffectEvent((event: KeyboardEvent) => {
+  /** Removes the selected widget, or shared subgrid, as its properties' Remove does (0023). */
+  function removeSelected() {
+    if (selectedId === null) {
+      return;
+    }
+
+    if (selectedSubgrid) {
+      onSubgridsChange?.(removeSubgrid(subgrids, selectedSubgrid.id));
+    } else {
+      edited.onChange(removeWidget(edited.page, selectedId));
+    }
+
+    handleSelect(null);
+  }
+
+  const handleKey = useEffectEvent((event: KeyboardEvent) => {
     const target = event.target instanceof Element ? event.target : null;
     const textSelected = window.getSelection()?.isCollapsed === false;
+    const plain = !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
 
     if (event.defaultPrevented || target?.closest('input, textarea, select, [contenteditable]')) {
       return;
@@ -301,6 +321,13 @@ export function PageEditor({
       copy();
     } else if (isModifierShortcut(event, 'v') && pastable) {
       paste();
+    } else if (
+      (event.key === 'Delete' || event.key === 'Backspace') &&
+      plain &&
+      selectedId !== null &&
+      !target?.closest('[role="dialog"], [role="menu"], [role="listbox"]')
+    ) {
+      removeSelected();
     } else {
       return;
     }
@@ -309,9 +336,9 @@ export function PageEditor({
   });
 
   useEffect(() => {
-    window.addEventListener('keydown', handleClipboardKey);
+    window.addEventListener('keydown', handleKey);
 
-    return () => window.removeEventListener('keydown', handleClipboardKey);
+    return () => window.removeEventListener('keydown', handleKey);
   }, []);
 
   useImperativeHandle(viewRef, () => ({

@@ -65,7 +65,8 @@ const layout: Layout = {
     'low-fuel': { column: 9, row: 5, columnSpan: 4, rowSpan: 4 },
     'to-combat': { column: 13, row: 5, columnSpan: 4, rowSpan: 4 },
     'steady-speed': { column: 17, row: 5, columnSpan: 4, rowSpan: 4 },
-    caption: { column: 21, row: 5, columnSpan: 4, rowSpan: 2 }
+    caption: { column: 21, row: 5, columnSpan: 4, rowSpan: 2 },
+    radar: { column: 21, row: 7, columnSpan: 4, rowSpan: 2 }
   }
 };
 
@@ -121,7 +122,8 @@ const page: PageData = {
         value: { signal: 'fuel', history: { seconds: 10 }, thresholds: { low: { warning: 25, critical: 10 } } }
       }
     },
-    { id: 'caption', type: 'label', options: { label: 'Quantum', align: 'start' } }
+    { id: 'caption', type: 'label', options: { label: 'Quantum', align: 'start' } },
+    { id: 'radar', type: 'radar' }
   ]
 };
 
@@ -437,6 +439,22 @@ export const DuplicateAndRemove: Story = {
 
     await userEvent.click(panel.getByRole('button', { name: 'Duplicate' }));
     await expect(panel.getByRole('heading', { name: 'Hydrogen fuel' })).toBeInTheDocument();
+    await userEvent.click(panel.getByRole('button', { name: 'Remove' }));
+    await expect(panel.getByRole('heading', { name: 'Page' })).toBeInTheDocument();
+  }
+};
+
+/** A widget of a type this version doesn't know, e.g. from a newer one, can only be removed. */
+export const UnknownWidget: Story = { args: { selectedId: 'radar' } };
+
+/** Removing a widget of an unknown type goes back to the page. */
+export const RemovingAnUnknownWidget: Story = {
+  tags: ['!dev', '!visual'],
+  args: { selectedId: 'radar' },
+  play: async ({ canvasElement, userEvent }) => {
+    const panel = within(canvasElement);
+
+    await expect(panel.getByRole('heading', { name: 'radar' })).toBeInTheDocument();
     await userEvent.click(panel.getByRole('button', { name: 'Remove' }));
     await expect(panel.getByRole('heading', { name: 'Page' })).toBeInTheDocument();
   }

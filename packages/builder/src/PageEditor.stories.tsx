@@ -54,6 +54,11 @@ const pageWithBar: Page = blankLayout
     )
   : blankPage;
 
+/** A page with a widget of a type this version doesn't know, e.g. from a newer one. */
+const pageWithUnknown: Page = blankLayout
+  ? addWidget(blankPage, blankLayout, { id: 'radar', type: 'radar' }, { column: 3, row: 3, columnSpan: 6, rowSpan: 4 })
+  : blankPage;
+
 /** A strip along the bottom of the page with two page buttons, as starter profiles have (0026). */
 const strip: SharedSubgrid = {
   areas: {
@@ -612,5 +617,42 @@ export const ShortcutsLeaveTextFieldsAlone: Story = {
     await userEvent.click(screen.getByRole('combobox'));
     await userEvent.keyboard(shortcut('v'));
     await expect(within(canvasElement).queryByRole('button', { name: 'Bar fuel' })).not.toBeInTheDocument();
+  }
+};
+
+/** A widget of an unknown type has properties too, so it can be removed (0023). */
+export const UnknownWidgetSelected: Story = { args: { page: pageWithUnknown, selectedId: 'radar' } };
+
+/** Delete removes the selected widget, as its properties' Remove does. */
+export const DeleteRemovesTheSelection: Story = {
+  tags: ['!dev', '!visual'],
+  args: { page: pageWithBar, selectedId: 'fuel' },
+  play: async ({ canvasElement, userEvent }) => {
+    blurActive();
+    await userEvent.keyboard('{Delete}');
+    await expect(within(canvasElement).queryByRole('button', { name: 'Bar fuel' })).not.toBeInTheDocument();
+  }
+};
+
+/** Backspace does the same, also for a shared subgrid (0026). */
+export const BackspaceRemovesASharedSubgrid: Story = {
+  tags: ['!dev', '!visual'],
+  args: { page: pageWithBar, selectedId: 'shared-subgrid:subgrid-1', subgrids: [strip] },
+  play: async ({ canvasElement, userEvent }) => {
+    blurActive();
+    await userEvent.keyboard('{Backspace}');
+    await expect(within(canvasElement).queryByRole('button', { name: 'Shared subgrid' })).not.toBeInTheDocument();
+    await expect(within(canvasElement).getByRole('button', { name: 'Bar fuel' })).toBeInTheDocument();
+  }
+};
+
+/** Typing in a field never removes the selection. */
+export const BackspaceInAField: Story = {
+  tags: ['!dev', '!visual'],
+  args: { page: pageWithBar, selectedId: 'fuel' },
+  play: async ({ canvasElement, userEvent }) => {
+    await userEvent.click(screen.getByRole('textbox', { name: 'Label' }));
+    await userEvent.keyboard('{Backspace}{Delete}');
+    await expect(within(canvasElement).getByRole('button', { name: 'Bar fuel' })).toBeInTheDocument();
   }
 };
