@@ -227,7 +227,7 @@ export const Warning = {
   }
 } satisfies Story;
 
-/** Critical: red, the same way. */
+/** Critical: the whole bar turns red, as a Readout does, and everything on it takes the text colour. */
 export const Critical = {
   args: {
     characters: 3,

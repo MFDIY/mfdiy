@@ -52,7 +52,16 @@ export type BarProps = {
 
 /** The label and unit on the top line; apart from the value, so a new value doesn't redraw them. */
 const Header = memo(function Header({ label, unit }: { label: string; unit: string | undefined }) {
-  return <Name alignItems='center' gap='1x' label={label} unit={unit} unitClassName={styles.unit} />;
+  return (
+    <Name
+      alignItems='center'
+      gap='1x'
+      label={label}
+      labelClassName={styles.label}
+      unit={unit}
+      unitClassName={styles.unit}
+    />
+  );
 });
 
 /** The end labels, whose rows keep their room when there are none. */
@@ -157,7 +166,7 @@ function lengthOf(number: ReadoutNumber | null): number {
  * vertical bar's end labels sit above and below it, right-aligned with the value; a horizontal bar's
  * at the ends they name. Their rows, and the lanes for the recent range and the thresholds, are kept
  * whether they show or not, so bars of one size line up and are equally thick. Warning and critical
- * turn the fill amber or red and tint the empty track. A reversed bar runs the other way; segments
+ * turn the fill amber or red and tint the empty track; critical fills the whole widget red, as on a Readout. A reversed bar runs the other way; segments
  * are cut out of the track while each is at least 8 px long.
  */
 export function Bar({

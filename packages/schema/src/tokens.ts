@@ -215,7 +215,12 @@ export const tokens = {
     fallback: 'bar.fill.radius',
     description: "Bar: corner radius of a threshold's part where it starts. Unless set, as round as the fill."
   },
-  'bar.track': { tier: 'component', type: 'color', fallback: 'status.off', description: 'Bar: empty track.' },
+  'bar.track': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'primary.3',
+    description: 'Bar: empty track. Unless set, a step brighter than off, so it stands out from the surface.'
+  },
   'bar.track.radius': {
     tier: 'component',
     type: 'length',

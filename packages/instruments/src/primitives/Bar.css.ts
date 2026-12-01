@@ -61,8 +61,25 @@ export const bar = style({
   borderRadius: radius,
   gap: rowGap,
   gridTemplateRows: `auto auto minmax(${plotMinimum}, 1fr)`,
-  padding
+  padding,
+  transition: transition('background-color', 'border-color', 'box-shadow'),
+
+  selectors: {
+    '&[data-state="critical"]': {
+      backgroundColor: token('status.critical'),
+      borderColor: token('status.critical'),
+      boxShadow: glow(token('status.critical'))
+    }
+  }
 });
+
+/** On a critical bar's red, everything on it takes the text colour, as red on red can't be seen. */
+const onCritical = (properties: Record<string, string>) => ({
+  selectors: { [`${bar}[data-state="critical"] &`]: properties }
+});
+
+/** The label, in the text colour on a critical bar. */
+export const label = style([{ transition: transition('color') }, onCritical({ color: token('status.critical.text') })]);
 
 export const minimum = styleVariants({
   vertical: { vars: { [plotMinimum]: `calc(2 * ${endRow} + ${trackMinimum})` } },
@@ -70,10 +87,10 @@ export const minimum = styleVariants({
 });
 
 /** The unit opposite the label, as on a Readout. */
-export const unit = style({
-  color: token('readout.unit'),
-  fontSize: labelFontSize
-});
+export const unit = style([
+  { color: token('readout.unit'), fontSize: labelFontSize, transition: transition('color') },
+  onCritical({ color: token('status.critical.text') })
+]);
 
 /**
  * The value, as wide as the bar for the most characters it can show, at most twice the label's size,
@@ -89,7 +106,7 @@ export const value = style({
 
   selectors: {
     [`${bar}[data-state="warning"] &`]: { color: token('bar.fill.warning') },
-    [`${bar}[data-state="critical"] &`]: { color: token('bar.fill.critical') }
+    [`${bar}[data-state="critical"] &`]: { color: token('status.critical.text') }
   }
 });
 
@@ -112,11 +129,10 @@ export const plot = styleVariants({
   }
 });
 
-export const end = style({
-  color: token('text.dim'),
-  fontSize: endSize,
-  lineHeight: 1
-});
+export const end = style([
+  { color: token('text.dim'), fontSize: endSize, lineHeight: 1, transition: transition('color') },
+  onCritical({ color: token('status.critical.text') })
+]);
 
 /**
  * A vertical bar's end labels run across it, right-aligned, so they line up with the value; a
@@ -132,7 +148,10 @@ export const low = styleVariants({
   horizontal: { gridArea: 'low', marginTop: gap }
 });
 
-/** The empty track, as round as `bar.track.radius`, tinted like a Readout's leading zeros when the bar turns amber or red (0022). */
+/**
+ * The empty track, as round as `bar.track.radius`, tinted like a Readout's leading zeros when the bar
+ * turns amber (0022). On a critical bar's red, the fill takes the text colour and the track a quarter of it.
+ */
 export const track = style({
   backgroundColor: token('bar.track'),
   borderRadius: trackRadius,
@@ -145,8 +164,8 @@ export const track = style({
       color: token('bar.fill.warning')
     },
     [`${bar}[data-state="critical"] &`]: {
-      backgroundColor: `color-mix(in srgb, ${token('bar.fill.critical')} 25%, ${token('bar.track')})`,
-      color: token('bar.fill.critical')
+      backgroundColor: `color-mix(in srgb, ${token('status.critical.text')} 25%, ${token('status.critical')})`,
+      color: token('status.critical.text')
     }
   }
 });
@@ -223,7 +242,8 @@ const cutAlong = (radius: string) => ({
 /** The recent range, as round as `bar.range.radius`; its parts past a threshold are cut by its shape. */
 export const range = styleVariants(cutAlong(rangeRadius), along => [
   along,
-  { backgroundColor: token('history'), transition: transition('clip-path') }
+  { backgroundColor: token('history'), transition: transition('clip-path', 'background-color') },
+  onCritical({ backgroundColor: token('status.critical.text') })
 ]);
 
 /** A threshold's part, on the band or on the recent range, as round as `bar.threshold.radius`. */
@@ -232,9 +252,16 @@ export const threshold = styleVariants(cutAlong(thresholdRadius), along => [
   { transition: transition('clip-path') }
 ]);
 
+/** A threshold's colour; on a critical bar, the text colour, dimmed for warning. */
 export const mark = styleVariants({
-  critical: { backgroundColor: token('status.critical') },
-  warning: { backgroundColor: token('status.warning') }
+  critical: [
+    { backgroundColor: token('status.critical') },
+    onCritical({ backgroundColor: token('status.critical.text') })
+  ],
+  warning: [
+    { backgroundColor: token('status.warning') },
+    onCritical({ backgroundColor: token('status.critical.text'), opacity: '0.5' })
+  ]
 });
 
 /** How many segments the track is cut into. */
