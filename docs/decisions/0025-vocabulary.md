@@ -26,6 +26,7 @@ Help text called the same thing a screen, a display and a profile, and the landi
 | A number's recent history, under a widget's value or beside a bar (0018)         | **history** ("History: 10 s")                                          | graph, sparkline, trend, chart           |
 | The labels at either end of a bar's scale (0018)                                 | **ends** ("Ends", "Low end", "High end")                               | scale labels, min and max, axis          |
 | The hairline around a widget such as a Readout (0018)                            | **box** ("Boxed")                                                      | frame, border, outline                   |
+| Where a Label's text sits, without an action (0018)                              | **alignment** ("Alignment": Left, Centre, Right)                       | justify, align                           |
 
 - **Page** is the MFD term, kept even though people also know web pages. Where the browser page is meant, say something else ("Reload and try again").
 - **Screen** and **device** are different things: a device is what you hold and connect; its screen is the part with a shape.

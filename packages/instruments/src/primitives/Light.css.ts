@@ -1,19 +1,13 @@
-import { createVar, fallbackVar, style } from '@vanilla-extract/css';
+import { createVar, style } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
+import { legendFramePadding } from './Legend.css.js';
 import { glow, transition } from './styleHelpers.js';
-
-/** How much the legend is shrunk so its widest word fits, and it fits on two lines (0018). */
-export const scale = createVar();
 
 const lit = createVar();
 const litLegend = createVar();
 const tint = createVar();
-const padding = '6cqmin';
-const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
-/** Grows with the cell, up to two lines' height, like a Readout's value. */
-const legendSize = `max(9px, min(26cqmin, ${insideHeight} / 2.3))`;
 
 /**
  * Lit, the legend and the rim glow in the light's colour over a dark lens; only critical fills,
@@ -25,7 +19,7 @@ export const light = style({
   border: `${token('border.width')} solid ${token('line')}`,
   borderRadius: token('radius'),
   color: `color-mix(in oklch, ${tint} ${token('light.off.tint')}, ${token('light.off')})`,
-  padding,
+  padding: legendFramePadding,
   transition: transition('background-color', 'border-color', 'box-shadow', 'color', 'text-shadow'),
 
   vars: { [tint]: token('light.on') },
@@ -48,18 +42,4 @@ export const light = style({
       color: token('light.critical.text')
     }
   }
-});
-
-/**
- * The legend, centred, on at most two lines. The tracking after each line's last letter is
- * balanced by as much before its first, so the legend sits in the middle.
- */
-export const legend = style({
-  fontSize: `max(6px, ${legendSize} * ${fallbackVar(scale, '1')})`,
-  letterSpacing: token('label.tracking'),
-  lineHeight: 1.15,
-  paddingInlineStart: token('label.tracking'),
-  textAlign: 'center',
-  textTransform: token('label.case') as 'uppercase',
-  textWrap: 'balance'
 });

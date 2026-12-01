@@ -230,7 +230,7 @@ export function WidgetProperties({
   }
 
   const inputs = Object.entries(manifest.inputs);
-  const options = Object.entries(manifest.options);
+  const options = Object.entries(manifest.options).filter(([, spec]) => !(spec.withoutAction && widget.action));
   const action = catalogue.actions.find(candidate => candidate.id === gameActionOf(widget));
   const shownPageId = pageActionOf(widget);
   const shownPage = pages.find(candidate => candidate.id === shownPageId);

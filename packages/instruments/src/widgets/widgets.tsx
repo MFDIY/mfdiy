@@ -161,7 +161,15 @@ function ReadoutWidget(props: WidgetProps) {
 }
 
 function LabelWidget(props: WidgetProps) {
-  return pressable(props, <Label text={readOption(props, 'label', '') || props.action?.label || 'Label'} />);
+  const align = readOption<string>(props, 'align', 'center');
+
+  return pressable(
+    props,
+    <Label
+      align={props.action ? 'center' : align === 'start' || align === 'end' ? align : 'center'}
+      text={readOption(props, 'label', '') || props.action?.label || 'Label'}
+    />
+  );
 }
 
 const labelOption = { label: 'Label', type: 'string', default: '' } as const;
@@ -295,13 +303,27 @@ export const readoutManifest: WidgetManifest = {
 export const labelManifest: WidgetManifest = {
   type: 'label',
   label: 'Label',
-  description: 'Static text. Given an action, it makes a button, such as one that shows another page.',
+  description:
+    'Static text, such as a caption. Given an action, it makes a button, such as one that shows another page.',
   inputs: {},
-  options: { label: labelOption },
+  options: {
+    label: labelOption,
+    align: {
+      label: 'Alignment',
+      type: 'choice',
+      default: 'center',
+      choices: [
+        { label: 'Left', value: 'start' },
+        { label: 'Centre', value: 'center' },
+        { label: 'Right', value: 'end' }
+      ],
+      withoutAction: true
+    }
+  },
   actionable: true,
   defaultSize: { width: 1 / 6, height: 1 / 4 },
   minSize: { columns: 1, rows: 1 },
-  tokens: ['text', ...pressTokens],
+  tokens: ['text', 'light.off', 'line', ...pressTokens],
   Component: LabelWidget
 };
 

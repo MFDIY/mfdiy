@@ -45,11 +45,15 @@ export type OptionChoice = { label: string; value: string };
  * A static widget setting the user fills in, e.g. a label override, with an optional `description`
  * the builder shows in a toggletip by its label. A `choice` is a few values, all in view (0023).
  */
-export type OptionSpec =
+export type OptionSpec = (
   | { label: string; type: 'string'; default: string; description?: string }
   | { label: string; type: 'number'; default: number; description?: string; min?: number; max?: number }
   | { label: string; type: 'boolean'; default: boolean; description?: string }
-  | { label: string; type: 'choice'; default: string; choices: readonly OptionChoice[]; description?: string };
+  | { label: string; type: 'choice'; default: string; choices: readonly OptionChoice[]; description?: string }
+) & {
+  /** Offered only while the widget has no action, e.g. a Label's alignment, as a button is centred (0018). */
+  withoutAction?: boolean;
+};
 
 export type OptionValue = string | number | boolean;
 

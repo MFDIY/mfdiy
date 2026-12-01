@@ -64,7 +64,8 @@ const layout: Layout = {
     mode: { column: 5, row: 5, columnSpan: 4, rowSpan: 4 },
     'low-fuel': { column: 9, row: 5, columnSpan: 4, rowSpan: 4 },
     'to-combat': { column: 13, row: 5, columnSpan: 4, rowSpan: 4 },
-    'steady-speed': { column: 17, row: 5, columnSpan: 4, rowSpan: 4 }
+    'steady-speed': { column: 17, row: 5, columnSpan: 4, rowSpan: 4 },
+    caption: { column: 21, row: 5, columnSpan: 4, rowSpan: 2 }
   }
 };
 
@@ -119,7 +120,8 @@ const page: PageData = {
       bindings: {
         value: { signal: 'fuel', history: { seconds: 10 }, thresholds: { low: { warning: 25, critical: 10 } } }
       }
-    }
+    },
+    { id: 'caption', type: 'label', options: { label: 'Quantum', align: 'start' } }
   ]
 };
 
@@ -312,8 +314,21 @@ export const LightWithAction: Story = { args: { selectedId: 'gear' } };
 /** A light on a number: off while normal, amber and red as it crosses its thresholds. */
 export const LightOnANumber: Story = { args: { selectedId: 'low-fuel' } };
 
-/** A label with an action is a button: no data, only an action (0018). */
-export const LabelWithAction: Story = { args: { selectedId: 'lights' } };
+/** A label with an action is a button: no data, only an action, and always centred (0018). */
+export const LabelWithAction: Story = {
+  args: { selectedId: 'lights' },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).queryByRole('radiogroup', { name: 'Alignment' })).toBeNull();
+  }
+};
+
+/** A label without an action is a caption, aligned as its author chooses (0018). */
+export const Caption: Story = {
+  args: { selectedId: 'caption' },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('radio', { name: 'Left' })).toBeChecked();
+  }
+};
 
 /** A page button: a widget whose action shows a page (0018). */
 export const PageButton: Story = { args: { selectedId: 'to-combat' } };
