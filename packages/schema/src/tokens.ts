@@ -203,6 +203,18 @@ export const tokens = {
     fallback: 'bar.track.radius',
     description: "Bar: corner radius of the fill's leading end. Unless set, as round as the track."
   },
+  'bar.range.radius': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'bar.fill.radius',
+    description: "Bar: corner radius of the recent range's ends. Unless set, as round as the fill."
+  },
+  'bar.threshold.radius': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'bar.fill.radius',
+    description: "Bar: corner radius of a threshold's part where it starts. Unless set, as round as the fill."
+  },
   'bar.track': { tier: 'component', type: 'color', fallback: 'status.off', description: 'Bar: empty track.' },
   'bar.track.radius': {
     tier: 'component',

@@ -3,7 +3,7 @@ import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/c
 import { fontFamily, token } from '../theme/token.js';
 
 import { zeros } from './Digits.css.js';
-import { labelFontSize, radius } from './shared.css.js';
+import { advance, labelFontSize, radius } from './shared.css.js';
 import { glow, transition } from './styleHelpers.js';
 
 /** Where a part starts along the scale, from 0 (low end) to 1 (high end). */
@@ -24,12 +24,12 @@ export const behind = createVar();
 /** The tracks' radius and the fill's, worked out on the widget like `radius`, so they don't measure the track. */
 const trackRadius = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
 const fillRadius = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
+const rangeRadius = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
+const thresholdRadius = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
 
 /** How many characters the value is sized for. */
 export const characters = createVar();
 
-/** Martian Mono's advance at the MFD's width (87.5 %), as a share of its size. */
-const ADVANCE = 0.65;
 const padding = '6cqmin';
 const gap = '3cqmin';
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
@@ -52,7 +52,9 @@ export const bar = style({
   vars: {
     [radius]: token('radius'),
     [trackRadius]: token('bar.track.radius'),
-    [fillRadius]: token('bar.fill.radius')
+    [fillRadius]: token('bar.fill.radius'),
+    [rangeRadius]: token('bar.range.radius'),
+    [thresholdRadius]: token('bar.threshold.radius')
   },
   backgroundColor: token('surface'),
   border: `${token('border.width')} solid ${token('line')}`,
@@ -80,7 +82,7 @@ export const unit = style({
 export const value = style({
   color: token('bar.value'),
   fontFamily: fontFamily('font.numeric'),
-  fontSize: `max(0px, min(${insideWidth} / (${ADVANCE} * ${characters}), 2 * ${labelFontSize}, ${insideHeight} - 1.2 * ${labelFontSize} - 2 * ${rowGap} - ${plotMinimum}))`,
+  fontSize: `max(0px, min(${insideWidth} / (${advance} * ${characters}), 2 * ${labelFontSize}, ${insideHeight} - 1.2 * ${labelFontSize} - 2 * ${rowGap} - ${plotMinimum}))`,
   fontVariantNumeric: 'tabular-nums',
   lineHeight: 1,
   transition: transition('color'),
@@ -164,22 +166,6 @@ export const band = styleVariants({
 });
 
 /**
- * A part along the bar, from `from` to `to` on the scale: the whole track, scaled down to its share
- * and moved into place, so moving it never lays the page out again and its transitions run on the
- * compositor.
- */
-export const span = styleVariants({
-  vertical: {
-    transform: `translateY(calc(${from} * -100%)) scaleY(calc(${to} - ${from}))`,
-    transformOrigin: 'bottom'
-  },
-  horizontal: {
-    transform: `translateX(calc(${from} * 100%)) scaleX(calc(${to} - ${from}))`,
-    transformOrigin: 'left'
-  }
-});
-
-/**
  * Where the fill can show on either side of zero: from zero to the high end (`ahead`), and from the
  * low end to zero (`behind`). Each clips its fill at zero, so a fill starts square there.
  */
@@ -225,10 +211,26 @@ export const fillPlace = {
   })
 };
 
-export const recent = style({
-  backgroundColor: token('history'),
-  transition: transition('transform')
+/**
+ * A part along a lane, from `from` to `to` on the scale: the whole lane, cut down to its share with
+ * rounded ends, so its rounding never stretches; a change repaints it without laying the page out.
+ */
+const cutAlong = (radius: string) => ({
+  vertical: { clipPath: `inset(calc((1 - ${to}) * 100%) 0 calc(${from} * 100%) 0 round ${radius})` },
+  horizontal: { clipPath: `inset(0 calc((1 - ${to}) * 100%) 0 calc(${from} * 100%) round ${radius})` }
 });
+
+/** The recent range, as round as `bar.range.radius`; its parts past a threshold are cut by its shape. */
+export const range = styleVariants(cutAlong(rangeRadius), along => [
+  along,
+  { backgroundColor: token('history'), transition: transition('clip-path') }
+]);
+
+/** A threshold's part, on the band or on the recent range, as round as `bar.threshold.radius`. */
+export const threshold = styleVariants(cutAlong(thresholdRadius), along => [
+  along,
+  { transition: transition('clip-path') }
+]);
 
 export const mark = styleVariants({
   critical: { backgroundColor: token('status.critical') },

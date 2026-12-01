@@ -99,7 +99,7 @@ const Band = memo(function Band({
     <Box className={[styles.track, styles.band[orientation]]} overflow='hidden' position='relative'>
       {zones.map(zone => (
         <Box
-          className={[styles.span[orientation], styles.mark[zone.state]]}
+          className={[styles.threshold[orientation], styles.mark[zone.state]]}
           cssVariables={barSpan(zone.from, zone.to)}
           inset='none'
           key={`${zone.state}-${zone.from}`}
