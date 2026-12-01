@@ -1,6 +1,13 @@
-import { style } from '@vanilla-extract/css';
+import { createVar, style } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
+
+/**
+ * The theme's radius in pixels, worked out where a widget sets it (`vars: { [radius]: token('radius') }`)
+ * and inherited as is: a radius in `cqmin` would otherwise measure whichever container a part sits
+ * in, such as a bar's track, and come out a different size on every part of one widget.
+ */
+export const radius = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
 
 /** The size of a value's name, which the value's own size leaves room for. */
 export const labelFontSize = 'clamp(9px, 12cqmin, 18px)';

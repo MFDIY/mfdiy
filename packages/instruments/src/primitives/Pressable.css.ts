@@ -2,6 +2,7 @@ import { createVar, keyframes, style } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
+import { radius } from './shared.css.js';
 import { glow, transition } from './styleHelpers.js';
 
 const thickness = token('corner.width');
@@ -9,6 +10,12 @@ const corner = `calc(clamp(6px, 16cqmin, 16px) + ${thickness})`;
 const room = `calc(${thickness} + ${token('corner.gap')})`;
 const color = token('press.cue');
 const pending = token('press.pending');
+/**
+ * The corner box's radius: around the widget at the same distance where the widget is round, but
+ * never rounder than twice the widget, so a nearly square one keeps nearly square corners.
+ */
+const outer = `min(2 * ${radius}, ${radius} + ${room})`;
+const arm = `calc(${corner} + ${radius})`;
 
 /** How long the game's answer shows: fading out when accepted, pulsing three times when refused. */
 const answer = '1200ms';
@@ -36,6 +43,7 @@ const fadeOut = keyframes({ from: { opacity: 1 }, to: { opacity: 0 } });
  * a pressable one draws its corners, with air between them and the widget (0018).
  */
 export const cornerBox = style({
+  vars: { [radius]: token('radius') },
   padding: room
 });
 
@@ -58,19 +66,16 @@ export const pressable = style({
   }
 });
 
-/** The corners: hidden while a rim shows the game's answer, and while the action can't be used. */
+/**
+ * The corners: hidden while a rim shows the game's answer, and while the action can't be used. They
+ * follow the widget's roundness, as the rim does.
+ */
 export const cue = style({
-  background: [
-    `linear-gradient(${color}, ${color}) top left / ${corner} ${thickness}`,
-    `linear-gradient(${color}, ${color}) top left / ${thickness} ${corner}`,
-    `linear-gradient(${color}, ${color}) top right / ${corner} ${thickness}`,
-    `linear-gradient(${color}, ${color}) top right / ${thickness} ${corner}`,
-    `linear-gradient(${color}, ${color}) bottom left / ${corner} ${thickness}`,
-    `linear-gradient(${color}, ${color}) bottom left / ${thickness} ${corner}`,
-    `linear-gradient(${color}, ${color}) bottom right / ${corner} ${thickness}`,
-    `linear-gradient(${color}, ${color}) bottom right / ${thickness} ${corner}`
-  ].join(', '),
-  backgroundRepeat: 'no-repeat',
+  border: `${thickness} solid ${color}`,
+  borderRadius: outer,
+  mask: ['top left', 'top right', 'bottom left', 'bottom right']
+    .map(place => `linear-gradient(#000 0 0) ${place} / ${arm} ${arm} no-repeat`)
+    .join(', '),
   transition: transition('opacity'),
 
   selectors: {
@@ -80,7 +85,7 @@ export const cue = style({
 });
 
 const rim = style({
-  borderRadius: token('radius'),
+  borderRadius: outer,
   mask: 'linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)',
   opacity: 0,
   padding: thickness,
@@ -163,7 +168,7 @@ export const refused = style([
 
 /** The tap feedback's layer: the widget's content box, which clips it (0022). */
 export const tapLayer = style({
-  borderRadius: token('radius'),
+  borderRadius: `max(0px, ${radius} - ${token('border.width')})`,
   inset: `calc(${room} + ${token('border.width')})`,
   overflow: 'hidden'
 });

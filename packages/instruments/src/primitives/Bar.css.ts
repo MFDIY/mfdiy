@@ -3,7 +3,7 @@ import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/c
 import { fontFamily, token } from '../theme/token.js';
 
 import { zeros } from './Digits.css.js';
-import { labelFontSize } from './shared.css.js';
+import { labelFontSize, radius } from './shared.css.js';
 import { glow, transition } from './styleHelpers.js';
 
 /** Where a part starts along the scale, from 0 (low end) to 1 (high end). */
@@ -29,9 +29,10 @@ const hairline = token('border.width');
 const lane = `calc(${laneThickness} + ${gap})`;
 
 export const bar = style({
+  vars: { [radius]: token('radius') },
   backgroundColor: token('surface'),
   border: `${token('border.width')} solid ${token('line')}`,
-  borderRadius: token('radius'),
+  borderRadius: radius,
   gap: '4cqmin',
   gridTemplateRows: 'auto auto minmax(0, 1fr)',
   padding
@@ -97,10 +98,10 @@ export const low = styleVariants({
   horizontal: { gridArea: 'low', marginTop: gap }
 });
 
-/** The empty track, tinted like a Readout's leading zeros when the bar turns amber or red (0022). */
+/** The empty track, as round as the widget, tinted like a Readout's leading zeros when the bar turns amber or red (0022). */
 export const track = style({
   backgroundColor: token('bar.track'),
-  borderRadius: token('radius'),
+  borderRadius: radius,
   color: token('bar.fill'),
   transition: transition('color', 'background-color'),
 

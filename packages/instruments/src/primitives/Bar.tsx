@@ -96,7 +96,7 @@ const Band = memo(function Band({
   const zones = barZones(thresholds, barScale(min, max, reversed), min, max);
 
   return zones.length > 0 ? (
-    <Box className={[styles.track, styles.band[orientation]]} position='relative'>
+    <Box className={[styles.track, styles.band[orientation]]} overflow='hidden' position='relative'>
       {zones.map(zone => (
         <Box
           className={[styles.span[orientation], styles.mark[zone.state]]}
@@ -173,7 +173,7 @@ export function Bar({
           orientation={orientation}
         />
         {recent ? (
-          <Box className={[styles.track, styles.rail[orientation]]} position='relative'>
+          <Box className={[styles.track, styles.rail[orientation]]} overflow='hidden' position='relative'>
             {recent}
           </Box>
         ) : null}
