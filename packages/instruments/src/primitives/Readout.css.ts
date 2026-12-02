@@ -5,14 +5,14 @@ import { fontFamily, token } from '../theme/token.js';
 import { zeros } from './Digits.css.js';
 import { fill as traceFill } from './Trace.css.js';
 import { advance, labelFontSize } from './shared.css.js';
-import { glow, transition } from './styleHelpers.js';
+import { cells, glow, transition } from './styleHelpers.js';
 
 /** How many characters the value is sized for, so it fills the width without changing size as it changes. */
 export const characters = createVar();
 
 const WIDE = '(min-aspect-ratio: 3 / 1)';
-const padding = '6cqmin';
-const gap = '4cqmin';
+const padding = cells(0.24);
+const gap = cells(0.16);
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
 const labelShare = '40cqi';

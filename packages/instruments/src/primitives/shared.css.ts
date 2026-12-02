@@ -18,8 +18,21 @@ export const digitAdvance = createVar();
 /** `digitAdvance`, or Martian Mono's. */
 export const advance = fallbackVar(digitAdvance, '0.65');
 
-/** The size of a value's name, which the value's own size leaves room for. */
-export const labelFontSize = 'clamp(9px, 12cqmin, 18px)';
+/**
+ * One cell of the page's grid (from a cell's edge to the next one's), worked out in pixels where the
+ * page's grid measures it (`LayoutGrid`'s `measuresCell`) and inherited as is, by shared subgrids too.
+ * Widgets size their spacing in it, so neighbours of any size line up inside as their boxes do (0018).
+ */
+export const pageCell = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
+
+/** `pageCell`, set only on a page, so a widget outside one (a story, the library) can fall back. */
+export const cell = createVar();
+
+/**
+ * The size of a value's name, which the value's own size leaves room for: the same on every widget
+ * of a page, and at most 18 px, so labels line up; smaller only in a widget less than 2 cells across.
+ */
+export const labelFontSize = `clamp(9px, min(0.48 * ${fallbackVar(cell, '25cqmin')}, 24cqmin), 18px)`;
 
 export const label = style({
   color: token('text.dim'),

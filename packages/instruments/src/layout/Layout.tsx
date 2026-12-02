@@ -1,6 +1,9 @@
 import type { Area, Grid } from '@mfdiy/schema';
 
 import { Box, type BoxProps } from '@mfdiy/ui/components';
+import { assignInlineVars } from '@vanilla-extract/dynamic';
+
+import * as styles from './Layout.css.js';
 
 /*
  * A page's grid and the areas widgets take up in it come from the document, so they can't be style
@@ -10,13 +13,27 @@ import { Box, type BoxProps } from '@mfdiy/ui/components';
 
 type LayoutGridProps = Omit<BoxProps<'div'>, 'display' | 'style' | 'tagName'> & {
   grid: Grid;
+  /**
+   * Measures one of its cells for the widgets in it to size their spacing in (0018). Only on the
+   * page's own grid, filling a screen padded by `gap`: a shared subgrid's widgets use the page's cells.
+   */
+  measuresCell?: boolean | undefined;
 };
 
 /** A page's grid of equal cells. Place children in it with `LayoutArea`. */
-export function LayoutGrid({ grid, ...restProps }: LayoutGridProps) {
+export function LayoutGrid({ className, cssVariables, grid, measuresCell = false, ...restProps }: LayoutGridProps) {
   return (
     <Box
       {...restProps}
+      className={measuresCell ? [className, styles.measuresCell] : className}
+      cssVariables={
+        measuresCell
+          ? {
+              ...cssVariables,
+              ...assignInlineVars({ [styles.columns]: String(grid.columns), [styles.rows]: String(grid.rows) })
+            }
+          : cssVariables
+      }
       display='grid'
       style={{
         gridTemplateColumns: `repeat(${grid.columns}, minmax(0, 1fr))`,

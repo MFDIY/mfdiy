@@ -123,6 +123,13 @@ A number's recent history, drawn as a widget's **surface**, under its value, so 
 - **Cost:** every history redraws on one shared clock, at most 15 times a second, apart from its widget, which redraws only when its value changes (`useTrace`, `HistoryTrace`). Measured with 24 Readouts with a history each on a production build at a quarter of the CPU's speed: 60 frames a second, as without; at a sixth, 41 against 60.
 - `history.ts`, `useTrace`, `HistoryTrace` and the `Trace` primitive in `packages/instruments`; see `Primitives/Trace` (States, Live, Many). Decided by the maintainer on 2026-11-30.
 
+### Sized by the page's cell
+
+- **A widget's insides are sized in the page's cells, not in its own size** (the maintainer, 2026-12-02). Padding, gaps, lanes, the corners' arms, the history's line and labels measure one cell of the page's grid (from a cell's edge to the next one's; its shorter side where cells are stretched), so widgets of any size side by side line up inside as their boxes do. Sized by each widget instead, a large bar's label and track sat further in than a smaller one's beneath it, and the page looked restless.
+- Labels are one size on the page, at most 18 px, and smaller only in a widget less than 2 cells across. What fills a widget still grows with it: a value, a track's length, a Light's legend.
+- The page's grid measures the cell (`LayoutGrid`'s `measuresCell`, in the MFD and the canvas) and widgets read it as `cells(n)`. A shared subgrid's widgets use the page's cell (0026). Outside a page (Storybook, the library), a widget sizes as if it were 4 cells square. Compared side by side in `Layout/Page cell`.
+- Open: a horizontal Bar 3 cells tall has no room left for its value under a full-size label; before, it drew it at about 6 px. Its layout is still to be settled.
+
 ### Later
 
 - **Group:** a titled frame around several widgets: a nested grid that moves as a unit. _Explored and dropped for now_ (the maintainer, 2026-12-01): a group on the page's own grid, holding the widgets whose cells lie inside it, framed by a hairline in the gap over a faint fill, so no widget shrinks; no title, or one notched into the line. The fill told inside from outside, but the line had nowhere good to go: in the middle of the gap, groups side by side share it and merge; on the cells' edge, it runs through pressable widgets' corners; between the two, groups are barely apart on a phone. And a frame didn't make a page clearer than the widgets' own layout did.

@@ -605,6 +605,7 @@ export function Canvas({
       data-canvas='grid'
       grid={layout.grid}
       height='full'
+      measuresCell={!surround}
       onClick={handleEmptyClick}
       onPointerDown={handleEmptyPointerDown}
       onPointerLeave={() => setHovered(null)}
@@ -771,13 +772,21 @@ function Surround({ children, surround }: SurroundProps) {
         grid={surround.grid}
         height='full'
         isolation='isolate'
+        measuresCell
         opacity='0.5'
         pointerEvents='none'
       >
         {surround.content}
       </LayoutGrid>
       <Box backgroundImage='canvas.shared' className={styles.cover} data-canvas='cover' position='absolute' />
-      <LayoutGrid className={styles.grid} grid={surround.grid} inset='none' pointerEvents='none' position='absolute'>
+      <LayoutGrid
+        className={styles.grid}
+        grid={surround.grid}
+        inset='none'
+        measuresCell
+        pointerEvents='none'
+        position='absolute'
+      >
         <LayoutArea
           area={surround.area}
           className={styles.content}

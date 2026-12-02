@@ -48,6 +48,7 @@ export function MfdRenderer({ document, pageId, onPageChange, themes }: MfdRende
             className={styles.page}
             cssVariables={applyTokens(page.tokens)}
             grid={layout.grid}
+            measuresCell
             minHeight='none'
           >
             {page.widgets.map(widget => {

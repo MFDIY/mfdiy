@@ -3,10 +3,10 @@ import { createVar, keyframes, style } from '@vanilla-extract/css';
 import { token } from '../theme/token.js';
 
 import { radius } from './shared.css.js';
-import { glow, transition } from './styleHelpers.js';
+import { cells, glow, transition } from './styleHelpers.js';
 
 const thickness = token('corner.width');
-const corner = `calc(clamp(6px, 16cqmin, 16px) + ${thickness})`;
+const corner = `calc(clamp(6px, ${cells(0.64)}, 16px) + ${thickness})`;
 const room = `calc(${thickness} + ${token('corner.gap')})`;
 const color = token('press.cue');
 const pending = token('press.pending');

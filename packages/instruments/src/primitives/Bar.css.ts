@@ -4,7 +4,7 @@ import { fontFamily, token } from '../theme/token.js';
 
 import { zeros } from './Digits.css.js';
 import { advance, labelFontSize, radius } from './shared.css.js';
-import { glow, transition } from './styleHelpers.js';
+import { cells, glow, transition } from './styleHelpers.js';
 
 /** Where a part starts along the scale, from 0 (low end) to 1 (high end). */
 export const from = createVar();
@@ -30,15 +30,15 @@ const thresholdRadius = createVar({ syntax: '<length>', inherits: true, initialV
 /** How many characters the value is sized for. */
 export const characters = createVar();
 
-const padding = '6cqmin';
-const gap = '3cqmin';
+const padding = cells(0.24);
+const gap = cells(0.12);
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
-const laneThickness = 'max(3px, 3cqmin)';
+const laneThickness = `max(3px, ${cells(0.12)})`;
 const hairline = token('border.width');
 /** The room kept beside the track for the recent range's rail and the thresholds' band, shown or not. */
 const lane = `calc(${laneThickness} + ${gap})`;
-const rowGap = '4cqmin';
+const rowGap = cells(0.16);
 const endSize = `calc(${labelFontSize} * 0.85)`;
 /** An end label's row: its text, set solid, and the gap between it and the bar. */
 const endRow = `(${endSize} + ${gap})`;
