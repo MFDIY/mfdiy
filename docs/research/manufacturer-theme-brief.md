@@ -59,11 +59,11 @@ Anything a theme doesn't set falls back to the default theme, Phosphor (green on
   'label.tracking': '0.12em',
   'light.off.tint': '40%',
   gap: '1.5cqmin',
-  radius: '0.5cqmin',
-  'border.width': '1px',
-  'corner.width': '2px',
-  'corner.gap': '3px',
-  glow: '1.5cqmin',
+  radius: '0.1cqmin',
+  'border.width': '0.13cqmin',
+  'corner.width': '0.26cqmin',
+  'corner.gap': '0.39cqmin',
+  glow: '0.3cqmin',
   duration: '250ms'
 ```
 
@@ -129,7 +129,7 @@ Anything a theme doesn't set falls back to the default theme, Phosphor (green on
 
 - **Dark themes only** in this exploration: cockpits are dark.
 - **Colours are hex only**: `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`. No names, `rgb()`, `oklch()` or references to other tokens.
-- **Lengths**: a number with `px`, `rem`, `em`, `%`, `vmin`, `vmax`, `vw`, `vh`, `cqmin`, `cqmax`, `cqi` or `cqb`, or `0`. No `calc()`. `cqmin` is a share of the widget's cell (its shorter side), so a widget scales with its cell: about 120–300 px, so `1cqmin` is roughly 1–3 px. Usual ranges: `radius` 0–3cqmin (0 is square; 3cqmin is clearly round), `border.width` 1–2px, `corner.width` 2–3px, `corner.gap` about 3px, `gap` 1–2.2cqmin, `glow` 0–1.5cqmin, `label.tracking` 0.03–0.3em.
+- **Lengths** are in units, a thousandth of the screen's shorter side, written as `cqmin` (`0.1cqmin` is one unit, about a pixel on most screens), or `0`. No `calc()`, and no `px`: everything scales with the screen (0022). `label.tracking` is the exception, in `em`. Usual ranges: `radius` 0–0.6cqmin (0 is square; 0.6cqmin is clearly round), `border.width` 0.13–0.26cqmin, `corner.width` 0.26–0.39cqmin, `corner.gap` about 0.39cqmin, `gap` 1–2.2cqmin, `glow` 0–0.3cqmin, `label.tracking` 0.03–0.3em.
 - **The Bar's roundness** follows `radius` unless set: `bar.track.radius` (its tracks) → `bar.fill.radius` (the fill's leading end) → `bar.range.radius` and `bar.threshold.radius` (the recent range and the threshold parts). Set one only to make it differ, e.g. round widgets with square bars.
 - **Warning and critical are meanings, not hues.** Warning needs attention soon, critical means act now. Amber and red are the defaults, not a rule: pick whatever shouts the right amount on brand, as long as on, warning and critical stand out from each other and from the background. If a brand colour sits near amber or red (e.g. a red brand), move the alarms (a hot magenta critical, a yellow warning) or keep the brand colour off the lit states.
 - **Readable**, checked by the tests with WCAG contrast after resolving fallbacks (at least the given ratio):
@@ -364,8 +364,8 @@ const anvil = theme('Anvil Aerospace', {
     'text.dim': '#bcb38b',
     'readout.label': '#bcb38b',
     'readout.zeros': '#4f5a3a',
-    'border.width': '2px',
-    'corner.width': '3px',
+    'border.width': '0.26cqmin',
+    'corner.width': '0.39cqmin',
     'label.tracking': '0.16em',
     radius: '0'
   }
@@ -391,7 +391,7 @@ const aopoa = theme('AopoA', {
     history: '#4fe0b0',
     'label.case': 'none',
     'label.tracking': '0.03em',
-    radius: '2.5cqmin'
+    radius: '0.5cqmin'
   }
 });
 
@@ -410,7 +410,7 @@ const argo = theme('ARGO Astronautics', {
     'readout.label': '#ff9a4d',
     'readout.unit': '#ff9a4d',
     'press.cue': '#ff7a1a',
-    'border.width': '2px',
+    'border.width': '0.26cqmin',
     gap: '2cqmin',
     'label.tracking': '0.14em',
     radius: '0'
@@ -436,7 +436,7 @@ const banu = theme('Banu', {
     history: '#ffb21a',
     'label.case': 'none',
     'label.tracking': '0.04em',
-    radius: '3cqmin'
+    radius: '0.6cqmin'
   }
 });
 
@@ -456,7 +456,7 @@ const consolidatedOutland = theme('Consolidated Outland', {
     'readout.zeros': '#24566a',
     history: '#ff8a2a',
     'label.tracking': '0.1em',
-    radius: '0.8cqmin'
+    radius: '0.16cqmin'
   }
 });
 
@@ -483,7 +483,7 @@ const crusader = theme('Crusader Industries', {
     'status.on.text': '#0a1d45',
     gap: '1.8cqmin',
     'label.tracking': '0.1em',
-    radius: '0.8cqmin'
+    radius: '0.16cqmin'
   }
 });
 
@@ -520,8 +520,8 @@ const drake = theme('Drake Interplanetary', {
     'status.critical.text': '#ffffff',
     'light.warning': '#ff6a00',
     'light.critical': '#ff1a5a',
-    'border.width': '2px',
-    'corner.width': '3px',
+    'border.width': '0.26cqmin',
+    'corner.width': '0.39cqmin',
     'label.tracking': '0.14em',
     radius: '0'
   }
@@ -543,7 +543,7 @@ const esperia = theme('Esperia', {
     history: '#48e0d2',
     'label.case': 'none',
     'label.tracking': '0.05em',
-    radius: '1.5cqmin'
+    radius: '0.3cqmin'
   }
 });
 
@@ -566,7 +566,7 @@ const gatac = theme('Gatac Manufacture', {
     'readout.zeros': '#4a5a52',
     'label.case': 'none',
     'label.tracking': '0.04em',
-    radius: '2cqmin'
+    radius: '0.4cqmin'
   }
 });
 
@@ -587,7 +587,7 @@ const greycat = theme('Greycat Industrial', {
     'text.dim': '#ffd60a',
     'readout.label': '#ffd60a',
     'press.cue': '#ffd60a',
-    'border.width': '2px',
+    'border.width': '0.26cqmin',
     'label.tracking': '0.12em',
     radius: '0'
   }
@@ -630,7 +630,7 @@ const misc = theme('MISC', {
     'readout.label': '#1f9e8c',
     line: '#14524a',
     'label.tracking': '0.1em',
-    radius: '0.5cqmin'
+    radius: '0.1cqmin'
   }
 });
 
@@ -654,7 +654,7 @@ const mirai = theme('Mirai', {
     'press.cue': '#3fe6ff',
     gap: '1cqmin',
     'label.tracking': '0.18em',
-    radius: '1cqmin'
+    radius: '0.2cqmin'
   }
 });
 
@@ -680,7 +680,7 @@ const origin = theme('Origin Jumpworks', {
     gap: '2.2cqmin',
     'label.case': 'none',
     'label.tracking': '0.08em',
-    radius: '0.3cqmin'
+    radius: '0.06cqmin'
   }
 });
 
@@ -698,7 +698,7 @@ const rsi = theme('Roberts Space Industries', {
     'text.dim': '#6aa9ff',
     'readout.label': '#6aa9ff',
     'label.tracking': '0.12em',
-    radius: '0.5cqmin'
+    radius: '0.1cqmin'
   }
 });
 
@@ -717,9 +717,9 @@ const tumbril = theme('Tumbril Land Systems', {
     'text.dim': '#ec8550',
     'readout.label': '#ec8550',
     history: '#e2733d',
-    'border.width': '2px',
+    'border.width': '0.26cqmin',
     'label.tracking': '0.12em',
-    radius: '0.3cqmin'
+    radius: '0.06cqmin'
   }
 });
 

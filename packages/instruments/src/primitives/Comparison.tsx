@@ -2,24 +2,39 @@ import type { ReactNode } from 'react';
 
 import { Box } from '@mfdiy/ui/components';
 
+import { LayoutArea, LayoutGrid } from '../layout/Layout.js';
 import { applyTokens } from '../theme/applyTokens.js';
 import { findStorybookTheme } from '../theme/exploration/storybookThemes.js';
 import { root } from '../theme/root.css.js';
+import { token } from '../theme/token.js';
+
+import * as styles from './Comparison.css.js';
 
 type ComparisonProps = {
-  cell?: { height: number; width: number } | undefined;
   columns: readonly string[];
   rows: readonly { cells: readonly ReactNode[]; name: string }[];
+  /** Each widget's size, in the page's cells (`STORY_CELL`); a new widget's, 5 × 3, unless set. */
+  size?: { columns: number; rows: number } | undefined;
   themeName: string;
 };
 
 /**
- * Stories only: a table of widgets on an MFD in the theme picked in the toolbar, one row per look
- * being compared, each cell about the size of a widget on a tablet. Narrower on a phone, so it fits.
+ * Stories only: the page's cell in the instruments' Storybook, in pixels, about a laptop's canvas at
+ * fit, so a widget a story draws in cells looks as it does on a page of that size (0018). Set on every
+ * story by `storyCell`; a story that draws a page of its own measures its own.
  */
-export function Comparison({ cell = { height: 88, width: 150 }, columns, rows, themeName }: ComparisonProps) {
+export const STORY_CELL = 40;
+
+/** The size in pixels of a widget that takes up this many of the story's cells, as on a page. */
+export const inCells = (count: number) => `calc(${count * STORY_CELL}px - ${token('gap')})`;
+
+/**
+ * Stories only: a table of widgets on an MFD in the theme picked in the toolbar, one row per look
+ * being compared, each widget in a grid area of `size` cells of the story's page (`STORY_CELL`), as on a page.
+ */
+export function Comparison({ columns, rows, size = { columns: 5, rows: 3 }, themeName }: ComparisonProps) {
   const theme = findStorybookTheme(themeName);
-  const template = `minmax(72px, 112px) repeat(${columns.length}, minmax(0, ${cell.width}px))`;
+  const template = `minmax(72px, 112px) repeat(${columns.length}, minmax(0, ${inCells(size.columns)}))`;
 
   return (
     <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
@@ -27,7 +42,7 @@ export function Comparison({ cell = { height: 88, width: 150 }, columns, rows, t
         style={{
           display: 'grid',
           gap: '12px',
-          gridAutoRows: `${cell.height}px`,
+          gridAutoRows: inCells(size.rows),
           gridTemplateColumns: template,
           gridTemplateRows: '16px'
         }}
@@ -42,7 +57,17 @@ export function Comparison({ cell = { height: 88, width: 150 }, columns, rows, t
           <div key={row.name} style={{ alignSelf: 'center', font: '12px monospace', opacity: 0.7 }}>
             {row.name}
           </div>,
-          ...row.cells.map((content, index) => <div key={`${row.name}-${index}`}>{content}</div>)
+          ...row.cells.map((content, index) => (
+            <LayoutGrid className={styles.grid} grid={size} height='full' key={`${row.name}-${index}`}>
+              <LayoutArea
+                area={{ column: 1, columnSpan: size.columns, row: 1, rowSpan: size.rows }}
+                minHeight='none'
+                minWidth='none'
+              >
+                {content}
+              </LayoutArea>
+            </LayoutGrid>
+          ))
         ])}
       </div>
     </Box>

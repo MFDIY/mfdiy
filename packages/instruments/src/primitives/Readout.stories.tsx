@@ -151,7 +151,6 @@ export const States: Story = {
   parameters: { mfdFrame: false },
   render: (_args, context) => (
     <Comparison
-      cell={{ height: 96, width: 150 }}
       columns={cases.map(entry => entry.name)}
       rows={[true, false].flatMap(boxed =>
         [false, true].map(pressable => ({
@@ -161,6 +160,7 @@ export const States: Story = {
           ))
         }))
       )}
+      size={{ columns: 4, rows: 2 }}
       themeName={String(context.globals['theme'] ?? '')}
     />
   )

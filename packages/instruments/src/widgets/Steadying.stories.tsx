@@ -101,12 +101,12 @@ function Steadying({
 }) {
   return (
     <Comparison
-      cell={{ height: 88, width: 180 }}
       columns={columns}
       rows={ways.map(way => ({
         name: way.name,
         cells: values.map((value, index) => <SteadyReadout key={columns[index]} options={way.options} value={value} />)
       }))}
+      size={{ columns: 5, rows: 2 }}
       themeName={themeName}
     />
   );

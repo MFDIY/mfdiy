@@ -21,7 +21,12 @@ import * as v from 'valibot';
  */
 export const THEME_SCHEMA_VERSION = 3;
 
-export const tokenTypes = ['color', 'length', 'percentage', 'font', 'duration', 'keyword'] as const;
+/**
+ * What a token's value is. A `length` is in units, thousandths of the screen's shorter side, written
+ * as `cqmin` (`0.1cqmin` is a unit), so everything on an MFD scales with the screen (0022);
+ * `tracking` is letter spacing, in `em`.
+ */
+export const tokenTypes = ['color', 'length', 'tracking', 'percentage', 'font', 'duration', 'keyword'] as const;
 
 export type TokenType = (typeof tokenTypes)[number];
 
@@ -97,7 +102,7 @@ export const tokens = {
     values: ['uppercase', 'none'],
     description: 'Letter case of labels: `uppercase`, or `none` to show them as typed.'
   },
-  'label.tracking': { tier: 'primitive', type: 'length', description: 'Letter spacing of labels.' },
+  'label.tracking': { tier: 'primitive', type: 'tracking', description: 'Letter spacing of labels.' },
   'light.off.tint': {
     tier: 'primitive',
     type: 'percentage',
@@ -106,14 +111,18 @@ export const tokens = {
   gap: {
     tier: 'primitive',
     type: 'length',
-    description: 'Space between widgets, and around them. Relative units (`cqmin`) scale it with the display.'
+    description: 'Space between widgets, and around them.'
   },
   radius: {
     tier: 'primitive',
     type: 'length',
     description: "Corner radius of widgets, and of their parts unless a part's own radius is set."
   },
-  'border.width': { tier: 'primitive', type: 'length', description: 'Width of outlines.' },
+  'border.width': {
+    tier: 'primitive',
+    type: 'length',
+    description: 'Width of outlines, and the least width of thin lines.'
+  },
   'corner.width': {
     tier: 'primitive',
     type: 'length',
@@ -382,7 +391,31 @@ const NUMBER = String.raw`-?(?:\d+\.?\d*|\.\d+)`;
 /** Hex only (0022): `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`. */
 const HEX_COLOR_PATTERN = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
-const LENGTH_PATTERN = new RegExp(`^(?:0|${NUMBER}(?:px|rem|em|%|vmin|vmax|vw|vh|cqmin|cqmax|cqi|cqb))$`, 'i');
+/** Units only, never negative (0022): `0`, or `cqmin` measured against the screen. */
+const LENGTH_PATTERN = /^(?:0|(?:\d+\.?\d*|\.\d+)cqmin)$/;
+
+/**
+ * A length as the theme editor shows it: a plain number of units (0022), with no CSS unit, which a
+ * player never sees. `undefined` for a value that isn't a length.
+ */
+export function lengthToUnits(value: string): number | undefined {
+  const trimmed = value.trim();
+
+  if (!LENGTH_PATTERN.test(trimmed)) {
+    return undefined;
+  }
+
+  return trimmed === '0' ? 0 : Math.round(parseFloat(trimmed) * 10 * 1000) / 1000;
+}
+
+/** A number of units, as a player types it in the theme editor, as a theme stores it (0022). */
+export function unitsToLength(units: number): string {
+  const tenths = Math.round(Math.max(0, units) * 1000) / 10000;
+
+  return tenths === 0 ? '0' : `${tenths}cqmin`;
+}
+
+const TRACKING_PATTERN = new RegExp(`^(?:0|${NUMBER}em)$`);
 
 /** A whole or decimal percentage from 0 to 100. */
 const PERCENTAGE_PATTERN = /^(?:100|\d{1,2}(?:\.\d+)?)%$/;
@@ -403,6 +436,8 @@ export function isValidTokenValue(token: TokenName, value: string): boolean {
       return HEX_COLOR_PATTERN.test(trimmed);
     case 'length':
       return LENGTH_PATTERN.test(trimmed);
+    case 'tracking':
+      return TRACKING_PATTERN.test(trimmed);
     case 'percentage':
       return PERCENTAGE_PATTERN.test(trimmed);
     case 'duration':

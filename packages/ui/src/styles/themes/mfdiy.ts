@@ -57,12 +57,12 @@ export const mfdiy: Record<PrimitiveTokenName, string> = {
   'label.case': 'uppercase',
   'label.tracking': '0.14em',
   'light.off.tint': '40%',
-  // MFD spacing; the interface has its own spacing scale.
+  // MFD lengths, in units (0022); the interface has its own sizes, in pixels.
   gap: '1.5cqmin',
   radius: '0',
-  'border.width': '1px',
-  'corner.width': '2px',
-  'corner.gap': '3px',
-  glow: '10px',
+  'border.width': '0.13cqmin',
+  'corner.width': '0.26cqmin',
+  'corner.gap': '0.39cqmin',
+  glow: '1cqmin',
   duration: '150ms'
 };

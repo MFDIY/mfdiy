@@ -4,7 +4,8 @@ import { fontFamily, token } from '../theme/token.js';
 
 import { zeros } from './Digits.css.js';
 import { advance, labelFontSize, radius } from './shared.css.js';
-import { cells, glow, pixels, transition } from './styleHelpers.js';
+import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LANE, PADDING, THIN_LANE } from './sizes.js';
+import { cells, glow, transition } from './styleHelpers.js';
 
 /** Where a part starts along the scale, from 0 (low end) to 1 (high end). */
 export const from = createVar();
@@ -30,11 +31,12 @@ const thresholdRadius = createVar({ syntax: '<length>', inherits: true, initialV
 /** How many characters the value is sized for. */
 export const characters = createVar();
 
-const padding = cells(0.24);
-const gap = cells(0.12);
+const padding = cells(PADDING);
+const gap = cells(BAR_GAP);
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
-const laneThickness = `max(${pixels(3)}, ${cells(0.12)})`;
+/** How thick a lane is: `LANE`, or `THIN_LANE` on a bar too short for it (0018). */
+const laneThickness = createVar();
 const hairline = token('border.width');
 /** The room beside the track for the recent range's rail or the thresholds' band. */
 const lane = `calc(${laneThickness} + ${gap})`;
@@ -43,8 +45,8 @@ const railLane = createVar();
 const bandLane = createVar();
 /** 1 while the end labels show, 0 while they don't. */
 const endsShown = createVar();
-const rowGap = cells(0.16);
-const endSize = `calc(${labelFontSize} * 0.85)`;
+const rowGap = cells(BAR_ROW_GAP);
+const endSize = `calc(${labelFontSize} * ${END_SCALE})`;
 /** An end label's row: its text, set solid, and the gap between it and the bar. */
 const endRow = `(${endSize} + ${gap})`;
 /** The least the track keeps across and along, however small the widget: twice a lane. */
@@ -56,6 +58,7 @@ const plotMinimum = createVar();
 export const bar = style({
   vars: {
     [radius]: token('radius'),
+    [laneThickness]: cells(LANE),
     [railLane]: lane,
     [bandLane]: lane,
     [endsShown]: '1',
@@ -116,10 +119,9 @@ export const unit = style([
  * The value, as wide as the bar for the most characters it can show, at most twice the label's size,
  * and no taller than the room the label and the plot's minimum leave.
  */
-export const value = style({
+const valueLook = {
   color: token('bar.value'),
   fontFamily: fontFamily('font.numeric'),
-  fontSize: `max(0px, min(${insideWidth} / (${advance} * ${characters}), 2 * ${labelFontSize}, ${insideHeight} - 1.2 * ${labelFontSize} - 2 * ${rowGap} - ${plotMinimum}))`,
   fontVariantNumeric: 'tabular-nums',
   lineHeight: 1,
   transition: transition('color'),
@@ -128,7 +130,83 @@ export const value = style({
     [`${bar}[data-state="warning"] &`]: { color: token('bar.fill.warning') },
     [`${bar}[data-state="critical"] &`]: { color: token('status.critical.text') }
   }
+} as const;
+
+export const value = style({
+  ...valueLook,
+  fontSize: `max(0px, min(${insideWidth} / (${advance} * ${characters}), 2 * ${labelFontSize}, ${insideHeight} - 1.2 * ${labelFontSize} - 2 * ${rowGap} - ${plotMinimum}))`
 });
+
+/**
+ * A horizontal bar too short for its value under the top line (`barFit`, 0018): the value moves onto
+ * the top line, after the label and before the unit, at the label's size so the line stays where it
+ * is, and the plot takes the rest of the height.
+ */
+export const onLine = style({
+  alignItems: 'last baseline',
+  gridTemplateColumns: 'minmax(0, 1fr) auto',
+  gridTemplateRows: `auto minmax(${plotMinimum}, 1fr)`
+});
+
+/** On a bar shorter still, lanes half as thick. */
+export const thin = style({
+  vars: { [laneThickness]: cells(THIN_LANE) }
+});
+
+/**
+ * On a bar too short for its top line, the track alone fills the room inside its padding, however
+ * little, with the top line drawn over it: no lanes, no end labels.
+ */
+export const single = style({
+  gridTemplateRows: 'minmax(0, 1fr)'
+});
+
+globalStyle(`${single} > *`, { gridTemplateAreas: '"track track"', gridTemplateRows: 'minmax(0, 1fr)' });
+
+export const lineValue = style({
+  ...valueLook,
+  alignItems: 'baseline',
+  fontSize: labelFontSize
+});
+
+/** The plot under a top line that holds the value, across both its columns. */
+export const acrossLine = style({
+  alignSelf: 'stretch',
+  gridColumn: '1 / -1'
+});
+
+/** Where the fill ends, as `ahead` and `behind`, following the fill as it slides, for the text over it. */
+const inkAhead = createVar({ syntax: '<number>', inherits: true, initialValue: '0' });
+const inkBehind = createVar({ syntax: '<number>', inherits: true, initialValue: '0' });
+
+/**
+ * The top line drawn over a single-line bar's track, as large as the track lets it be. Drawn twice:
+ * on the track, cut away where the fill is, and inked in the widget's own colour over the fill, so
+ * it reads as inverted wherever the fill passes.
+ */
+export const overlay = style({
+  vars: { [inkAhead]: ahead, [inkBehind]: behind },
+  fontSize: `min(${cells(LABEL)}, 70cqh)`,
+  paddingInline: gap,
+  transition: `${inkAhead} ${token('duration')} ease, ${inkBehind} ${token('duration')} ease`
+});
+
+globalStyle(`${bar} ${overlay} *`, { fontSize: 'inherit' });
+
+export const offFill = style({
+  maskImage: `linear-gradient(to right, #000 calc(${inkBehind} * 100%), transparent 0, transparent calc(${inkAhead} * 100%), #000 0)`
+});
+
+export const onFill = style({
+  clipPath: `inset(0 calc((1 - ${inkAhead}) * 100%) 0 calc(${inkBehind} * 100%))`,
+  color: token('surface'),
+
+  selectors: {
+    [`${bar}[data-state="critical"] &`]: { color: token('status.critical') }
+  }
+});
+
+globalStyle(`${bar}[data-state] ${onFill} *`, { color: 'inherit' });
 
 /** Under warning and critical, leading zeros take the value's colour, dimmed, as on a Readout (0022). */
 globalStyle(`${bar}:is([data-state="warning"], [data-state="critical"]) ${zeros}`, {
@@ -288,7 +366,7 @@ export const mark = styleVariants({
 export const segments = createVar();
 
 /** The shortest a segment can be for segments to show; shorter, they'd only make the bar look striped. */
-const MIN_SEGMENT = pixels(8);
+const MIN_SEGMENT = cells(0.16);
 const segmentGap = `calc(2 * ${hairline})`;
 
 /** A gap between segments: none while a segment along `length` would be shorter than `MIN_SEGMENT`. */

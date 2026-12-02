@@ -84,8 +84,8 @@ const anvil = theme('Anvil Aerospace', {
     'press.cue': '#d6aa4c',
     accent: '#d6aa4c',
     'status.on': '#e8e4d0',
-    'border.width': '2px',
-    'corner.width': '3px',
+    'border.width': '0.26cqmin',
+    'corner.width': '0.39cqmin',
     glow: '0',
     'label.tracking': '0.06em',
     radius: '0'
@@ -111,7 +111,7 @@ const aopoa = theme('AopoA', {
     history: '#4fe0b0',
     'label.case': 'none',
     'label.tracking': '0.03em',
-    radius: '2.5cqmin'
+    radius: '0.5cqmin'
   }
 });
 
@@ -130,7 +130,7 @@ const argo = theme('ARGO Astronautics', {
     'readout.unit': '#ff9a4d',
     'bar.unit': '#ff9a4d',
     'press.cue': '#ff7a1a',
-    'border.width': '2px',
+    'border.width': '0.26cqmin',
     gap: '2cqmin',
     'label.tracking': '0.14em',
     radius: '0'
@@ -155,7 +155,7 @@ const banu = theme('Banu', {
     history: '#ffb21a',
     'label.case': 'none',
     'label.tracking': '0.04em',
-    radius: '3cqmin'
+    radius: '0.6cqmin'
   }
 });
 
@@ -174,7 +174,7 @@ const consolidatedOutland = theme('Consolidated Outland', {
     'digits.zeros': '#24566a',
     history: '#ff8a2a',
     'label.tracking': '0.1em',
-    radius: '0.8cqmin'
+    radius: '0.16cqmin'
   }
 });
 
@@ -200,7 +200,7 @@ const crusader = theme('Crusader Industries', {
     history: '#9cc8ff',
     gap: '1.8cqmin',
     'label.tracking': '0.1em',
-    radius: '0.8cqmin'
+    radius: '0.16cqmin'
   }
 });
 
@@ -238,8 +238,8 @@ const drake = theme('Drake Interplanetary', {
     'status.critical.text': '#ffffff',
     'light.warning': '#ff6a00',
     'light.critical': '#ff1a5a',
-    'border.width': '2px',
-    'corner.width': '3px',
+    'border.width': '0.26cqmin',
+    'corner.width': '0.39cqmin',
     'label.tracking': '0.14em',
     radius: '0'
   }
@@ -260,7 +260,7 @@ const esperia = theme('Esperia', {
     history: '#48e0d2',
     'label.case': 'none',
     'label.tracking': '0.05em',
-    radius: '1.5cqmin'
+    radius: '0.3cqmin'
   }
 });
 
@@ -282,7 +282,7 @@ const gatac = theme('Gatac Manufacture', {
     'digits.zeros': '#4a5a52',
     'label.case': 'none',
     'label.tracking': '0.04em',
-    radius: '2cqmin'
+    radius: '0.4cqmin'
   }
 });
 
@@ -302,7 +302,7 @@ const greycat = theme('Greycat Industrial', {
     'text.dim': '#ffd60a',
     'readout.label': '#ffd60a',
     'press.cue': '#ffd60a',
-    'border.width': '2px',
+    'border.width': '0.26cqmin',
     'label.tracking': '0.12em',
     radius: '0'
   }
@@ -343,7 +343,7 @@ const misc = theme('MISC', {
     'readout.label': '#1f9e8c',
     line: '#14524a',
     'label.tracking': '0.1em',
-    radius: '0.5cqmin'
+    radius: '0.1cqmin'
   }
 });
 
@@ -369,7 +369,7 @@ const mirai = theme('Mirai', {
     accent: '#45d4ff',
     'status.on': '#f0f2f5',
     gap: '1.2cqmin',
-    glow: '0.8cqmin',
+    glow: '0.16cqmin',
     'label.tracking': '0.1em',
     radius: '0'
   }
@@ -396,7 +396,7 @@ const origin = theme('Origin Jumpworks', {
     gap: '2.2cqmin',
     'label.case': 'none',
     'label.tracking': '0.08em',
-    radius: '0.3cqmin'
+    radius: '0.06cqmin'
   }
 });
 
@@ -413,7 +413,7 @@ const rsi = theme('Roberts Space Industries', {
     'text.dim': '#6aa9ff',
     'readout.label': '#6aa9ff',
     'label.tracking': '0.12em',
-    radius: '0.5cqmin'
+    radius: '0.1cqmin'
   }
 });
 
@@ -431,9 +431,9 @@ const tumbril = theme('Tumbril Land Systems', {
     'text.dim': '#ec8550',
     'readout.label': '#ec8550',
     history: '#e2733d',
-    'border.width': '2px',
+    'border.width': '0.26cqmin',
     'label.tracking': '0.12em',
-    radius: '0.3cqmin'
+    radius: '0.06cqmin'
   }
 });
 
@@ -453,9 +453,9 @@ const forge = theme('Forge', {
     'digits.zeros': '#2f4a70',
     'bar.track': '#1d3456',
     'press.cue': '#7f9fc8',
-    'border.width': '2px',
-    'corner.width': '3px',
-    glow: '0.6cqmin',
+    'border.width': '0.26cqmin',
+    'corner.width': '0.39cqmin',
+    glow: '0.12cqmin',
     'label.tracking': '0.08em',
     radius: '0'
   }
@@ -479,9 +479,9 @@ const hauler = theme('Hauler', {
     'digits.zeros': '#24524b',
     'bar.track': '#16403a',
     history: '#2fd0b8',
-    glow: '1cqmin',
+    glow: '0.2cqmin',
     'label.tracking': '0.1em',
-    radius: '0.6cqmin'
+    radius: '0.12cqmin'
   }
 });
 
@@ -505,7 +505,7 @@ const concours = theme('Concours', {
     gap: '2.2cqmin',
     'label.case': 'none',
     'label.tracking': '0.06em',
-    radius: '0.3cqmin'
+    radius: '0.06cqmin'
   }
 });
 
@@ -532,7 +532,7 @@ const watch = theme('Watch', {
     'bar.track': '#2c0a06',
     history: '#8a2418',
     'press.cue': '#b8382a',
-    glow: '0.6cqmin',
+    glow: '0.12cqmin',
     'label.tracking': '0.22em',
     radius: '0'
   }
@@ -557,7 +557,7 @@ const cirrus = theme('Cirrus', {
     history: '#4a8fe0',
     glow: '0',
     'label.tracking': '0.08em',
-    radius: '0.8cqmin'
+    radius: '0.16cqmin'
   }
 });
 

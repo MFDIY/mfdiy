@@ -2,6 +2,8 @@ import { createVar, fallbackVar, style } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
+import { LABEL, LABEL_IN_SMALL } from './sizes.js';
+
 /**
  * The theme's radius in pixels, worked out where a widget sets it (`vars: { [radius]: token('radius') }`)
  * and inherited as is: a radius in `cqmin` would otherwise measure whichever container a part sits
@@ -25,21 +27,15 @@ export const advance = fallbackVar(digitAdvance, '0.65');
  */
 export const pageCell = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
 
-/**
- * How far the builder's canvas is zoomed in from fitting the page, which it lays out again at each
- * zoom (0024): 1 everywhere else. A widget's least and greatest sizes in pixels (`pixels`) grow with
- * it, so zooming magnifies a widget rather than laying it out anew, as its cell grows (0018).
- */
-export const zoom = createVar({ syntax: '<number>', inherits: true, initialValue: '1' });
-
 /** `pageCell`, set only on a page, so a widget outside one (a story, the library) can fall back. */
 export const cell = createVar();
 
 /**
  * The size of a value's name, which the value's own size leaves room for: the same on every widget
- * of a page, and at most 18 px, so labels line up; smaller only in a widget less than 2 cells across.
+ * of a page, so labels line up; smaller only in a widget less than 1.25 cells across. A share of the
+ * cell, never pixels, so a page looks the same at any size, on the canvas as on the MFD (0018).
  */
-export const labelFontSize = `clamp(9px * ${zoom}, min(0.48 * ${fallbackVar(cell, '25cqmin')}, 24cqmin), 18px * ${zoom})`;
+export const labelFontSize = `min(${LABEL} * ${fallbackVar(cell, '25cqmin')}, ${LABEL_IN_SMALL * 100}cqmin)`;
 
 export const label = style({
   color: token('text.dim'),

@@ -226,7 +226,6 @@ export const States: Story = {
   parameters: { mfdFrame: false },
   render: (_args, context) => (
     <Comparison
-      cell={{ height: 110, width: 170 }}
       columns={stateCases.map(name => signals[name].label)}
       rows={([10, 60, 300] as const).flatMap(seconds =>
         [false, true].map(fill => ({
@@ -234,6 +233,7 @@ export const States: Story = {
           cells: stateCases.map(name => <FixedReadout fill={fill} key={name} name={name} seconds={seconds} />)
         }))
       )}
+      size={{ columns: 4, rows: 3 }}
       themeName={String(context.globals['theme'] ?? '')}
     />
   )
@@ -358,7 +358,6 @@ export const Live: Story = {
 
     return (
       <Comparison
-        cell={{ height: 110, width: 170 }}
         columns={liveCases.map(name => signals[name].label)}
         rows={historyWindows.flatMap(seconds =>
           [false, true].map(fill => ({
@@ -368,6 +367,7 @@ export const Live: Story = {
             ))
           }))
         )}
+        size={{ columns: 4, rows: 3 }}
         themeName={String(context.globals['theme'] ?? '')}
       />
     );

@@ -1,16 +1,18 @@
 import type { Thresholds } from '@mfdiy/schema';
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 
 import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
-import { memo, useMemo } from 'react';
+import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import * as styles from './Bar.css.js';
 import { zeros } from './Digits.css.js';
 import { Digits, type ReadoutNumber } from './Digits.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
+import { fitHorizontalBar, type BarFit } from './barFit.js';
 import { barScale, barSpan, barZones, type BarZone } from './barScale.js';
+import { pageCell } from './shared.css.js';
 
 export const barOrientations = ['horizontal', 'vertical'] as const;
 
@@ -140,6 +142,139 @@ const FillSide = memo(function FillSide({
   );
 });
 
+/** The value on drums, dashes without one, and on the top line its unit after it. */
+function Value({
+  className,
+  number,
+  size,
+  unit
+}: {
+  className: string;
+  number: ReadoutNumber | null;
+  size: number;
+  unit?: string | undefined;
+}) {
+  return (
+    <Box
+      className={className}
+      cssVariables={assignInlineVars({ [styles.characters]: String(size) })}
+      display='flex'
+      flexShrink='0'
+      gap='1x'
+      justifyContent='flex-end'
+      overflow='hidden'
+      whiteSpace='nowrap'
+    >
+      {number ? (
+        <Digits number={number} />
+      ) : (
+        <Box className={zeros} tagName='span'>
+          {'-'.repeat(size)}
+        </Box>
+      )}
+      {unit ? (
+        <Box className={styles.unit} tagName='span'>
+          {unit}
+        </Box>
+      ) : null}
+    </Box>
+  );
+}
+
+/** The top line over a single-line bar's track, on the track or, inked, over the fill. */
+function Overlay({
+  label,
+  number,
+  onFill,
+  size,
+  unit
+}: {
+  label: string;
+  number: ReadoutNumber | null;
+  onFill: boolean;
+  size: number;
+  unit: string | undefined;
+}) {
+  return (
+    <Box
+      alignItems='center'
+      aria-hidden={onFill || undefined}
+      className={[styles.overlay, onFill ? styles.onFill : styles.offFill]}
+      display='flex'
+      gap='1x'
+      inset='none'
+      position='absolute'
+    >
+      <Name flexGrow='1' label={label} labelClassName={styles.label} />
+      <Value className={styles.lineValue} number={number} size={size} unit={unit} />
+    </Box>
+  );
+}
+
+const cellName = pageCell.replace(/^var\((--[^,)]+).*$/, '$1');
+
+/** The bar's room inside its outline, in the page's cells, along one axis. */
+function cellsOf(element: HTMLElement, cell: number, axis: 'columns' | 'rows'): number {
+  const own = axis === 'rows' ? element.offsetHeight : element.offsetWidth;
+  const frame = getComputedStyle(element);
+  const border = parseFloat(axis === 'rows' ? frame.borderTopWidth : frame.borderLeftWidth) || 0;
+
+  return (own - 2 * border) / cell;
+}
+
+/**
+ * How a horizontal bar fits its height (`fitHorizontalBar`, 0018), worked out in the page's cells
+ * whenever the bar changes size. Every length scales with the screen (0022), so the step is the
+ * same at any size. Outside a page, as if it were 4 cells square. A vertical bar always fits as
+ * `below`.
+ */
+function useBarFit(
+  frame: RefObject<HTMLDivElement | null>,
+  { band, ends, horizontal, rail }: { band: boolean; ends: boolean; horizontal: boolean; rail: boolean }
+): BarFit {
+  const [fit, setFit] = useState<BarFit>('below');
+
+  useLayoutEffect(() => {
+    const element = frame.current;
+
+    if (!horizontal || !element) {
+      return;
+    }
+
+    function measure() {
+      if (!element) {
+        return;
+      }
+
+      const height = element.offsetHeight;
+      const width = element.offsetWidth;
+      const cell = parseFloat(getComputedStyle(element).getPropertyValue(cellName)) || Math.min(width, height) / 4;
+
+      if (height > 0 && width > 0 && cell > 0) {
+        setFit(
+          fitHorizontalBar({
+            band,
+            columns: cellsOf(element, cell, 'columns'),
+            ends,
+            rail,
+            rows: cellsOf(element, cell, 'rows')
+          })
+        );
+      }
+    }
+
+    measure();
+
+    const observer = new ResizeObserver(measure);
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [band, ends, frame, horizontal, rail]);
+
+  return horizontal ? fit : 'below';
+}
+
 function lengthOf(number: ReadoutNumber | null): number {
   return number ? (number.sign + number.zeros + number.digits).length : 0;
 }
@@ -151,9 +286,11 @@ function lengthOf(number: ReadoutNumber | null): number {
  * scale from −5 to 10 fills either way from a third of the way along; otherwise from the low end. A
  * vertical bar's end labels sit above and below it, right-aligned with the value; a horizontal bar's
  * at the ends they name. Without end labels, a recent range or thresholds, the track grows into
- * their room. Warning and critical
- * turn the fill amber or red and tint the empty track; critical fills the whole widget red, as on a Readout. A reversed bar runs the other way; segments
- * are cut out of the track while each is at least 8 px long.
+ * their room. A horizontal bar too short for all of it gives way in steps (`barFit`): the value
+ * moves onto the top line, then the end labels go, then the lanes thin, and last the top line is
+ * drawn over the track, without the lanes. Warning and critical turn the fill amber or red and tint the empty track;
+ * critical fills the whole widget red, as on a Readout. A reversed bar runs the other way; segments
+ * are cut out of the track while each is at least a sixth of a cell long.
  */
 export function Bar({
   characters,
@@ -180,41 +317,58 @@ export function Bar({
     () => barZones(thresholds, barScale(min, max, reversed), min, max),
     [thresholds, min, max, reversed]
   );
+  const frame = useRef<HTMLDivElement>(null);
+  const fit = useBarFit(frame, {
+    band: zones.length > 0,
+    ends: ends !== undefined,
+    horizontal: orientation === 'horizontal',
+    rail: recent !== undefined && recent !== null
+  });
+  const single = fit === 'single';
+  const onLine = fit !== 'below';
+  const shownEnds = fit === 'below' || fit === 'line' ? ends : undefined;
 
   return (
     <Frame
       className={[
         styles.bar,
         styles.minimum[orientation],
-        ends ? undefined : styles.without.ends,
-        recent ? undefined : styles.without.rail,
-        zones.length > 0 ? undefined : styles.without.band
+        shownEnds ? undefined : styles.without.ends,
+        recent && !single ? undefined : styles.without.rail,
+        zones.length > 0 && !single ? undefined : styles.without.band,
+        onLine && !single ? styles.onLine : undefined,
+        fit === 'thin' ? styles.thin : undefined,
+        single ? styles.single : undefined
       ]}
       data-state={state}
       display='grid'
+      ref={frame}
     >
-      <Header label={label} unit={unit} />
+      {single ? null : (
+        <>
+          <Header label={label} unit={onLine ? undefined : unit} />
+          <Value
+            className={onLine ? styles.lineValue : styles.value}
+            number={number}
+            size={size}
+            unit={onLine ? unit : undefined}
+          />
+        </>
+      )}
       <Box
-        className={styles.value}
-        cssVariables={assignInlineVars({ [styles.characters]: String(size) })}
-        display='flex'
-        justifyContent='flex-end'
-        overflow='hidden'
-        whiteSpace='nowrap'
+        className={[styles.plot[orientation], onLine && !single ? styles.acrossLine : undefined]}
+        display='grid'
+        minHeight='none'
+        minWidth='none'
       >
-        {number ? (
-          <Digits number={number} />
-        ) : (
-          <Box className={zeros} tagName='span'>
-            {'-'.repeat(size)}
-          </Box>
-        )}
-      </Box>
-      <Box className={styles.plot[orientation]} display='grid' minHeight='none' minWidth='none'>
-        {ends ? (
-          <Ends high={reversed ? ends[0] : ends[1]} low={reversed ? ends[1] : ends[0]} orientation={orientation} />
+        {shownEnds ? (
+          <Ends
+            high={reversed ? shownEnds[0] : shownEnds[1]}
+            low={reversed ? shownEnds[1] : shownEnds[0]}
+            orientation={orientation}
+          />
         ) : null}
-        {recent ? (
+        {recent && !single ? (
           <Box className={[styles.track, styles.rail[orientation]]} overflow='hidden' position='relative'>
             {recent}
           </Box>
@@ -226,7 +380,11 @@ export function Bar({
           aria-valuenow={value ?? undefined}
           className={[styles.main, cut ? styles.cut[orientation] : undefined]}
           containerType='size'
-          cssVariables={assignInlineVars({ [styles.zero]: String(origin) })}
+          cssVariables={assignInlineVars({
+            [styles.ahead]: String(Math.max(origin, level)),
+            [styles.behind]: String(Math.min(origin, level)),
+            [styles.zero]: String(origin)
+          })}
           minHeight='none'
           minWidth='none'
           overflow='hidden'
@@ -235,11 +393,9 @@ export function Bar({
         >
           <Box
             className={[styles.track, segments && segments > 1 ? styles.segmented[orientation] : undefined]}
-            cssVariables={assignInlineVars({
-              [styles.ahead]: String(Math.max(origin, level)),
-              [styles.behind]: String(Math.min(origin, level)),
-              ...(segments && segments > 1 ? { [styles.segments]: String(segments) } : {})
-            })}
+            cssVariables={
+              segments && segments > 1 ? assignInlineVars({ [styles.segments]: String(segments) }) : undefined
+            }
             inset='none'
             overflow='hidden'
             position='absolute'
@@ -247,8 +403,14 @@ export function Bar({
             <FillSide orientation={orientation} side='behind' />
             <FillSide orientation={orientation} side='ahead' />
           </Box>
+          {single ? (
+            <>
+              <Overlay label={label} number={number} onFill={false} size={size} unit={unit} />
+              <Overlay label={label} number={number} onFill size={size} unit={unit} />
+            </>
+          ) : null}
         </Box>
-        {zones.length > 0 ? <Band orientation={orientation} zones={zones} /> : null}
+        {zones.length > 0 && !single ? <Band orientation={orientation} zones={zones} /> : null}
       </Box>
     </Frame>
   );

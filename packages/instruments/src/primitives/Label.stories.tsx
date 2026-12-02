@@ -47,7 +47,6 @@ export const AsAButton: Story = {
   parameters: { mfdFrame: false },
   render: (_args, context) => (
     <Comparison
-      cell={{ height: 80, width: 120 }}
       columns={['Light, off', 'Light, on', 'Label', 'Long label', 'Page button']}
       rows={[
         {
@@ -63,6 +62,7 @@ export const AsAButton: Story = {
           ]
         }
       ]}
+      size={{ columns: 3, rows: 2 }}
       themeName={String(context.globals['theme'] ?? '')}
     />
   )
@@ -74,7 +74,6 @@ export const Captions: Story = {
   parameters: { mfdFrame: false },
   render: (_args, context) => (
     <Comparison
-      cell={{ height: 80, width: 120 }}
       columns={['Caption', 'Long caption', 'Light']}
       rows={legendAligns.map(align => ({
         name: align,
@@ -90,6 +89,7 @@ export const Captions: Story = {
           </CornerBox>
         ]
       }))}
+      size={{ columns: 3, rows: 2 }}
       themeName={String(context.globals['theme'] ?? '')}
     />
   )

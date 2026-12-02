@@ -74,7 +74,6 @@ export const AllWidgets: Story = {
 
     return (
       <Comparison
-        cell={{ height: 88, width: 136 }}
         columns={['Label', 'Light, off', 'Light, on', 'Light, critical', 'Readout', 'Bar']}
         rows={[
           { name: 'No action', cells: widgets.map(widget => <CornerBox key={widget.key}>{widget}</CornerBox>) },
@@ -87,6 +86,7 @@ export const AllWidgets: Story = {
             ))
           }
         ]}
+        size={{ columns: 3, rows: 2 }}
         themeName={String(context.globals['theme'] ?? '')}
       />
     );
@@ -170,7 +170,6 @@ export const Pressing: Story = {
   parameters: { mfdFrame: false },
   render: (_args, context) => (
     <Comparison
-      cell={{ height: 120, width: 200 }}
       columns={['Accepted', 'Refused', 'Answered at once', 'Unavailable']}
       rows={[
         {
@@ -190,6 +189,7 @@ export const Pressing: Story = {
           ))
         }
       ]}
+      size={{ columns: 5, rows: 3 }}
       themeName={String(context.globals['theme'] ?? '')}
     />
   )

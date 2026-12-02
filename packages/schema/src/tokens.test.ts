@@ -4,11 +4,13 @@ import { describe, expect, it } from 'vitest';
 import {
   ThemeSchema,
   isValidTokenValue,
+  lengthToUnits,
   resolveToken,
   toCssVariableName,
   token,
   tokenNames,
-  tokens
+  tokens,
+  unitsToLength
 } from './tokens.js';
 
 describe('isValidTokenValue', () => {
@@ -17,9 +19,12 @@ describe('isValidTokenValue', () => {
     ['accent.8', '#5f9'],
     ['accent.8', '#59ff9c80'],
     ['accent.8', '#5f98'],
-    ['radius', '4px'],
+    ['radius', '0.1cqmin'],
     ['radius', '0'],
     ['glow', '1.5cqmin'],
+    ['border.width', '.13cqmin'],
+    ['label.tracking', '0.12em'],
+    ['label.tracking', '-0.02em'],
     ['duration', '200ms'],
     ['font.text', 'Martian Mono'],
     ['label.case', 'uppercase'],
@@ -40,6 +45,16 @@ describe('isValidTokenValue', () => {
     ['accent.8', 'black'],
     ['accent.8', '#59ff9'],
     ['radius', 'red'],
+    // Units only (0022): nothing in pixels or measured against anything but the screen.
+    ['radius', '4px'],
+    ['border.width', '1px'],
+    ['gap', '1rem'],
+    ['gap', '2vmin'],
+    ['gap', '1.5CQMIN'],
+    ['gap', '-1cqmin'],
+    ['corner.width', '2cqw'],
+    ['label.tracking', '1px'],
+    ['label.tracking', '0.1cqmin'],
     ['radius', 'calc(1px + 2px)'],
     ['font.text', 'Arial} body { display: none'],
     // Only bundled fonts, by name (0022).
@@ -51,6 +66,27 @@ describe('isValidTokenValue', () => {
     ['accent.8', '']
   ] as const)('rejects %s = %s', (token, value) => {
     expect(isValidTokenValue(token, value)).toBe(false);
+  });
+});
+
+describe('units', () => {
+  it.each([
+    ['1.5cqmin', 15],
+    ['0.13cqmin', 1.3],
+    ['0', 0],
+    ['1px', undefined]
+  ] as const)('reads %s as %s units', (value, units) => {
+    expect(lengthToUnits(value)).toBe(units);
+  });
+
+  it.each([
+    [15, '1.5cqmin'],
+    [1.3, '0.13cqmin'],
+    [0, '0'],
+    [-2, '0']
+  ] as const)('writes %s units as %s', (units, value) => {
+    expect(unitsToLength(units)).toBe(value);
+    expect(isValidTokenValue('gap', value)).toBe(true);
   });
 });
 

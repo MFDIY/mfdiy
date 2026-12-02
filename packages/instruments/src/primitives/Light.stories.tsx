@@ -47,7 +47,6 @@ export const States: Story = {
   parameters: { mfdFrame: false },
   render: (_args, context) => (
     <Comparison
-      cell={{ height: 72, width: 120 }}
       columns={states.map(entry => entry.name)}
       rows={[false, true].map(pressable => ({
         name: pressable ? 'With an action' : 'Without',
@@ -63,6 +62,7 @@ export const States: Story = {
           );
         })
       }))}
+      size={{ columns: 3, rows: 2 }}
       themeName={String(context.globals['theme'] ?? '')}
     />
   )
@@ -78,9 +78,9 @@ const legends = [
 ];
 
 const cells = [
-  { cell: { height: 56, width: 80 }, name: 'Small' },
-  { cell: { height: 72, width: 120 }, name: 'Medium' },
-  { cell: { height: 96, width: 200 }, name: 'Wide' }
+  { name: 'Small', size: { columns: 2, rows: 1 } },
+  { name: 'Medium', size: { columns: 3, rows: 2 } },
+  { name: 'Wide', size: { columns: 5, rows: 2 } }
 ];
 
 /** Long legends go on two lines, then shrink until their widest word fits and they fit on two lines. */
@@ -92,9 +92,8 @@ export const LongLegends: Story = {
   parameters: { mfdFrame: false },
   render: (_args, context) => (
     <>
-      {cells.map(({ cell, name }) => (
+      {cells.map(({ name, size }) => (
         <Comparison
-          cell={cell}
           columns={legends}
           key={name}
           rows={(['off', 'on'] as const).map(state => ({
@@ -105,6 +104,7 @@ export const LongLegends: Story = {
               </CornerBox>
             ))
           }))}
+          size={size}
           themeName={String(context.globals['theme'] ?? '')}
         />
       ))}
@@ -127,7 +127,6 @@ export const Tints: Story = {
   parameters: { mfdFrame: false },
   render: (_args, context) => (
     <Comparison
-      cell={{ height: 72, width: 120 }}
       columns={['Off', 'Lit']}
       rows={tints.map(entry => ({
         name: entry.name,
@@ -137,6 +136,7 @@ export const Tints: Story = {
           </CornerBox>
         ))
       }))}
+      size={{ columns: 3, rows: 2 }}
       themeName={String(context.globals['theme'] ?? '')}
     />
   )

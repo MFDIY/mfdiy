@@ -3,11 +3,13 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 
 import { Box, Text } from '@mfdiy/ui/components';
+import { assignInlineVars } from '@vanilla-extract/dynamic';
 
 import { Bar } from '../primitives/Bar.js';
 import { CornerBox } from '../primitives/CornerBox.js';
 import { Light } from '../primitives/Light.js';
 import { Readout } from '../primitives/Readout.js';
+import { cell, pageCell } from '../primitives/shared.css.js';
 import { applyTokens } from '../theme/applyTokens.js';
 import { findStorybookTheme } from '../theme/exploration/storybookThemes.js';
 import { root } from '../theme/root.css.js';
@@ -40,7 +42,10 @@ function Page({ measuresCell, theme, title }: { measuresCell: boolean; theme: Th
   return (
     <Box
       className={root}
-      cssVariables={applyTokens(theme?.tokens)}
+      cssVariables={{
+        ...applyTokens(theme?.tokens),
+        ...(measuresCell ? {} : assignInlineVars({ [cell]: '25cqmin', [pageCell]: '0px' }))
+      }}
       display='flex'
       flexDirection='column'
       gap='2x'
@@ -111,7 +116,7 @@ export default {
 /**
  * The same page twice: on the left, each widget sizes its padding, gaps and labels by its own size,
  * so a big bar's insides sit further in than a small one's under it; on the right, by the page's
- * cell, so they line up on every widget, and labels are one size, at most 18 px (0018).
+ * cell, so they line up on every widget, and labels are one size (0018).
  */
 export const Comparison: StoryObj = {
   render: (_, context) => {

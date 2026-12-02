@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { thresholdState, type Thresholds } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
+import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { useEffect, useRef, useState } from 'react';
 
 import { applyTokens } from '../theme/applyTokens.js';
@@ -18,6 +19,7 @@ import { Comparison } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
 import { RecentRange } from './RecentRange.js';
 import { mfdFrame } from './mfdFrame.js';
+import { cell, pageCell } from './shared.css.js';
 
 const TICK_MS = 50;
 const FIXED_NOW = 1_000_000;
@@ -154,10 +156,11 @@ function barProps(signal: Signal, value: number | null, shown: number | null = v
   };
 }
 
-const cells: Record<BarOrientation | 'narrow', { height: number; width: number }> = {
-  horizontal: { height: 150, width: 200 },
-  narrow: { height: 240, width: 72 },
-  vertical: { height: 240, width: 120 }
+/** Sizes in the page's cells (`STORY_CELL`): a new horizontal bar's, and two vertical ones. */
+const cells: Record<BarOrientation | 'narrow', { columns: number; rows: number }> = {
+  horizontal: { columns: 5, rows: 3 },
+  narrow: { columns: 2, rows: 6 },
+  vertical: { columns: 3, rows: 6 }
 };
 
 const meta = {
@@ -275,14 +278,13 @@ function SizeComparison({
   reversed = false,
   themeName
 }: {
-  cell: { height: number; width: number };
+  cell: { columns: number; rows: number };
   orientation: BarOrientation;
   reversed?: boolean;
   themeName: string;
 }) {
   return (
     <Comparison
-      cell={cell}
       columns={signalNames.map(name => signals[name].label)}
       rows={endsRows.map(row => ({
         name: row.name,
@@ -303,6 +305,7 @@ function SizeComparison({
           );
         })
       }))}
+      size={cell}
       themeName={themeName}
     />
   );
@@ -392,7 +395,7 @@ const segmentSizes: { height: number; orientation: BarOrientation; width: number
 
 /**
  * Counted things, one segment each, at several sizes: the gaps show only while each segment is at
- * least 8 px long, so 8 missiles are segmented at every size, and 24 decoys only once the bar is
+ * least a sixth of a cell long, so 8 missiles are segmented at every size, and 24 decoys only once the bar is
  * long enough.
  */
 export const Segments: Story = {
@@ -434,6 +437,80 @@ export const Segments: Story = {
   }
 };
 
+const CELL = 53;
+
+/** Heights, in cells, at which a new bar (5 cells wide) takes each step as it gets shorter. */
+const collapseHeights = [3, 2.5, 2, 1.8, 1.4, 1] as const;
+
+const collapseStates = [
+  { name: 'Everything', state: 'normal', value: 72, withAll: true },
+  { name: 'Track only', state: 'normal', value: 72, withAll: false },
+  { name: 'Warning', state: 'warning', value: 18, withAll: true },
+  { name: 'Critical', state: 'critical', value: 6, withAll: true }
+] as const;
+
+/**
+ * A horizontal bar 5 cells wide on a tablet's page (a cell of 53 px), getting shorter (0018): the
+ * value moves onto the top line once it would be smaller than the label, then the end labels go,
+ * then the lanes thin, and last the top line is drawn over the track, inked where the fill passes.
+ * "Track only" has no end labels, band or recent range, so it keeps more as it shrinks.
+ */
+export const Collapsing: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => {
+    const theme = findStorybookTheme(context.globals['theme']);
+
+    return (
+      <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+        <div
+          style={{
+            ...assignInlineVars({ [cell]: `${CELL}px`, [pageCell]: `${CELL}px` }),
+            display: 'grid',
+            gap: '16px'
+          }}
+        >
+          {collapseStates.map(row => (
+            <div key={row.name} style={{ alignItems: 'start', display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+              <div style={{ font: '12px monospace', opacity: 0.7, width: '100%' }}>{row.name}</div>
+              {collapseHeights.map(rows => (
+                <div key={rows} style={{ height: `${rows * CELL}px`, width: `${5 * CELL}px` }}>
+                  <CornerBox>
+                    <Bar
+                      characters={3}
+                      ends={row.withAll ? ['0', '100'] : undefined}
+                      label='Shield front'
+                      max={100}
+                      min={0}
+                      number={formatNumber(row.value, { locale: 'en' })}
+                      recent={
+                        row.withAll ? (
+                          <RecentRange
+                            high={row.value + 6}
+                            low={Math.max(0, row.value - 8)}
+                            max={100}
+                            min={0}
+                            orientation='horizontal'
+                            thresholds={signals.fuel.thresholds}
+                          />
+                        ) : undefined
+                      }
+                      state={row.state}
+                      thresholds={row.withAll ? signals.fuel.thresholds : undefined}
+                      unit='%'
+                      value={row.value}
+                    />
+                  </CornerBox>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </Box>
+    );
+  }
+};
+
 const windows = [
   { name: 'No history', seconds: 0 },
   { name: 'History, 10 s', seconds: 10 },
@@ -449,7 +526,6 @@ export const History: Story = {
   parameters: { mfdFrame: false },
   render: (_args, context) => (
     <Comparison
-      cell={cells.vertical}
       columns={windows.map(entry => entry.name)}
       rows={signalNames.map(name => {
         const signal: Signal = signals[name];
@@ -467,6 +543,7 @@ export const History: Story = {
           ))
         };
       })}
+      size={cells.vertical}
       themeName={String(context.globals['theme'] ?? '')}
     />
   )
@@ -639,7 +716,6 @@ function LiveComparison({ orientation, themeName }: { orientation: BarOrientatio
 
   return (
     <Comparison
-      cell={orientation === 'vertical' ? { height: 240, width: 96 } : cells.horizontal}
       columns={signalNames.map(name => signals[name].label)}
       rows={[false, true].map(steady => ({
         name: steady ? 'Steady numbers' : 'Live',
@@ -647,6 +723,7 @@ function LiveComparison({ orientation, themeName }: { orientation: BarOrientatio
           <LiveBar key={name} live={live[name]} orientation={orientation} signal={signals[name]} steady={steady} />
         ))
       }))}
+      size={orientation === 'vertical' ? { columns: 2, rows: 6 } : cells.horizontal}
       themeName={themeName}
     />
   );

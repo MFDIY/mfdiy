@@ -55,11 +55,11 @@ export const phosphor: PrimitiveTokenValues = {
   'label.tracking': '0.12em',
   'light.off.tint': '40%',
   gap: '1.5cqmin',
-  radius: '0.5cqmin',
-  'border.width': '1px',
-  'corner.width': '2px',
-  'corner.gap': '3px',
-  glow: '1.5cqmin',
+  radius: '0.1cqmin',
+  'border.width': '0.13cqmin',
+  'corner.width': '0.26cqmin',
+  'corner.gap': '0.39cqmin',
+  glow: '0.3cqmin',
   duration: '250ms'
 };
 
@@ -152,7 +152,7 @@ export const paper: Theme = {
 
     'label.tracking': '0.08em',
     'light.off.tint': '30%',
-    'light.rim.width': '3px',
+    'light.rim.width': '0.39cqmin',
     glow: '0',
     radius: '0',
 
