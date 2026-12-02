@@ -2,7 +2,7 @@ import { style, styleVariants } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
-import { cells } from './styleHelpers.js';
+import { cells, pixels } from './styleHelpers.js';
 
 export const trace = style({
   display: 'block',
@@ -15,7 +15,7 @@ export const line = style({
   fill: 'none',
   stroke: 'currentColor',
   strokeLinejoin: 'round',
-  strokeWidth: `max(1px, ${cells(0.048)})`
+  strokeWidth: `max(${pixels(1)}, ${cells(0.048)})`
 });
 
 export const fill = style({

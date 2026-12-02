@@ -5,9 +5,9 @@ import { resolveInput, widgetManifests } from '@mfdiy/instruments';
 import { findStorybookTheme } from '@mfdiy/instruments/exploration';
 import { DEFAULT_GRID } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import { Canvas } from './Canvas.js';
+import { Canvas, type CanvasHandle } from './Canvas.js';
 
 const widgets: WidgetInstance[] = [
   { id: 'speed', type: 'readout', options: { label: 'Speed' } },
@@ -62,17 +62,27 @@ type DemoProps = {
   initialSelectedId?: string;
   themeName: string;
   widgets: WidgetInstance[];
+  /** Zooms in once, after the page fits the screen. */
+  zoomedIn?: boolean;
 };
 
-function Demo({ aspectRatio, initialLayout, initialSelectedId, themeName, widgets }: DemoProps) {
+function Demo({ aspectRatio, initialLayout, initialSelectedId, themeName, widgets, zoomedIn = false }: DemoProps) {
   const [page, setPage] = useState<Page>({ id: 'demo', name: 'Demo', widgets, layouts: [initialLayout] });
   const [selectedId, setSelectedId] = useState<string | null>(initialSelectedId ?? null);
+  const handleRef = useRef<CanvasHandle>(null);
+
+  useEffect(() => {
+    if (zoomedIn) {
+      handleRef.current?.zoomIn();
+    }
+  }, [zoomedIn]);
 
   return (
     <Box backgroundColor='surface' height='viewport' padding='5x'>
       <Canvas
         aspectRatio={aspectRatio}
         documentTokens={findStorybookTheme(themeName)?.tokens}
+        handleRef={handleRef}
         layout={page.layouts[0] ?? initialLayout}
         onChange={setPage}
         onSelect={setSelectedId}
@@ -97,6 +107,14 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Selected: Story = { args: { initialSelectedId: 'speed' } };
+
+/** Zoomed in, widgets are magnified, labels and all, as if seen closer up (0018, 0024). */
+export const ZoomedIn: Story = {
+  args: { zoomedIn: true },
+  play: async () => {
+    await new Promise(resolve => setTimeout(resolve, 600));
+  }
+};
 
 /** Handles must leave room to drag a one-cell widget. */
 export const SmallestWidgetSelected: Story = { args: { aspectRatio: 9 / 19, initialSelectedId: 'doors' } };

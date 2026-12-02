@@ -1,3 +1,4 @@
+import { setCanvasZoom } from '@mfdiy/instruments';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 export type Point = { x: number; y: number };
@@ -199,6 +200,7 @@ export function useCanvasView({ aspectRatio, hasTouches }: CanvasViewOptions) {
 
     frame.style.width = `${width}px`;
     frame.style.height = `${height}px`;
+    setCanvasZoom(frame, view.scale);
     frame.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
 
     if (label) {

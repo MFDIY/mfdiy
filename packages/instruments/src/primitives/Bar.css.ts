@@ -4,7 +4,7 @@ import { fontFamily, token } from '../theme/token.js';
 
 import { zeros } from './Digits.css.js';
 import { advance, labelFontSize, radius } from './shared.css.js';
-import { cells, glow, transition } from './styleHelpers.js';
+import { cells, glow, pixels, transition } from './styleHelpers.js';
 
 /** Where a part starts along the scale, from 0 (low end) to 1 (high end). */
 export const from = createVar();
@@ -34,7 +34,7 @@ const padding = cells(0.24);
 const gap = cells(0.12);
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
-const laneThickness = `max(3px, ${cells(0.12)})`;
+const laneThickness = `max(${pixels(3)}, ${cells(0.12)})`;
 const hairline = token('border.width');
 /** The room beside the track for the recent range's rail or the thresholds' band. */
 const lane = `calc(${laneThickness} + ${gap})`;
@@ -285,7 +285,7 @@ export const mark = styleVariants({
 export const segments = createVar();
 
 /** The shortest a segment can be for segments to show; shorter, they'd only make the bar look striped. */
-const MIN_SEGMENT = '8px';
+const MIN_SEGMENT = pixels(8);
 const segmentGap = `calc(2 * ${hairline})`;
 
 /** A gap between segments: none while a segment along `length` would be shorter than `MIN_SEGMENT`. */
