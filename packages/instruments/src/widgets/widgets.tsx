@@ -80,7 +80,7 @@ function BarWidget(props: WidgetProps) {
   const signal = input?.signal.kind === 'number' ? input.signal : undefined;
   const format = { decimals: readOption(props, 'decimals', 0), digits: readOption(props, 'digits', 0) };
   const number = useShownNumber(input, format);
-  const orientation = readOption<string>(props, 'orientation', 'vertical') === 'horizontal' ? 'horizontal' : 'vertical';
+  const orientation = readOption<string>(props, 'orientation', 'horizontal') === 'vertical' ? 'vertical' : 'horizontal';
   const min = signal?.min ?? 0;
   const max = signal?.max ?? 100;
   const reversed = readOption(props, 'reversed', false);
@@ -172,6 +172,12 @@ function LabelWidget(props: WidgetProps) {
   );
 }
 
+/**
+ * The size every widget starts at, as a share of the page: 5 cells wide and 3 tall on a new 16:10
+ * page of 24 × 16 cells (0006).
+ */
+export const defaultSize = { width: 5 / 24, height: 3 / 16 } as const;
+
 const labelOption = { label: 'Label', type: 'string', default: '' } as const;
 
 const pressTokens = ['press.cue', 'press.accepted', 'press.pending', 'press.failed', 'press.ripple'] as const;
@@ -184,7 +190,7 @@ export const lightManifest: WidgetManifest = {
   options: { label: labelOption },
   previewAlerting: true,
   actionable: true,
-  defaultSize: { width: 1 / 6, height: 1 / 4 },
+  defaultSize,
   minSize: { columns: 1, rows: 1 },
   tokens: [
     'light.on',
@@ -217,10 +223,10 @@ export const barManifest: WidgetManifest = {
     orientation: {
       label: 'Orientation',
       type: 'choice',
-      default: 'vertical',
+      default: 'horizontal',
       choices: [
-        { label: 'Vertical', value: 'vertical' },
-        { label: 'Horizontal', value: 'horizontal' }
+        { label: 'Horizontal', value: 'horizontal' },
+        { label: 'Vertical', value: 'vertical' }
       ]
     },
     reversed: {
@@ -235,7 +241,7 @@ export const barManifest: WidgetManifest = {
       label: 'Ends',
       type: 'boolean',
       default: true,
-      description: "Shows the bar's range at its ends. Off, the room stays, so bars side by side still line up."
+      description: "Shows the bar's range at its ends. Off, the bar grows into their room."
     },
     lowEnd: {
       label: 'Low end',
@@ -250,10 +256,9 @@ export const barManifest: WidgetManifest = {
       description: 'Words for the high end, such as Full. Leave it blank to show the number.'
     }
   },
-  previewOptions: { orientation: 'horizontal' },
   previewShrunk: true,
   actionable: true,
-  defaultSize: { width: 1 / 6, height: 1 / 4 },
+  defaultSize,
   minSize: { columns: 1, rows: 1 },
   tokens: [
     'bar.fill',
@@ -285,7 +290,7 @@ export const readoutManifest: WidgetManifest = {
     boxed: { label: 'Boxed', type: 'boolean', default: true }
   },
   actionable: true,
-  defaultSize: { width: 1 / 6, height: 1 / 4 },
+  defaultSize,
   minSize: { columns: 1, rows: 1 },
   tokens: [
     'readout.label',
@@ -322,7 +327,7 @@ export const labelManifest: WidgetManifest = {
     }
   },
   actionable: true,
-  defaultSize: { width: 1 / 6, height: 1 / 4 },
+  defaultSize,
   minSize: { columns: 1, rows: 1 },
   tokens: ['text', 'light.off', 'line', ...pressTokens],
   Component: LabelWidget

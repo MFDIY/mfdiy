@@ -186,7 +186,7 @@ const meta = {
     max: 100,
     min: 0,
     number: null,
-    orientation: 'vertical',
+    orientation: 'horizontal',
     recent: undefined,
     state: 'normal',
     thresholds: undefined,

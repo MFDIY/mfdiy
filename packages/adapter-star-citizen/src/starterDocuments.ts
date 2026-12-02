@@ -47,13 +47,11 @@ const demo: MfdDocument = {
         {
           id: 'hydrogen',
           type: 'bar',
-          options: { orientation: 'horizontal' },
           bindings: { value: { signal: 'fuel.hydrogen', history: { seconds: 10 } } }
         },
         {
           id: 'quantum',
           type: 'bar',
-          options: { orientation: 'horizontal' },
           bindings: { value: { signal: 'fuel.quantum', history: { seconds: 10 } } }
         },
         {
@@ -124,29 +122,28 @@ const demo: MfdDocument = {
         {
           id: 'front',
           type: 'bar',
-          options: { orientation: 'horizontal' },
           bindings: { value: { signal: 'shields.front', history: { seconds: 10 } } }
         },
         {
           id: 'left',
           type: 'bar',
+          options: { orientation: 'vertical' },
           bindings: { value: { signal: 'shields.left', history: { seconds: 10 } } }
         },
         {
           id: 'right',
           type: 'bar',
+          options: { orientation: 'vertical' },
           bindings: { value: { signal: 'shields.right', history: { seconds: 10 } } }
         },
         {
           id: 'rear',
           type: 'bar',
-          options: { orientation: 'horizontal' },
           bindings: { value: { signal: 'shields.rear', history: { seconds: 10 } } }
         },
         {
           id: 'hull',
           type: 'bar',
-          options: { orientation: 'horizontal' },
           bindings: { value: { signal: 'hull', history: { seconds: 10 } } }
         }
       ],

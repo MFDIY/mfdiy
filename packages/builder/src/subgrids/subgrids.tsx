@@ -2,7 +2,7 @@ import type { WidgetManifest } from '@mfdiy/instruments';
 import type { Layout, Page, SharedSubgrid, WidgetInstance } from '@mfdiy/schema';
 import type { ReactNode } from 'react';
 
-import { LayoutArea, LayoutGrid } from '@mfdiy/instruments';
+import { defaultSize, LayoutArea, LayoutGrid } from '@mfdiy/instruments';
 import { areasEqual, subgridArea } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
 
@@ -31,7 +31,7 @@ export const subgridManifest: WidgetManifest = {
   inputs: {},
   options: {},
   actionable: false,
-  defaultSize: { width: 1 / 6, height: 1 / 4 },
+  defaultSize,
   minSize: { columns: 1, rows: 1 },
   tokens: [],
   Component: Hatching

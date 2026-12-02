@@ -3,16 +3,16 @@ import type { ReactNode } from 'react';
 
 import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 
 import * as styles from './Bar.css.js';
 import { zeros } from './Digits.css.js';
 import { Digits, type ReadoutNumber } from './Digits.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
-import { barScale, barSpan, barZones } from './barScale.js';
+import { barScale, barSpan, barZones, type BarZone } from './barScale.js';
 
-export const barOrientations = ['vertical', 'horizontal'] as const;
+export const barOrientations = ['horizontal', 'vertical'] as const;
 
 export type BarOrientation = (typeof barOrientations)[number];
 
@@ -64,47 +64,33 @@ const Header = memo(function Header({ label, unit }: { label: string; unit: stri
   );
 });
 
-/** The end labels, whose rows keep their room when there are none. */
+/** The end labels. */
 const Ends = memo(function Ends({
   high,
   low,
   orientation
 }: {
   /** The label at the end the bar fills towards: the top or the right. */
-  high: string | undefined;
+  high: string;
   /** The label at the end the bar fills from: the bottom or the left. */
-  low: string | undefined;
+  low: string;
   orientation: BarOrientation;
 }) {
   return (
     <>
       <Box className={[styles.end, styles.high[orientation]]} tagName='span' whiteSpace='nowrap'>
-        {high || '\u00a0'}
+        {high}
       </Box>
       <Box className={[styles.end, styles.low[orientation]]} tagName='span' whiteSpace='nowrap'>
-        {low || '\u00a0'}
+        {low}
       </Box>
     </>
   );
 });
 
 /** The thresholds' band on its own track, over each threshold's part of the scale. */
-const Band = memo(function Band({
-  max,
-  min,
-  orientation,
-  reversed,
-  thresholds
-}: {
-  max: number;
-  min: number;
-  orientation: BarOrientation;
-  reversed: boolean;
-  thresholds: Thresholds | undefined;
-}) {
-  const zones = barZones(thresholds, barScale(min, max, reversed), min, max);
-
-  return zones.length > 0 ? (
+const Band = memo(function Band({ orientation, zones }: { orientation: BarOrientation; zones: readonly BarZone[] }) {
+  return (
     <Box className={[styles.track, styles.band[orientation]]} overflow='hidden' position='relative'>
       {zones.map(zone => (
         <Box
@@ -116,7 +102,7 @@ const Band = memo(function Band({
         />
       ))}
     </Box>
-  ) : null;
+  );
 });
 
 /** Where each side's window touches the track: across it, and at the end it fills towards. */
@@ -164,8 +150,8 @@ function lengthOf(number: ReadoutNumber | null): number {
  * on a Readout. The fill runs from zero when the scale includes it, cut by a hairline there, so a
  * scale from −5 to 10 fills either way from a third of the way along; otherwise from the low end. A
  * vertical bar's end labels sit above and below it, right-aligned with the value; a horizontal bar's
- * at the ends they name. Their rows, and the lanes for the recent range and the thresholds, are kept
- * whether they show or not, so bars of one size line up and are equally thick. Warning and critical
+ * at the ends they name. Without end labels, a recent range or thresholds, the track grows into
+ * their room. Warning and critical
  * turn the fill amber or red and tint the empty track; critical fills the whole widget red, as on a Readout. A reversed bar runs the other way; segments
  * are cut out of the track while each is at least 8 px long.
  */
@@ -176,7 +162,7 @@ export function Bar({
   max,
   min,
   number,
-  orientation = 'vertical',
+  orientation = 'horizontal',
   recent,
   reversed = false,
   segments,
@@ -190,9 +176,23 @@ export function Bar({
   const level = value === null ? origin : at(value);
   const size = Math.max(characters ?? 0, lengthOf(number), 1);
   const cut = origin > 0 && origin < 1;
+  const zones = useMemo(
+    () => barZones(thresholds, barScale(min, max, reversed), min, max),
+    [thresholds, min, max, reversed]
+  );
 
   return (
-    <Frame className={[styles.bar, styles.minimum[orientation]]} data-state={state} display='grid'>
+    <Frame
+      className={[
+        styles.bar,
+        styles.minimum[orientation],
+        ends ? undefined : styles.without.ends,
+        recent ? undefined : styles.without.rail,
+        zones.length > 0 ? undefined : styles.without.band
+      ]}
+      data-state={state}
+      display='grid'
+    >
       <Header label={label} unit={unit} />
       <Box
         className={styles.value}
@@ -211,11 +211,9 @@ export function Bar({
         )}
       </Box>
       <Box className={styles.plot[orientation]} display='grid' minHeight='none' minWidth='none'>
-        <Ends
-          high={reversed ? ends?.[0] : ends?.[1]}
-          low={reversed ? ends?.[1] : ends?.[0]}
-          orientation={orientation}
-        />
+        {ends ? (
+          <Ends high={reversed ? ends[0] : ends[1]} low={reversed ? ends[1] : ends[0]} orientation={orientation} />
+        ) : null}
         {recent ? (
           <Box className={[styles.track, styles.rail[orientation]]} overflow='hidden' position='relative'>
             {recent}
@@ -250,7 +248,7 @@ export function Bar({
             <FillSide orientation={orientation} side='ahead' />
           </Box>
         </Box>
-        <Band max={max} min={min} orientation={orientation} reversed={reversed} thresholds={thresholds} />
+        {zones.length > 0 ? <Band orientation={orientation} zones={zones} /> : null}
       </Box>
     </Frame>
   );

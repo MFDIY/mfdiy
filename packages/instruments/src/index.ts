@@ -64,4 +64,11 @@ export type {
   WidgetManifest,
   WidgetProps
 } from './widgets/manifest.js';
-export { barManifest, labelManifest, lightManifest, readoutManifest, widgetManifests } from './widgets/widgets.js';
+export {
+  barManifest,
+  defaultSize,
+  labelManifest,
+  lightManifest,
+  readoutManifest,
+  widgetManifests
+} from './widgets/widgets.js';

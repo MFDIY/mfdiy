@@ -101,7 +101,7 @@ export const Selected: Story = { args: { initialSelectedId: 'speed' } };
 /** Handles must leave room to drag a one-cell widget. */
 export const SmallestWidgetSelected: Story = { args: { aspectRatio: 9 / 19, initialSelectedId: 'doors' } };
 
-/** Every widget at the size it starts at: a sixth by a quarter of the page, 4 × 4 cells here (0006). */
+/** Every widget at the size it starts at: 5 × 3 cells on a new 16:10 page (0006). */
 export const DefaultSizes: Story = {
   tags: ['!dev'],
   args: {
@@ -109,10 +109,10 @@ export const DefaultSizes: Story = {
     initialLayout: {
       ...layout,
       areas: {
-        speed: { column: 1, row: 1, columnSpan: 4, rowSpan: 4 },
-        fuel: { column: 6, row: 1, columnSpan: 4, rowSpan: 4 },
-        gear: { column: 11, row: 1, columnSpan: 4, rowSpan: 4 },
-        doors: { column: 16, row: 1, columnSpan: 4, rowSpan: 4 }
+        speed: { column: 1, row: 1, columnSpan: 5, rowSpan: 3 },
+        fuel: { column: 7, row: 1, columnSpan: 5, rowSpan: 3 },
+        gear: { column: 13, row: 1, columnSpan: 5, rowSpan: 3 },
+        doors: { column: 19, row: 1, columnSpan: 5, rowSpan: 3 }
       }
     },
     widgets: widgets.filter(widget => ['speed', 'fuel', 'gear', 'doors'].includes(widget.id))

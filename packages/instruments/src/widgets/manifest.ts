@@ -140,8 +140,6 @@ export type WidgetManifest = {
    * that shows nothing until then, like a Light, which lights only as a number reaches it.
    */
   previewAlerting?: boolean | undefined;
-  /** Options the widget library's wide, low preview shows it with, e.g. a horizontal Bar. */
-  previewOptions?: Record<string, OptionValue> | undefined;
   /**
    * The widget library draws its preview twice as large, then shrinks it, for a widget that needs
    * more room than the small preview has, like a Bar, whose track would get none.

@@ -36,8 +36,13 @@ const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
 const laneThickness = `max(3px, ${cells(0.12)})`;
 const hairline = token('border.width');
-/** The room kept beside the track for the recent range's rail and the thresholds' band, shown or not. */
+/** The room beside the track for the recent range's rail or the thresholds' band. */
 const lane = `calc(${laneThickness} + ${gap})`;
+/** The room each lane takes: a lane while it shows, none while it doesn't, so the track grows into it. */
+const railLane = createVar();
+const bandLane = createVar();
+/** 1 while the end labels show, 0 while they don't. */
+const endsShown = createVar();
 const rowGap = cells(0.16);
 const endSize = `calc(${labelFontSize} * 0.85)`;
 /** An end label's row: its text, set solid, and the gap between it and the bar. */
@@ -51,6 +56,9 @@ const plotMinimum = createVar();
 export const bar = style({
   vars: {
     [radius]: token('radius'),
+    [railLane]: lane,
+    [bandLane]: lane,
+    [endsShown]: '1',
     [trackRadius]: token('bar.track.radius'),
     [fillRadius]: token('bar.fill.radius'),
     [rangeRadius]: token('bar.range.radius'),
@@ -81,9 +89,18 @@ const onCritical = (properties: Record<string, string>) => ({
 /** The label, in the text colour on a critical bar. */
 export const label = style([{ transition: transition('color') }, onCritical({ color: token('status.critical.text') })]);
 
+/** Takes away the room of what a bar doesn't show: a lane, or the end labels' rows (0018). */
+export const without = styleVariants({
+  band: { vars: { [bandLane]: '0px' } },
+  ends: { vars: { [endsShown]: '0' } },
+  rail: { vars: { [railLane]: '0px' } }
+});
+
 export const minimum = styleVariants({
-  vertical: { vars: { [plotMinimum]: `calc(2 * ${endRow} + ${trackMinimum})` } },
-  horizontal: { vars: { [plotMinimum]: `calc(2 * ${lane} + ${trackMinimum} + ${endRow})` } }
+  vertical: { vars: { [plotMinimum]: `calc(${endsShown} * 2 * ${endRow} + ${trackMinimum})` } },
+  horizontal: {
+    vars: { [plotMinimum]: `calc(${railLane} + ${bandLane} + ${trackMinimum} + ${endsShown} * ${endRow})` }
+  }
 });
 
 /** The unit opposite the label, as on a Readout. */
@@ -119,13 +136,13 @@ globalStyle(`${bar}:is([data-state="warning"], [data-state="critical"]) ${zeros}
 export const plot = styleVariants({
   vertical: {
     gridTemplateAreas: '"high high high" "rail track band" "low low low"',
-    gridTemplateColumns: `${lane} minmax(${trackMinimum}, 1fr) ${lane}`,
+    gridTemplateColumns: `${railLane} minmax(${trackMinimum}, 1fr) ${bandLane}`,
     gridTemplateRows: `auto minmax(${trackMinimum}, 1fr) auto`
   },
   horizontal: {
     gridTemplateAreas: '"rail rail" "track track" "band band" "low high"',
     gridTemplateColumns: '1fr 1fr',
-    gridTemplateRows: `${lane} minmax(${trackMinimum}, 1fr) ${lane} auto`
+    gridTemplateRows: `${railLane} minmax(${trackMinimum}, 1fr) ${bandLane} auto`
   }
 });
 
