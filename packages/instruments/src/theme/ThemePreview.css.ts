@@ -22,8 +22,24 @@ export const preview = style({
 
 export const sheet = style({
   gap: unit(4),
-  gridTemplateRows: 'auto minmax(0, 1fr) auto auto',
+  gridTemplateRows: 'minmax(0, 1fr) auto',
   padding: unit(6)
+});
+
+/** The box beside the lights, and the lights stacked to fill its height. */
+export const top = style({
+  gap: unit(4),
+  gridTemplateColumns: `minmax(0, 1fr) ${unit(28)}`
+});
+
+/** A widget's box, as a boxed Readout's: the theme's surface, outline and roundness, which its text is meant for. */
+export const box = style({
+  backgroundColor: token('surface'),
+  border: `${token('border.width')} solid ${token('line')}`,
+  borderRadius: token('radius'),
+  gap: unit(3),
+  gridTemplateRows: 'auto minmax(0, 1fr) auto',
+  padding: unit(4)
 });
 
 export const name = style({
@@ -37,8 +53,7 @@ export const name = style({
 
 export const lights = style({
   gap: unit(3),
-  gridTemplateColumns: `repeat(2, ${unit(28)})`,
-  height: unit(17)
+  gridTemplateRows: 'repeat(2, minmax(0, 1fr))'
 });
 
 /** A Light's lens: off, its legend tinted in; lit, a rim and legend in `light.on` (0018). */
@@ -64,7 +79,7 @@ export const light = style({
 
 const specimen = {
   color: token('text'),
-  fontSize: unit(30),
+  fontSize: unit(28),
   lineHeight: 0.8
 };
 

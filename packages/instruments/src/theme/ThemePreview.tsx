@@ -20,10 +20,11 @@ export type ThemePreviewProps = {
 };
 
 /**
- * A theme at a glance, as the theme picker shows it (0027): its name (scrolling once if it's cut, as a label does), two lights on and off, its
- * fonts for words and numbers, a bar, and its accent, warning and critical scales, all
- * drawn from the theme's own tokens on its background. Stylised rather than real widgets, so it
- * reads at the size of a card. Fills the width it's given, at 16:10.
+ * A theme at a glance, as the theme picker shows it (0027), drawn from the theme's own tokens:
+ * a widget's box on its surface holding its name (scrolling once if cut, as a label does), its
+ * fonts for words and numbers and a bar; two lights, on and off, beside the box on its background;
+ * and its accent, warning and critical scales. Stylised rather than real widgets, so it reads at
+ * the size of a card. Fills the width it's given, at 16:10.
  */
 export function ThemePreview({ fontVariables, theme = builtInThemes[0] }: ThemePreviewProps) {
   return (
@@ -34,11 +35,20 @@ export function ThemePreview({ fontVariables, theme = builtInThemes[0] }: ThemeP
       width='full'
     >
       <Box className={styles.sheet} display='grid' height='full'>
-        <Box alignItems='center' display='flex' gap='2x' justifyContent='space-between' minWidth='none'>
-          <Marquee flexGrow='1' labelClassName={styles.name} minWidth='none'>
-            {theme?.name ?? ''}
-          </Marquee>
-          <Box className={styles.lights} display='grid' flexShrink='0'>
+        <Box className={styles.top} display='grid' minHeight='none'>
+          <Box className={styles.box} display='grid' minHeight='none' minWidth='none' overflow='hidden'>
+            <Marquee labelClassName={styles.name} minWidth='none'>
+              {theme?.name ?? ''}
+            </Marquee>
+            <Box alignItems='flex-end' display='flex' justifyContent='space-between' minHeight='none'>
+              <Box className={styles.words}>Aa</Box>
+              <Box className={styles.digits}>067</Box>
+            </Box>
+            <Box className={styles.track} display='flex'>
+              <Box className={styles.fill} />
+            </Box>
+          </Box>
+          <Box className={styles.lights} display='grid' minHeight='none'>
             <Box alignItems='center' className={styles.light} data-lit display='flex' justifyContent='center'>
               On
             </Box>
@@ -46,13 +56,6 @@ export function ThemePreview({ fontVariables, theme = builtInThemes[0] }: ThemeP
               Off
             </Box>
           </Box>
-        </Box>
-        <Box alignItems='flex-end' display='flex' justifyContent='space-between' minHeight='none'>
-          <Box className={styles.words}>Aa</Box>
-          <Box className={styles.digits}>067</Box>
-        </Box>
-        <Box className={styles.track} display='flex'>
-          <Box className={styles.fill} />
         </Box>
         <Box className={styles.scales} display='grid'>
           {styles.previewScales.map(scale => (
