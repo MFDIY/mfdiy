@@ -1,4 +1,4 @@
-import type { MfdDocument } from '@mfdiy/schema';
+import type { MfdDocument, TokenValues } from '@mfdiy/schema';
 import type { ReactNode } from 'react';
 
 import { applyTokens, mfdRoot } from '@mfdiy/instruments';
@@ -8,6 +8,8 @@ import { Box } from '@mfdiy/ui/components';
 type ScreenShapeProps = {
   children: ReactNode;
   document: MfdDocument;
+  /** The theme the page shown wears, with the document's overrides over it (0027). */
+  tokens: TokenValues;
 };
 
 /**
@@ -15,7 +17,7 @@ type ScreenShapeProps = {
  * background around it; or the whole screen, if the profile stretches. Its content is a size
  * container either way, as the page is in the builder, so it sizes itself the same.
  */
-export function ScreenShape({ children, document }: ScreenShapeProps) {
+export function ScreenShape({ children, document, tokens }: ScreenShapeProps) {
   const ratio = shapeRatio(document.shape);
 
   return (
@@ -23,7 +25,7 @@ export function ScreenShape({ children, document }: ScreenShapeProps) {
       alignItems='center'
       className={mfdRoot}
       containerType='size'
-      cssVariables={applyTokens(document.tokens)}
+      cssVariables={applyTokens(tokens)}
       display='flex'
       height='full'
       justifyContent='center'

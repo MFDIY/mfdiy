@@ -1,12 +1,12 @@
 import type { ProfileSettings } from './ProfileProperties.js';
 import type { Catalogue } from '../palette/choices.js';
-import type { Layout, Page as PageData } from '@mfdiy/schema';
+import type { Layout, Page as PageData, ProfileThemes } from '@mfdiy/schema';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { findStorybookTheme } from '@mfdiy/instruments/exploration';
 import { Box } from '@mfdiy/ui/components';
 import { useState } from 'react';
-import { expect, screen, within } from 'storybook/test';
+import { expect, screen, userEvent, within } from 'storybook/test';
 
 import { PropertiesPanel } from './PropertiesPanel.js';
 import { ACTION_TAB, ALERTS_SECTION, HISTORY_SECTION, inputTab, STEADY_SECTION, WIDGET_TAB } from './tabs.js';
@@ -181,6 +181,8 @@ type DemoProps = {
   /** The tab open at first. */
   tab: string;
   themeName: string;
+  /** The player's themes for the profile and its pages at first (0027). */
+  themes: ProfileThemes | undefined;
   /** No page button leads to the page (0026). */
   unreachable: boolean;
 };
@@ -198,8 +200,11 @@ function Demo({
   selectedId: initialSelection,
   tab: initialTab,
   themeName,
+  themes: initialThemes,
   unreachable
 }: DemoProps) {
+  const [profileShown, setProfileShown] = useState(profile);
+  const [themes, setThemes] = useState(initialThemes);
   const [current, setCurrent] = useState(page);
   const [settings, setSettings] = useState<ProfileSettings>({
     fit: 'contain',
@@ -236,14 +241,20 @@ function Demo({
           onDuplicate={() => undefined}
           onProfileChange={setSettings}
           onSectionChange={setSection}
-          onSelect={setSelectedId}
+          onSelect={id => {
+            setSelectedId(id);
+            setProfileShown(false);
+          }}
+          onShowProfile={() => setProfileShown(true)}
           onTabChange={setTab}
+          onThemesChange={setThemes}
           page={current}
           pages={pages}
-          profile={profile ? settings : undefined}
+          profile={profileShown ? settings : undefined}
           section={section}
           selectedId={selectedId}
           tab={tab}
+          themes={themes}
           unreachable={unreachable}
         />
       </Box>
@@ -261,9 +272,14 @@ const meta = {
     section: null,
     selectedId: null,
     tab: WIDGET_TAB,
+    themes: undefined,
     unreachable: false
   },
-  argTypes: { section: { control: 'select', options: sections }, tab: { control: 'select', options: tabs } },
+  argTypes: {
+    section: { control: 'select', options: sections },
+    tab: { control: 'select', options: tabs },
+    themes: { control: false }
+  },
   render: (args, context) => <Demo {...args} themeName={String(context.globals['theme'] ?? '')} />
 } satisfies Meta<Omit<DemoProps, 'themeName'>>;
 
@@ -282,6 +298,53 @@ export const OnlyPage: Story = { args: { onlyPage: true } };
 
 /** After pressing the canvas's label: the profile's name and shape, and what displays do on a screen of another shape (0006). */
 export const Profile: Story = { args: { profile: true } };
+
+/** The profile's theme chosen: every page wears it, unless the page overrides it (0027). */
+export const ProfileTheme: Story = { args: { profile: true, themes: { profile: 'amber-crt' } } };
+
+/** A page without a theme of its own wears the profile's, whose card is dashed; the note links to the profile (0027). */
+export const PageWearsProfileTheme: Story = { args: { themes: { profile: 'amber-crt' } } };
+
+/** A page overriding the profile's theme, with Reset to wear the profile's again (0027). */
+export const PageOverridesTheme: Story = { args: { themes: { pages: { flight: 'paper' }, profile: 'amber-crt' } } };
+
+/** Reset clears the page's own theme, so it wears the profile's again (0027). */
+export const ResettingPageTheme: Story = {
+  tags: ['!dev', '!visual'],
+  args: { themes: { pages: { flight: 'paper' }, profile: 'amber-crt' } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await expect(canvas.getByRole('radio', { name: 'Paper' })).toBeChecked();
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
+    await expect(canvas.getByRole('radio', { name: 'Paper' })).not.toBeChecked();
+    await expect(canvas.getByText(/Uses the/)).toBeInTheDocument();
+  }
+};
+
+/** Choosing the profile's own theme on a page is the same as Reset: the page follows the profile (0027). */
+export const ChoosingProfileThemeOnPage: Story = {
+  tags: ['!dev', '!visual'],
+  args: { themes: { pages: { flight: 'paper' }, profile: 'amber-crt' } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole('radio', { name: 'Amber CRT' }));
+    await expect(canvas.getByRole('radio', { name: 'Amber CRT' })).not.toBeChecked();
+    await expect(canvas.getByText(/Uses the/)).toBeInTheDocument();
+  }
+};
+
+/** The note's link shows the profile's properties, where its theme is chosen (0027). */
+export const PageThemeLinksToProfile: Story = {
+  tags: ['!dev', '!visual'],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole('button', { name: 'profile’s theme' }));
+    await expect(canvas.getByRole('heading', { name: 'Profile' })).toBeInTheDocument();
+  }
+};
 
 /** A page just duplicated: its name is focused and selected, ready to rename (0023). */
 export const PageJustDuplicated: Story = {

@@ -1,7 +1,13 @@
 import * as v from 'valibot';
 
 import { MfdDocumentSchema } from './document.js';
-import { DocumentIdSchema, DocumentSummarySchema, RevisionSchema, StoredDocumentSchema } from './library.js';
+import {
+  DocumentIdSchema,
+  DocumentSummarySchema,
+  ProfileThemesSchema,
+  RevisionSchema,
+  StoredDocumentSchema
+} from './library.js';
 import { MFD_SIGNAL_PREFIX } from './pageSignals.js';
 import {
   ActionDefinitionSchema,
@@ -138,7 +144,9 @@ export const WatchMessageSchema = v.object({
 export const CreateDocumentMessageSchema = v.object({
   type: v.literal('document-create'),
   requestId: RequestIdSchema,
-  document: MfdDocumentSchema
+  document: MfdDocumentSchema,
+  /** The player's themes for it (0027). */
+  themes: v.optional(ProfileThemesSchema)
 });
 
 export const SaveDocumentMessageSchema = v.object({
@@ -147,7 +155,9 @@ export const SaveDocumentMessageSchema = v.object({
   id: DocumentIdSchema,
   /** The revision the changes were made to. */
   revision: RevisionSchema,
-  document: MfdDocumentSchema
+  document: MfdDocumentSchema,
+  /** The player's themes for it, saved with it (0027); none if left out. */
+  themes: v.optional(ProfileThemesSchema)
 });
 
 /** Changes only the name, so a list of documents is enough to rename one. */

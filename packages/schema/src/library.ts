@@ -1,6 +1,7 @@
 import * as v from 'valibot';
 
-import { MfdDocumentSchema } from './document.js';
+import { MfdDocumentSchema, PageIdSchema, type MfdDocument } from './document.js';
+import { IdSchema } from './signals.js';
 
 /*
  * The library of saved documents (called profiles in the interface). It lives on the bridge, so
@@ -13,13 +14,32 @@ export const DocumentIdSchema = v.pipe(v.string(), v.regex(/^[a-z0-9]{8,32}$/));
 /** Goes up by one with every change, so a save based on an older version can be refused. */
 export const RevisionSchema = v.pipe(v.number(), v.safeInteger(), v.minValue(1));
 
+/** Names a theme the player has, such as a built-in one (`phosphor`). */
+export const ThemeIdSchema = IdSchema;
+
+/**
+ * The player's choice of theme for one profile and its pages (0027): the page's, else the
+ * profile's, else the player's default. Kept beside the document, never in it, so it's never
+ * shared with the profile. A theme that no longer exists counts as not chosen.
+ */
+export const ProfileThemesSchema = v.object({
+  /** Overrides the profile's theme on a page, by the page's id. */
+  pages: v.optional(v.record(PageIdSchema, ThemeIdSchema)),
+  /** The profile's theme, on every page without one of its own. */
+  profile: v.optional(ThemeIdSchema)
+});
+
+export type ProfileThemes = v.InferOutput<typeof ProfileThemesSchema>;
+
 /** A saved document as the bridge stores and sends it. */
 export const StoredDocumentSchema = v.object({
   id: DocumentIdSchema,
   revision: RevisionSchema,
   /** Milliseconds since the Unix epoch. */
   updatedAt: v.number(),
-  document: MfdDocumentSchema
+  document: MfdDocumentSchema,
+  /** The player's themes for it, saved with it but not part of it (0027). */
+  themes: v.optional(ProfileThemesSchema)
 });
 
 export type StoredDocument = v.InferOutput<typeof StoredDocumentSchema>;
@@ -38,4 +58,50 @@ export type DocumentSummary = v.InferOutput<typeof DocumentSummarySchema>;
 
 export function summariseDocument({ id, revision, updatedAt, document }: StoredDocument): DocumentSummary {
   return { id, revision, updatedAt, name: document.name, game: document.game, pageCount: document.pages.length };
+}
+
+/** The theme chosen for a page, before falling back to the profile's (0027). */
+export function chosenTheme(themes: ProfileThemes | undefined, pageId: string): string | undefined {
+  return themes?.pages?.[pageId] ?? themes?.profile;
+}
+
+/** The profile's theme set to `id`, or cleared with `undefined`; `undefined` when nothing is left. */
+export function withProfileTheme(themes: ProfileThemes | undefined, id: string | undefined): ProfileThemes | undefined {
+  return tidyThemes({ ...themes, profile: id });
+}
+
+/** A page's own theme set to `id`, or cleared with `undefined`, so it wears the profile's again. */
+export function withPageTheme(
+  themes: ProfileThemes | undefined,
+  pageId: string,
+  id: string | undefined
+): ProfileThemes | undefined {
+  return tidyThemes({ ...themes, pages: { ...themes?.pages, [pageId]: id } });
+}
+
+/** Without the themes of pages the document no longer has, e.g. after deleting one. */
+export function pruneThemes(themes: ProfileThemes | undefined, document: MfdDocument): ProfileThemes | undefined {
+  const pageIds = new Set(document.pages.map(page => page.id));
+
+  return tidyThemes({
+    ...themes,
+    pages: Object.fromEntries(Object.entries(themes?.pages ?? {}).filter(([pageId]) => pageIds.has(pageId)))
+  });
+}
+
+/** Leaves out what isn't set, so "no themes" is always `undefined`. */
+function tidyThemes({
+  pages,
+  profile
+}: {
+  pages?: Record<string, string | undefined> | undefined;
+  profile?: string | undefined;
+}) {
+  const chosenPages = Object.entries(pages ?? {}).filter((entry): entry is [string, string] => entry[1] !== undefined);
+  const tidy: ProfileThemes = {
+    ...(chosenPages.length > 0 ? { pages: Object.fromEntries(chosenPages) } : {}),
+    ...(profile === undefined ? {} : { profile })
+  };
+
+  return tidy.pages || tidy.profile ? tidy : undefined;
 }

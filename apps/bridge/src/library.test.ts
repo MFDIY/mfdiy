@@ -159,6 +159,37 @@ describe('handle', () => {
     expect(library.list().map(summary => summary.name)).toEqual(['Fighter', 'Fighter copy']);
   });
 
+  it("saves the player's themes beside the document, and keeps them through a rename and a duplicate", async () => {
+    const library = await openLibrary(data, []);
+    const { id = '' } = await library.handle({
+      type: 'document-create',
+      requestId: '1',
+      document: document('Fighter'),
+      themes: { profile: 'paper' }
+    });
+
+    await library.handle({ type: 'document-rename', requestId: '2', id, revision: 1, name: 'Interceptor' });
+
+    const copy = await library.handle({ type: 'document-duplicate', requestId: '3', id, name: 'Copy' });
+
+    expect(library.get(id)?.themes).toEqual({ profile: 'paper' });
+    expect(library.get(copy.id ?? '')?.themes).toEqual({ profile: 'paper' });
+    expect(library.get(id)?.document).not.toHaveProperty('themes');
+  });
+
+  it('saves a change of theme alone, clears themes left out, and drops those of missing pages', async () => {
+    const library = await openLibrary(data, []);
+    const id = await create(library, 'Fighter');
+    const save = (revision: number, themes?: { pages?: Record<string, string>; profile?: string }) =>
+      library.handle({ type: 'document-save', requestId: '1', id, revision, document: document('Fighter'), themes });
+
+    expect(await save(1, { pages: { one: 'paper', gone: 'paper' } })).toMatchObject({ status: 'ok', revision: 2 });
+    expect(library.get(id)?.themes).toEqual({ pages: { one: 'paper' } });
+
+    expect(await save(2)).toMatchObject({ status: 'ok', revision: 3 });
+    expect(library.get(id)).not.toHaveProperty('themes');
+  });
+
   it('reports documents that do not exist', async () => {
     const library = await openLibrary(data, []);
 

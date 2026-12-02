@@ -1,0 +1,107 @@
+import { style, styleVariants } from '@vanilla-extract/css';
+
+import { glow } from '../primitives/styleHelpers.js';
+
+import { fontFamily, token } from './token.js';
+
+/** The scales a preview shows, a row of swatches each. */
+export const previewScales = ['primary', 'secondary', 'warning', 'critical'] as const;
+
+export const previewSteps = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+
+type Swatch = `${(typeof previewScales)[number]}.${(typeof previewSteps)[number]}`;
+
+const unit = (units: number) => `${units}cqmin`;
+
+/** Sized by whatever holds it, at the proportions of a card; everything inside scales with it. */
+export const preview = style({
+  aspectRatio: '16 / 10',
+  backgroundColor: token('background'),
+  containerType: 'size'
+});
+
+export const sheet = style({
+  gap: unit(4),
+  gridTemplateRows: 'auto minmax(0, 1fr) auto auto',
+  padding: unit(6)
+});
+
+export const name = style({
+  color: token('readout.label'),
+  fontFamily: fontFamily('font.text'),
+  fontSize: unit(7),
+  letterSpacing: token('label.tracking'),
+  lineHeight: 1,
+  textTransform: token('label.case') as 'uppercase'
+});
+
+export const lights = style({
+  gap: unit(3),
+  gridTemplateColumns: `repeat(2, ${unit(20)})`,
+  height: unit(11)
+});
+
+/** A Light's lens: off, its legend tinted in; lit, a rim and legend in `light.on` (0018). */
+export const light = style({
+  backgroundColor: token('light.off'),
+  border: `${token('border.width')} solid ${token('line')}`,
+  borderRadius: token('radius'),
+  color: `color-mix(in oklch, ${token('light.on')} ${token('light.off.tint')}, ${token('light.off')})`,
+  fontFamily: fontFamily('font.text'),
+  fontSize: unit(5.5),
+  letterSpacing: token('label.tracking'),
+  textTransform: token('label.case') as 'uppercase',
+
+  selectors: {
+    '&[data-lit]': {
+      borderColor: token('light.on'),
+      boxShadow: `${glow(token('light.on'))}, inset ${glow(token('light.on'))}, inset 0 0 0 max(0px, calc(${token('light.rim.width')} - ${token('border.width')})) ${token('light.on')}`,
+      color: token('light.on.text'),
+      textShadow: `0 0 ${token('glow')} ${token('light.on')}`
+    }
+  }
+});
+
+const specimen = {
+  color: token('text'),
+  fontSize: unit(30),
+  lineHeight: 0.8
+};
+
+export const words = style({ ...specimen, fontFamily: fontFamily('font.text') });
+
+export const digits = style({
+  ...specimen,
+  color: token('readout.value'),
+  fontFamily: fontFamily('font.numeric'),
+  fontVariantNumeric: 'tabular-nums'
+});
+
+export const track = style({
+  backgroundColor: token('bar.track'),
+  borderRadius: token('radius'),
+  height: unit(5)
+});
+
+export const fill = style({
+  backgroundColor: token('bar.value'),
+  borderRadius: token('radius'),
+  width: '67%'
+});
+
+export const scales = style({ gap: unit(1.5) });
+
+export const scale = style({
+  gap: unit(1.5),
+  gridTemplateColumns: `repeat(${previewSteps.length}, minmax(0, 1fr))`,
+  height: unit(4)
+});
+
+export const swatch = styleVariants(
+  Object.fromEntries(
+    previewScales.flatMap(scaleName =>
+      previewSteps.map(step => [`${scaleName}.${step}`, { backgroundColor: token(`${scaleName}.${step}`) }])
+    )
+  ) as Record<Swatch, { backgroundColor: string }>,
+  colour => [{ borderRadius: token('radius') }, colour]
+);

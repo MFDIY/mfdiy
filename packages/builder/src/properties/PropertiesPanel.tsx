@@ -1,7 +1,8 @@
 import type { PageChoice } from './title.js';
-import type { Layout, Page, TokenValues } from '@mfdiy/schema';
+import type { Layout, Page, ProfileThemes, TokenValues } from '@mfdiy/schema';
 
-import { widgetManifests } from '@mfdiy/instruments';
+import { defaultThemeOption, findThemeOption, widgetManifests } from '@mfdiy/instruments';
+import { withPageTheme, withProfileTheme } from '@mfdiy/schema';
 
 import { withPageSignals, type Catalogue } from '../palette/choices.js';
 
@@ -20,6 +21,10 @@ export type PropertiesPanelProps = Pick<PagePropertiesProps, 'onDelete' | 'onDup
   onChange: (page: Page, merge?: string) => void;
   /** Changes the profile's settings; see `profile`. */
   onProfileChange?: ((profile: ProfileSettings, merge?: string) => void) | undefined;
+  /** Shows the profile's settings, from the page's theme (0027). */
+  onShowProfile?: (() => void) | undefined;
+  /** Changes the player's themes for the profile and its pages (0027). Without it, there are no theme fields. */
+  onThemesChange?: ((themes: ProfileThemes | undefined) => void) | undefined;
   /** Fires with a slot's section opened, or `null` when it's closed; see `section`. */
   onSectionChange: (section: string | null) => void;
   onSelect: (id: string | null) => void;
@@ -30,6 +35,8 @@ export type PropertiesPanelProps = Pick<PagePropertiesProps, 'onDelete' | 'onDup
   pages: readonly PageChoice[];
   /** The profile's settings, shown instead of the page's while nothing is selected, with `onProfileChange`. */
   profile?: ProfileSettings | undefined;
+  /** The player's themes for the profile and its pages (0027), with `onThemesChange`. */
+  themes?: ProfileThemes | undefined;
   /** A slot's open section (0023), kept by the editor so it stays open from one widget to the next, as `tab`. */
   section: string | null;
   selectedId: string | null;
@@ -52,8 +59,11 @@ export function PropertiesPanel({
   onDelete,
   onDuplicate,
   onProfileChange,
+  onShowProfile,
+  onThemesChange,
   profile,
   selectedId,
+  themes,
   unreachable,
   ...props
 }: PropertiesPanelProps) {
@@ -62,7 +72,14 @@ export function PropertiesPanel({
   const manifest = widget ? widgetManifests[widget.type] : undefined;
 
   if (!widget && profile && onProfileChange) {
-    return <ProfileProperties onChange={onProfileChange} profile={profile} />;
+    return (
+      <ProfileProperties
+        onChange={onProfileChange}
+        onThemeChange={onThemesChange && (id => onThemesChange(withProfileTheme(themes, id)))}
+        profile={profile}
+        theme={themes?.profile}
+      />
+    );
   }
 
   if (widget && !manifest) {
@@ -93,7 +110,11 @@ export function PropertiesPanel({
       onChange={onChange}
       onDelete={onDelete}
       onDuplicate={onDuplicate}
+      onShowProfile={onShowProfile}
+      onThemeChange={onThemesChange && (id => onThemesChange(withPageTheme(themes, page.id, id)))}
       page={page}
+      profileTheme={(findThemeOption(themes?.profile) ?? defaultThemeOption).id}
+      theme={themes?.pages?.[page.id]}
       unreachable={unreachable}
     />
   );

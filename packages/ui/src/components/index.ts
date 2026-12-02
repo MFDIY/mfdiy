@@ -8,6 +8,8 @@ export { Button, iconPositions as buttonIconPositions, type ButtonProps } from '
 
 export { ButtonLink, type ButtonLinkProps } from './ButtonLink/ButtonLink.js';
 
+export { ChoiceCards, type ChoiceCardsItem, type ChoiceCardsProps } from './ChoiceCards/ChoiceCards.js';
+
 export { Columns, order as columnsOrder, tagNames as columnsTagNames, type ColumnsProps } from './Columns/Columns.js';
 
 export { Dialog, type DialogProps } from './Dialog/Dialog.js';
@@ -64,6 +66,8 @@ export {
 export { TextField, type TextFieldProps } from './TextField/TextField.js';
 
 export { TextInput, type TextInputProps } from './TextInput/TextInput.js';
+
+export { TextButton, type TextButtonProps } from './TextButton/TextButton.js';
 
 export { TextLink, type TextLinkProps } from './TextLink/TextLink.js';
 

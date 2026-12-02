@@ -1,10 +1,12 @@
 import type { MfdDocument, ScreenFit } from '@mfdiy/schema';
 
+import { defaultThemeOption } from '@mfdiy/instruments';
 import { MAX_DOCUMENT_NAME_LENGTH } from '@mfdiy/schema';
 import { Box, SegmentedControl, Stack, Text, TextField, usePanelForm } from '@mfdiy/ui/components';
 import { useState } from 'react';
 
 import { ShapeField } from './ShapeField.js';
+import { ThemeField } from './ThemeField.js';
 import { Typing, useTyping } from './fields.js';
 
 /** What the profile's settings change: its name and shape, and how displays use the shape (0006). */
@@ -18,15 +20,19 @@ const fitItems = [
 export type ProfilePropertiesProps = {
   /** `merge` names a run of typing in one field; changes with the same one are one undo step (0023). */
   onChange: (profile: ProfileSettings, merge?: string) => void;
+  /** Chooses the profile's theme (0027). Without it, there's no theme field. */
+  onThemeChange?: ((id: string) => void) | undefined;
   profile: ProfileSettings;
+  /** The id of the profile's theme, if one is chosen (0027). */
+  theme?: string | undefined;
 };
 
 /**
  * What the panel shows after pressing the canvas's label (0006, 0023): the profile's name, its
- * shape, and what a display does on a screen of another shape. Changing the shape leaves every
+ * shape, what a display does on a screen of another shape, and its theme (0027). Changing the shape leaves every
  * page's grid as it is; pages added later get square-ish cells for the new shape.
  */
-export function ProfileProperties({ onChange, profile }: ProfilePropertiesProps) {
+export function ProfileProperties({ onChange, onThemeChange, profile, theme }: ProfilePropertiesProps) {
   const typing = useTyping('profile', profile);
   const sidebar = usePanelForm() === 'sidebars';
   /** The name as typed; an empty one isn't saved, as a profile always has a name, and goes on leaving. */
@@ -75,6 +81,14 @@ export function ProfileProperties({ onChange, profile }: ProfilePropertiesProps)
           onChange={fit => onChange({ ...profile, fit: fit === 'stretch' ? 'stretch' : 'contain' })}
           value={profile.fit}
         />
+        {onThemeChange ? (
+          <ThemeField
+            description={`Every page wears it, unless the page overrides it. Until one is chosen, the profile wears ${defaultThemeOption.theme.name}.`}
+            impliedId={defaultThemeOption.id}
+            onChange={onThemeChange}
+            value={theme ?? null}
+          />
+        ) : null}
       </Stack>
     </Box>
   );

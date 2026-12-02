@@ -1,4 +1,4 @@
-import { THEME_SCHEMA_VERSION, type PrimitiveTokenName, type Theme } from '@mfdiy/schema';
+import { THEME_SCHEMA_VERSION, type PrimitiveTokenName, type ProfileThemes, type Theme } from '@mfdiy/schema';
 
 /** A value for every primitive token: what an MFD falls back to. Semantic and component tokens have none. */
 export type PrimitiveTokenValues = Record<PrimitiveTokenName, string>;
@@ -188,8 +188,30 @@ export const paper: Theme = {
   }
 };
 
-export const builtInThemes: Theme[] = [
-  { schema: THEME_SCHEMA_VERSION, name: 'Phosphor', tokens: phosphor },
-  amberCrt,
-  paper
+/** A theme a player can choose, by the id their choice is saved under (0027). */
+export type ThemeOption = { id: string; theme: Theme };
+
+/** The themes a player can choose from: the built-in ones, Phosphor first (0020). */
+export const themeOptions: readonly ThemeOption[] = [
+  { id: 'phosphor', theme: { schema: THEME_SCHEMA_VERSION, name: 'Phosphor', tokens: phosphor } },
+  { id: 'amber-crt', theme: amberCrt },
+  { id: 'paper', theme: paper }
 ];
+
+export const builtInThemes: Theme[] = themeOptions.map(option => option.theme);
+
+/** The theme every MFD wears unless the player chooses another (0027). */
+export const defaultThemeOption = themeOptions[0]!;
+
+/** The theme with this id, or `undefined` if the player has none such, which counts as not chosen (0027). */
+export function findThemeOption(id: string | undefined): ThemeOption | undefined {
+  return themeOptions.find(option => option.id === id);
+}
+
+/**
+ * The theme a page wears (0027): its own, else its profile's, else the default, Phosphor. A theme
+ * that no longer exists is skipped, so the next layer shows.
+ */
+export function shownTheme(themes: ProfileThemes | undefined, pageId: string): ThemeOption {
+  return findThemeOption(themes?.pages?.[pageId]) ?? findThemeOption(themes?.profile) ?? defaultThemeOption;
+}

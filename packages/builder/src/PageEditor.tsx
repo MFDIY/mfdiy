@@ -1,6 +1,15 @@
 import type { CanvasHandle, CanvasProps, CanvasSurround, CanvasView } from './canvas/Canvas.js';
 import type { ProfileSettings } from './properties/ProfileProperties.js';
-import type { Area, Copied, GridPoint, Layout, Page, SharedSubgrid, WidgetInstance } from '@mfdiy/schema';
+import type {
+  Area,
+  Copied,
+  GridPoint,
+  Layout,
+  Page,
+  ProfileThemes,
+  SharedSubgrid,
+  WidgetInstance
+} from '@mfdiy/schema';
 
 import { applyTokens, LayoutArea, widgetManifests, type WidgetManifest } from '@mfdiy/instruments';
 import {
@@ -106,6 +115,8 @@ export type PageEditorProps = Omit<
   onEnterSubgrid?: ((id: string | null) => void) | undefined;
   /** Changes the profile's name, shape or fit, from its settings (0006). */
   onProfileChange?: ((profile: ProfileSettings, merge?: string) => void) | undefined;
+  /** Changes the player's themes for the profile and its pages (0027); without it, there are no theme fields. */
+  onThemesChange?: ((themes: ProfileThemes | undefined) => void) | undefined;
   /** Changes the profile's shared subgrids; without it, none can be added (0026). */
   onSubgridsChange?: ((subgrids: SharedSubgrid[], merge?: string) => void) | undefined;
   /** The pages a page button can show (0018). */
@@ -117,6 +128,11 @@ export type PageEditorProps = Omit<
   profile?: ProfileSettings | undefined;
   /** The profile's shared subgrids, shown above the page's widgets on every page (0026). */
   subgrids?: readonly SharedSubgrid[] | undefined;
+  /**
+   * The player's themes for the profile and its pages (0027), chosen in the properties. The canvas
+   * shows the page in the theme it wears through `documentTokens`.
+   */
+  themes?: ProfileThemes | undefined;
   /** No page button leads to the page (0026). */
   unreachable?: boolean | undefined;
   /** Receives a `CanvasView`, to zoom from outside, e.g. the header's menu (0024). */
@@ -188,9 +204,11 @@ export function PageEditor({
   onEnterSubgrid,
   onProfileChange,
   onSubgridsChange,
+  onThemesChange,
   pages: pagesProp,
   profile,
   subgrids = [],
+  themes,
   unreachable = false,
   viewRef,
   ...canvasProps
@@ -637,13 +655,16 @@ export function PageEditor({
               onProfileChange={onProfileChange}
               onSectionChange={setPropertiesSection}
               onSelect={handleSelect}
+              onShowProfile={profile && onProfileChange ? handleShowProfile : undefined}
               onTabChange={setPropertiesTab}
+              onThemesChange={onThemesChange}
               page={entered ? edited.page : page}
               pages={pages}
               profile={profileShown ? profile : undefined}
               section={propertiesSection}
               selectedId={selectedId}
               tab={propertiesTab}
+              themes={themes}
               unreachable={unreachable}
             />
           ),

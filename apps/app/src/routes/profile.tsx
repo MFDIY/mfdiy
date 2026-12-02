@@ -1,5 +1,5 @@
 import { AppHeader } from '@mfdiy/builder';
-import { EngageScreen, pageToken } from '@mfdiy/instruments';
+import { EngageScreen, pageToken, shownTheme } from '@mfdiy/instruments';
 import { Box } from '@mfdiy/ui/components';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
@@ -63,6 +63,9 @@ function ProfileView({ id }: { id: string }) {
   }
 
   const page = document?.pages.find(candidate => candidate.id === pageId) ?? document?.pages[0];
+  const themes = watched.status === 'ready' ? watched.stored.themes : undefined;
+  /** The theme the page wears (0027), under the document's own overrides. */
+  const tokens = { ...(page && shownTheme(themes, page.id).theme.tokens), ...document?.tokens };
 
   return (
     <Box
@@ -77,7 +80,7 @@ function ProfileView({ id }: { id: string }) {
       {fullscreen ? null : (
         <Box borderBottomColor='line' borderBottomStyle='solid' borderBottomWidth='hairline' flexShrink='0'>
           <AppHeader
-            accent={document ? pageToken('accent', document.tokens, page?.tokens) : undefined}
+            accent={document ? pageToken('accent', tokens, page?.tokens) : undefined}
             keepAwake={keepAwake.method === 'off' || keepAwake.method === 'starting' ? undefined : keepAwake.method}
             onEdit={document ? () => setEditing(true) : undefined}
             onFullscreen={canFullscreen() ? enterFullscreen : undefined}
@@ -87,11 +90,11 @@ function ProfileView({ id }: { id: string }) {
       )}
       <Box flexBasis='fluid' flexGrow='1' minHeight='none' touchAction='none'>
         {document ? (
-          <ScreenShape document={document}>
+          <ScreenShape document={document} tokens={tokens}>
             {keepAwake.method === 'off' ? (
               <EngageScreen name={document.name} onEngage={keepAwake.engage} />
             ) : (
-              <MfdRenderer document={document} onPageChange={showPage} pageId={pageId} />
+              <MfdRenderer document={document} onPageChange={showPage} pageId={pageId} themes={themes} />
             )}
           </ScreenShape>
         ) : (

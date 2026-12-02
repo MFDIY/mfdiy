@@ -8,8 +8,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { useDocumentRequest, useLibrary } from '../documents/DocumentsProvider.js';
+import { NewProfileDialog } from '../documents/NewProfileDialog.js';
 import { ProfileDialog } from '../documents/ProfileDialog.js';
-import { ShapeDialog } from '../documents/ShapeDialog.js';
 import { HeaderLayout } from '../layout/HeaderLayout.js';
 import { useConnection } from '../telemetry/TelemetryProvider.js';
 
@@ -55,11 +55,15 @@ export default function Home() {
         ))}
       </Stack>
       {creating && hello ? (
-        <ShapeDialog
+        <NewProfileDialog
           onClose={() => setCreating(false)}
           onDone={id => void navigate(`/${id}`, { state: { edit: true } satisfies ProfileState })}
-          onSubmit={shape =>
-            request({ type: 'document-create', document: createBlankDocument('New profile', hello.game.id, shape) })
+          onSubmit={(shape, theme) =>
+            request({
+              type: 'document-create',
+              document: createBlankDocument('New profile', hello.game.id, shape),
+              ...(theme ? { themes: { profile: theme } } : {})
+            })
           }
         />
       ) : null}

@@ -1,5 +1,6 @@
 import type { Layout, Page } from '@mfdiy/schema';
 
+import { findThemeOption } from '@mfdiy/instruments';
 import { MAX_GRID_SIZE, MAX_PAGE_NAME_LENGTH } from '@mfdiy/schema';
 import {
   Box,
@@ -11,11 +12,13 @@ import {
   NumberField,
   Stack,
   Text,
+  TextButton,
   TextField,
   usePanelForm
 } from '@mfdiy/ui/components';
 import { useState } from 'react';
 
+import { ThemeField } from './ThemeField.js';
 import { resizeGrid } from './editing.js';
 import { Typing, useTyping } from './fields.js';
 
@@ -28,7 +31,15 @@ export type PagePropertiesProps = {
   onDelete?: (() => void) | undefined;
   /** Duplicates the page; greyed out without it. */
   onDuplicate?: (() => void) | undefined;
+  /** Shows the profile's properties, from the page's theme (0027). */
+  onShowProfile?: (() => void) | undefined;
+  /** Overrides the profile's theme on the page, or with `undefined` wears the profile's again (0027). Without it, there's no theme field. */
+  onThemeChange?: ((id: string | undefined) => void) | undefined;
   page: Page;
+  /** The id of the theme the profile wears, which the page wears unless it overrides it (0027). */
+  profileTheme?: string | undefined;
+  /** The id of the page's own theme, overriding the profile's, if it has one (0027). */
+  theme?: string | undefined;
   /** No page button leads to the page (0026). */
   unreachable?: boolean | undefined;
 };
@@ -43,7 +54,11 @@ export function PageProperties({
   onChange,
   onDelete,
   onDuplicate,
+  onShowProfile,
+  onThemeChange,
   page,
+  profileTheme,
+  theme,
   unreachable = false
 }: PagePropertiesProps) {
   const typing = useTyping(page.id, page);
@@ -141,7 +156,44 @@ export function PageProperties({
             </Box>
           </Columns>
         </Group>
+        {onThemeChange ? (
+          <ThemeField
+            impliedId={profileTheme}
+            note={
+              <ThemeNote
+                onReset={() => onThemeChange(undefined)}
+                onShowProfile={onShowProfile}
+                overridden={theme !== undefined}
+                profileTheme={profileTheme}
+              />
+            }
+            onChange={id => onThemeChange(id === profileTheme ? undefined : id)}
+            value={theme ?? null}
+          />
+        ) : null}
       </Stack>
     </Box>
+  );
+}
+
+type ThemeNoteProps = {
+  onReset: () => void;
+  onShowProfile?: (() => void) | undefined;
+  overridden: boolean;
+  profileTheme?: string | undefined;
+};
+
+/** Says that a page's theme overrides the profile's, which it links to, or that it wears it (0027). */
+function ThemeNote({ onReset, onShowProfile, overridden, profileTheme }: ThemeNoteProps) {
+  const profiles = onShowProfile ? <TextButton onClick={onShowProfile}>profile’s theme</TextButton> : 'profile’s theme';
+  const name = findThemeOption(profileTheme)?.theme.name;
+
+  return overridden ? (
+    <>
+      Overrides the {profiles}
+      {name ? `, ${name}` : ''}. <TextButton onClick={onReset}>Reset</TextButton>
+    </>
+  ) : (
+    <>Uses the {profiles}.</>
   );
 }

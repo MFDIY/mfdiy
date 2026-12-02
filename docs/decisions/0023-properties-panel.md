@@ -5,7 +5,7 @@
 
 ## Context
 
-0008 gives the properties panel its place: a sidebar opposite the widget library where there is room, a sheet otherwise, written once through `PanelLayout`. This record decides what's in it and how it behaves. The beta (0020) needs label, data, action and thresholds; theme overrides come later. The widgets themselves are developer art and due for a redesign; this record is about the panel.
+0008 gives the properties panel its place: a sidebar opposite the widget library where there is room, a sheet otherwise, written once through `PanelLayout`. This record decides what's in it and how it behaves. The beta (0020) needs label, data, action and thresholds, and a theme for the profile and each page (0027, which decides those fields); overriding single tokens comes later. The widgets themselves are developer art and due for a redesign; this record is about the panel.
 
 ## Decision
 

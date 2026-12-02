@@ -7,5 +7,6 @@ export { EditorHeader, type EditorHeaderProps } from './header/EditorHeader.js';
 export { PropertiesPanel, type PropertiesPanelProps } from './properties/PropertiesPanel.js';
 export type { Catalogue } from './palette/choices.js';
 export { ShapeField, shapePresets, type ShapeFieldProps } from './properties/ShapeField.js';
+export { ThemeField, type ThemeFieldProps } from './properties/ThemeField.js';
 export type { ProfileSettings } from './properties/ProfileProperties.js';
 export { subgridWidgetId } from './subgrids/subgrids.js';

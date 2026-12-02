@@ -1,7 +1,7 @@
 # 0025: Vocabulary
 
 - **Status:** Accepted
-- **Date:** 2026-11-27 (updated 2026-12-02: alerts)
+- **Date:** 2026-11-27 (updated 2026-12-02: alerts; theme and override)
 
 ## Context
 
@@ -28,6 +28,8 @@ Help text called the same thing a screen, a display and a profile, and the landi
 | The hairline around a widget such as a Readout (0018)                            | **box** ("Boxed")                                                         | frame, border, outline                   |
 | Where a Label's text sits, without an action (0018)                              | **alignment** ("Alignment": Left, Centre, Right)                          | justify, align                           |
 | When a number needs attention, and its two levels (0023)                         | **alerts** ("Alerts": When low, When high; **Warning** and **Critical**)  | thresholds, warnings                     |
+| How an MFD looks: its colours, fonts and lines (0027)                            | **theme** ("Theme", "the profile's theme")                                | skin, style, look, palette               |
+| A page's own theme, worn instead of its profile's (0027)                         | **override** ("Overrides the profile's theme, Amber CRT. Reset")          | custom, exception                        |
 
 - **Page** is the MFD term, kept even though people also know web pages. Where the browser page is meant, say something else ("Reload and try again").
 - **Screen** and **device** are different things: a device is what you hold and connect; its screen is the part with a shape.

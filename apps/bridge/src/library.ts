@@ -1,12 +1,14 @@
 import {
   DocumentIdSchema,
   migrateDocument,
+  pruneThemes,
   StoredDocumentSchema,
   summariseDocument,
   type DocumentRequest,
   type DocumentStatus,
   type DocumentSummary,
   type MfdDocument,
+  type ProfileThemes,
   type StoredDocument
 } from '@mfdiy/schema';
 import { randomBytes } from 'node:crypto';
@@ -92,8 +94,13 @@ export async function openLibrary(dataDirectory: string, starters: readonly MfdD
     }
   }
 
-  /** Writes to a temporary file first, so a crash halfway never damages the saved document. */
-  async function write(stored: StoredDocument): Promise<LibraryResult> {
+  /**
+   * Writes to a temporary file first, so a crash halfway never damages the saved document. Themes of
+   * pages the document no longer has are dropped (0027).
+   */
+  async function write({ themes, ...rest }: StoredDocument): Promise<LibraryResult> {
+    const pruned = pruneThemes(themes, rest.document);
+    const stored: StoredDocument = pruned ? { ...rest, themes: pruned } : rest;
     const temporary = `${path(stored.id)}.tmp`;
 
     await writeFile(temporary, `${JSON.stringify(stored, null, 2)}\n`, { flush: true });
@@ -111,21 +118,38 @@ export async function openLibrary(dataDirectory: string, starters: readonly MfdD
     }
   }
 
-  async function create(document: MfdDocument): Promise<LibraryResult> {
+  async function create(document: MfdDocument, themes?: ProfileThemes): Promise<LibraryResult> {
     if (documents.size >= MAX_DOCUMENTS) {
       return { status: 'full' };
     }
 
-    return await write({ id: randomBytes(8).toString('hex'), revision: 1, updatedAt: Date.now(), document });
+    return await write({
+      id: randomBytes(8).toString('hex'),
+      revision: 1,
+      updatedAt: Date.now(),
+      document,
+      ...(themes ? { themes } : {})
+    });
   }
 
-  async function update(current: StoredDocument, document: MfdDocument): Promise<LibraryResult> {
-    return await write({ ...current, revision: current.revision + 1, updatedAt: Date.now(), document });
+  /** `themes` replaces the saved ones, `null` clears them; left out, they're kept. */
+  async function update(
+    { themes: currentThemes, ...current }: StoredDocument,
+    document: MfdDocument,
+    themes: ProfileThemes | null | undefined = currentThemes
+  ): Promise<LibraryResult> {
+    return await write({
+      ...current,
+      revision: current.revision + 1,
+      updatedAt: Date.now(),
+      document,
+      ...(themes ? { themes } : {})
+    });
   }
 
   async function perform(request: DocumentRequest): Promise<LibraryResult> {
     if (request.type === 'document-create') {
-      return await create(request.document);
+      return await create(request.document, request.themes);
     }
 
     const current = documents.get(request.id);
@@ -135,10 +159,14 @@ export async function openLibrary(dataDirectory: string, starters: readonly MfdD
     }
 
     if (request.type === 'document-duplicate') {
-      return await create({ ...current.document, name: request.name });
+      return await create({ ...current.document, name: request.name }, current.themes);
     }
 
-    if (request.type === 'document-save' && isDeepStrictEqual(request.document, current.document)) {
+    if (
+      request.type === 'document-save' &&
+      isDeepStrictEqual(request.document, current.document) &&
+      isDeepStrictEqual(pruneThemes(request.themes, request.document), current.themes)
+    ) {
       // Nothing to save, or a retry after the first attempt's answer got lost.
       return { status: 'ok', id: current.id, revision: current.revision };
     }
@@ -149,7 +177,7 @@ export async function openLibrary(dataDirectory: string, starters: readonly MfdD
 
     switch (request.type) {
       case 'document-save':
-        return await update(current, request.document);
+        return await update(current, request.document, request.themes ?? null);
 
       case 'document-rename':
         return await update(current, { ...current.document, name: request.name });

@@ -1,6 +1,6 @@
-import type { Area, MfdDocument, WidgetInstance } from '@mfdiy/schema';
+import type { Area, MfdDocument, ProfileThemes, WidgetInstance } from '@mfdiy/schema';
 
-import { applyTokens, LayoutArea, LayoutGrid, MarqueeProvider, mfdRoot } from '@mfdiy/instruments';
+import { applyTokens, LayoutArea, LayoutGrid, MarqueeProvider, mfdRoot, shownTheme } from '@mfdiy/instruments';
 import { selectLayout, subgridArea } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
 import { useMatchesMediaQuery } from '@mfdiy/ui/hooks';
@@ -13,16 +13,19 @@ type MfdRendererProps = {
   document: MfdDocument;
   pageId: string;
   onPageChange: (pageId: string) => void;
+  /** The player's themes for the profile and its pages (0027). */
+  themes?: ProfileThemes | undefined;
 };
 
 /**
- * Renders an MFD document: theme tokens cascade document → page → widget, and each widget
+ * Renders an MFD document in the theme the page wears (0027): its tokens, then the document's, the
+ * page's and each widget's overrides cascade over it. Each widget
  * subscribes only to the signals it is bound to. Shared subgrids are drawn above the page's widgets,
  * so they take the touches where they overlap; between their widgets, touches reach the page
  * (0026). The MFD adds no page tabs of its own: page buttons switch pages (0009, 0018). Cut labels
  * scroll once as their page opens, and again when the MFD comes back into view (0018).
  */
-export function MfdRenderer({ document, pageId, onPageChange }: MfdRendererProps) {
+export function MfdRenderer({ document, pageId, onPageChange, themes }: MfdRendererProps) {
   const page = document.pages.find(candidate => candidate.id === pageId) ?? document.pages[0];
   const portrait = useMatchesMediaQuery('(orientation: portrait)');
 
@@ -37,7 +40,7 @@ export function MfdRenderer({ document, pageId, onPageChange }: MfdRendererProps
       <MarqueeProvider>
         <Box
           className={[mfdRoot, styles.screen]}
-          cssVariables={applyTokens(document.tokens)}
+          cssVariables={applyTokens({ ...shownTheme(themes, page.id).theme.tokens, ...document.tokens })}
           display='grid'
           height='full'
         >

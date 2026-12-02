@@ -2,7 +2,7 @@ import { isValidTokenValue, oklchLightness, scaleNames, scaleSteps, type TokenNa
 import { mfdiy } from '@mfdiy/ui';
 import { describe, expect, it } from 'vitest';
 
-import { amberCrt, paper, phosphor } from './themes.js';
+import { amberCrt, paper, phosphor, shownTheme } from './themes.js';
 
 /** Neighbouring steps closer than this read as the same colour, and the scale stops being useful (0022). */
 const MINIMUM_STEP_GAP = 0.04;
@@ -33,5 +33,23 @@ describe.each(Object.entries(themes))('%s', (_, values) => {
         `${scale}.${step} → ${scale}.${step + 1}`
       ).toBeGreaterThanOrEqual(MINIMUM_STEP_GAP);
     }
+  });
+});
+
+describe('shownTheme', () => {
+  it("wears the page's own theme first", () => {
+    expect(shownTheme({ pages: { 'page-1': 'paper' }, profile: 'amber-crt' }, 'page-1').id).toBe('paper');
+  });
+
+  it("falls back to the profile's", () => {
+    expect(shownTheme({ pages: { 'page-1': 'paper' }, profile: 'amber-crt' }, 'page-2').id).toBe('amber-crt');
+  });
+
+  it('falls back to Phosphor', () => {
+    expect(shownTheme(undefined, 'page-1').theme.name).toBe('Phosphor');
+  });
+
+  it("skips a theme that doesn't exist", () => {
+    expect(shownTheme({ pages: { 'page-1': 'gone' }, profile: 'paper' }, 'page-1').id).toBe('paper');
   });
 });

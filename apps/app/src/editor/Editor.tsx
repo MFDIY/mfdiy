@@ -1,7 +1,7 @@
 import type { WatchedDocument } from '../documents/DocumentStore.js';
-import type { Edit } from '../documents/edit.js';
+import type { Edit, Snapshot } from '../documents/edit.js';
 import type { ProfileState } from '../routes/profile.js';
-import type { Copied, MfdDocument, Page } from '@mfdiy/schema';
+import type { Copied, Page, TokenValues } from '@mfdiy/schema';
 
 import {
   EditorHeader,
@@ -11,14 +11,15 @@ import {
   type CanvasView,
   type PageEditorClipboard
 } from '@mfdiy/builder';
-import { pageToken } from '@mfdiy/instruments';
+import { pageToken, shownTheme } from '@mfdiy/instruments';
 import {
   addPage,
   duplicatePage,
   pagesWithSubgridOverlap,
   removePage,
   shapeRatio,
-  unreachablePages
+  unreachablePages,
+  withPageTheme
 } from '@mfdiy/schema';
 import { Box, Button, Dialog, MenuItem, MenuSeparator, Text, useToast } from '@mfdiy/ui/components';
 import { useRef, useState } from 'react';
@@ -28,7 +29,7 @@ import { DocumentPlaceholder } from '../documents/DocumentPlaceholder.js';
 import { useDocumentRequest, useWatchedDocument } from '../documents/DocumentsProvider.js';
 import { NameDialog } from '../documents/NameDialog.js';
 import { copyName, failureText } from '../documents/documentText.js';
-import { change, changedPageId, isDirty, redo, saved, startEdit, undo } from '../documents/edit.js';
+import { change, changedPageId, changeThemes, isDirty, redo, saved, startEdit, undo } from '../documents/edit.js';
 import { MfdWidget } from '../mfd/MfdWidget.js';
 import { PageNavigationProvider } from '../mfd/PageNavigation.js';
 import { useConnection } from '../telemetry/TelemetryProvider.js';
@@ -104,7 +105,7 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
   }
 
   const current = edit ?? startEdit(stored);
-  const { document } = current;
+  const { document, themes } = current;
   const page = document.pages.find(candidate => candidate.id === pageId) ?? document.pages[0];
   // Version 1 has exactly one layout per page (0006).
   const layout = page?.layouts[0];
@@ -117,6 +118,8 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
   const selected = selectedId !== null && selectable.includes(selectedId) ? selectedId : null;
   // Shared subgrids don't nest (0026).
   const pastable = copied !== null && (copied.kind === 'widget' || !entered);
+  /** The page in the theme it wears (0027), under the document's own overrides. */
+  const documentTokens: TokenValues = { ...(page && shownTheme(themes, page.id).theme.tokens), ...document.tokens };
   const overlapping = pagesWithSubgridOverlap(document);
   const unreachable = unreachablePages(document);
 
@@ -137,7 +140,7 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
     const next = travel(current);
 
     setEditAndDismiss(next);
-    setPageId(changedPageId(document, next.document) ?? pageId);
+    setPageId(changedPageId(current, next) ?? pageId);
   }
 
   function handlePageChange(next: string) {
@@ -153,10 +156,13 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
     handlePageChange(added.id);
   }
 
+  /** A copy of a page wears the same theme as the page (0027). */
   function handleDuplicatePage(id: string) {
     const duplicated = duplicatePage(document, id);
+    const copied = change(current, duplicated.document);
+    const ownTheme = themes?.pages?.[id];
 
-    setEditAndDismiss(change(current, duplicated.document));
+    setEditAndDismiss(ownTheme ? { ...copied, themes: withPageTheme(themes, duplicated.id, ownTheme) } : copied);
     handlePageChange(duplicated.id);
     setFocusNameOf(duplicated.id);
   }
@@ -186,7 +192,7 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
       return true;
     }
 
-    const sent: MfdDocument = edit.document;
+    const sent: Snapshot = { document: edit.document, themes: edit.themes };
 
     setSaving(true);
 
@@ -194,7 +200,8 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
       type: 'document-save',
       id,
       revision: edit.base.revision,
-      document: sent
+      document: sent.document,
+      ...(sent.themes ? { themes: sent.themes } : {})
     });
 
     setSaving(false);
@@ -260,7 +267,7 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
       {page ? (
         <Box borderBottomColor='line' borderBottomStyle='solid' borderBottomWidth='hairline' flexShrink='0'>
           <EditorHeader
-            accent={pageToken('accent', document.tokens, page.tokens)}
+            accent={pageToken('accent', documentTokens, page.tokens)}
             canRedo={current.future.length > 0}
             canUndo={current.past.length > 0}
             dirty={dirty}
@@ -328,7 +335,7 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
             catalogue={hello ?? emptyCatalogue}
             clipboardRef={clipboardRef}
             copied={copied}
-            documentTokens={document.tokens}
+            documentTokens={documentTokens}
             enteredSubgridId={entered?.id ?? null}
             focusPageName={focusNameOf === page.id}
             key={page.id}
@@ -346,6 +353,7 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
             onSubgridsChange={(next, merge) =>
               setEditAndDismiss(change(current, { ...document, subgrids: next }, merge))
             }
+            onThemesChange={next => setEditAndDismiss(changeThemes(current, next))}
             page={page}
             pages={document.pages}
             profile={{ fit: document.fit, name: document.name, shape: document.shape }}
@@ -356,6 +364,7 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
             )}
             selectedId={selected}
             subgrids={subgrids}
+            themes={themes}
             unreachable={unreachable.has(page.id)}
             viewRef={viewRef}
           />
@@ -422,7 +431,9 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
               state: { edit: true } satisfies ProfileState
             });
           }}
-          onSubmit={name => request({ type: 'document-create', document: { ...document, name } })}
+          onSubmit={name =>
+            request({ type: 'document-create', document: { ...document, name }, ...(themes ? { themes } : {}) })
+          }
           submitLabel='Save'
           title='Save as new profile'
         />
