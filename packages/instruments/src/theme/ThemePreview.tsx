@@ -2,6 +2,8 @@ import type { Theme } from '@mfdiy/schema';
 
 import { Box } from '@mfdiy/ui/components';
 
+import { Marquee } from '../primitives/Marquee.js';
+
 import * as styles from './ThemePreview.css.js';
 import { applyTokens } from './applyTokens.js';
 import { root } from './root.css.js';
@@ -18,7 +20,7 @@ export type ThemePreviewProps = {
 };
 
 /**
- * A theme at a glance, as the theme picker shows it (0027): its name, two lights on and off, its
+ * A theme at a glance, as the theme picker shows it (0027): its name (scrolling once if it's cut, as a label does), two lights on and off, its
  * fonts for words and numbers, a bar, and its accent, warning and critical scales, all
  * drawn from the theme's own tokens on its background. Stylised rather than real widgets, so it
  * reads at the size of a card. Fills the width it's given, at 16:10.
@@ -32,10 +34,10 @@ export function ThemePreview({ fontVariables, theme = builtInThemes[0] }: ThemeP
       width='full'
     >
       <Box className={styles.sheet} display='grid' height='full'>
-        <Box alignItems='flex-start' display='flex' gap='2x' justifyContent='space-between' minWidth='none'>
-          <Box className={styles.name} minWidth='none' overflow='hidden' textOverflow='ellipsis' whiteSpace='nowrap'>
-            {theme?.name}
-          </Box>
+        <Box alignItems='center' display='flex' gap='2x' justifyContent='space-between' minWidth='none'>
+          <Marquee flexGrow='1' labelClassName={styles.name} minWidth='none'>
+            {theme?.name ?? ''}
+          </Marquee>
           <Box className={styles.lights} display='grid' flexShrink='0'>
             <Box alignItems='center' className={styles.light} data-lit display='flex' justifyContent='center'>
               On

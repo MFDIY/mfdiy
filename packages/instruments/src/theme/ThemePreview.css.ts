@@ -29,16 +29,16 @@ export const sheet = style({
 export const name = style({
   color: token('readout.label'),
   fontFamily: fontFamily('font.text'),
-  fontSize: unit(7),
+  fontSize: unit(11),
   letterSpacing: token('label.tracking'),
-  lineHeight: 1,
+  lineHeight: 1.2,
   textTransform: token('label.case') as 'uppercase'
 });
 
 export const lights = style({
   gap: unit(3),
-  gridTemplateColumns: `repeat(2, ${unit(20)})`,
-  height: unit(11)
+  gridTemplateColumns: `repeat(2, ${unit(28)})`,
+  height: unit(17)
 });
 
 /** A Light's lens: off, its legend tinted in; lit, a rim and legend in `light.on` (0018). */
@@ -48,7 +48,7 @@ export const light = style({
   borderRadius: token('radius'),
   color: `color-mix(in oklch, ${token('light.on')} ${token('light.off.tint')}, ${token('light.off')})`,
   fontFamily: fontFamily('font.text'),
-  fontSize: unit(5.5),
+  fontSize: unit(8),
   letterSpacing: token('label.tracking'),
   textTransform: token('label.case') as 'uppercase',
 
