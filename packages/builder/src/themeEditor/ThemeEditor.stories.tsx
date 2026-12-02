@@ -11,7 +11,7 @@ function EditableThemeEditor({ values: initialValues, onChange, ...restProps }: 
   const [values, setValues] = useState(initialValues);
 
   return (
-    <Box height='viewport'>
+    <Box display='flex' flexDirection='column' height='viewport'>
       <ThemeEditor
         {...restProps}
         onChange={(name, value) => {
@@ -46,4 +46,9 @@ export const Default = {} satisfies Story;
 /** On the narrowest phone the theme editor works on, 320 px across (Storybook's `mobile1`). */
 export const Narrowest = {
   globals: { viewport: { value: 'mobile1', isRotated: false } }
+} satisfies Story;
+
+/** On a tablet held upright (Storybook's `tablet`, 834 px): wide enough for each section's head beside its fields. */
+export const Tablet = {
+  globals: { viewport: { value: 'tablet', isRotated: false } }
 } satisfies Story;

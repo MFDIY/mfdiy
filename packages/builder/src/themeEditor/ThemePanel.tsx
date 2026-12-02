@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { scaleNames, scaleSteps, type TokenName, type TokenValues } from '@mfdiy/schema';
 import { Box, ColorSwatch, Stack, Sticky, Text } from '@mfdiy/ui/components';
 
+import * as styles from './ThemePanel.css.js';
 import { resolvedValue, TokenField } from './TokenField.js';
 import { ReferenceWidget } from './WidgetArea.js';
 import { drawings } from './drawings.js';
@@ -22,7 +23,8 @@ export type ThemePanelProps = {
 /**
  * The theme editor's fields, in sections (0028): the colour scales, then one section per thing a
  * theme styles, each headed by its widget as on the reference screen and, where it sets lengths, a
- * drawing that points at each. The section's title stays in view while its fields scroll under it.
+ * drawing that points at each. In one column, the section's title stays in view while its fields
+ * scroll under it; where two columns fit, the title and head stay in view beside them.
  */
 export function ThemePanel({ onChange, values }: ThemePanelProps) {
   return (
@@ -56,12 +58,12 @@ export function ThemePanel({ onChange, values }: ThemePanelProps) {
       {themeSections.map(section => (
         <Section
           head={
-            <Stack spacing='4x'>
+            <>
               <ReferenceWidget size={section.size} values={values}>
                 {specimens[section.specimen]}
               </ReferenceWidget>
               {drawings[section.id]?.(values)}
-            </Stack>
+            </>
           }
           id={section.id}
           key={section.id}
@@ -80,7 +82,7 @@ export function ThemePanel({ onChange, values }: ThemePanelProps) {
 
 type SectionProps = {
   children: ReactNode;
-  /** Under the title, above the fields. */
+  /** Under the title: above the fields, or beside them where there's room. */
   head?: ReactNode | undefined;
   id: string;
   title: string;
@@ -90,18 +92,27 @@ function Section({ children, head, id, title }: SectionProps) {
   const headingId = `${sectionElementId(id)}-title`;
 
   return (
-    <Box aria-labelledby={headingId} id={sectionElementId(id)} tagName='section'>
-      <Sticky>
-        <Box paddingBottom='2x' paddingTop='2x'>
-          <Text id={headingId} tagName='h2' variant='heading'>
-            {title}
-          </Text>
-        </Box>
-      </Sticky>
-      <Stack spacing='4x'>
+    <Box
+      aria-labelledby={headingId}
+      display='flex'
+      flexDirection={{ default: 'column', [styles.BESIDE]: 'row' }}
+      gap='4x'
+      id={sectionElementId(id)}
+      tagName='section'
+    >
+      <Box alignSelf='flex-start' className={styles.aside} flexDirection='column' flexShrink='0' gap='4x' width='panel'>
+        <Sticky>
+          <Box paddingBottom='2x' paddingTop='2x'>
+            <Text id={headingId} tagName='h2' variant='heading'>
+              {title}
+            </Text>
+          </Box>
+        </Sticky>
         {head}
+      </Box>
+      <Box flexGrow='1' minWidth='none'>
         {children}
-      </Stack>
+      </Box>
     </Box>
   );
 }
