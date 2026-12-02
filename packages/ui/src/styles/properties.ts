@@ -45,6 +45,7 @@ export const backgroundColor = {
   'status.critical': v['status.critical'],
   'critical.hover': v['critical.hover'],
   'critical.pressed': v['critical.pressed'],
+  'canvas.cross': v['canvas.cross'],
   'canvas.ghost': v['canvas.ghost'],
   'canvas.handle': v['canvas.handle'],
   inherit: 'inherit',
@@ -52,10 +53,6 @@ export const backgroundColor = {
 } as const;
 
 export const backgroundImage = {
-  /** A dot on every corner of the tile, so `backgroundSize` should be the size of one cell. */
-  'canvas.dots': ['0 0', '100% 0', '0 100%', '100% 100%']
-    .map(corner => `radial-gradient(circle at ${corner}, ${v['canvas.dot']} 1.5px, transparent 2px)`)
-    .join(', '),
   'canvas.overlap': `repeating-linear-gradient(45deg, ${v['canvas.overlap.fill']} 0 6px, transparent 6px 12px)`,
   'canvas.shared': `repeating-linear-gradient(-45deg, ${v['canvas.shared.fill']} 0 3px, transparent 3px 9px)`
 } as const;

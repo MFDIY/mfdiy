@@ -174,7 +174,7 @@ export function Canvas({
   label,
   surround
 }: CanvasProps) {
-  const dotsRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   /** Every finger on the canvas, so a second one can turn into a pinch. */
   const touchesRef = useRef(new Map<number, Point>());
   const backgroundPressRef = useRef<BackgroundPress | null>(null);
@@ -187,13 +187,19 @@ export function Canvas({
     zoomIn: view.zoomIn,
     zoomOut: view.zoomOut,
     gridPointAt(clientX, clientY) {
-      const dots = dotsRef.current?.getBoundingClientRect();
+      const gridRect = gridRef.current?.getBoundingClientRect();
 
-      if (!dots || clientX < dots.left || clientX > dots.right || clientY < dots.top || clientY > dots.bottom) {
+      if (
+        !gridRect ||
+        clientX < gridRect.left ||
+        clientX > gridRect.right ||
+        clientY < gridRect.top ||
+        clientY > gridRect.bottom
+      ) {
         return null;
       }
 
-      return pointAt({ clientX, clientY }, dots);
+      return pointAt({ clientX, clientY }, gridRect);
     }
   }));
   /** Where a press on the empty grid started, if it could become a tap. */
@@ -217,23 +223,23 @@ export function Canvas({
 
   useLayoutEffect(() => {
     const area = pendingRevealRef.current;
-    const dots = dotsRef.current?.getBoundingClientRect();
+    const gridRect = gridRef.current?.getBoundingClientRect();
 
     pendingRevealRef.current = null;
 
-    if (!area || !dots) {
+    if (!area || !gridRect) {
       return;
     }
 
-    const cellWidth = dots.width / layout.grid.columns;
-    const cellHeight = dots.height / layout.grid.rows;
+    const cellWidth = gridRect.width / layout.grid.columns;
+    const cellHeight = gridRect.height / layout.grid.rows;
 
     view.reveal(
       {
-        bottom: dots.top + (area.row - 1 + area.rowSpan) * cellHeight,
-        left: dots.left + (area.column - 1) * cellWidth,
-        right: dots.left + (area.column - 1 + area.columnSpan) * cellWidth,
-        top: dots.top + (area.row - 1) * cellHeight
+        bottom: gridRect.top + (area.row - 1 + area.rowSpan) * cellHeight,
+        left: gridRect.left + (area.column - 1) * cellWidth,
+        right: gridRect.left + (area.column - 1 + area.columnSpan) * cellWidth,
+        top: gridRect.top + (area.row - 1) * cellHeight
       },
       window.innerHeight * (1 - cover)
     );
@@ -259,10 +265,10 @@ export function Canvas({
 
   function handlePointerDown(event: PointerEvent<HTMLElement>, widgetId: string, handle?: ResizeHandle) {
     const startArea = layout.areas[widgetId];
-    const dots = dotsRef.current?.getBoundingClientRect();
+    const gridRect = gridRef.current?.getBoundingClientRect();
 
     // One gesture at a time: a second finger never interferes with a drag.
-    if (gesture || view.driving() || event.button !== 0 || !startArea || !dots) {
+    if (gesture || view.driving() || event.button !== 0 || !startArea || !gridRect) {
       return;
     }
 
@@ -275,8 +281,8 @@ export function Canvas({
       startArea,
       startX: event.clientX,
       startY: event.clientY,
-      cellWidth: dots.width / layout.grid.columns,
-      cellHeight: dots.height / layout.grid.rows,
+      cellWidth: gridRect.width / layout.grid.columns,
+      cellHeight: gridRect.height / layout.grid.rows,
       threshold: dragThreshold(event.pointerType),
       x: 0,
       y: 0,
@@ -300,10 +306,10 @@ export function Canvas({
   }
 
   /** The nearest quarter or three quarters of a cell: where things go never depends on more than that. */
-  function pointAt(event: { clientX: number; clientY: number }, dots: DOMRect): GridPoint {
+  function pointAt(event: { clientX: number; clientY: number }, gridRect: DOMRect): GridPoint {
     return {
-      x: snapAxis(((event.clientX - dots.left) / dots.width) * layout.grid.columns, layout.grid.columns),
-      y: snapAxis(((event.clientY - dots.top) / dots.height) * layout.grid.rows, layout.grid.rows)
+      x: snapAxis(((event.clientX - gridRect.left) / gridRect.width) * layout.grid.columns, layout.grid.columns),
+      y: snapAxis(((event.clientY - gridRect.top) / gridRect.height) * layout.grid.rows, layout.grid.rows)
     };
   }
 
@@ -315,10 +321,10 @@ export function Canvas({
   }
 
   function handleHover(event: PointerEvent) {
-    const dots = dotsRef.current?.getBoundingClientRect();
+    const gridRect = gridRef.current?.getBoundingClientRect();
     // Fingers don't hover. Over a widget, the target is the widget.
-    const hovering = dots && event.pointerType !== 'touch' && event.target === event.currentTarget;
-    const point = hovering && !view.driving() ? pointAt(event, dots) : null;
+    const hovering = gridRect && event.pointerType !== 'touch' && event.target === event.currentTarget;
+    const point = hovering && !view.driving() ? pointAt(event, gridRect) : null;
 
     if (point?.x !== hovered?.x || point?.y !== hovered?.y) {
       setHovered(point);
@@ -326,11 +332,11 @@ export function Canvas({
   }
 
   function handleEmptyPointerDown(event: PointerEvent) {
-    const dots = dotsRef.current?.getBoundingClientRect();
+    const gridRect = gridRef.current?.getBoundingClientRect();
 
     emptyPressRef.current = null;
 
-    if (event.target !== event.currentTarget || gesture || view.driving() || !dots) {
+    if (event.target !== event.currentTarget || gesture || view.driving() || !gridRect) {
       return;
     }
 
@@ -339,7 +345,7 @@ export function Canvas({
         x: event.clientX,
         y: event.clientY,
         // Not from the click: those are in whole pixels, so it could differ from what hovering showed.
-        point: pointAt(event, dots),
+        point: pointAt(event, gridRect),
         pointerType: event.pointerType
       };
     }
@@ -521,18 +527,18 @@ export function Canvas({
    * so widgets hidden behind others can be reached.
    */
   function handleTap(widgetId: string, event: PointerEvent) {
-    const dots = dotsRef.current?.getBoundingClientRect();
+    const gridRect = gridRef.current?.getBoundingClientRect();
 
     if (doubleTapped(widgetId, event)) {
       return;
     }
 
-    if (widgetId !== selectedId || !dots) {
+    if (widgetId !== selectedId || !gridRect) {
       onSelect(widgetId);
       return;
     }
 
-    const cell = cellAt(pointAt(event, dots), layout.grid);
+    const cell = cellAt(pointAt(event, gridRect), layout.grid);
 
     const stack = page.widgets
       .map(widget => widget.id)
@@ -590,6 +596,7 @@ export function Canvas({
       ? (newWidgetArea?.(hovered) ?? null)
       : null;
   const marked = ghost ?? invitation;
+  const cellSize = `${100 / layout.grid.columns}% ${100 / layout.grid.rows}%`;
   const overlaps = findOverlaps(drag ? withArea(layout, drag.widgetId, drag.area) : layout);
   const editable = (
     <LayoutGrid
@@ -605,13 +612,13 @@ export function Canvas({
       position='relative'
     >
       <Box
-        backgroundImage='canvas.dots'
-        className={styles.dots}
-        data-canvas='dots'
+        backgroundColor='canvas.cross'
+        className={styles.crosses}
+        data-canvas='crosses'
         pointerEvents='none'
         position='absolute'
-        ref={dotsRef}
-        style={{ backgroundSize: `${100 / layout.grid.columns}% ${100 / layout.grid.rows}%` }}
+        ref={gridRef}
+        style={{ maskSize: cellSize, WebkitMaskSize: cellSize }}
       />
       {page.widgets.map(widget => {
         const area = layout.areas[widget.id];

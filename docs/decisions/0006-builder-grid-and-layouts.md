@@ -18,7 +18,7 @@
 
 - Each page layout is a grid of **columns × rows** that the user chooses. A new page's grid is **seeded with square-ish cells** for the profile's shape as it is at that moment: 24 cells along the longer side, and as many along the shorter as keeps them closest to square (16:10 → 24 × 15, 4:3 → 24 × 18, a phone → 11 × 24). One cell is then about a fingertip on a tablet. The grid can be changed at any time, so cells may be as stretched as the user likes.
 - **Changing the shape leaves every page's grid as it is**: the cells take the new shape. Pages added afterwards are seeded for the new shape.
-- Widgets snap to the grid: position and size are always whole cells. The builder shows the cell corners as a **dot grid**.
+- Widgets snap to the grid: position and size are always whole cells. The builder shows the cell corners as a grid of **faint crosses** (dots until 2026-12-02).
 - When the grid size changes after widgets are placed, widget positions and sizes are **scaled proportionally**, then collisions caused by rounding are resolved where there is room, rather than clipping widgets at the new edge. Widgets that don't fit overlap.
 - A **preview switcher** (phone portrait, tablet landscape, ...) for stretching profiles stays postponed (0020): with a stored shape, the builder already shows what matters.
 

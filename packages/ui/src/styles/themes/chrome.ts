@@ -58,7 +58,7 @@ export const chromeTokens = {
   'canvas.overlap.fill': alpha(mfdiy['critical.8'], '73'),
   'canvas.shared.fill': alpha(mfdiy['neutral.7'], '66'),
   'canvas.handle': '#ffffff',
-  'canvas.dot': alpha(mfdiy['neutral.7'], '88'),
+  'canvas.cross': alpha(mfdiy['neutral.7'], '66'),
   'canvas.halo': '0 0 0 1px #000b',
   /** The selection's marching ants: light dashes over a dark line, so one of them shows on any theme. */
   'canvas.ants.dark': '#000000',

@@ -18,15 +18,36 @@ export const page = style({
 
 export const grid = style({ gap });
 
+const arm = 4;
+
+/** A quarter of a cross on each corner of a tile, drawn at the tile's size, as percentages place them. */
+const crossTile = [
+  `<rect x='0' y='-0.5' width='${arm}' height='1'/>`,
+  `<rect x='-0.5' y='0' width='1' height='${arm}'/>`,
+  `<rect x='100%' y='-0.5' width='${arm}' height='1' transform='translate(-${arm} 0)'/>`,
+  `<rect x='100%' y='0' width='1' height='${arm}' transform='translate(-0.5 0)'/>`,
+  `<rect x='0' y='100%' width='${arm}' height='1' transform='translate(0 -0.5)'/>`,
+  `<rect x='-0.5' y='100%' width='1' height='${arm}' transform='translate(0 -${arm})'/>`,
+  `<rect x='100%' y='100%' width='${arm}' height='1' transform='translate(-${arm} -0.5)'/>`,
+  `<rect x='100%' y='100%' width='1' height='${arm}' transform='translate(-0.5 -${arm})'/>`
+].join('');
+
+const crossMask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg'>${crossTile}</svg>`)}")`;
+
 /**
- * Reaches half a gap beyond the grid, so it divides exactly into cells and its dots sit in the
- * middle of the gaps. The canvas also measures cell sizes from it.
+ * Reaches half a gap beyond the grid, so it divides exactly into cells and its crosses sit in the
+ * middle of the gaps: faint crosses at every cell's corners, cut out of its colour, one cell to a
+ * tile (`maskSize`, from the grid). The canvas also measures cell sizes from it.
  */
-export const dots = style({ inset: `calc(${gap} / -2)` });
+export const crosses = style({
+  inset: `calc(${gap} / -2)`,
+  maskImage: crossMask,
+  WebkitMaskImage: crossMask
+});
 
 export const cover = style({ inset: `calc(${gap} * -1)` });
 
-/** The MFD's own background, so the dot grid doesn't show through widgets. */
+/** The MFD's own background, so the crosses don't show through widgets. */
 export const content = style({ backgroundColor: token('background') });
 
 const antsWidth = '2px';
