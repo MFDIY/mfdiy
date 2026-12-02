@@ -1,5 +1,5 @@
 import { applyTokens, mfdRoot, resolveInput, type ResolvedInput, type WidgetManifest } from '@mfdiy/instruments';
-import { bindingFor, type SignalDefinition, type TokenValues } from '@mfdiy/schema';
+import { bindingFor, type Binding, type SignalDefinition, type TokenValues } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
 
 import * as styles from './WidgetPreview.css.js';
@@ -25,14 +25,8 @@ function firstAlert(signal: SignalDefinition): number | undefined {
   return high?.warning ?? low?.warning ?? high?.critical ?? low?.critical;
 }
 
-/** A made-up value that a widget looks good with, past its first alert level if it asks for one. */
-function sampleValue(signal: SignalDefinition, alerting: boolean): ResolvedInput['value'] {
-  const alert = alerting ? firstAlert(signal) : undefined;
-
-  if (alert !== undefined) {
-    return alert;
-  }
-
+/** A made-up value that a widget looks good with. */
+function sampleValue(signal: SignalDefinition): ResolvedInput['value'] {
   switch (signal.kind) {
     case 'boolean':
       return true;
@@ -43,6 +37,25 @@ function sampleValue(signal: SignalDefinition, alerting: boolean): ResolvedInput
     case 'number':
       return Math.round(signal.min + (signal.max - signal.min) * 0.64);
   }
+}
+
+/**
+ * A number at its first alert level, for a widget that shows something only then, like a Light. A
+ * number without alert levels gets a made-up warning level at the sample value, as a preview shows
+ * the widget when it matters, not idle.
+ */
+function alertingInput(signal: SignalDefinition): ResolvedInput {
+  const binding = bindingFor(signal);
+  const alert = firstAlert(signal);
+
+  if (signal.kind !== 'number' || alert !== undefined) {
+    return resolveInput(signal, alert ?? sampleValue(signal), binding);
+  }
+
+  const value = sampleValue(signal);
+  const madeUp: Binding = { ...binding, thresholds: { high: { warning: { on: true, value: Number(value) } } } };
+
+  return resolveInput(signal, value, madeUp);
 }
 
 type WidgetPreviewProps = {
@@ -61,7 +74,10 @@ export function WidgetPreview({ documentTokens, label, manifest, pageTokens, sig
     const shown: SignalDefinition =
       signal ?? (accepts[0] !== 'boolean' && accepts.includes('number') ? sample : { ...sample, kind: 'boolean' });
 
-    return [name, resolveInput(shown, sampleValue(shown, manifest.previewAlerting ?? false), bindingFor(shown))];
+    return [
+      name,
+      manifest.previewAlerting ? alertingInput(shown) : resolveInput(shown, sampleValue(shown), bindingFor(shown))
+    ];
   });
 
   const widget = (
