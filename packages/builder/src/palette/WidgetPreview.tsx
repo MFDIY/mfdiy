@@ -25,7 +25,7 @@ function firstAlert(signal: SignalDefinition): number | undefined {
   return high?.warning ?? low?.warning ?? high?.critical ?? low?.critical;
 }
 
-/** A made-up value that a widget looks good with. */
+/** A made-up value that a widget looks good with: two thirds of a number's range, 67 on the sample. */
 function sampleValue(signal: SignalDefinition): ResolvedInput['value'] {
   switch (signal.kind) {
     case 'boolean':
@@ -35,7 +35,7 @@ function sampleValue(signal: SignalDefinition): ResolvedInput['value'] {
     case 'string':
       return 'ABC';
     case 'number':
-      return Math.round(signal.min + (signal.max - signal.min) * 0.64);
+      return Math.round(signal.min + (signal.max - signal.min) * 0.67);
   }
 }
 
