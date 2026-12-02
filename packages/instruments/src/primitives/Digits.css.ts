@@ -13,14 +13,14 @@ export const cell = style({
   height: '1em'
 });
 
-/** The drum's position, in digits: the digit shown is this, modulo 10. */
+/** The drum's position, in digits: the digit shown is this, modulo 10. A rising number rolls down. */
 export const position = createVar();
 
-/** Where the drum's digits start, in digits: always whole turns, so moving them changes nothing in view. */
+/** Where the drum's digits end, in digits: always whole turns, so moving them changes nothing in view. */
 export const offset = createVar();
 
 export const strip = style({
-  transform: `translateY(calc(-1em * ${position}))`,
+  transform: `translateY(calc(1em * ${position}))`,
   transition: `transform ${token('duration')} ease-out`,
 
   '@media': {
@@ -33,7 +33,7 @@ export const drumReach = 40;
 export const drumLines = drumReach * 2 + 20;
 
 export const drumDigits = style({
-  transform: `translateY(calc(1em * ${offset}))`,
+  transform: `translateY(calc(-1em * ${offset}))`,
   willChange: 'transform'
 });
 

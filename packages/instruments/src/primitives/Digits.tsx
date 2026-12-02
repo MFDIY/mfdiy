@@ -13,7 +13,7 @@ export type ReadoutNumber = {
   zeros: string;
 };
 
-const DRUM_TEXT = Array.from({ length: drumLines }, (_, index) => index % 10).join(' ');
+const DRUM_TEXT = Array.from({ length: drumLines }, (_, index) => (10 - (index % 10)) % 10).join(' ');
 /** How long a roll takes, the theme's `duration`, in seconds; a guess until themes change it. */
 const ROLL_SECONDS = 0.25;
 /**
@@ -47,8 +47,9 @@ function nextPosition(position: number, from: number, to: number): number {
 }
 
 /**
- * One digit on a drum, like an odometer's: it rolls through the digits between, from wherever it is,
- * so a fast number still passes every digit on its way (0018). The strip repeats 0–9 and moves in
+ * One digit on a drum: it rolls through the digits between, from wherever it is, so a fast number
+ * still passes every digit on its way (0018). Unlike an odometer's, a rising number rolls down, so
+ * it looks like it rises. The strip counts down from 0 to 1, over and over, and moves in
  * whole turns, so it covers the drum however far it lags behind. With motion blur, a copy of 0–9
  * blurred only vertically shows over the digits by how fast the drum rolls, and fades as it stops.
  * With reduced motion, nothing rolls or blurs.
@@ -85,7 +86,7 @@ const Drum = memo(function Drum({ count, dim }: { count: number; dim: boolean })
     }
   }
 
-  const start = Math.floor((drum.position - drumReach) / 10) * 10;
+  const end = Math.ceil((drum.position + drumReach) / 10) * 10;
 
   return (
     <Box
@@ -102,7 +103,7 @@ const Drum = memo(function Drum({ count, dim }: { count: number; dim: boolean })
         aria-hidden
         className={styles.strip}
         cssVariables={assignInlineVars({
-          [styles.offset]: String(start),
+          [styles.offset]: String(end),
           [styles.position]: String(drum.position)
         })}
         inset='none'
