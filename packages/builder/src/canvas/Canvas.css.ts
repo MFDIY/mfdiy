@@ -1,6 +1,6 @@
 import { token } from '@mfdiy/instruments';
 import { uiVars } from '@mfdiy/ui';
-import { style, styleVariants } from '@vanilla-extract/css';
+import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 
 /*
  * Only what Bonsai's style props can't express: geometry computed from the canvas, and MFD tokens.
@@ -28,6 +28,39 @@ export const cover = style({ inset: `calc(${gap} * -1)` });
 
 /** The MFD's own background, so the dot grid doesn't show through widgets. */
 export const content = style({ backgroundColor: token('background') });
+
+const antsWidth = '2px';
+const dash = 4;
+
+const light = uiVars['canvas.ants.light'];
+const dark = uiVars['canvas.ants.dark'];
+
+const along = (angle: string) => `linear-gradient(${angle}, ${light} 50%, ${dark} 50%)`;
+
+const across = `${dash * 2}px ${antsWidth}`;
+const down = `${antsWidth} ${dash * 2}px`;
+
+const march = keyframes({
+  from: { backgroundPosition: `0 0, 0 100%, 0 0, 100% 0` },
+  to: { backgroundPosition: `${dash * 2}px 0, -${dash * 2}px 100%, 0 -${dash * 2}px, 100% ${dash * 2}px` }
+});
+
+/**
+ * The selection's marching ants, just outside the widget: light and dark dashes on each side,
+ * marching clockwise, so they show on any theme; standing still with reduced motion.
+ */
+export const ants = style({
+  animation: `${march} 400ms linear infinite`,
+  backgroundImage: [along('90deg'), along('90deg'), along('0deg'), along('0deg')].join(', '),
+  backgroundPosition: `0 0, 0 100%, 0 0, 100% 0`,
+  backgroundRepeat: 'repeat-x, repeat-x, repeat-y, repeat-y',
+  backgroundSize: [across, across, down, down].join(', '),
+  inset: `calc(${antsWidth} * -1)`,
+
+  '@media': {
+    '(prefers-reduced-motion: reduce)': { animation: 'none' }
+  }
+});
 
 const handleSize = uiVars['size.canvas.handle'];
 

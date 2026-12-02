@@ -60,7 +60,9 @@ export const chromeTokens = {
   'canvas.handle': '#ffffff',
   'canvas.dot': alpha(mfdiy['neutral.7'], '88'),
   'canvas.halo': '0 0 0 1px #000b',
-  'canvas.selected': `0 0 0 2px ${EDIT}, 0 0 0 4px #000b`,
+  /** The selection's marching ants: light dashes over a dark line, so one of them shows on any theme. */
+  'canvas.ants.dark': '#000000',
+  'canvas.ants.light': '#ffffff',
 
   /* Type */
   font: `"${mfdiy['font.text']}", ui-monospace, monospace`,

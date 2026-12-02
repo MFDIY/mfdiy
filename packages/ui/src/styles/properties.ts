@@ -78,7 +78,6 @@ export const borderColor = {
 
 export const boxShadow = {
   'canvas.halo': v['canvas.halo'],
-  'canvas.selected': v['canvas.selected'],
   none: 'none'
 } as const;
 

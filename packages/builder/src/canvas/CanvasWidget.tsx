@@ -53,7 +53,6 @@ export function CanvasWidget({ widget, area, selected, lifted, onSelect, onPoint
         aria-pressed={selected}
         backgroundColor='transparent'
         borderStyle='hidden'
-        boxShadow={selected ? 'canvas.selected' : 'none'}
         cursor={lifted ? 'grabbing' : 'grab'}
         height='full'
         inset='none'
@@ -74,6 +73,7 @@ export function CanvasWidget({ widget, area, selected, lifted, onSelect, onPoint
         type='button'
         width='full'
       />
+      {selected ? <Box aria-hidden className={styles.ants} pointerEvents='none' position='absolute' /> : null}
       {selected && !lifted ? (
         // A size container, so handles can make room on small widgets. Lets presses through.
         <Box aria-hidden containerType='size' inset='none' pointerEvents='none' position='absolute'>
