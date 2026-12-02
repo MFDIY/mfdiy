@@ -182,6 +182,7 @@ export const lightManifest: WidgetManifest = {
   description: 'An annunciator light: lit by an on/off signal, or amber and red as a number reaches its alert levels.',
   inputs: { value: { label: 'Lit by', accepts: ['boolean', 'number'], pageShown: true, required: true } },
   options: { label: labelOption },
+  previewAlerting: true,
   actionable: true,
   defaultSize: { width: 1 / 6, height: 1 / 4 },
   minSize: { columns: 1, rows: 1 },

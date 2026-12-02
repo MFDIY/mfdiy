@@ -14,8 +14,25 @@ const sample: SignalDefinition = {
   unit: '%'
 };
 
-/** A made-up value that a widget looks good with. */
-function sampleValue(signal: SignalDefinition): ResolvedInput['value'] {
+/** A number's first alert level: warning before critical, high before low (0023). */
+function firstAlert(signal: SignalDefinition): number | undefined {
+  if (signal.kind !== 'number') {
+    return undefined;
+  }
+
+  const { high, low } = signal.thresholds ?? {};
+
+  return high?.warning ?? low?.warning ?? high?.critical ?? low?.critical;
+}
+
+/** A made-up value that a widget looks good with, past its first alert level if it asks for one. */
+function sampleValue(signal: SignalDefinition, alerting: boolean): ResolvedInput['value'] {
+  const alert = alerting ? firstAlert(signal) : undefined;
+
+  if (alert !== undefined) {
+    return alert;
+  }
+
   switch (signal.kind) {
     case 'boolean':
       return true;
@@ -44,7 +61,7 @@ export function WidgetPreview({ documentTokens, label, manifest, pageTokens, sig
     const shown: SignalDefinition =
       signal ?? (accepts[0] !== 'boolean' && accepts.includes('number') ? sample : { ...sample, kind: 'boolean' });
 
-    return [name, resolveInput(shown, sampleValue(shown), bindingFor(shown))];
+    return [name, resolveInput(shown, sampleValue(shown, manifest.previewAlerting ?? false), bindingFor(shown))];
   });
 
   const widget = (

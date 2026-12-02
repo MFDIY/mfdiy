@@ -479,6 +479,17 @@ export const PickingData: Story = {
   }
 };
 
+/** A Light's data shows each number at its first alert level, lit, as an unlit Light shows nothing. */
+export const PickingDataForALight: Story = {
+  tags: ['!dev'],
+  args: { tab: VALUE_TAB, selectedId: 'low-fuel' },
+  play: async ({ canvasElement, userEvent }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Signal: Hydrogen fuel' }));
+
+    await expect(await within(canvasElement).findByRole('option', { name: /^G-force/ })).toBeInTheDocument();
+  }
+};
+
 /** Each type is shown with the widget's data; those that can't keep everything say what they drop. */
 export const PickingType: Story = {
   args: { selectedId: 'gear' },

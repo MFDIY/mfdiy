@@ -135,6 +135,11 @@ export type WidgetManifest = {
   description: string;
   inputs: Record<string, InputSpec>;
   options: Record<string, OptionSpec>;
+  /**
+   * The previews show a number at its first alert level rather than a normal value, for a widget
+   * that shows nothing until then, like a Light, which lights only as a number reaches it.
+   */
+  previewAlerting?: boolean | undefined;
   /** Options the widget library's wide, low preview shows it with, e.g. a horizontal Bar. */
   previewOptions?: Record<string, OptionValue> | undefined;
   /**
