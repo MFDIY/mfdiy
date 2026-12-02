@@ -160,11 +160,10 @@ export const paper: Theme = {
     line: '#a9a59b',
     text: '#1d1c19',
     'text.dim': '#5c5850',
-    'status.on.text': '#e7e4dc',
 
     'bar.track': '#d3cfc5',
     history: '#7d796f',
-    'readout.zeros': '#bdb9ae'
+    'digits.zeros': '#bdb9ae'
   }
 };
 

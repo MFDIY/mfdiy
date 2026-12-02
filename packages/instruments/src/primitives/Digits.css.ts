@@ -6,7 +6,7 @@ import { drumBlurMask } from './drumBlur.js';
 
 /** Leading zeros, dimmer than the digits that count (0022). */
 export const zeros = style({
-  color: token('readout.zeros')
+  color: token('digits.zeros')
 });
 
 /**

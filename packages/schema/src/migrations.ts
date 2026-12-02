@@ -42,7 +42,6 @@ const tokenMoves: readonly (readonly [string, readonly TokenName[]])[] = [
   ['text.dim', ['text.dim']],
   ['outline', ['line']],
   ['state.on', ['status.on']],
-  ['state.off', ['status.off']],
   ['state.caution', ['status.warning']],
   ['state.warning', ['status.critical']],
 

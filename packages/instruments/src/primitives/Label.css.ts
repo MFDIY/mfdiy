@@ -13,6 +13,6 @@ export const label = style({
   padding: legendFramePadding,
 
   selectors: {
-    [`${pressable} &`]: { backgroundColor: token('light.off'), borderColor: token('line') }
+    [`${pressable} &`]: { backgroundColor: token('label.key'), borderColor: token('line') }
   }
 });

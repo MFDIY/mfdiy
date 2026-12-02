@@ -30,6 +30,7 @@ export const chromeTokens = {
   surface: shared('surface'),
   text: shared('text'),
   'text.dim': shared('text.dim'),
+  'text.faint': shared('text.faint'),
   line: shared('line'),
   accent: shared('accent'),
   'accent.text': shared('accent.text'),
@@ -40,7 +41,6 @@ export const chromeTokens = {
   /* Colours: the interface only */
   'surface.raised': mfdiy['neutral.2'],
   backdrop: alpha(mfdiy['neutral.1'], 'cc'),
-  'text.faint': mfdiy['neutral.6'],
   'line.strong': mfdiy['neutral.5'],
   'line.bright': mfdiy['neutral.6'],
   'accent.hover': mfdiy['accent.9'],

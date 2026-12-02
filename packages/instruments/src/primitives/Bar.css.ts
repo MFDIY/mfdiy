@@ -87,7 +87,10 @@ const onCritical = (properties: Record<string, string>) => ({
 });
 
 /** The label, in the text colour on a critical bar. */
-export const label = style([{ transition: transition('color') }, onCritical({ color: token('status.critical.text') })]);
+export const label = style([
+  { color: token('bar.label'), transition: transition('color') },
+  onCritical({ color: token('status.critical.text') })
+]);
 
 /** Takes away the room of what a bar doesn't show: a lane, or the end labels' rows (0018). */
 export const without = styleVariants({
@@ -105,7 +108,7 @@ export const minimum = styleVariants({
 
 /** The unit opposite the label, as on a Readout. */
 export const unit = style([
-  { color: token('readout.unit'), fontSize: labelFontSize, transition: transition('color') },
+  { color: token('bar.unit'), fontSize: labelFontSize, transition: transition('color') },
   onCritical({ color: token('status.critical.text') })
 ]);
 

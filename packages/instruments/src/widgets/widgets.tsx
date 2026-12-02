@@ -263,11 +263,11 @@ export const barManifest: WidgetManifest = {
   tokens: [
     'bar.fill',
     'bar.fill.warning',
-    'bar.fill.critical',
+    'bar.label',
     'bar.track',
+    'bar.unit',
     'bar.value',
-    'readout.unit',
-    'readout.zeros',
+    'digits.zeros',
     'history',
     'status.warning',
     'status.critical',
@@ -296,7 +296,7 @@ export const readoutManifest: WidgetManifest = {
     'readout.label',
     'readout.value',
     'readout.unit',
-    'readout.zeros',
+    'digits.zeros',
     'history',
     'status.warning',
     'status.critical',
@@ -329,7 +329,7 @@ export const labelManifest: WidgetManifest = {
   actionable: true,
   defaultSize,
   minSize: { columns: 1, rows: 1 },
-  tokens: ['text', 'light.off', 'line', ...pressTokens],
+  tokens: ['text', 'label.key', 'line', ...pressTokens],
   Component: LabelWidget
 };
 

@@ -106,7 +106,7 @@ describe('tokens', () => {
 
 describe('token', () => {
   it('resolves the whole fallback chain where it is used', () => {
-    expect(token('light.on')).toBe('var(--mfd-light-on, var(--mfd-status-on, var(--mfd-accent-8)))');
+    expect(token('light.on')).toBe('var(--mfd-light-on, var(--mfd-status-on, var(--mfd-accent, var(--mfd-accent-8))))');
   });
 
   it('resolves a theme value along the same chain', () => {

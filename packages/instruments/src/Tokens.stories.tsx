@@ -104,7 +104,7 @@ function Samples() {
           backgroundColor: token('status.on'),
           borderRadius: token('radius'),
           boxShadow: `0 0 ${token('glow')} color-mix(in srgb, ${token('status.on')} 60%, transparent)`,
-          color: token('status.on.text'),
+          color: token('accent.text'),
           fontFamily: fontFamily('font.text'),
           fontSize: '13px',
           letterSpacing: token('label.tracking'),

@@ -17,7 +17,8 @@
     "storybook:build": "storybook build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --project unit --passWithNoTests",
-    "test:stories": "vitest run --project storybook"
+    "test:stories": "vitest run --project storybook",
+    "test:tokens": "vitest run --project unit src/theme/tokenGraph.test.ts"
   },
   "peerDependencies": {
     "react": "^19.1.1",

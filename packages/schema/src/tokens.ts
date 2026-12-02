@@ -147,19 +147,45 @@ export const tokens = {
   },
   text: { tier: 'semantic', type: 'color', fallback: 'neutral.9', description: 'Text.' },
   'text.dim': { tier: 'semantic', type: 'color', fallback: 'neutral.7', description: 'Labels and secondary text.' },
+  'text.faint': {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'neutral.6',
+    description: 'Text that should recede, dimmer than labels, such as leading zeros.'
+  },
   line: { tier: 'semantic', type: 'color', fallback: 'neutral.4', description: 'Outlines.' },
-  accent: { tier: 'semantic', type: 'color', fallback: 'accent.8', description: 'Accent, e.g. the focus ring.' },
+  accent: {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'accent.8',
+    description:
+      "The theme's colour, where it marks rather than reports: the focus ring, the prompt to tap to engage, a press waiting for the game. What's on follows it unless set."
+  },
   'accent.text': { tier: 'semantic', type: 'color', fallback: 'neutral.1', description: 'Text on the accent.' },
-  'status.on': { tier: 'semantic', type: 'color', fallback: 'accent.8', description: 'On, nominal.' },
-  'status.on.text': { tier: 'semantic', type: 'color', fallback: 'accent.text', description: 'Text on "on".' },
-  'status.off': { tier: 'semantic', type: 'color', fallback: 'accent.2', description: 'Off, inactive.' },
-  'status.off.text': { tier: 'semantic', type: 'color', fallback: 'text.dim', description: 'Text on "off".' },
+  'status.on': { tier: 'semantic', type: 'color', fallback: 'accent', description: 'On, nominal.' },
   'status.warning': { tier: 'semantic', type: 'color', fallback: 'warning.8', description: 'Warning.' },
-  'status.warning.text': { tier: 'semantic', type: 'color', fallback: 'neutral.1', description: 'Text on warning.' },
   'status.critical': { tier: 'semantic', type: 'color', fallback: 'critical.8', description: 'Critical.' },
-  'status.critical.text': { tier: 'semantic', type: 'color', fallback: 'neutral.1', description: 'Text on critical.' },
+  'status.critical.text': {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'neutral.1',
+    description: 'Text on critical.'
+  },
+  track: {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'accent.3',
+    description:
+      "The empty part of anything that fills, such as a bar's track: a step brighter than unlit, so it stands out from the surface."
+  },
 
   /* ---------------- Component ---------------- */
+  'label.key': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'surface',
+    description: 'Label: its key, when it has an action, so it sits among Lights as one more key.'
+  },
   'light.on': {
     tier: 'component',
     type: 'color',
@@ -211,12 +237,6 @@ export const tokens = {
     fallback: 'status.warning',
     description: 'Bar: fill, warning.'
   },
-  'bar.fill.critical': {
-    tier: 'component',
-    type: 'color',
-    fallback: 'status.critical',
-    description: 'Bar: fill, critical.'
-  },
   'bar.fill.radius': {
     tier: 'component',
     type: 'length',
@@ -235,27 +255,24 @@ export const tokens = {
     fallback: 'bar.fill.radius',
     description: "Bar: corner radius of a threshold's part where it starts. Unless set, as round as the fill."
   },
-  'bar.track': {
-    tier: 'component',
-    type: 'color',
-    fallback: 'accent.3',
-    description: 'Bar: empty track. Unless set, a step brighter than off, so it stands out from the surface.'
-  },
+  'bar.track': { tier: 'component', type: 'color', fallback: 'track', description: 'Bar: empty track.' },
   'bar.track.radius': {
     tier: 'component',
     type: 'length',
     fallback: 'radius',
     description: "Bar: corner radius of its tracks, the bar's own and those beside it. Unless set, the theme's radius."
   },
+  'bar.label': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Bar: label.' },
+  'bar.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Bar: unit.' },
   'bar.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Bar: value.' },
   'readout.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Readout: value.' },
   'readout.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: unit.' },
   'readout.label': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: label.' },
-  'readout.zeros': {
+  'digits.zeros': {
     tier: 'component',
     type: 'color',
-    fallback: 'neutral.5',
-    description: 'Readout: leading zeros, dimmer than the digits that count.'
+    fallback: 'text.faint',
+    description: 'Readout and Bar: leading zeros, dimmer than the digits that count.'
   },
   history: {
     tier: 'component',

@@ -1,7 +1,7 @@
 # 0025: Vocabulary
 
 - **Status:** Accepted
-- **Date:** 2026-11-27 (updated 2026-12-02: alerts; theme and override)
+- **Date:** 2026-11-27 (updated 2026-12-02: alerts; theme and override; profile editor, theme editor and seed)
 
 ## Context
 
@@ -30,12 +30,17 @@ Help text called the same thing a screen, a display and a profile, and the landi
 | When a number needs attention, and its two levels (0023)                         | **alerts** ("Alerts": When low, When high; **Warning** and **Critical**)  | thresholds, warnings                     |
 | How an MFD looks: its colours, fonts and lines (0027)                            | **theme** ("Theme", "the profile's theme")                                | skin, style, look, palette               |
 | A page's own theme, worn instead of its profile's (0027)                         | **override** ("Overrides the profile's theme, Amber CRT. Reset")          | custom, exception                        |
+| Where a profile is built and changed, opened by Edit (0008, 0009)                | **profile editor**                                                        | editor (on its own), builder             |
+| Where a theme is made and changed (0028)                                         | **theme editor**                                                          | editor (on its own), theme creator       |
+| What a theme starts from: its colours, roundness and thickness (0028)            | **seed** ("Seed the theme", "Seed again")                                 | base, preset, template                   |
 
 - **Page** is the MFD term, kept even though people also know web pages. Where the browser page is meant, say something else ("Reload and try again").
 - **Screen** and **device** are different things: a device is what you hold and connect; its screen is the part with a shape.
 - **Library** is a code word for the saved profiles; the interface says "profiles" ("There's no room for more profiles").
 - The game and its simulator are told apart in words, not in brackets: "Connected to Star Citizen", "Simulating Star Citizen".
 - "Multi-function display" is fine where it spells out what MFD stands for.
+- **Editor** never stands on its own: it's the profile editor or the theme editor. In code and decision records, "the editor" on its own means the profile editor, as it did before there were two.
+- **Builder** describes MFDIY as a whole, as on the landing page ("a no-code builder"), never the profile editor.
 - **Thresholds** is a code word for alerts' levels; the interface says alerts.
 - **Jitter** (a value that flickers while it holds) is fine in help text about steady numbers, and in the setting "Reduce jitter by" (2026-12-02).
 
