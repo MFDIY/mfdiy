@@ -83,8 +83,6 @@ export function CanvasWidget({ widget, area, selected, lifted, onSelect, onPoint
               cursor={cursor}
               data-column={column}
               data-row={row}
-              // No room between the corners on narrow widgets: the corners alone can do everything.
-              display={column === 0 ? { default: 'none', 100: 'block' } : 'block'}
               height='canvas.handle'
               key={`${column},${row}`}
               onPointerDown={event => onPointerDown(event, widget.id, { column, row })}

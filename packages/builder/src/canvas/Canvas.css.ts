@@ -37,16 +37,25 @@ const insetY = `min(${handleSize} / 2, 30cqh)`;
 
 const centred = `calc(50% - ${handleSize} / 2)`;
 
+/**
+ * The middle handles, hidden where they'd crowd the corners: below two and a half handles, as the
+ * corners reach half a handle in and the middle one is a whole handle wide. Handles grow on touch
+ * screens, so they go sooner there. Bonsai's container conditions only know set widths.
+ */
+const crowded = (axis: 'height' | 'width') => ({
+  '@container': { [`(${axis} < 60px)`]: { display: 'none' } },
+  '@media': { '(any-pointer: coarse)': { '@container': { [`(${axis} < 110px)`]: { display: 'none' } } } }
+});
+
 export const handleColumn = styleVariants({
   '-1': { left: `calc(${insetX} - ${handleSize})` },
-  '0': { left: centred },
+  '0': { left: centred, ...crowded('width') },
   '1': { right: `calc(${insetX} - ${handleSize})` }
 });
 
 export const handleRow = styleVariants({
   '-1': { top: `calc(${insetY} - ${handleSize})` },
-  // Hidden where there's no room between the corners. Bonsai's container conditions only know widths.
-  '0': { top: centred, '@container': { '(max-height: 99px)': { display: 'none' } } },
+  '0': { top: centred, ...crowded('height') },
   '1': { bottom: `calc(${insetY} - ${handleSize})` }
 });
 
