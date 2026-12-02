@@ -2,7 +2,7 @@ import type { Type } from './props/Type.js';
 import type { DesignSystem } from '../../styles/design-system.js';
 
 import { useMergeRefs } from '@floating-ui/react';
-import { useRef, useState, type ChangeEvent, type Ref } from 'react';
+import { useRef, useState, type ChangeEvent, type ReactNode, type Ref } from 'react';
 
 import { useRestProps } from '../../hooks/useRestProps/useRestProps.js';
 import { designSystem } from '../../styles/design-system.js';
@@ -44,6 +44,8 @@ export type TextInputProps = StyleProps &
     /** Shows a button that clears the input while it has text, and calls this. */
     onClear?: (() => void) | undefined;
     ref?: Ref<HTMLInputElement> | undefined;
+    /** A part at the start of the box, such as a colour field's swatch, bringing its own hairline (`fieldStartButtonClass`). */
+    start?: ReactNode | undefined;
     /** A button at the start of the box, e.g. Back, so the two read as one control. */
     startButton?: { icon: IconName; label: string; onClick: () => void } | undefined;
     /** The `type` of the `input` element. */
@@ -70,6 +72,7 @@ export function TextInput({
   onClear,
   onChange,
   ref,
+  start,
   startButton,
   type = 'text',
   value,
@@ -112,6 +115,7 @@ export function TextInput({
 
   return (
     <Box className={fieldBoxClass({ disabled, invalid: error, open: false })}>
+      {start}
       {startButton ? (
         <Box
           aria-label={startButton.label}

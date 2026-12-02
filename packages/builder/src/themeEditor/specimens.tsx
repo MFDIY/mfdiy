@@ -1,0 +1,142 @@
+import type { ReactNode } from 'react';
+
+import { Bar, CornerBox, Label, Light, Pressable, Readout, RecentRange, Trace } from '@mfdiy/instruments';
+
+/*
+ * The widgets the theme editor shows a theme on (0028): fixed values in fixed states, so every
+ * part a token reaches is in view and holds still while it's edited.
+ */
+
+const noop = () => undefined;
+
+const wave = {
+  value: Array.from({ length: 48 }, (_, index) => 180 + 40 * Math.sin(index / 5) + 12 * Math.sin(index / 1.7)),
+  x: Array.from({ length: 48 }, (_, index) => index / 47)
+};
+
+const speed = { digits: '212', sign: '', value: 212, zeros: '0' };
+
+export const specimens = {
+  barCritical: (
+    <CornerBox>
+      <Bar
+        ends={['0', '100']}
+        label='Hull'
+        max={100}
+        min={0}
+        number={{ digits: '8', sign: '', value: 8, zeros: '0' }}
+        orientation='horizontal'
+        state='critical'
+        thresholds={{ low: { critical: 10, warning: 25 } }}
+        unit='%'
+        value={8}
+      />
+    </CornerBox>
+  ),
+  bar: (
+    <CornerBox>
+      <Bar
+        ends={['0', '100']}
+        label='Shield front'
+        max={100}
+        min={0}
+        number={{ digits: '62', sign: '', value: 62, zeros: '0' }}
+        orientation='horizontal'
+        recent={<RecentRange high={78} low={54} max={100} min={0} />}
+        thresholds={{ low: { critical: 10, warning: 25 } }}
+        unit='%'
+        value={62}
+      />
+    </CornerBox>
+  ),
+  barWarning: (
+    <CornerBox>
+      <Bar
+        ends={['0', '100']}
+        label='Quantum fuel'
+        max={100}
+        min={0}
+        number={{ digits: '18', sign: '', value: 18, zeros: '0' }}
+        orientation='horizontal'
+        state='warning'
+        thresholds={{ low: { critical: 10, warning: 25 } }}
+        unit='%'
+        value={18}
+      />
+    </CornerBox>
+  ),
+  key: (
+    <Pressable onPress={noop}>
+      <Label text='Lights' />
+    </Pressable>
+  ),
+  keyFailed: (
+    <Pressable onPress={noop} status='failed'>
+      <Label text='Doors' />
+    </Pressable>
+  ),
+  keyPending: (
+    <Pressable onPress={noop} status='pending'>
+      <Label text='Gear' />
+    </Pressable>
+  ),
+  label: (
+    <CornerBox>
+      <Label text='Flight' />
+    </CornerBox>
+  ),
+  lightCritical: (
+    <CornerBox>
+      <Light label='Hull breach' state='critical' />
+    </CornerBox>
+  ),
+  lightOff: (
+    <CornerBox>
+      <Light label='Decouple' state='off' />
+    </CornerBox>
+  ),
+  lightOn: (
+    <CornerBox>
+      <Light label='Gear down' state='on' />
+    </CornerBox>
+  ),
+  lightWarning: (
+    <CornerBox>
+      <Light label='QT low' state='warning' />
+    </CornerBox>
+  ),
+  pressableReadout: (
+    <Pressable onPress={noop}>
+      <Readout boxed label='SCM speed' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
+    </Pressable>
+  ),
+  readout: (
+    <CornerBox>
+      <Readout boxed label='SCM speed' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
+    </CornerBox>
+  ),
+  readoutCritical: (
+    <CornerBox>
+      <Readout
+        boxed
+        label='Shield'
+        state='critical'
+        unit='%'
+        value={{ digits: '4', sign: '', value: 4, zeros: '00' }}
+      />
+    </CornerBox>
+  ),
+  readoutWarning: (
+    <CornerBox>
+      <Readout
+        boxed
+        label='Hull temp'
+        state='warning'
+        unit='°C'
+        value={{ digits: '812', sign: '', value: 812, zeros: '0' }}
+      />
+    </CornerBox>
+  )
+} satisfies Record<string, ReactNode>;
+
+export type SpecimenName = keyof typeof specimens;

@@ -1,8 +1,8 @@
 # 0028: The theme editor
 
-- **Status:** Proposed (the layout is still to be tried; the rest is agreed)
+- **Status:** Proposed (the layout is being tried; what's below is agreed)
 - **Scope:** in the first public beta (0020)
-- **Date:** 2026-12-02
+- **Date:** 2026-12-02 (updated 2026-12-02: one column, the reference screen, drawings)
 
 ## Context
 
@@ -15,15 +15,18 @@ Themes are data (0002), with a fixed contract of tokens in three tiers (0022), a
   - **Roundness** sets `radius`.
   - **Thickness** sets every thickness the contract has (`border.width`, `corner.width`, `light.rim.width`) to the same value. Each can then be thickened or thinned on its own in the editor.
   - **Seeding again** is allowed from inside the editor. It regenerates what the seed sets, overwriting edits to those tokens, and can be undone.
-- **A specimen and a panel.** Widgets and swatches drawn in the theme, updated live, beside a panel of the theme's fields.
-- **Clicking a part of the specimen** (a Bar's track, a Light's rim) opens its token in the panel.
+- **One column on every device** (the maintainer, 2026-12-02), as wide as the narrowest phone supported, 320 px (`size.column`, padding included), so it's laid out the same everywhere. A side-by-side layout was tried first, a page of widgets beside a panel; the page becomes a **preview** of its own, later (on a desktop perhaps the right half of the screen), and the theme editor comes first.
+- **Sections** follow the token graph (0022), each the tokens of one thing, with every token in exactly one (`sections.test.ts`). The box's sizes have a section of their own, apart from its colours, so the drawing stays in view while they change. `gap` waits for a section that shows several widgets side by side, where the space between them means something.
+- **Each section is headed by its widget, as it looks on the reference screen**: a 16:10 screen of 1024 × 640 px with the default 24 × 16 grid, a cell of 40 px, as the instruments' stories use, and a unit of 0.64 px (the maintainer, 2026-12-02). The same on every device, so a theme looks the same while it's made on a phone or a PC.
+- **A technical drawing points at each length a section sets** (the maintainer, 2026-12-02): the widget's top left corner magnified 6×, cut off where a row per length starts under it, each dimension's ends running up in solid lines into the edges it measures, and a dashed leader to the token's name after it; a length that spans the others (the box's radius) goes above, its lines running down into the box's top edge. Drawn from the theme's values, so it changes in proportion as they're edited, while the widget above shows the result at its size. The theme's colours are only in the widget; the measuring is in the interface's. The first is the box model (corners, air, the box's line, roundness and padding); the Bar and the Light are to follow. Before it, close-ups at 1× and 3× of each section's widget were tried: the 3× crops didn't explain what each token sets.
+- **Clicking a part of the preview** (a Bar's track, a Light's rim) opens its token.
 - **Colours are picked with the browser's own picker** for now, beside the hex value.
 - **Contrast checks run live** as values change, like the checks the manufacturer themes are held to (`manufacturers.test.ts`): text and lit legends against what they sit on, and steps distinct from their neighbours.
 
 ## Open questions
 
-- **The layout**, on desktops and phones alike. To try in Storybook: each section of the panel headed by the thing it edits, at 1× and 3×, sticking while its fields scroll under it, with a full specimen beside the panel where there's room. A canvas that pans and zooms (0024) is the fallback, though simpler is preferred.
-- The panel's sections, which follow the token graph (0022). A test keeps that graph layered (`tokenGraph.test.ts`, 0022), and it passes with no known violations.
+- Which sections get a drawing after the box model, and how a preview opens from the theme editor.
+- The words fields are labelled with: token names for now, in the drawing and the fields alike.
 
 ## Consequences
 

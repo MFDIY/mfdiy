@@ -4,7 +4,7 @@ import { fontFamily, token } from '../theme/token.js';
 
 import { zeros } from './Digits.css.js';
 import { advance, labelFontSize, radius } from './shared.css.js';
-import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LANE, PADDING, THIN_LANE } from './sizes.js';
+import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LANE, THIN_LANE } from './sizes.js';
 import { cells, glow, transition } from './styleHelpers.js';
 
 /** Where a part starts along the scale, from 0 (low end) to 1 (high end). */
@@ -31,7 +31,7 @@ const thresholdRadius = createVar({ syntax: '<length>', inherits: true, initialV
 /** How many characters the value is sized for. */
 export const characters = createVar();
 
-const padding = cells(PADDING);
+const padding = cells(token('padding'));
 const gap = cells(BAR_GAP);
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;

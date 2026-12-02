@@ -55,6 +55,7 @@ export const phosphor: PrimitiveTokenValues = {
   'label.tracking': '0.12em',
   'light.off.tint': '40%',
   gap: '1.5cqmin',
+  padding: '0.12',
   radius: '0.1cqmin',
   'border.width': '0.13cqmin',
   'corner.width': '0.26cqmin',

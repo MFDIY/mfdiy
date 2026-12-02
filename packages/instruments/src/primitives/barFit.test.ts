@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import { barFits, fitHorizontalBar, type BarRoom } from './barFit.js';
 
-/** A bar 5 cells wide and `rows` cells tall, with everything shown. */
+/** A bar 5 cells wide and `rows` cells tall, with everything shown, padded as in Phosphor. */
 const room = (rows: number, shown: Partial<BarRoom> = {}): BarRoom => ({
   band: true,
   columns: 5,
   ends: true,
+  padding: 0.12,
   rail: true,
   rows,
   ...shown

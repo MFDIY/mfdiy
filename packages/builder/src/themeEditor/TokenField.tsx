@@ -1,0 +1,142 @@
+import { phosphor } from '@mfdiy/instruments';
+import {
+  isValidTokenValue,
+  lengthToUnits,
+  resolveToken,
+  tokens as contract,
+  unitsToLength,
+  type TokenName,
+  type TokenValues
+} from '@mfdiy/schema';
+import { ColorField, NumberField, SegmentedControl, Select, TextField } from '@mfdiy/ui/components';
+import { useState } from 'react';
+
+type Spec = { description: string; fallback?: string; type: string; values?: readonly string[] };
+
+/** A token's value in the theme: its own, or the first set along its fallback chain, Phosphor's last. */
+export function resolvedValue(name: TokenName, values: TokenValues): string {
+  return resolveToken(name, { ...phosphor, ...values }) ?? '';
+}
+
+export type TokenFieldProps = {
+  name: TokenName;
+  /** Fires with the token's new value, or `undefined` to follow its fallback again. */
+  onChange: (name: TokenName, value: string | undefined) => void;
+  /** The theme being edited. */
+  values: TokenValues;
+};
+
+/**
+ * One token of the theme being edited, in the field its type takes (0028): a colour, a choice of
+ * fonts or keywords, a length in units (0022), a share of the cell as a percentage, or a
+ * percentage or a duration typed out. A token that falls back to
+ * another shows what it follows while it has no value of its own; clearing it follows again.
+ * Labelled by the token's name for now; the words players read are to be chosen (0025).
+ */
+export function TokenField({ name, onChange, values }: TokenFieldProps) {
+  const spec: Spec = contract[name];
+  const own = values[name] ?? '';
+  const follows = spec.fallback === undefined ? undefined : `Follows ${spec.fallback}`;
+  const set = (value: string) => onChange(name, value === '' ? undefined : value);
+
+  switch (spec.type) {
+    case 'color':
+      return (
+        <ColorField
+          clearable={follows !== undefined}
+          description={spec.description}
+          label={name}
+          onChange={set}
+          placeholder={follows === undefined ? undefined : { color: resolvedValue(name, values), text: follows }}
+          value={own}
+        />
+      );
+    case 'font':
+      return (
+        <Select
+          description={spec.description}
+          items={(spec.values ?? []).map(value => ({ label: value, value }))}
+          label={name}
+          onChange={value => set(value ?? '')}
+          value={own || resolvedValue(name, values)}
+        />
+      );
+    case 'keyword':
+      return (
+        <SegmentedControl
+          description={spec.description}
+          items={(spec.values ?? []).map(value => ({ label: value, value }))}
+          label={name}
+          onChange={set}
+          value={own || resolvedValue(name, values)}
+        />
+      );
+    case 'length':
+      return (
+        <NumberField
+          description={follows === undefined ? spec.description : `${spec.description} ${follows} unless set.`}
+          label={name}
+          min={0}
+          onChange={units => set(units === null ? '' : unitsToLength(units))}
+          step={0.1}
+          unit='units'
+          value={lengthToUnits(resolvedValue(name, values)) ?? null}
+        />
+      );
+    case 'cells':
+      return (
+        <NumberField
+          description={`${spec.description} Given here in percent: 12 % is about an eighth of a cell.`}
+          label={name}
+          max={100}
+          min={0}
+          onChange={percent => set(percent === null ? '' : String(Math.round(percent * 10) / 1000))}
+          unit='%'
+          value={Math.round(Number(resolvedValue(name, values)) * 1000) / 10}
+        />
+      );
+    default:
+      return (
+        <TypedField
+          description={spec.description}
+          follows={follows === undefined ? undefined : `${follows}: ${resolvedValue(name, values)}`}
+          name={name}
+          onChange={set}
+          value={own}
+        />
+      );
+  }
+}
+
+type TypedFieldProps = {
+  description: string;
+  follows: string | undefined;
+  name: TokenName;
+  onChange: (value: string) => void;
+  value: string;
+};
+
+/** A length, percentage or duration as typed: passed on only once it's valid, as a colour is. */
+function TypedField({ description, follows, name, onChange, value }: TypedFieldProps) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const text = draft ?? value;
+  const invalid = draft !== null && draft !== '' && !isValidTokenValue(name, draft);
+
+  return (
+    <TextField
+      clearable={follows !== undefined}
+      description={description}
+      error={invalid ? `Not a ${contract[name].type} this token takes.` : undefined}
+      label={name}
+      onChange={next => {
+        setDraft(next);
+
+        if (next === '' ? follows !== undefined : isValidTokenValue(name, next)) {
+          onChange(next);
+        }
+      }}
+      placeholder={follows}
+      value={text}
+    />
+  );
+}

@@ -1,14 +1,4 @@
-import {
-  BAR_GAP,
-  BAR_ROW_GAP,
-  END_SCALE,
-  LABEL,
-  LABEL_IN_SMALL,
-  LABEL_LINE,
-  LANE,
-  PADDING,
-  THIN_LANE
-} from './sizes.js';
+import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LABEL_IN_SMALL, LABEL_LINE, LANE, THIN_LANE } from './sizes.js';
 
 /**
  * How a horizontal Bar fits a height (0018), from the roomiest: its value under the top line; the
@@ -25,6 +15,8 @@ export type BarRoom = {
   columns: number;
   /** The bar has end labels. */
   ends: boolean;
+  /** The padding inside the bar's box, in the page's cells (the theme's `padding`). */
+  padding: number;
   /** The bar shows a recent range. */
   rail: boolean;
   /** The bar's height inside its outline, in the page's cells. */
@@ -37,9 +29,9 @@ export type BarRoom = {
  * thinner than two lanes. Worked out in the page's cells, so a bar takes the same step at any size,
  * on the canvas as on the MFD.
  */
-export function fitHorizontalBar({ band, columns, ends, rail, rows }: BarRoom): BarFit {
+export function fitHorizontalBar({ band, columns, ends, padding, rail, rows }: BarRoom): BarFit {
   const label = Math.min(LABEL, LABEL_IN_SMALL * Math.min(columns, rows));
-  const inside = rows - 2 * PADDING;
+  const inside = rows - 2 * padding;
   const top = LABEL_LINE * label;
   const plot = (lane: number, withEnds: boolean) =>
     (rail ? lane + BAR_GAP : 0) + (band ? lane + BAR_GAP : 0) + 2 * lane + (withEnds ? END_SCALE * label + BAR_GAP : 0);

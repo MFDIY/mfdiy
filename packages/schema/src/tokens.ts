@@ -24,9 +24,19 @@ export const THEME_SCHEMA_VERSION = 3;
 /**
  * What a token's value is. A `length` is in units, thousandths of the screen's shorter side, written
  * as `cqmin` (`0.1cqmin` is a unit), so everything on an MFD scales with the screen (0022);
- * `tracking` is letter spacing, in `em`.
+ * `tracking` is letter spacing, in `em`; `cells` is a share of the page's cell, a plain number
+ * (`0.12` is 12 % of a cell), for what keeps its proportion to the widget's labels on any grid (0018).
  */
-export const tokenTypes = ['color', 'length', 'tracking', 'percentage', 'font', 'duration', 'keyword'] as const;
+export const tokenTypes = [
+  'color',
+  'length',
+  'tracking',
+  'cells',
+  'percentage',
+  'font',
+  'duration',
+  'keyword'
+] as const;
 
 export type TokenType = (typeof tokenTypes)[number];
 
@@ -112,6 +122,12 @@ export const tokens = {
     tier: 'primitive',
     type: 'length',
     description: 'Space between widgets, and around them.'
+  },
+  padding: {
+    tier: 'primitive',
+    type: 'cells',
+    description:
+      "Space inside a widget's box, around what it shows, as a share of the page's cell, so labels and padding keep their proportion on any grid."
   },
   radius: {
     tier: 'primitive',
@@ -417,6 +433,9 @@ export function unitsToLength(units: number): string {
 
 const TRACKING_PATTERN = new RegExp(`^(?:0|${NUMBER}em)$`);
 
+/** A share of the cell: a plain number from 0 to 1, such as `0.12`. */
+const CELLS_PATTERN = /^(?:0(?:\.\d+)?|\.\d+|1(?:\.0+)?)$/;
+
 /** A whole or decimal percentage from 0 to 100. */
 const PERCENTAGE_PATTERN = /^(?:100|\d{1,2}(?:\.\d+)?)%$/;
 
@@ -438,6 +457,8 @@ export function isValidTokenValue(token: TokenName, value: string): boolean {
       return LENGTH_PATTERN.test(trimmed);
     case 'tracking':
       return TRACKING_PATTERN.test(trimmed);
+    case 'cells':
+      return CELLS_PATTERN.test(trimmed);
     case 'percentage':
       return PERCENTAGE_PATTERN.test(trimmed);
     case 'duration':
