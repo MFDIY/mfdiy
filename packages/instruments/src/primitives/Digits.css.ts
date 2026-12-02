@@ -9,8 +9,16 @@ export const zeros = style({
   color: token('readout.zeros')
 });
 
+/**
+ * One digit's height on a drum: an em, rounded to whole pixels. Each drum shows its digit from a
+ * line of its strip that depends on the digit, so a strip moved by fractions of a pixel left some
+ * digits a pixel out of line with the rest once drawn; whole pixels keep them all in line.
+ */
+const step = 'round(1em, 1px)';
+
 export const cell = style({
-  height: '1em'
+  height: step,
+  lineHeight: step
 });
 
 /** The drum's position, in digits: the digit shown is this, modulo 10. A rising number rolls down. */
@@ -20,7 +28,7 @@ export const position = createVar();
 export const offset = createVar();
 
 export const strip = style({
-  transform: `translateY(calc(1em * ${position}))`,
+  transform: `translateY(calc(${step} * ${position}))`,
   transition: `transform ${token('duration')} ease-out`,
 
   '@media': {
@@ -33,7 +41,7 @@ export const drumReach = 40;
 export const drumLines = drumReach * 2 + 20;
 
 export const drumDigits = style({
-  transform: `translateY(calc(-1em * ${offset}))`,
+  transform: `translateY(calc(${step} * -1 * ${offset}))`,
   willChange: 'transform'
 });
 
@@ -45,11 +53,11 @@ export type BlurLevel = (typeof blurLevels)[number];
 /** The drum's digits blurred only vertically, in their own colour; never drawn with reduced motion. */
 export const blurredDigits = style({
   backgroundColor: 'currentColor',
-  height: `${drumLines}em`,
+  height: `calc(${step} * ${drumLines})`,
   maskImage: `url(${drumBlurMask})`,
   maskPosition: '0 0',
   maskRepeat: 'repeat-y',
-  maskSize: '100% 10em',
+  maskSize: `100% calc(${step} * 10)`,
 
   '@media': {
     '(prefers-reduced-motion: reduce)': { display: 'none' }
