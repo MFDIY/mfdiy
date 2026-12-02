@@ -19,7 +19,7 @@ export type ThemePreviewProps = {
 
 /**
  * A theme at a glance, as the theme picker shows it (0027): its name, two lights on and off, its
- * fonts for words and numbers, a bar, and its primary, secondary, warning and critical scales, all
+ * fonts for words and numbers, a bar, and its accent, warning and critical scales, all
  * drawn from the theme's own tokens on its background. Stylised rather than real widgets, so it
  * reads at the size of a card. Fills the width it's given, at 16:10.
  */

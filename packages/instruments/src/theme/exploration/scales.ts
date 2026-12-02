@@ -115,7 +115,7 @@ export function neutralScale(hue: number, chroma: number, { lift = 0, light = fa
 }
 
 /**
- * A colour scale pinned at step 8 (solid: lit, selected, primary) to `solid`, the brand colour
+ * A colour scale pinned at step 8 (solid: lit, selected) to `solid`, the brand colour
  * as given. Steps 1–7 climb evenly towards it in its hue; step 9 is a pale tint of it for the
  * brightest text.
  */
@@ -133,7 +133,7 @@ export function colourScale(solid: string, { light = false }: ScaleOptions = {})
   return [...steps, solid, oklchToHex({ c: pinned.c * (light ? 0.8 : 0.3), h: pinned.h, l: ninth })];
 }
 
-/** A scale's nine values as its tokens, e.g. `{ 'primary.1': …, …, 'primary.9': … }`. */
+/** A scale's nine values as its tokens, e.g. `{ 'accent.1': …, …, 'accent.9': … }`. */
 export function scaleTokens(name: ScaleName, values: string[]): Record<ScaleTokenName, string> {
   return Object.fromEntries(scaleSteps.map((step, index) => [`${name}.${step}`, values[index]])) as Record<
     ScaleTokenName,

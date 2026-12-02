@@ -39,7 +39,7 @@ export type BundledFont = (typeof bundledFonts)[number];
 /* ---------------- Colour scales ---------------- */
 
 /** Named by role, never by hue, so a theme can recolour a scale without its name becoming wrong. */
-export const scaleNames = ['neutral', 'primary', 'secondary', 'warning', 'critical'] as const;
+export const scaleNames = ['neutral', 'accent', 'warning', 'critical'] as const;
 
 export type ScaleName = (typeof scaleNames)[number];
 
@@ -52,8 +52,7 @@ export type ScaleTokenName = `${ScaleName}.${ScaleStep}`;
 
 const scaleDescriptions: Record<ScaleName, string> = {
   neutral: 'Neutral: backgrounds, lines and text.',
-  primary: 'Primary: the accent, and whatever is on.',
-  secondary: 'Secondary: a second accent.',
+  accent: 'Accent: the theme’s colour, and whatever is on.',
   warning: 'Warning: needs attention soon (amber by default).',
   critical: 'Critical: act now (red by default).'
 };
@@ -66,7 +65,7 @@ const stepRoles: Record<ScaleStep, string> = {
   5: 'strong line',
   6: 'faint text',
   7: 'dim text',
-  8: 'solid: lit, selected, primary',
+  8: 'solid: lit, selected',
   9: 'brightest text'
 };
 
@@ -149,11 +148,11 @@ export const tokens = {
   text: { tier: 'semantic', type: 'color', fallback: 'neutral.9', description: 'Text.' },
   'text.dim': { tier: 'semantic', type: 'color', fallback: 'neutral.7', description: 'Labels and secondary text.' },
   line: { tier: 'semantic', type: 'color', fallback: 'neutral.4', description: 'Outlines.' },
-  accent: { tier: 'semantic', type: 'color', fallback: 'primary.8', description: 'Accent, e.g. the focus ring.' },
+  accent: { tier: 'semantic', type: 'color', fallback: 'accent.8', description: 'Accent, e.g. the focus ring.' },
   'accent.text': { tier: 'semantic', type: 'color', fallback: 'neutral.1', description: 'Text on the accent.' },
-  'status.on': { tier: 'semantic', type: 'color', fallback: 'primary.8', description: 'On, nominal.' },
+  'status.on': { tier: 'semantic', type: 'color', fallback: 'accent.8', description: 'On, nominal.' },
   'status.on.text': { tier: 'semantic', type: 'color', fallback: 'accent.text', description: 'Text on "on".' },
-  'status.off': { tier: 'semantic', type: 'color', fallback: 'primary.2', description: 'Off, inactive.' },
+  'status.off': { tier: 'semantic', type: 'color', fallback: 'accent.2', description: 'Off, inactive.' },
   'status.off.text': { tier: 'semantic', type: 'color', fallback: 'text.dim', description: 'Text on "off".' },
   'status.warning': { tier: 'semantic', type: 'color', fallback: 'warning.8', description: 'Warning.' },
   'status.warning.text': { tier: 'semantic', type: 'color', fallback: 'neutral.1', description: 'Text on warning.' },
@@ -239,7 +238,7 @@ export const tokens = {
   'bar.track': {
     tier: 'component',
     type: 'color',
-    fallback: 'primary.3',
+    fallback: 'accent.3',
     description: 'Bar: empty track. Unless set, a step brighter than off, so it stands out from the surface.'
   },
   'bar.track.radius': {
@@ -317,7 +316,7 @@ function fallbackChain(name: TokenName): TokenName[] {
 
 /**
  * Returns a CSS value for a token that resolves its whole fallback chain at the point of use,
- * e.g. `token('light.on')` → `var(--mfd-light-on, var(--mfd-status-on, var(--mfd-primary-8)))`.
+ * e.g. `token('light.on')` → `var(--mfd-light-on, var(--mfd-status-on, var(--mfd-accent-8)))`.
  *
  * Always use this in styles instead of naming the variables directly, so overrides at any level
  * (document, page, widget) and any tier take effect.

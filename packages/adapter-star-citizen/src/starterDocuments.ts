@@ -150,7 +150,7 @@ const demo: MfdDocument = {
           bindings: { value: { signal: 'hull', history: { seconds: 10 } } }
         }
       ],
-      tokens: { 'primary.8': '#5ad8ff', 'neutral.7': '#1f5a73', line: '#1f5a73', 'primary.2': '#0a1c24' }
+      tokens: { 'accent.8': '#5ad8ff', 'neutral.7': '#1f5a73', line: '#1f5a73', 'accent.2': '#0a1c24' }
     }
   ],
   subgrids: [

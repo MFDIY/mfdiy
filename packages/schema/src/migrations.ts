@@ -27,8 +27,8 @@ const tokenMoves: readonly (readonly [string, readonly TokenName[]])[] = [
   ['color.foreground', ['neutral.9']],
   // Outlines used to follow the dim colour.
   ['color.dim', ['neutral.7', 'line']],
-  ['color.primary', ['primary.8']],
-  ['color.off', ['primary.2']],
+  ['color.primary', ['accent.8']],
+  ['color.off', ['accent.2']],
   ['color.caution', ['warning.8']],
   ['color.warning', ['critical.8']],
   ['font.family', ['font.text', 'font.numeric']],

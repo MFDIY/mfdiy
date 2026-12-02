@@ -20,8 +20,7 @@ type Look = {
   light?: boolean;
   /** The neutral's hue (OKLCH, degrees), how strongly it's tinted, and how far its dark steps are lifted. */
   neutral: [hue: number, chroma: number, lift?: number];
-  primary: string;
-  secondary: string;
+  accent: string;
   tokens?: TokenValues;
   warning: string;
 };
@@ -35,8 +34,7 @@ function theme(name: string, look: Look): Theme {
         'neutral',
         neutralScale(look.neutral[0], look.neutral[1], { lift: look.neutral[2], light: look.light })
       ),
-      ...scaleTokens('primary', colourScale(look.primary, { light: look.light })),
-      ...scaleTokens('secondary', colourScale(look.secondary, { light: look.light })),
+      ...scaleTokens('accent', colourScale(look.accent, { light: look.light })),
       ...scaleTokens('warning', colourScale(look.warning, { light: look.light })),
       ...scaleTokens('critical', colourScale(look.critical, { light: look.light })),
       ...look.tokens
@@ -51,8 +49,7 @@ function theme(name: string, look: Look): Theme {
 const aegis = theme('Aegis Dynamics', {
   critical: '#ff5a1f',
   neutral: [262, 0.06, 0.035],
-  primary: '#b4ccf5',
-  secondary: '#e8414b',
+  accent: '#b4ccf5',
   warning: '#ffc24a',
   tokens: {
     'press.cue': '#6b7fae',
@@ -74,8 +71,7 @@ const aegis = theme('Aegis Dynamics', {
 const anvil = theme('Anvil Aerospace', {
   critical: '#ff3b30',
   neutral: [110, 0.012, 0.03],
-  primary: '#e8e4d0',
-  secondary: '#d6aa4c',
+  accent: '#e8e4d0',
   warning: '#ff8a1f',
   tokens: {
     background: '#2a2b28',
@@ -104,8 +100,7 @@ const anvil = theme('Anvil Aerospace', {
 const aopoa = theme('AopoA', {
   critical: '#ff4f7a',
   neutral: [30, 0.035, 0.03],
-  primary: '#4fe0b0',
-  secondary: '#d9b46a',
+  accent: '#4fe0b0',
   warning: '#ffb347',
   tokens: {
     background: '#120b10',
@@ -125,8 +120,7 @@ const aopoa = theme('AopoA', {
 const argo = theme('ARGO Astronautics', {
   critical: '#ff2e5b',
   neutral: [250, 0.01, 0.03],
-  primary: '#ff7a1a',
-  secondary: '#e6e9ee',
+  accent: '#ff7a1a',
   warning: '#ffe14a',
   tokens: {
     background: '#16181b',
@@ -150,8 +144,7 @@ const argo = theme('ARGO Astronautics', {
 const banu = theme('Banu', {
   critical: '#ff2d8f',
   neutral: [335, 0.06, 0.035],
-  primary: '#35e0cf',
-  secondary: '#ffb21a',
+  accent: '#35e0cf',
   warning: '#ff8a1a',
   tokens: {
     background: '#14071a',
@@ -170,8 +163,7 @@ const banu = theme('Banu', {
 const consolidatedOutland = theme('Consolidated Outland', {
   critical: '#ff3b30',
   neutral: [50, 0.014],
-  primary: '#4cc9f0',
-  secondary: '#ff8a2a',
+  accent: '#4cc9f0',
   warning: '#ff9f1c',
   tokens: {
     background: '#121212',
@@ -193,8 +185,7 @@ const consolidatedOutland = theme('Consolidated Outland', {
 const crusader = theme('Crusader Industries', {
   critical: '#ff4b4b',
   neutral: [262, 0.09, 0.08],
-  primary: '#e6efff',
-  secondary: '#9cc8ff',
+  accent: '#e6efff',
   warning: '#ffc23d',
   tokens: {
     background: '#0a1d45',
@@ -220,8 +211,7 @@ const crusader = theme('Crusader Industries', {
 const drake = theme('Drake Interplanetary', {
   critical: '#ff1a5a',
   neutral: [65, 0.02],
-  primary: '#f5c400',
-  secondary: '#8c8c8c',
+  accent: '#f5c400',
   warning: '#ff6a00',
   tokens: {
     background: '#0b0b0a',
@@ -257,8 +247,7 @@ const drake = theme('Drake Interplanetary', {
 const esperia = theme('Esperia', {
   critical: '#ff3d6e',
   neutral: [292, 0.065, 0.035],
-  primary: '#b98cff',
-  secondary: '#48e0d2',
+  accent: '#b98cff',
   warning: '#ffc857',
   tokens: {
     background: '#100b22',
@@ -277,8 +266,7 @@ const esperia = theme('Esperia', {
 const gatac = theme('Gatac Manufacture', {
   critical: '#ff5470',
   neutral: [75, 0.03, 0.03],
-  primary: '#5fe6ff',
-  secondary: '#e8c99a',
+  accent: '#5fe6ff',
   warning: '#ffb347',
   tokens: {
     background: '#17130c',
@@ -303,8 +291,7 @@ const gatac = theme('Gatac Manufacture', {
 const greycat = theme('Greycat Industrial', {
   critical: '#ff3b30',
   neutral: [250, 0.004, 0.06],
-  primary: '#ffd60a',
-  secondary: '#c8ccd2',
+  accent: '#ffd60a',
   warning: '#ff8c1a',
   tokens: {
     background: '#33363a',
@@ -326,8 +313,7 @@ const greycat = theme('Greycat Industrial', {
 const kruger = theme('Kruger Intergalactic', {
   critical: '#e5333a',
   neutral: [240, 0.008],
-  primary: '#e4e9ef',
-  secondary: '#9aa3ad',
+  accent: '#e4e9ef',
   warning: '#ffcf33',
   tokens: {
     background: '#0a0b0d',
@@ -344,8 +330,7 @@ const kruger = theme('Kruger Intergalactic', {
 const misc = theme('MISC', {
   critical: '#ff5a5a',
   neutral: [185, 0.06, 0.02],
-  primary: '#2fd0b8',
-  secondary: '#e9dcc0',
+  accent: '#2fd0b8',
   warning: '#ffd166',
   tokens: {
     background: '#051214',
@@ -368,8 +353,7 @@ const misc = theme('MISC', {
 const mirai = theme('Mirai', {
   critical: '#ff1fcf',
   neutral: [250, 0.015],
-  primary: '#f0f2f5',
-  secondary: '#c8101e',
+  accent: '#f0f2f5',
   warning: '#ffd21a',
   tokens: {
     background: '#000000',
@@ -396,8 +380,7 @@ const mirai = theme('Mirai', {
 const origin = theme('Origin Jumpworks', {
   critical: '#ff4040',
   neutral: [85, 0.012],
-  primary: '#f2ece0',
-  secondary: '#c9a868',
+  accent: '#f2ece0',
   warning: '#ff9f1c',
   tokens: {
     background: '#0b0b0b',
@@ -419,8 +402,7 @@ const origin = theme('Origin Jumpworks', {
 const rsi = theme('Roberts Space Industries', {
   critical: '#ff4d3d',
   neutral: [255, 0.04, 0.025],
-  primary: '#2f8bff',
-  secondary: '#5fd3ff',
+  accent: '#2f8bff',
   warning: '#ffb547',
   tokens: {
     background: '#060c17',
@@ -437,8 +419,7 @@ const rsi = theme('Roberts Space Industries', {
 const tumbril = theme('Tumbril Land Systems', {
   critical: '#ff2e5b',
   neutral: [70, 0.04, 0.04],
-  primary: '#d9c08a',
-  secondary: '#e2733d',
+  accent: '#d9c08a',
   warning: '#ff8a00',
   tokens: {
     background: '#2b2217',
@@ -458,8 +439,7 @@ const tumbril = theme('Tumbril Land Systems', {
 const forge = theme('Forge', {
   critical: '#ff4848',
   neutral: [255, 0.035, 0.02],
-  primary: '#5aa8ff',
-  secondary: '#9cc4f2',
+  accent: '#5aa8ff',
   warning: '#ffb020',
   tokens: {
     background: '#070d18',
@@ -483,8 +463,7 @@ const forge = theme('Forge', {
 const hauler = theme('Hauler', {
   critical: '#ff4848',
   neutral: [180, 0.05, 0.02],
-  primary: '#2fd0b8',
-  secondary: '#e2d4b4',
+  accent: '#2fd0b8',
   warning: '#ffb020',
   tokens: {
     background: '#04110f',
@@ -508,8 +487,7 @@ const hauler = theme('Hauler', {
 const concours = theme('Concours', {
   critical: '#ff4848',
   neutral: [80, 0.01],
-  primary: '#f2ece0',
-  secondary: '#bba98a',
+  accent: '#f2ece0',
   warning: '#ffb020',
   tokens: {
     background: '#0a0a0a',
@@ -536,8 +514,7 @@ const concours = theme('Concours', {
 const watch = theme('Watch', {
   critical: '#f4efec',
   neutral: [28, 0.06, 0.01],
-  primary: '#e8402a',
-  secondary: '#8a1f14',
+  accent: '#e8402a',
   warning: '#ffb020',
   tokens: {
     background: '#000000',
@@ -567,8 +544,7 @@ const cirrus = theme('Cirrus', {
   light: true,
   critical: '#c8102e',
   neutral: [250, 0.03],
-  primary: '#1f5fd1',
-  secondary: '#4a8fe0',
+  accent: '#1f5fd1',
   warning: '#946000',
   tokens: {
     background: '#e9f0f9',

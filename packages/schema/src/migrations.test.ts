@@ -19,8 +19,8 @@ describe('migrateTokenValuesV1', () => {
     ).toEqual({
       'neutral.1': '#050806',
       'neutral.9': '#b9ffd3',
-      'primary.8': '#59ff9c',
-      'primary.2': '#0f2017',
+      'accent.8': '#59ff9c',
+      'accent.2': '#0f2017',
       radius: '0.5cqmin',
       duration: '250ms'
     });
@@ -70,12 +70,12 @@ describe('migrateTheme', () => {
     expect(v.parse(ThemeSchema, migrated)).toEqual({
       schema: 3,
       name: 'Amber CRT',
-      tokens: { 'primary.8': '#ffb547' }
+      tokens: { 'accent.8': '#ffb547' }
     });
   });
 
   it('leaves a current theme alone', () => {
-    const theme = { schema: 3, name: 'Current', tokens: { 'primary.8': '#ffb547' } };
+    const theme = { schema: 3, name: 'Current', tokens: { 'accent.8': '#ffb547' } };
 
     expect(migrateTheme(theme)).toBe(theme);
   });
@@ -130,8 +130,8 @@ describe('migrateDocument', () => {
     const [page] = migrated.pages;
 
     expect(migrated.schema).toBe(3);
-    expect(migrated.tokens).toEqual({ 'primary.8': '#5ad8ff' });
-    expect(page?.tokens).toEqual({ 'primary.2': '#0a1c24' });
+    expect(migrated.tokens).toEqual({ 'accent.8': '#5ad8ff' });
+    expect(page?.tokens).toEqual({ 'accent.2': '#0a1c24' });
     expect(page?.widgets).toEqual([
       {
         id: 'decouple',
@@ -150,7 +150,7 @@ describe('migrateDocument', () => {
       schema: 2,
       name: 'Old',
       game: 'star-citizen',
-      tokens: { ...removed, 'primary.8': '#5ad8ff' },
+      tokens: { ...removed, 'accent.8': '#5ad8ff' },
       pages: [
         {
           id: 'main',
@@ -174,7 +174,7 @@ describe('migrateDocument', () => {
     const migrated = migrateDocument(version2);
 
     expect(JSON.stringify(migrated)).not.toContain('light.off.text');
-    expect(migrated).toMatchObject({ schema: 3, tokens: { 'primary.8': '#5ad8ff' } });
+    expect(migrated).toMatchObject({ schema: 3, tokens: { 'accent.8': '#5ad8ff' } });
   });
 
   it('leaves a current document alone', () => {

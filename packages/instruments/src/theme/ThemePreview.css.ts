@@ -5,7 +5,7 @@ import { glow } from '../primitives/styleHelpers.js';
 import { fontFamily, token } from './token.js';
 
 /** The scales a preview shows, a row of swatches each. */
-export const previewScales = ['primary', 'secondary', 'warning', 'critical'] as const;
+export const previewScales = ['accent', 'warning', 'critical'] as const;
 
 export const previewSteps = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 

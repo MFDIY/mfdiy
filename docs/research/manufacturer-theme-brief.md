@@ -25,6 +25,8 @@ Every widget keeps a small **corner box** around it. A widget that can be presse
 
 A theme is a set of **token** values (CSS custom properties). Tokens come in three tiers: **primitive** (raw scales and settings), **semantic** (what something means, falling back to a primitive) and **component** (one part of one widget, falling back to a semantic token). A theme only sets what it wants to change; everything else falls back along the chain. The rule of thumb (decided): shipped themes mostly set the shared tokens so a theme feels consistent; set a component token only to make one part differ.
 
+> Token names have changed since this brief: `primary` is now `accent`, and `secondary` was removed (0022, 2026-12-02).
+
 There are **five colour scales of nine steps**: `neutral`, `primary`, `secondary`, `warning`, `critical`. Steps count contrast away from the background: 1 background, 2 raised surface or unlit fill, 3 hover fill, 4 hairline, 5 strong line, 6 faint text, 7 dim text, 8 solid (lit, selected, primary), 9 brightest text. Scales are named by role, never by hue.
 
 In this exploration a theme isn't written step by step. It's written as a **Look**, and code builds the scales:

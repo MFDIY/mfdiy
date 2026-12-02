@@ -13,10 +13,10 @@ import {
 
 describe('isValidTokenValue', () => {
   it.each([
-    ['primary.8', '#59ff9c'],
-    ['primary.8', '#5f9'],
-    ['primary.8', '#59ff9c80'],
-    ['primary.8', '#5f98'],
+    ['accent.8', '#59ff9c'],
+    ['accent.8', '#5f9'],
+    ['accent.8', '#59ff9c80'],
+    ['accent.8', '#5f98'],
     ['radius', '4px'],
     ['radius', '0'],
     ['glow', '1.5cqmin'],
@@ -29,16 +29,16 @@ describe('isValidTokenValue', () => {
   });
 
   it.each([
-    ['primary.8', 'url(https://example.com/track.png)'],
-    ['primary.8', 'red; background: url(x)'],
-    ['primary.8', 'var(--secret)'],
-    ['primary.8', '#59ff9c /* */'],
-    ['primary.8', '12px'],
+    ['accent.8', 'url(https://example.com/track.png)'],
+    ['accent.8', 'red; background: url(x)'],
+    ['accent.8', 'var(--secret)'],
+    ['accent.8', '#59ff9c /* */'],
+    ['accent.8', '12px'],
     // Hex only (0022).
-    ['primary.8', 'oklch(0.85 0.2 150)'],
-    ['primary.8', 'rgb(89 255 156 / 50%)'],
-    ['primary.8', 'black'],
-    ['primary.8', '#59ff9'],
+    ['accent.8', 'oklch(0.85 0.2 150)'],
+    ['accent.8', 'rgb(89 255 156 / 50%)'],
+    ['accent.8', 'black'],
+    ['accent.8', '#59ff9'],
     ['radius', 'red'],
     ['radius', 'calc(1px + 2px)'],
     ['font.text', 'Arial} body { display: none'],
@@ -48,7 +48,7 @@ describe('isValidTokenValue', () => {
     ['duration', '200'],
     ['label.case', 'lowercase'],
     ['label.case', 'UPPERCASE'],
-    ['primary.8', '']
+    ['accent.8', '']
   ] as const)('rejects %s = %s', (token, value) => {
     expect(isValidTokenValue(token, value)).toBe(false);
   });
@@ -62,7 +62,7 @@ describe('ThemeSchema', () => {
   });
 
   it('accepts a partial theme', () => {
-    const result = v.safeParse(ThemeSchema, { schema: 3, name: 'Amber', tokens: { 'primary.8': '#ffb547' } });
+    const result = v.safeParse(ThemeSchema, { schema: 3, name: 'Amber', tokens: { 'accent.8': '#ffb547' } });
 
     expect(result.success).toBe(true);
   });
@@ -95,8 +95,8 @@ describe('tokens', () => {
     }
   });
 
-  it('has nine steps for each of the five scales', () => {
-    expect(tokenNames.filter(name => /^\w+\.[1-9]$/.test(name))).toHaveLength(45);
+  it('has nine steps for each of the four scales', () => {
+    expect(tokenNames.filter(name => /^\w+\.[1-9]$/.test(name))).toHaveLength(36);
   });
 
   it('produces prefixed CSS variable names', () => {
@@ -106,12 +106,12 @@ describe('tokens', () => {
 
 describe('token', () => {
   it('resolves the whole fallback chain where it is used', () => {
-    expect(token('light.on')).toBe('var(--mfd-light-on, var(--mfd-status-on, var(--mfd-primary-8)))');
+    expect(token('light.on')).toBe('var(--mfd-light-on, var(--mfd-status-on, var(--mfd-accent-8)))');
   });
 
   it('resolves a theme value along the same chain', () => {
-    expect(resolveToken('light.on', { 'primary.8': '#ffffff' })).toBe('#ffffff');
-    expect(resolveToken('light.on', { 'primary.8': '#ffffff', 'status.on': '#000000' })).toBe('#000000');
+    expect(resolveToken('light.on', { 'accent.8': '#ffffff' })).toBe('#ffffff');
+    expect(resolveToken('light.on', { 'accent.8': '#ffffff', 'status.on': '#000000' })).toBe('#000000');
     expect(resolveToken('light.on', {})).toBeUndefined();
   });
 
