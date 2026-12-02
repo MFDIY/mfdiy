@@ -174,6 +174,13 @@ export const tokens = {
     description: 'Light: legend when on, if not the colour of its rim.'
   },
   'light.off': { tier: 'component', type: 'color', fallback: 'surface', description: 'Light: lens when off.' },
+  'light.rim.width': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'border.width',
+    description:
+      'Light: thickness of its rim when lit, drawn inwards from its outline. Unless set, as thick as the outline; a theme without glow thickens it, so a lit Light still stands out.'
+  },
   'light.warning': {
     tier: 'component',
     type: 'color',

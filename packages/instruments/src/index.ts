@@ -29,7 +29,7 @@ export { applyTokens } from './theme/applyTokens.js';
 export { vars } from './theme/contract.css.js';
 export { pageToken } from './theme/pageToken.js';
 export { root as mfdRoot } from './theme/root.css.js';
-export { amberCrt, builtInThemes, phosphor, type PrimitiveTokenValues } from './theme/themes.js';
+export { amberCrt, builtInThemes, paper, phosphor, type PrimitiveTokenValues } from './theme/themes.js';
 export { token } from './theme/token.js';
 
 export { formatNumber, formatValue, longestValue, type NumberFormat } from './widgets/format.js';

@@ -2,7 +2,7 @@ import { resolveToken, scaleNames, scaleSteps, ThemeSchema, type TokenName } fro
 import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
 
-import { phosphor } from '../themes.js';
+import { paper, phosphor } from '../themes.js';
 
 import { manufacturerThemes } from './manufacturers.js';
 import { contrast, distance, hexToOklch } from './scales.js';
@@ -34,7 +34,7 @@ const apart: [TokenName, TokenName][] = [
   ['status.warning', 'status.critical']
 ];
 
-describe.each(manufacturerThemes)('$name', theme => {
+describe.each([...manufacturerThemes, paper])('$name', theme => {
   const values = { ...phosphor, ...theme.tokens };
   const value = (name: TokenName) => resolveToken(name, values) ?? '';
 

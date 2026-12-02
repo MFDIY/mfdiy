@@ -9,9 +9,11 @@ const lit = createVar();
 const litLegend = createVar();
 const tint = createVar();
 
+const rimSpread = `max(0px, calc(${token('light.rim.width')} - ${token('border.width')}))`;
+
 /**
- * Lit, the legend and the rim glow in the light's colour over a dark lens; only critical fills,
- * red, as on a Readout and a Bar. Off, the legend shows faintly in the colour it lights in first,
+ * Lit, the legend and the rim (`light.rim.width`) glow in the light's colour over a dark lens;
+ * only critical fills, red, as on a Readout and a Bar. Off, the legend shows faintly in the colour it lights in first,
  * like an unlit annunciator's lens (0018).
  */
 export const light = style({
@@ -29,7 +31,7 @@ export const light = style({
     '&[data-tint="critical"]': { vars: { [tint]: token('light.critical') } },
     '&:is([data-state="on"], [data-state="warning"])': {
       borderColor: lit,
-      boxShadow: `${glow(lit)}, inset ${glow(lit)}`,
+      boxShadow: `${glow(lit)}, inset ${glow(lit)}, inset 0 0 0 ${rimSpread} ${lit}`,
       color: litLegend,
       textShadow: `0 0 ${token('glow')} ${lit}`
     },

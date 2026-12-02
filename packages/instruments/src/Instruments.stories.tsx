@@ -78,3 +78,6 @@ export default {
 } satisfies Meta;
 
 export const AllPrimitives: StoryObj = {};
+
+/** Every primitive in Paper, the light theme (0020). */
+export const OnPaper: StoryObj = { globals: { theme: 'Paper' } };
