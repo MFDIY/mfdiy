@@ -1,7 +1,7 @@
 # 0025: Vocabulary
 
 - **Status:** Accepted
-- **Date:** 2026-11-27
+- **Date:** 2026-11-27 (updated 2026-12-02: alerts)
 
 ## Context
 
@@ -9,31 +9,33 @@ Help text called the same thing a screen, a display and a profile, and the landi
 
 ## Decision
 
-| Thing                                                                            | Word                                                                   | Not                                      |
-| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------- |
-| What a player builds and saves                                                   | **profile**                                                            | layout, document (a code-only word), MFD |
-| What a profile shows while flying                                                | **MFD** ("Build your MFD", "Show")                                     | display                                  |
-| One set of widgets, switched between like an MFD's pages                         | **page**                                                               | screen, canvas                           |
-| The surface something is shown on, which has a shape (16:10)                     | **screen** ("Use this screen", "On a screen of another shape")         | display                                  |
-| The phone, tablet or PC a player uses, connects and syncs                        | **device** ("changed on another device", "any device on your network") |                                          |
-| A control placed on a page                                                       | **widget**                                                             |                                          |
-| A grid of widgets placed once that shows on every page, in the same place (0026) | **shared subgrid**                                                     | bar, strip, overlay                      |
-| The program on the gaming PC                                                     | **bridge**                                                             |                                          |
-| Stopping a device's screen from turning off (0005)                               | **keep the screen on** ("Screen stays on")                             | keep awake, wake lock, no sleep          |
-| The tap that starts it                                                           | **tap to engage**                                                      | start, unlock                            |
-| Keeping a fast-changing number readable (0018)                                   | **steady numbers** ("Steady numbers, up to 2 m/s")                     | smoothing, damping, filter, deadband     |
-| How often a number may change (0018)                                             | **updates per second**                                                 | refresh rate, throttle                   |
-| A number's recent history, under a widget's value or beside a bar (0018)         | **history** ("History: 10 s")                                          | graph, sparkline, trend, chart           |
-| The labels at either end of a bar's scale (0018)                                 | **ends** ("Ends", "Low end", "High end")                               | scale labels, min and max, axis          |
-| The hairline around a widget such as a Readout (0018)                            | **box** ("Boxed")                                                      | frame, border, outline                   |
-| Where a Label's text sits, without an action (0018)                              | **alignment** ("Alignment": Left, Centre, Right)                       | justify, align                           |
+| Thing                                                                            | Word                                                                      | Not                                      |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------- |
+| What a player builds and saves                                                   | **profile**                                                               | layout, document (a code-only word), MFD |
+| What a profile shows while flying                                                | **MFD** ("Build your MFD", "Show")                                        | display                                  |
+| One set of widgets, switched between like an MFD's pages                         | **page**                                                                  | screen, canvas                           |
+| The surface something is shown on, which has a shape (16:10)                     | **screen** ("Use this screen", "On a screen of another shape")            | display                                  |
+| The phone, tablet or PC a player uses, connects and syncs                        | **device** ("changed on another device", "any device on your network")    |                                          |
+| A control placed on a page                                                       | **widget**                                                                |                                          |
+| A grid of widgets placed once that shows on every page, in the same place (0026) | **shared subgrid**                                                        | bar, strip, overlay                      |
+| The program on the gaming PC                                                     | **bridge**                                                                |                                          |
+| Stopping a device's screen from turning off (0005)                               | **keep the screen on** ("Screen stays on")                                | keep awake, wake lock, no sleep          |
+| The tap that starts it                                                           | **tap to engage**                                                         | start, unlock                            |
+| Keeping a fast-changing number readable (0018)                                   | **steady numbers** (the section; its setting is "Reduce jitter by 2 m/s") | smoothing, damping, filter, deadband     |
+| How often a number may change (0018)                                             | **updates per second** ("Max updates per second")                         | refresh rate, throttle                   |
+| A number's recent history, under a widget's value or beside a bar (0018)         | **history** ("History: 10 s")                                             | graph, sparkline, trend, chart           |
+| The labels at either end of a bar's scale (0018)                                 | **ends** ("Ends", "Low end", "High end")                                  | scale labels, min and max, axis          |
+| The hairline around a widget such as a Readout (0018)                            | **box** ("Boxed")                                                         | frame, border, outline                   |
+| Where a Label's text sits, without an action (0018)                              | **alignment** ("Alignment": Left, Centre, Right)                          | justify, align                           |
+| When a number needs attention, and its two levels (0023)                         | **alerts** ("Alerts": When low, When high; **Warning** and **Critical**)  | thresholds, warnings                     |
 
 - **Page** is the MFD term, kept even though people also know web pages. Where the browser page is meant, say something else ("Reload and try again").
 - **Screen** and **device** are different things: a device is what you hold and connect; its screen is the part with a shape.
 - **Library** is a code word for the saved profiles; the interface says "profiles" ("There's no room for more profiles").
 - The game and its simulator are told apart in words, not in brackets: "Connected to Star Citizen", "Simulating Star Citizen".
 - "Multi-function display" is fine where it spells out what MFD stands for.
-- **Jitter** (a value that flickers while it holds) is fine in help text about steady numbers; settings don't use it.
+- **Thresholds** is a code word for alerts' levels; the interface says alerts.
+- **Jitter** (a value that flickers while it holds) is fine in help text about steady numbers, and in the setting "Reduce jitter by" (2026-12-02).
 
 ## Why
 

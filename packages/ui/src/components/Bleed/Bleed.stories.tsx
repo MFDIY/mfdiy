@@ -69,6 +69,7 @@ export const GroupAroundAnAccordion = {
             { content: <Placeholder height={60} />, label: 'Right', summary: 'Shield right', value: 'right' },
             { content: <Placeholder height={60} />, label: 'Top', summary: 'Shield top', value: 'top' }
           ]}
+          sticky
         />
       </Bleed>
     </Group>

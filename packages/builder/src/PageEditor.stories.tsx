@@ -213,7 +213,7 @@ export const MarkedCellWithBarHighlighted: Story = {
   }
 };
 
-/** Mark a cell and pick a widget: it's added there, and its properties ask what it shows (0023). */
+/** Mark a cell and pick a widget: it's added there, opens on Widget, and its slot's tab asks what it shows (0023). */
 export const AddByMarkingACell: Story = {
   tags: ['!dev', '!visual'],
   play: async ({ canvasElement, userEvent }) => {
@@ -224,6 +224,8 @@ export const AddByMarkingACell: Story = {
 
     await expect(within(canvasElement).getByRole('button', { name: 'Light' })).toBeInTheDocument();
 
+    await expect(screen.getByRole('tab', { name: 'Widget' })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(screen.getByRole('tab', { name: 'Lit by, Not connected' }));
     await userEvent.click(screen.getByRole('button', { name: 'Signal: Not connected' }));
     await userEvent.click(await screen.findByRole('option', { name: /^Gear/ }));
 
@@ -337,6 +339,7 @@ export const PhonePickingData: Story = {
   args: { page: pageWithBar, phone: true, selectedId: 'fuel' },
   play: async ({ userEvent }) => {
     await userEvent.click(screen.getByRole('button', { name: 'Open Fuel' }));
+    await userEvent.click(await screen.findByRole('tab', { name: 'Value' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Signal: Fuel' }));
 
     const task = await screen.findByRole('dialog', { name: 'Value' });

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Field as BaseField } from '@base-ui/react/field';
 
 import { designSystem } from '../../styles/design-system.js';
+import { switchRowClass, switchThumbClass, switchTrackClass } from '../../styles/switch.js';
 import { visuallyHidden } from '../../styles/visuallyHidden.css.js';
 import { Box } from '../Box/Box.js';
 import { Text } from '../Text/Text.js';
@@ -15,24 +16,49 @@ export type FieldProps = {
   children: ReactNode;
   /** Explains the field: a hint in a toggletip by the label (0022), and the field's description for assistive technology. */
   description?: string | undefined;
+  /** Greys the field out. With `onDisabledChange`, its switch shows it's off and stays usable. */
   disabled?: boolean | undefined;
   /** Explains what's wrong with the value, under the control, in the critical colour. */
   error?: string | undefined;
   label: string;
+  /** Fires with the new state when the field's switch is pressed: a switch at the end of its label row, which turns it on and off. */
+  onDisabledChange?: ((disabled: boolean) => void) | undefined;
 };
 
 /**
  * A label, a control, and what explains it: a description and an error. Built on Base UI's Field
- * (0003), which ties the label and messages to the control for assistive technology.
+ * (0003), which ties the label and messages to the control for assistive technology. With
+ * `onDisabledChange`, a switch at the end of the label row turns the field on and off, such as an
+ * alert level (0023): the label names both.
  */
-export function Field({ children, description, disabled = false, error, label }: FieldProps) {
+export function Field({ children, description, disabled = false, error, label, onDisabledChange }: FieldProps) {
   return (
     <BaseField.Root className={rootClass} disabled={disabled} invalid={Boolean(error)}>
       <Box alignItems='center' display='flex' gap='1x'>
-        <BaseField.Label render={<Text color={disabled ? 'text.faint' : 'text.dim'} tagName='label' variant='label' />}>
+        <BaseField.Label
+          render={
+            <Text color={disabled && !onDisabledChange ? 'text.faint' : 'text.dim'} tagName='label' variant='label' />
+          }
+        >
           {label}
         </BaseField.Label>
         {description ? <Toggletip label={`About ${label}`}>{description}</Toggletip> : null}
+        {onDisabledChange ? (
+          <Box className={switchRowClass} display='flex' marginLeft='auto'>
+            <Box
+              aria-checked={!disabled}
+              aria-label={label}
+              className={switchTrackClass(false)}
+              data-checked={disabled ? undefined : ''}
+              onClick={() => onDisabledChange(!disabled)}
+              role='switch'
+              tagName='button'
+              type='button'
+            >
+              <Box className={switchThumbClass} data-checked={disabled ? undefined : ''} tagName='span' />
+            </Box>
+          </Box>
+        ) : null}
       </Box>
       {children}
       {description ? <BaseField.Description className={visuallyHidden}>{description}</BaseField.Description> : null}

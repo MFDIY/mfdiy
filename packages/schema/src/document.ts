@@ -1,7 +1,7 @@
 import * as v from 'valibot';
 
 import { validateLayout } from './layout.js';
-import { IdSchema, ThresholdsSchema } from './signals.js';
+import { IdSchema } from './signals.js';
 import { TokenValuesSchema } from './tokens.js';
 
 /**
@@ -46,6 +46,33 @@ export const HistorySchema = v.pipe(
 
 export type History = v.InferOutput<typeof HistorySchema>;
 
+/** One alert level as the player set it: its value, kept while the level is switched off (0023). */
+export const ThresholdSettingSchema = v.object({
+  on: v.boolean(),
+  value: v.number()
+});
+
+export type ThresholdSetting = v.InferOutput<typeof ThresholdSettingSchema>;
+
+/** A side's two levels, each left out until it's first set. */
+export const ThresholdSideSettingsSchema = v.object({
+  critical: v.optional(ThresholdSettingSchema),
+  warning: v.optional(ThresholdSettingSchema)
+});
+
+export type ThresholdSideSettings = v.InferOutput<typeof ThresholdSideSettingsSchema>;
+
+/**
+ * A binding's alerts (0023): when low and when high, each with a warning and a critical level that
+ * are switched on and off separately. Only the levels that are on count; see `activeThresholds`.
+ */
+export const ThresholdSettingsSchema = v.object({
+  high: v.optional(ThresholdSideSettingsSchema),
+  low: v.optional(ThresholdSideSettingsSchema)
+});
+
+export type ThresholdSettings = v.InferOutput<typeof ThresholdSettingsSchema>;
+
 /** Connects a widget input to a signal, with its own thresholds (0023), steadying and history (0018). */
 export const BindingSchema = v.object({
   /** The value's recent history under the widget's value; left out, off (0018). */
@@ -55,7 +82,7 @@ export const BindingSchema = v.object({
   signal: IdSchema,
   /** Steady numbers: the furthest a number shown may be from the value, in the signal's unit; left out, off (0018). */
   steadyUpTo: v.optional(v.pipe(v.number(), v.gtValue(0))),
-  thresholds: v.optional(ThresholdsSchema),
+  thresholds: v.optional(ThresholdSettingsSchema),
   /** Shows a new number at most this many times a second; left out, every value as it comes (0018). */
   updatesPerSecond: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(20)))
 });

@@ -6,6 +6,7 @@ import { historyWindows } from '@mfdiy/schema';
 import { NumberField, Select, Stack, Switch } from '@mfdiy/ui/components';
 
 import { Typing } from './fields.js';
+import { historyWindowLabels } from './inputs.js';
 
 type HistoryFieldsProps = {
   binding: Binding;
@@ -21,16 +22,9 @@ type HistoryFieldsProps = {
 
 const OFF = 'off';
 
-const windowLabels: Record<(typeof historyWindows)[number], string> = {
-  10: '10 s',
-  30: '30 s',
-  60: '1 min',
-  300: '5 min'
-};
-
 const items = [
   { label: 'Off', value: OFF },
-  ...historyWindows.map(seconds => ({ label: windowLabels[seconds], value: String(seconds) }))
+  ...historyWindows.map(seconds => ({ label: historyWindowLabels[seconds], value: String(seconds) }))
 ];
 
 /** A binding with its history replaced, or without one. */
@@ -43,7 +37,7 @@ function withHistory(binding: Binding, history: History | undefined): Binding {
 /**
  * A number's history (0018): Off, or how far back it goes; under the widget's value, also whether its
  * area is filled and the values at its bottom and top, which start at the signal's range and are only
- * saved once they differ. A bar's recent range has only the window.
+ * saved once they differ, greyed out while it's off. A bar's recent range has only the window.
  */
 export function HistoryFields({ binding, input, merge, onBlur, onChange, range = false, signal }: HistoryFieldsProps) {
   const history = binding.history;
@@ -82,13 +76,18 @@ export function HistoryFields({ binding, input, merge, onBlur, onChange, range =
         }}
         value={history ? String(history.seconds) : OFF}
       />
-      {history && !range ? (
+      {range ? null : (
         <>
           <Switch
-            checked={history.fill === true}
-            description="Fills the area between the line and zero. Off, only the line shows, so a threshold's colour only shows where the line reaches it: fuel doesn't show its low bands while it's full."
+            checked={history?.fill === true}
+            description="Fills the area between the line and zero. Off, only the line shows, so an alert's colour only shows where the line reaches it: fuel doesn't show its low bands while it's full."
+            disabled={!history}
             label='Fill'
             onChange={checked => {
+              if (!history) {
+                return;
+              }
+
               const { fill: _replaced, ...rest } = history;
 
               onChange(withHistory(binding, checked ? { ...rest, fill: true } : rest));
@@ -99,6 +98,7 @@ export function HistoryFields({ binding, input, merge, onBlur, onChange, range =
               description={`The value at the top of the history. Higher values stay at the top.${
                 signal.unbounded ? ` ${signal.label} has no fixed range, so set this to what you usually see.` : ''
               }`}
+              disabled={!history}
               label='Top'
               min={bottom + step}
               onChange={value => setEdge('max', value)}
@@ -110,6 +110,7 @@ export function HistoryFields({ binding, input, merge, onBlur, onChange, range =
           <Typing onBlur={onBlur}>
             <NumberField
               description='The value at the bottom of the history. Lower values stay at the bottom.'
+              disabled={!history}
               label='Bottom'
               max={top - step}
               onChange={value => setEdge('min', value)}
@@ -119,7 +120,7 @@ export function HistoryFields({ binding, input, merge, onBlur, onChange, range =
             />
           </Typing>
         </>
-      ) : null}
+      )}
     </Stack>
   );
 }

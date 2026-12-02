@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
+import { Fragment } from 'react';
 
 import { designSystem } from '../../styles/design-system.js';
 import { Box } from '../Box/Box.js';
@@ -46,24 +47,41 @@ export type AccordionItem = {
 };
 
 export type AccordionProps = {
-  /** The item open at first, if any. Only one is open at a time. */
+  /** The item open at first, if any, while `open` is left out. Only one is open at a time. */
   defaultOpen?: readonly string[] | undefined;
   items: readonly AccordionItem[];
+  /** Fires with the item opened, or `null` when the open one is closed. */
+  onOpenChange?: ((open: string | null) => void) | undefined;
+  /** The open item, `null` for none, with `onOpenChange`: the page owns it. */
+  open?: string | null | undefined;
+  /**
+   * Keeps the open item's row in view while its content scrolls under it, so it's clear what's being
+   * edited. Leave it off under something that sticks at the same edge, such as a panel's tabs.
+   */
+  sticky?: boolean | undefined;
 };
 
 /**
  * A list of items that open to show their content, built on Base UI's Accordion (0003, 0023).
  * Each item's row names it and summarises what's inside, so a closed list can still be read. Only
- * one item is open at a time, and its row sticks while its content scrolls under it (0023). Like a
+ * one item is open at a time, and with `sticky` its row sticks while its content scrolls under it
+ * (0023). Uncontrolled with `defaultOpen`, or controlled with `open`. Like a
  * list's rows, items fill their container and pad their own content; let them reach a frame's
  * edges with `Bleed`.
  */
-export function Accordion({ defaultOpen = [], items }: AccordionProps) {
+export function Accordion({ defaultOpen = [], items, onOpenChange, open, sticky = false }: AccordionProps) {
+  const Row = sticky ? Sticky : Fragment;
+
   return (
-    <BaseAccordion.Root defaultValue={[...defaultOpen].slice(0, 1)} multiple={false}>
+    <BaseAccordion.Root
+      defaultValue={open === undefined ? [...defaultOpen].slice(0, 1) : undefined}
+      multiple={false}
+      onValueChange={next => onOpenChange?.(next[0] === undefined ? null : String(next[0]))}
+      value={open === undefined ? undefined : open === null ? [] : [open]}
+    >
       {items.map(({ content, invalid = false, label, summary, value }) => (
         <BaseAccordion.Item className={styles.item} key={value} value={value}>
-          <Sticky>
+          <Row>
             <BaseAccordion.Header render={<Box margin='none' tagName='h4' />}>
               <BaseAccordion.Trigger className={triggerClass}>
                 <Box flexShrink='0'>
@@ -83,7 +101,7 @@ export function Accordion({ defaultOpen = [], items }: AccordionProps) {
                 </Box>
               </BaseAccordion.Trigger>
             </BaseAccordion.Header>
-          </Sticky>
+          </Row>
           <BaseAccordion.Panel>
             <Box paddingBottom='3x' paddingInline='3x' paddingTop='2x'>
               {content}

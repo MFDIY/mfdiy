@@ -20,13 +20,24 @@ export type PropertiesPanelProps = Pick<PagePropertiesProps, 'onDelete' | 'onDup
   onChange: (page: Page, merge?: string) => void;
   /** Changes the profile's settings; see `profile`. */
   onProfileChange?: ((profile: ProfileSettings, merge?: string) => void) | undefined;
+  /** Fires with a slot's section opened, or `null` when it's closed; see `section`. */
+  onSectionChange: (section: string | null) => void;
   onSelect: (id: string | null) => void;
+  /** Fires with the widget's tab picked; see `tab`. */
+  onTabChange: (tab: string) => void;
   page: Page;
   /** The profile's pages, which a page button can show (0018). */
   pages: readonly PageChoice[];
   /** The profile's settings, shown instead of the page's while nothing is selected, with `onProfileChange`. */
   profile?: ProfileSettings | undefined;
+  /** A slot's open section (0023), kept by the editor so it stays open from one widget to the next, as `tab`. */
+  section: string | null;
   selectedId: string | null;
+  /**
+   * The widget's open tab (0023), kept by the editor so it stays open from one widget to the next;
+   * one a widget doesn't have opens its Widget tab.
+   */
+  tab: string;
   /** No page button leads to the page (0026). */
   unreachable?: boolean | undefined;
 };

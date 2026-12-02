@@ -299,7 +299,11 @@ describe('adding and removing widgets', () => {
     const configured: Page = {
       ...page,
       widgets: [
-        { id: 'bar-1', type: 'bar', bindings: { value: { signal: 'fuel', thresholds: { low: { warning: 25 } } } } }
+        {
+          id: 'bar-1',
+          type: 'bar',
+          bindings: { value: { signal: 'fuel', thresholds: { low: { warning: { on: true, value: 25 } } } } }
+        }
       ]
     };
     const next = duplicateWidget(configured, layout, 'bar-1');

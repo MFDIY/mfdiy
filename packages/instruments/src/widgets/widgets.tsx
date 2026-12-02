@@ -179,7 +179,7 @@ const pressTokens = ['press.cue', 'press.accepted', 'press.pending', 'press.fail
 export const lightManifest: WidgetManifest = {
   type: 'light',
   label: 'Light',
-  description: 'An annunciator light: lit by an on/off signal, or amber and red as a number crosses its thresholds.',
+  description: 'An annunciator light: lit by an on/off signal, or amber and red as a number reaches its alert levels.',
   inputs: { value: { label: 'Lit by', accepts: ['boolean', 'number'], pageShown: true, required: true } },
   options: { label: labelOption },
   actionable: true,
@@ -207,7 +207,7 @@ export const barManifest: WidgetManifest = {
   type: 'bar',
   label: 'Bar',
   description:
-    'A linear gauge for a number signal: how much of its range it uses, with its value, thresholds and recent range. Counted things, such as missiles, show as segments.',
+    'A linear gauge for a number signal: how much of its range it uses, with its value, alerts and recent range. Counted things, such as missiles, show as segments.',
   inputs: {
     value: { label: 'Value', accepts: ['number'], bounded: true, history: 'range', historyDefault: 10, required: true }
   },

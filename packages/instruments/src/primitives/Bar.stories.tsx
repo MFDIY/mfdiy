@@ -21,7 +21,7 @@ import { mfdFrame } from './mfdFrame.js';
 
 const TICK_MS = 50;
 const FIXED_NOW = 1_000_000;
-/** How long the live stories hold a state, like a binding's Hold state for (0023). */
+/** How long the live stories hold a state, like a binding's Hold alert for (0023). */
 const HOLD_SECONDS = 1;
 
 function seeded(seed: number): () => number {

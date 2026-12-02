@@ -3,6 +3,7 @@ import type { PressStatus } from '../primitives/Pressable.js';
 import type { ComponentType } from 'react';
 
 import {
+  activeThresholds,
   thresholdState,
   type Binding,
   type HistoryWindow,
@@ -86,6 +87,7 @@ export function resolveInput(
   recorded?: SignalHistory
 ): ResolvedInput {
   const history = binding?.history;
+  const thresholds = activeThresholds(binding?.thresholds);
 
   return {
     history:
@@ -99,9 +101,9 @@ export function resolveInput(
         : undefined,
     recorded,
     signal,
-    state: thresholdState(value, binding?.thresholds),
+    state: thresholdState(value, thresholds),
     steadyUpTo: binding?.steadyUpTo,
-    thresholds: binding?.thresholds,
+    thresholds,
     updatesPerSecond: binding?.updatesPerSecond,
     value
   };

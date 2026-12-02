@@ -6,16 +6,32 @@ import { expect, screen, userEvent } from 'storybook/test';
 import { NumberField } from './NumberField.js';
 
 /** NumberField is controlled; in a story, something has to hold the value, like a page would. */
-function EditableNumberField({ onChange, value: initialValue, ...restProps }: ComponentProps<typeof NumberField>) {
+function EditableNumberField({
+  disabled: initialDisabled,
+  onChange,
+  onDisabledChange,
+  value: initialValue,
+  ...restProps
+}: ComponentProps<typeof NumberField>) {
   const [value, setValue] = useState(initialValue);
+  const [disabled, setDisabled] = useState(initialDisabled);
 
   return (
     <NumberField
       {...restProps}
+      disabled={disabled}
       onChange={next => {
         setValue(next);
         onChange(next);
       }}
+      onDisabledChange={
+        onDisabledChange
+          ? next => {
+              setDisabled(next);
+              onDisabledChange(next);
+            }
+          : undefined
+      }
       value={value}
     />
   );
@@ -43,12 +59,13 @@ const meta = {
     max: undefined,
     min: undefined,
     onChange: () => undefined,
+    onDisabledChange: undefined,
     step: undefined,
     unit: undefined,
     value: null
   },
   // Keyed on the control, so changing `value` in the controls panel starts the field over.
-  render: args => <EditableNumberField {...args} key={String(args.value)} />,
+  render: args => <EditableNumberField {...args} key={`${args.value} ${args.disabled}`} />,
   decorators: [
     Story => (
       <div style={{ width: '280px' }}>
@@ -83,6 +100,32 @@ export const WithError = {
 } satisfies Story;
 
 export const Disabled = { args: { disabled: true, label: 'Warning below', unit: '%', value: 25 } } satisfies Story;
+
+/** A level that can be switched off, such as an alert's (0023): the switch sits in the label row, which names both. */
+export const Switchable = {
+  args: { label: 'Warning', max: 100, min: 0, onDisabledChange: () => undefined, unit: '%', value: 25 }
+} satisfies Story;
+
+/** Switched off, the number is greyed out but keeps its value, ready for when it's switched back on. */
+export const SwitchedOff = {
+  args: { disabled: true, label: 'Warning', max: 100, min: 0, onDisabledChange: () => undefined, unit: '%', value: 25 }
+} satisfies Story;
+
+/** The switch turns the number on and off; while it's off, the number can't be changed. */
+export const SwitchingOff = {
+  tags: ['!dev', '!visual'],
+  args: { label: 'Warning', max: 100, min: 0, onDisabledChange: () => undefined, unit: '%', value: 25 },
+  play: async () => {
+    const toggle = screen.getByRole('switch', { name: 'Warning' });
+
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute('aria-checked', 'false');
+    await expect(screen.getByRole('textbox', { name: 'Warning' })).toBeDisabled();
+    await expect(screen.getByRole('textbox', { name: 'Warning' })).toHaveValue('25');
+    await userEvent.click(toggle);
+    await expect(screen.getByRole('textbox', { name: 'Warning' })).toBeEnabled();
+  }
+} satisfies Story;
 
 /** The buttons and arrow keys step the value, and it stops at `max`. */
 export const Stepping = {

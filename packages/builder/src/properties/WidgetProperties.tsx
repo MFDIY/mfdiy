@@ -6,8 +6,6 @@ import type { Area, Layout, Page, TokenValues, WidgetInstance } from '@mfdiy/sch
 import { acceptsSignal, widgetManifests, type OptionSpec, type WidgetManifest } from '@mfdiy/instruments';
 import { duplicateWidget, gameActionOf, pageActionOf, pageSignalId, removeWidget } from '@mfdiy/schema';
 import {
-  Accordion,
-  Bleed,
   Box,
   Button,
   Columns,
@@ -18,13 +16,15 @@ import {
   PanelTask,
   SegmentedControl,
   Stack,
+  Sticky,
   Switch,
+  Tabs,
   Text,
   TextField,
   usePanelForm,
   type PanelTaskContent
 } from '@mfdiy/ui/components';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { WidgetPreview } from '../palette/WidgetPreview.js';
 
@@ -32,7 +32,8 @@ import { InputFields } from './InputFields.js';
 import { PickList } from './PickList.js';
 import { placeWidget, swapType, updateWidget, withAction, withBinding, withOption, type TypeSwap } from './editing.js';
 import { OpensRow, Typing, useTyping } from './fields.js';
-import { defaultBinding, inputSummary } from './inputs.js';
+import { defaultBinding } from './inputs.js';
+import { ACTION_TAB, inputTab, WIDGET_TAB } from './tabs.js';
 import { widgetTitle, type PageChoice } from './title.js';
 
 export type WidgetPropertiesProps = {
@@ -41,10 +42,18 @@ export type WidgetPropertiesProps = {
   layout: Layout;
   manifest: WidgetManifest;
   onChange: (page: Page, merge?: string) => void;
+  /** Fires with a slot's section opened or closed; see `section`. */
+  onSectionChange: (section: string | null) => void;
   onSelect: (id: string | null) => void;
+  /** Fires with the tab picked, which the editor keeps across selections (0023). */
+  onTabChange: (tab: string) => void;
   page: Page;
   /** The profile's pages, which a page button can show (0018). */
   pages: readonly PageChoice[];
+  /** A slot's open section, which the editor keeps across selections, as the tab (0023). */
+  section: string | null;
+  /** The open tab; one the widget doesn't have opens Widget instead (0023). */
+  tab: string;
   widget: WidgetInstance;
 };
 
@@ -64,9 +73,13 @@ export function WidgetProperties({
   layout,
   manifest,
   onChange,
+  onSectionChange,
   onSelect,
+  onTabChange,
   page,
   pages,
+  section,
+  tab,
   widget
 }: WidgetPropertiesProps) {
   const [picking, setPicking] = useState<Picking | null>(null);
@@ -230,6 +243,21 @@ export function WidgetProperties({
   }
 
   const inputs = Object.entries(manifest.inputs);
+  const bindings = widget.bindings;
+  const tabs = useMemo(
+    () => [
+      { label: 'Widget', value: WIDGET_TAB },
+      ...Object.entries(manifest.inputs).map(([name, spec]) => ({
+        label: spec.label,
+        mark: spec.required && bindings?.[name] === undefined ? 'Not connected' : undefined,
+        value: inputTab(name)
+      })),
+      ...(manifest.actionable ? [{ label: 'Action', value: ACTION_TAB }] : [])
+    ],
+    [bindings, manifest]
+  );
+  const shownTab = tabs.some(candidate => candidate.value === tab) ? tab : WIDGET_TAB;
+  const shownInput = inputs.find(([name]) => inputTab(name) === shownTab);
   const options = Object.entries(manifest.options).filter(([, spec]) => !(spec.withoutAction && widget.action));
   const action = catalogue.actions.find(candidate => candidate.id === gameActionOf(widget));
   const shownPageId = pageActionOf(widget);
@@ -350,54 +378,62 @@ export function WidgetProperties({
             </Columns>
           )}
         </Box>
-        <Stack spacing='5x'>
-          <Group title='Widget'>
-            <Stack spacing='4x'>
-              {options.filter(([key]) => key === 'label').map(([key, spec]) => optionField(key, spec, typing.merge))}
-              <OpensRow
-                empty={widget.type}
-                label='Type'
-                onOpen={() => setPicking({ kind: 'type' })}
-                value={manifest.label}
-              />
-              {options.filter(([key]) => key !== 'label').map(([key, spec]) => optionField(key, spec, typing.merge))}
-            </Stack>
-          </Group>
-          {inputs.length > 0 ? (
-            <Group title='Data'>
-              <Bleed bottom='3x' horizontal='3x'>
-                <Accordion
-                  defaultOpen={inputs.length === 1 ? inputs.map(([name]) => name) : []}
-                  items={inputs.map(([name, spec]) => {
-                    const binding = widget.bindings?.[name];
-                    const signal = catalogue.signals.find(candidate => candidate.id === binding?.signal);
-
-                    return {
-                      content: (
-                        <InputFields
-                          binding={binding}
-                          history={spec.history}
-                          historyDefault={spec.historyDefault}
-                          input={name}
-                          merge={typing.merge}
-                          onBlur={typing.onBlur}
-                          onChange={(next, merge) => change(current => withBinding(current, name, next), merge)}
-                          onPick={() => setPicking({ kind: 'signal', input: name })}
-                          required={spec.required}
-                          signal={signal}
-                        />
-                      ),
-                      invalid: spec.required && binding === undefined,
-                      label: spec.label,
-                      summary: inputSummary(binding, signal),
-                      value: name
-                    };
-                  })}
+        <Sticky>
+          <Tabs items={tabs} label='Properties' onValueChange={onTabChange} underline value={shownTab} />
+        </Sticky>
+        <Box paddingTop='4x'>
+          {shownTab === WIDGET_TAB ? (
+            <Stack spacing='5x'>
+              <Stack spacing='4x'>
+                {options.filter(([key]) => key === 'label').map(([key, spec]) => optionField(key, spec, typing.merge))}
+                <OpensRow
+                  empty={widget.type}
+                  label='Type'
+                  onOpen={() => setPicking({ kind: 'type' })}
+                  value={manifest.label}
                 />
-              </Bleed>
-            </Group>
-          ) : null}
-          {manifest.actionable ? (
+                {options.filter(([key]) => key !== 'label').map(([key, spec]) => optionField(key, spec, typing.merge))}
+              </Stack>
+              {area ? (
+                <Group title='Place'>
+                  <Stack spacing='4x'>
+                    <Columns spacing='3x'>
+                      <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
+                        {placeField('column', 'Column')}
+                      </Box>
+                      <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
+                        {placeField('row', 'Row')}
+                      </Box>
+                    </Columns>
+                    <Columns spacing='3x'>
+                      <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
+                        {placeField('columnSpan', 'Width')}
+                      </Box>
+                      <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
+                        {placeField('rowSpan', 'Height')}
+                      </Box>
+                    </Columns>
+                  </Stack>
+                </Group>
+              ) : null}
+            </Stack>
+          ) : shownInput ? (
+            <InputFields
+              binding={widget.bindings?.[shownInput[0]]}
+              history={shownInput[1].history}
+              historyDefault={shownInput[1].historyDefault}
+              input={shownInput[0]}
+              key={shownInput[0]}
+              merge={typing.merge}
+              onBlur={typing.onBlur}
+              onChange={(next, merge) => change(current => withBinding(current, shownInput[0], next), merge)}
+              onPick={() => setPicking({ kind: 'signal', input: shownInput[0] })}
+              onSectionChange={onSectionChange}
+              required={shownInput[1].required}
+              section={section}
+              signal={catalogue.signals.find(candidate => candidate.id === widget.bindings?.[shownInput[0]]?.signal)}
+            />
+          ) : (
             <OpensRow
               description='Pressing it triggers this.'
               empty='No action'
@@ -405,30 +441,8 @@ export function WidgetProperties({
               onOpen={() => setPicking({ kind: 'action' })}
               value={actionText}
             />
-          ) : null}
-          {area ? (
-            <Group title='Place'>
-              <Stack spacing='4x'>
-                <Columns spacing='3x'>
-                  <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
-                    {placeField('column', 'Column')}
-                  </Box>
-                  <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
-                    {placeField('row', 'Row')}
-                  </Box>
-                </Columns>
-                <Columns spacing='3x'>
-                  <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
-                    {placeField('columnSpan', 'Width')}
-                  </Box>
-                  <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
-                    {placeField('rowSpan', 'Height')}
-                  </Box>
-                </Columns>
-              </Stack>
-            </Group>
-          ) : null}
-        </Stack>
+          )}
+        </Box>
         {swap ? (
           <Dialog
             actions={

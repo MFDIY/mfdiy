@@ -1,12 +1,38 @@
-import type { Binding, HistoryWindow, SignalDefinition, Thresholds } from '@mfdiy/schema';
+import type { Binding, HistoryWindow, SignalDefinition, ThresholdSettings } from '@mfdiy/schema';
 
 import { bindingFor } from '@mfdiy/schema';
 
-const levelsOf = (thresholds: Thresholds | undefined) =>
-  (['low', 'high'] as const).flatMap(side => [thresholds?.[side]?.warning, thresholds?.[side]?.critical]);
+const sides = ['low', 'high'] as const;
+
+const levels = ['warning', 'critical'] as const;
+
+/** Each level's switch and value, in one order, to compare two sets of alerts. */
+const settingsOf = (thresholds: ThresholdSettings | undefined) =>
+  sides.flatMap(side =>
+    levels.map(level => {
+      const setting = thresholds?.[side]?.[level];
+
+      return setting ? `${setting.on} ${setting.value}` : '';
+    })
+  );
+
+/** Units written right after the number; any other unit follows a space, e.g. "25%" but "2 m/s". */
+const attachedUnits = new Set(['%', '°']);
+
+/** A number with its unit, if any, e.g. "25%" or "2 m/s". */
+export const withUnit = (value: number | string, unit: string | undefined): string =>
+  unit ? `${value}${attachedUnits.has(unit) ? '' : ' '}${unit}` : String(value);
+
+/** How far back a history goes, as the History field says it (0018). */
+export const historyWindowLabels: Record<HistoryWindow, string> = {
+  10: '10 s',
+  30: '30 s',
+  60: '1 min',
+  300: '5 min'
+};
 
 /**
- * A new binding to a signal: its signal's default thresholds (0023), and the history window its input
+ * A new binding to a signal: its signal's default alerts (0023), and the history window its input
  * starts with, such as a Bar's 10 s (0018).
  */
 export function defaultBinding(signal: SignalDefinition, historyDefault?: HistoryWindow): Binding {
@@ -18,7 +44,7 @@ export function defaultBinding(signal: SignalDefinition, historyDefault?: Histor
 /** Whether an input's settings are its defaults, so Reset has nothing to do. */
 export function atDefaults(binding: Binding, signal: SignalDefinition, historyDefault?: HistoryWindow): boolean {
   const defaults = defaultBinding(signal, historyDefault);
-  const ours = levelsOf(binding.thresholds);
+  const ours = settingsOf(binding.thresholds);
   const history = binding.history;
 
   return (
@@ -31,28 +57,38 @@ export function atDefaults(binding: Binding, signal: SignalDefinition, historyDe
     !binding.holdSeconds &&
     !binding.steadyUpTo &&
     !binding.updatesPerSecond &&
-    levelsOf(defaults.thresholds).every((level, index) => level === ours[index])
+    settingsOf(defaults.thresholds).every((setting, index) => setting === ours[index])
   );
 }
 
-/** What an input shows, at a glance: its signal and thresholds, e.g. "Hydrogen fuel · low 25 / 10 %". */
-export function inputSummary(binding: Binding | undefined, signal: SignalDefinition | undefined): string {
-  if (!binding) {
-    return 'Not connected';
-  }
+/** A binding's alerts at a glance, high first, e.g. "Low 25 / 10%", with a dash for a level that's off (0023). */
+export function alertsSummary(thresholds: ThresholdSettings | undefined, unit: string | undefined): string {
+  const parts = (['high', 'low'] as const).flatMap(side => {
+    const shown = levels.map(level => {
+      const setting = thresholds?.[side]?.[level];
 
-  const unit = signal?.kind === 'number' && signal.unit ? ` ${signal.unit}` : '';
-  const sides = (['low', 'high'] as const).flatMap(side => {
-    const levels = binding.thresholds?.[side];
+      return setting?.on ? String(setting.value) : undefined;
+    });
 
-    if (!levels) {
-      return [];
-    }
-
-    const values = [levels.warning, levels.critical].filter(value => value !== undefined).join(' / ');
-
-    return values ? [`${side} ${values}${unit}`] : [];
+    return shown.some(value => value !== undefined)
+      ? [`${side === 'low' ? 'Low' : 'High'} ${withUnit(shown.map(value => value ?? '–').join(' / '), unit)}`]
+      : [];
   });
 
-  return [signal?.label ?? binding.signal, ...sides].join(' · ');
+  return parts.length > 0 ? parts.join(' · ') : 'Off';
+}
+
+/** A binding's history at a glance: Off, or how far back it goes (0018). */
+export function historySummary(binding: Binding): string {
+  return binding.history ? historyWindowLabels[binding.history.seconds] : 'Off';
+}
+
+/** A binding's steady numbers and updates per second at a glance, e.g. "2 m/s · 4/s" (0018). */
+export function steadySummary(binding: Binding, unit: string | undefined): string {
+  const parts = [
+    binding.steadyUpTo === undefined ? undefined : withUnit(binding.steadyUpTo, unit),
+    binding.updatesPerSecond === undefined ? undefined : `${binding.updatesPerSecond}/s`
+  ].filter(part => part !== undefined);
+
+  return parts.length > 0 ? parts.join(' · ') : 'Off';
 }

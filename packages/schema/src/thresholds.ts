@@ -1,5 +1,5 @@
-import type { Binding, MfdDocument } from './document.js';
-import type { SignalDefinition, Thresholds } from './signals.js';
+import type { Binding, MfdDocument, ThresholdSettings } from './document.js';
+import type { SignalDefinition, ThresholdLevels, Thresholds } from './signals.js';
 
 export const signalStates = ['normal', 'warning', 'critical'] as const;
 
@@ -19,10 +19,54 @@ export function thresholdState(value: unknown, thresholds: Thresholds | undefine
   return crossed('critical') ? 'critical' : crossed('warning') ? 'warning' : 'normal';
 }
 
-/** A binding to a signal, starting from the signal's default thresholds (0023). */
+const sides = ['low', 'high'] as const;
+
+const levels = ['warning', 'critical'] as const;
+
+/** The levels of a binding's alerts that are switched on, as a widget gets them (0023). */
+export function activeThresholds(settings: ThresholdSettings | undefined): Thresholds | undefined {
+  const active: Thresholds = {};
+
+  for (const side of sides) {
+    const on: ThresholdLevels = {};
+
+    for (const level of levels) {
+      const setting = settings?.[side]?.[level];
+
+      if (setting?.on) {
+        on[level] = setting.value;
+      }
+    }
+
+    if (Object.keys(on).length > 0) {
+      active[side] = on;
+    }
+  }
+
+  return Object.keys(active).length > 0 ? active : undefined;
+}
+
+/** Alerts with these levels switched on, such as a signal's defaults (0023). */
+export function thresholdSettings(thresholds: Thresholds): ThresholdSettings {
+  const settings: ThresholdSettings = {};
+
+  for (const side of sides) {
+    for (const level of levels) {
+      const value = thresholds[side]?.[level];
+
+      if (value !== undefined) {
+        settings[side] = { ...settings[side], [level]: { on: true, value } };
+      }
+    }
+  }
+
+  return settings;
+}
+
+/** A binding to a signal, starting from the signal's default alerts, switched on (0023). */
 export function bindingFor(signal: SignalDefinition): Binding {
   return signal.kind === 'number' && signal.thresholds
-    ? { signal: signal.id, thresholds: structuredClone(signal.thresholds) }
+    ? { signal: signal.id, thresholds: thresholdSettings(signal.thresholds) }
     : { signal: signal.id };
 }
 

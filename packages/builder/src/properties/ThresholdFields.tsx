@@ -1,8 +1,8 @@
 import type { Merge } from './fields.js';
-import type { NumberSignal, ThresholdLevels, Thresholds } from '@mfdiy/schema';
+import type { NumberSignal, ThresholdSetting, ThresholdSettings, ThresholdSideSettings } from '@mfdiy/schema';
 import type { FocusEvent } from 'react';
 
-import { Box, Columns, NumberField, Stack, Switch } from '@mfdiy/ui/components';
+import { Group, NumberField, Stack } from '@mfdiy/ui/components';
 
 import { Typing } from './fields.js';
 
@@ -15,92 +15,103 @@ type ThresholdFieldsProps = {
   input: string;
   merge: Merge;
   onBlur: (event: FocusEvent<HTMLElement>) => void;
-  onChange: (thresholds: Thresholds | undefined, merge?: string) => void;
+  onChange: (thresholds: ThresholdSettings | undefined, merge?: string) => void;
   signal: NumberSignal;
-  thresholds: Thresholds | undefined;
+  thresholds: ThresholdSettings | undefined;
 };
 
-const sides: readonly { side: Side; label: string }[] = [
-  { side: 'low', label: 'Warn when low' },
-  { side: 'high', label: 'Warn when high' }
+const sides: readonly { side: Side; title: string }[] = [
+  { side: 'high', title: 'When high' },
+  { side: 'low', title: 'When low' }
 ];
 
-/** Where a side starts when it's switched on: the signal's defaults, or a quarter and a tenth in. */
-function startingLevels(signal: NumberSignal, side: Side): ThresholdLevels {
-  const defaults = signal.thresholds?.[side];
+const levels: readonly { level: Level; label: string }[] = [
+  { level: 'warning', label: 'Warning' },
+  { level: 'critical', label: 'Critical' }
+];
 
-  if (defaults) {
-    return defaults;
-  }
+/** The other level of a side's two, which a level never passes while both are on. */
+const otherLevel = (level: Level): Level => (level === 'warning' ? 'critical' : 'warning');
 
-  const range = signal.max - signal.min;
-  const towards = (share: number) =>
-    Math.round(side === 'low' ? signal.min + range * share : signal.max - range * share);
+/**
+ * How far a level can go: within the signal's range and, while the other level is on, never past it,
+ * so a value always warns before it turns critical. Limiting the field means no message has to
+ * appear (0023).
+ */
+function limits(signal: NumberSignal, side: Side, level: Level, levels: ThresholdSideSettings | undefined) {
+  const other = levels?.[otherLevel(level)];
+  const bound = other?.on ? other.value : undefined;
+  const aboveOther = (side === 'low') === (level === 'warning');
 
-  return { warning: towards(0.25), critical: towards(0.1) };
+  return aboveOther ? { min: bound ?? signal.min, max: signal.max } : { min: signal.min, max: bound ?? signal.max };
 }
 
 /**
- * How far a level can go: within the signal's range, and never past the other level, so a value
- * always warns before it turns critical. Limiting the field means no message has to appear (0023).
+ * Where a level starts before it was ever set: the signal's default, or a quarter (warning) or a tenth
+ * (critical) of the range in from the side's end, kept on its side of the other level.
  */
-function limits(signal: NumberSignal, side: Side, level: Level, levels: ThresholdLevels) {
-  const other = level === 'warning' ? levels.critical : levels.warning;
-  const aboveOther = (side === 'low') === (level === 'warning');
+function startingValue(signal: NumberSignal, side: Side, level: Level, levels: ThresholdSideSettings | undefined) {
+  const range = signal.max - signal.min;
+  const share = level === 'warning' ? 0.25 : 0.1;
+  const value =
+    signal.thresholds?.[side]?.[level] ??
+    Math.round(side === 'low' ? signal.min + range * share : signal.max - range * share);
+  const { max, min } = limits(signal, side, level, levels);
 
-  return aboveOther ? { min: other ?? signal.min, max: signal.max } : { min: signal.min, max: other ?? signal.max };
+  return Math.min(max, Math.max(min, value));
 }
 
-/** A binding's thresholds (0023): a low and a high side, each with a warning and a critical level. */
+/**
+ * A binding's alerts (0023): when low and when high, each with a warning and a critical level that
+ * are switched on and off separately. A level that's off still shows its number, greyed out, and keeps
+ * it for when it's switched back on.
+ */
 export function ThresholdFields({ input, merge, onBlur, onChange, signal, thresholds }: ThresholdFieldsProps) {
-  function setSide(side: Side, levels: ThresholdLevels | undefined, mergeKey?: string) {
-    const { [side]: _replaced, ...others } = thresholds ?? {};
-    const next = levels ? { ...others, [side]: levels } : others;
-
-    onChange(Object.keys(next).length > 0 ? next : undefined, mergeKey);
-  }
-
   const step = signal.max - signal.min <= 10 ? 0.1 : 1;
 
+  function setLevel(side: Side, level: Level, setting: ThresholdSetting, mergeKey?: string) {
+    onChange({ ...thresholds, [side]: { ...thresholds?.[side], [level]: setting } }, mergeKey);
+  }
+
   return (
-    <Stack spacing='4x'>
-      {sides.map(({ side, label }) => {
-        const levels = thresholds?.[side];
+    <Stack spacing='5x'>
+      {sides.map(({ side, title }) => {
+        const sideLevels = thresholds?.[side];
 
         return (
-          <Stack key={side} spacing='3x'>
-            <Switch
-              checked={levels !== undefined}
-              label={label}
-              onChange={checked => setSide(side, checked ? startingLevels(signal, side) : undefined)}
-            />
-            {levels ? (
-              <Columns spacing='3x'>
-                {(['warning', 'critical'] as const).map(level => (
-                  <Box flexBasis='fluid' flexGrow='1' key={level} minWidth='none'>
-                    <Typing onBlur={onBlur}>
-                      <NumberField
-                        {...limits(signal, side, level, levels)}
-                        label={level === 'warning' ? 'Warning' : 'Critical'}
-                        onChange={value => {
-                          const { [level]: _replaced, ...others } = levels;
+          <Group key={side} title={title}>
+            <Stack spacing='4x'>
+              {levels.map(({ level, label }) => {
+                const setting = sideLevels?.[level];
+                const value = setting?.value ?? startingValue(signal, side, level, sideLevels);
+                const range = limits(signal, side, level, sideLevels);
 
-                          setSide(
-                            side,
-                            value === null ? others : { ...others, [level]: value },
-                            merge(`${input} ${side} ${level}`)
-                          );
-                        }}
-                        step={step}
-                        unit={signal.unit}
-                        value={levels[level] ?? null}
-                      />
-                    </Typing>
-                  </Box>
-                ))}
-              </Columns>
-            ) : null}
-          </Stack>
+                return (
+                  <Typing key={level} onBlur={onBlur}>
+                    <NumberField
+                      {...range}
+                      disabled={setting?.on !== true}
+                      label={label}
+                      onChange={next => {
+                        if (next !== null) {
+                          setLevel(side, level, { on: true, value: next }, merge(`${input} ${side} ${level}`));
+                        }
+                      }}
+                      onDisabledChange={off =>
+                        setLevel(side, level, {
+                          on: !off,
+                          value: off ? value : Math.min(range.max, Math.max(range.min, value))
+                        })
+                      }
+                      step={step}
+                      unit={signal.unit}
+                      value={value}
+                    />
+                  </Typing>
+                );
+              })}
+            </Stack>
+          </Group>
         );
       })}
     </Stack>

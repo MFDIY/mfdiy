@@ -2,7 +2,7 @@ import type { Merge } from './fields.js';
 import type { Binding, NumberSignal } from '@mfdiy/schema';
 import type { FocusEvent } from 'react';
 
-import { NumberField, Stack, Switch } from '@mfdiy/ui/components';
+import { NumberField, Stack } from '@mfdiy/ui/components';
 
 import { Typing } from './fields.js';
 
@@ -26,73 +26,53 @@ function without(binding: Binding, key: 'steadyUpTo' | 'updatesPerSecond'): Bind
 }
 
 /**
- * A number binding's steady numbers and updates per second (0018), both off until switched on.
- * Steady numbers start at the signal's own limit, or one step.
+ * A number binding's steady numbers and updates per second (0018): "Reduce jitter by" and "Max updates
+ * per second", each a number with a switch in its label row, off until switched on and greyed out
+ * while off. Reduce jitter by starts at the signal's own limit, or one step.
  */
 export function SteadyFields({ binding, input, merge, onBlur, onChange, signal }: SteadyFieldsProps) {
   const step = signal.max - signal.min <= 10 ? 0.1 : 1;
+  const steadyUpTo = binding.steadyUpTo ?? signal.steadyUpTo ?? step;
+  const updatesPerSecond = binding.updatesPerSecond ?? STARTING_UPDATES_PER_SECOND;
 
   return (
     <Stack spacing='4x'>
-      <Stack spacing='3x'>
-        <Switch
-          checked={binding.steadyUpTo !== undefined}
-          description='Stops the last digit flickering while the value holds, and counts up or down while it moves.'
-          label='Steady numbers'
-          onChange={checked =>
-            onChange(checked ? { ...binding, steadyUpTo: signal.steadyUpTo ?? step } : without(binding, 'steadyUpTo'))
-          }
+      <Typing onBlur={onBlur}>
+        <NumberField
+          description='Stops the last digit flickering while the value holds, and counts up or down while it moves: the number shown is never further than this from the value. Wider steadies a jumpier signal.'
+          disabled={binding.steadyUpTo === undefined}
+          label='Reduce jitter by'
+          min={step}
+          onChange={value => {
+            if (value) {
+              onChange({ ...binding, steadyUpTo: value }, merge(`${input} steady`));
+            }
+          }}
+          onDisabledChange={off => onChange(off ? without(binding, 'steadyUpTo') : { ...binding, steadyUpTo })}
+          step={step}
+          unit={signal.unit}
+          value={steadyUpTo}
         />
-        {binding.steadyUpTo !== undefined ? (
-          <Typing onBlur={onBlur}>
-            <NumberField
-              description='The number shown is never further than this from the value. Wider steadies a jumpier signal.'
-              label='Up to'
-              min={step}
-              onChange={value =>
-                onChange(
-                  value ? { ...binding, steadyUpTo: value } : without(binding, 'steadyUpTo'),
-                  merge(`${input} steady`)
-                )
-              }
-              step={step}
-              unit={signal.unit}
-              value={binding.steadyUpTo}
-            />
-          </Typing>
-        ) : null}
-      </Stack>
-      <Stack spacing='3x'>
-        <Switch
-          checked={binding.updatesPerSecond !== undefined}
+      </Typing>
+      <Typing onBlur={onBlur}>
+        <NumberField
           description='Shows a new number at most so many times a second, always the latest.'
-          label='Limit updates per second'
-          onChange={checked =>
-            onChange(
-              checked
-                ? { ...binding, updatesPerSecond: STARTING_UPDATES_PER_SECOND }
-                : without(binding, 'updatesPerSecond')
-            )
+          disabled={binding.updatesPerSecond === undefined}
+          label='Max updates per second'
+          max={20}
+          min={1}
+          onChange={value => {
+            if (value) {
+              onChange({ ...binding, updatesPerSecond: value }, merge(`${input} updates`));
+            }
+          }}
+          onDisabledChange={off =>
+            onChange(off ? without(binding, 'updatesPerSecond') : { ...binding, updatesPerSecond })
           }
+          step={1}
+          value={updatesPerSecond}
         />
-        {binding.updatesPerSecond !== undefined ? (
-          <Typing onBlur={onBlur}>
-            <NumberField
-              label='Updates per second'
-              max={20}
-              min={1}
-              onChange={value =>
-                onChange(
-                  value ? { ...binding, updatesPerSecond: value } : without(binding, 'updatesPerSecond'),
-                  merge(`${input} updates`)
-                )
-              }
-              step={1}
-              value={binding.updatesPerSecond}
-            />
-          </Typing>
-        ) : null}
-      </Stack>
+      </Typing>
     </Stack>
   );
 }

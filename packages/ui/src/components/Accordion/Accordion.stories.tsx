@@ -17,11 +17,16 @@ const meta = {
   component: Accordion,
   argTypes: {
     defaultOpen: { control: false },
-    items: { control: false }
+    items: { control: false },
+    onOpenChange: { control: false },
+    open: { control: false }
   },
   args: {
     defaultOpen: undefined,
-    items
+    items,
+    onOpenChange: undefined,
+    open: undefined,
+    sticky: false
   },
   decorators: [
     Story => (
@@ -40,6 +45,9 @@ export const Default = {} satisfies Story;
 
 /** One open from the start, as a widget's only input is (0023). */
 export const OneOpen = { args: { defaultOpen: ['front'] } } satisfies Story;
+
+/** The open item's row sticks while its content scrolls under it, so it's clear what's being edited. */
+export const Sticky = { args: { defaultOpen: ['front'], sticky: true } } satisfies Story;
 
 /** Only one is open at a time: opening another closes the first. */
 export const OpeningAnother = {

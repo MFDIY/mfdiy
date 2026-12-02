@@ -9,6 +9,15 @@ import { useState } from 'react';
 import { expect, screen, within } from 'storybook/test';
 
 import { PropertiesPanel } from './PropertiesPanel.js';
+import { ACTION_TAB, ALERTS_SECTION, HISTORY_SECTION, inputTab, STEADY_SECTION, WIDGET_TAB } from './tabs.js';
+
+const VALUE_TAB = inputTab('value');
+
+/** The tabs the stories' widgets have; a widget without the one picked opens Widget. */
+const tabs = [WIDGET_TAB, VALUE_TAB, ACTION_TAB];
+
+/** A slot's sections, and none open. */
+const sections = [ALERTS_SECTION, HISTORY_SECTION, STEADY_SECTION, null];
 
 const catalogue: Catalogue = {
   signals: [
@@ -66,6 +75,7 @@ const layout: Layout = {
     'to-combat': { column: 13, row: 5, columnSpan: 4, rowSpan: 4 },
     'steady-speed': { column: 17, row: 5, columnSpan: 4, rowSpan: 4 },
     caption: { column: 21, row: 5, columnSpan: 4, rowSpan: 2 },
+    'fuel-critical': { column: 1, row: 9, columnSpan: 4, rowSpan: 4 },
     radar: { column: 21, row: 7, columnSpan: 4, rowSpan: 2 }
   }
 };
@@ -78,7 +88,12 @@ const page: PageData = {
     {
       id: 'fuel',
       type: 'bar',
-      bindings: { value: { signal: 'fuel', thresholds: { low: { warning: 25, critical: 10 } } } }
+      bindings: {
+        value: {
+          signal: 'fuel',
+          thresholds: { low: { warning: { on: true, value: 25 }, critical: { on: true, value: 10 } } }
+        }
+      }
     },
     {
       id: 'g-force',
@@ -87,7 +102,10 @@ const page: PageData = {
       bindings: {
         value: {
           signal: 'g-force',
-          thresholds: { high: { warning: 7, critical: 9 }, low: { warning: -3, critical: -5 } }
+          thresholds: {
+            high: { warning: { on: true, value: 7 }, critical: { on: true, value: 9 } },
+            low: { warning: { on: true, value: -3 }, critical: { on: true, value: -5 } }
+          }
         }
       }
     },
@@ -100,7 +118,23 @@ const page: PageData = {
       id: 'low-fuel',
       type: 'light',
       options: { label: 'Low fuel' },
-      bindings: { value: { signal: 'fuel', thresholds: { low: { warning: 20, critical: 10 } } } }
+      bindings: {
+        value: {
+          signal: 'fuel',
+          thresholds: { low: { warning: { on: true, value: 20 }, critical: { on: true, value: 10 } } }
+        }
+      }
+    },
+    {
+      id: 'fuel-critical',
+      type: 'light',
+      options: { label: 'Fuel' },
+      bindings: {
+        value: {
+          signal: 'fuel',
+          thresholds: { low: { warning: { on: false, value: 30 }, critical: { on: true, value: 10 } } }
+        }
+      }
     },
     { id: 'to-combat', type: 'label', action: { page: 'combat' } },
     {
@@ -119,7 +153,11 @@ const page: PageData = {
       type: 'bar',
       options: { orientation: 'horizontal', lowEnd: 'Empty', highEnd: 'Full' },
       bindings: {
-        value: { signal: 'fuel', history: { seconds: 10 }, thresholds: { low: { warning: 25, critical: 10 } } }
+        value: {
+          signal: 'fuel',
+          history: { seconds: 10 },
+          thresholds: { low: { warning: { on: true, value: 25 }, critical: { on: true, value: 10 } } }
+        }
       }
     },
     { id: 'caption', type: 'label', options: { label: 'Quantum', align: 'start' } },
@@ -137,7 +175,11 @@ type DemoProps = {
   onlyPage: boolean;
   /** Shows the profile's settings, as after pressing the canvas's label (0006). */
   profile: boolean;
+  /** A slot's section open at first. */
+  section: string | null;
   selectedId: string | null;
+  /** The tab open at first. */
+  tab: string;
   themeName: string;
   /** No page button leads to the page (0026). */
   unreachable: boolean;
@@ -152,7 +194,9 @@ function Demo({
   focusPageName,
   onlyPage,
   profile,
+  section: initialSection,
   selectedId: initialSelection,
+  tab: initialTab,
   themeName,
   unreachable
 }: DemoProps) {
@@ -163,6 +207,8 @@ function Demo({
     shape: { width: 16, height: 10 }
   });
   const [selectedId, setSelectedId] = useState(initialSelection);
+  const [tab, setTab] = useState(initialTab);
+  const [section, setSection] = useState(initialSection);
   const [currentLayout = layout] = current.layouts;
 
   return (
@@ -189,11 +235,15 @@ function Demo({
           onDelete={onlyPage ? undefined : () => undefined}
           onDuplicate={() => undefined}
           onProfileChange={setSettings}
+          onSectionChange={setSection}
           onSelect={setSelectedId}
+          onTabChange={setTab}
           page={current}
           pages={pages}
           profile={profile ? settings : undefined}
+          section={section}
           selectedId={selectedId}
+          tab={tab}
           unreachable={unreachable}
         />
       </Box>
@@ -203,7 +253,17 @@ function Demo({
 
 const meta = {
   title: 'Builder/PropertiesPanel',
-  args: { catalogue, focusPageName: false, onlyPage: false, profile: false, selectedId: null, unreachable: false },
+  args: {
+    catalogue,
+    focusPageName: false,
+    onlyPage: false,
+    profile: false,
+    section: null,
+    selectedId: null,
+    tab: WIDGET_TAB,
+    unreachable: false
+  },
+  argTypes: { section: { control: 'select', options: sections }, tab: { control: 'select', options: tabs } },
   render: (args, context) => <Demo {...args} themeName={String(context.globals['theme'] ?? '')} />
 } satisfies Meta<Omit<DemoProps, 'themeName'>>;
 
@@ -235,50 +295,53 @@ export const PageJustDuplicated: Story = {
 export const Bar: Story = { args: { selectedId: 'fuel' } };
 
 /** G-force is bad both ways, so both sides are on. */
-export const BarWarningBothWays: Story = { args: { selectedId: 'g-force' } };
+export const BarWarningBothWays: Story = { args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'g-force' } };
 
 /** A readout of a number with no default thresholds; both sides are off. */
-export const Readout: Story = { args: { selectedId: 'speed' } };
+export const Readout: Story = { args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'speed' } };
 
-/** A readout with steady numbers and updates per second on, and a note that warnings don't wait for them (0018). */
-export const ReadoutSteadied: Story = { args: { selectedId: 'steady-speed' } };
+/** A readout with Reduce jitter by and Max updates per second on, and a note that alerts don't wait for them (0018). */
+export const ReadoutSteadied: Story = { args: { section: STEADY_SECTION, tab: VALUE_TAB, selectedId: 'steady-speed' } };
 
-/** Switching steady numbers on starts at the signal's own limit; Reset turns both off again. */
+/** Off, Reduce jitter by shows greyed out at the signal's own limit; switched on, it starts there. Reset turns both off again. */
 export const SwitchingOnSteadyNumbers: Story = {
   tags: ['!dev', '!visual'],
-  args: { selectedId: 'speed' },
+  args: { section: STEADY_SECTION, tab: VALUE_TAB, selectedId: 'speed' },
   play: async ({ canvasElement, userEvent }) => {
     const panel = within(canvasElement);
 
-    await expect(panel.queryByRole('textbox', { name: 'Up to' })).not.toBeInTheDocument();
-    await userEvent.click(panel.getByRole('switch', { name: 'Steady numbers' }));
-    await expect(panel.getByRole('textbox', { name: 'Up to' })).toHaveValue('2');
-    await userEvent.click(panel.getByRole('switch', { name: 'Limit updates per second' }));
-    await expect(panel.getByRole('textbox', { name: 'Updates per second' })).toHaveValue('4');
+    await expect(panel.getByRole('textbox', { name: 'Reduce jitter by' })).toBeDisabled();
+    await userEvent.click(panel.getByRole('switch', { name: 'Reduce jitter by' }));
+    await expect(panel.getByRole('textbox', { name: 'Reduce jitter by' })).toBeEnabled();
+    await expect(panel.getByRole('textbox', { name: 'Reduce jitter by' })).toHaveValue('2');
+    await userEvent.click(panel.getByRole('switch', { name: 'Max updates per second' }));
+    await expect(panel.getByRole('textbox', { name: 'Max updates per second' })).toHaveValue('4');
     await userEvent.click(panel.getByRole('button', { name: 'Reset' }));
-    await expect(panel.getByRole('switch', { name: 'Steady numbers' })).not.toBeChecked();
-    await expect(panel.getByRole('switch', { name: 'Limit updates per second' })).not.toBeChecked();
+    await expect(panel.getByRole('switch', { name: 'Reduce jitter by' })).not.toBeChecked();
+    await expect(panel.getByRole('switch', { name: 'Max updates per second' })).not.toBeChecked();
   }
 };
 
 /** A readout with a minute of history, its top set to 400 m/s and its bottom the signal's own (0018). */
-export const ReadoutWithHistory: Story = { args: { selectedId: 'speed-history' } };
+export const ReadoutWithHistory: Story = {
+  args: { section: HISTORY_SECTION, tab: VALUE_TAB, selectedId: 'speed-history' }
+};
 
-/** Picking a window shows the range, from the signal's own; Reset turns history off again. */
+/** Off, Fill, Top and Bottom are greyed out; picking a window brings them in, from the signal's range. Reset turns history off again. */
 export const PickingHistory: Story = {
   tags: ['!dev', '!visual'],
-  args: { selectedId: 'speed' },
+  args: { section: HISTORY_SECTION, tab: VALUE_TAB, selectedId: 'speed' },
   play: async ({ canvasElement, userEvent }) => {
     const panel = within(canvasElement);
 
-    await expect(panel.queryByRole('textbox', { name: 'Top' })).not.toBeInTheDocument();
+    await expect(panel.getByRole('textbox', { name: 'Top' })).toBeDisabled();
     await userEvent.click(panel.getByRole('combobox', { name: 'History' }));
     await userEvent.click(await screen.findByRole('option', { name: '1 min' }));
     await expect(panel.getByRole('switch', { name: 'Fill' })).not.toBeChecked();
     await expect(panel.getByRole('textbox', { name: 'Bottom' })).toHaveValue('0');
     await expect(panel.getByRole('textbox', { name: 'Top' })).toHaveValue('1,400');
     await userEvent.click(panel.getByRole('button', { name: 'Reset' }));
-    await expect(panel.queryByRole('textbox', { name: 'Top' })).not.toBeInTheDocument();
+    await expect(panel.getByRole('textbox', { name: 'Top' })).toBeDisabled();
   }
 };
 
@@ -291,7 +354,7 @@ export const BarAcross: Story = { args: { selectedId: 'fuel-across' } };
 /** A Bar's History starts at 10 s, and Reset goes back to that rather than Off (0018). */
 export const BarHistoryDefault: Story = {
   tags: ['!dev', '!visual'],
-  args: { selectedId: 'empty' },
+  args: { section: HISTORY_SECTION, tab: VALUE_TAB, selectedId: 'empty' },
   play: async ({ canvasElement, userEvent }) => {
     const panel = within(canvasElement);
 
@@ -308,13 +371,13 @@ export const BarHistoryDefault: Story = {
 };
 
 /** A readout of something that isn't a number has no thresholds. */
-export const ReadoutOfAChoice: Story = { args: { selectedId: 'mode' } };
+export const ReadoutOfAChoice: Story = { args: { tab: VALUE_TAB, selectedId: 'mode' } };
 
 /** A light on an on/off signal, which also triggers an action: a lit button. */
-export const LightWithAction: Story = { args: { selectedId: 'gear' } };
+export const LightWithAction: Story = { args: { tab: ACTION_TAB, selectedId: 'gear' } };
 
 /** A light on a number: off while normal, amber and red as it crosses its thresholds. */
-export const LightOnANumber: Story = { args: { selectedId: 'low-fuel' } };
+export const LightOnANumber: Story = { args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'low-fuel' } };
 
 /** A label with an action is a button: no data, only an action, and always centred (0018). */
 export const LabelWithAction: Story = {
@@ -333,11 +396,11 @@ export const Caption: Story = {
 };
 
 /** A page button: a widget whose action shows a page (0018). */
-export const PageButton: Story = { args: { selectedId: 'to-combat' } };
+export const PageButton: Story = { args: { tab: ACTION_TAB, selectedId: 'to-combat' } };
 
 /** A widget's action is a game action, or showing one of the profile's pages (0018). */
 export const PickingAction: Story = {
-  args: { selectedId: 'lights' },
+  args: { tab: ACTION_TAB, selectedId: 'lights' },
   play: async ({ canvasElement, userEvent }) => {
     const panel = within(canvasElement);
 
@@ -354,7 +417,7 @@ export const PickingAction: Story = {
  */
 export const PageActionLightsALight: Story = {
   tags: ['!dev'],
-  args: { selectedId: 'new-light' },
+  args: { tab: ACTION_TAB, selectedId: 'new-light' },
   play: async ({ canvasElement, userEvent }) => {
     const panel = within(canvasElement);
 
@@ -362,16 +425,52 @@ export const PageActionLightsALight: Story = {
     await userEvent.click(await panel.findByRole('option', { name: /^Combat/ }));
 
     await expect(panel.getByRole('button', { name: 'Action: Show Combat' })).toBeInTheDocument();
+    await userEvent.click(panel.getByRole('tab', { name: 'Lit by' }));
     await expect(panel.getByRole('button', { name: 'Signal: Combat' })).toBeInTheDocument();
   }
 };
 
-/** Just added from the library: not connected to anything yet (0006). */
-export const NotConnected: Story = { args: { selectedId: 'empty' } };
+/**
+ * Just added from the library, it opens on Widget (0023); its Value tab is marked, as it isn't
+ * connected to anything yet (0006).
+ */
+export const NotConnected: Story = {
+  args: { selectedId: 'empty' },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('tab', { name: 'Value, Not connected' })).toBeInTheDocument();
+  }
+};
+
+/** A slot's tab, not connected yet: the Signal row says so in the critical colour (0023). */
+export const NotConnectedValue: Story = { args: { tab: VALUE_TAB, selectedId: 'empty' } };
+
+/** Each tab shows its own part: the widget, a slot's data, or the action (0023). */
+export const SwitchingTabs: Story = {
+  tags: ['!dev', '!visual'],
+  args: { selectedId: 'gear' },
+  play: async ({ canvasElement, userEvent }) => {
+    const panel = within(canvasElement);
+
+    await expect(panel.getByRole('button', { name: 'Type: Light' })).toBeInTheDocument();
+    await userEvent.click(panel.getByRole('tab', { name: 'Lit by' }));
+    await expect(panel.getByRole('button', { name: 'Signal: Landing gear down' })).toBeInTheDocument();
+    await userEvent.click(panel.getByRole('tab', { name: 'Action' }));
+    await expect(panel.getByRole('button', { name: 'Action: Landing gear' })).toBeInTheDocument();
+  }
+};
+
+/** A tab the widget doesn't have, here a slot on a Label, which has none, opens Widget instead. */
+export const TabItDoesNotHave: Story = {
+  tags: ['!dev', '!visual'],
+  args: { tab: VALUE_TAB, selectedId: 'caption' },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('tab', { name: 'Widget' })).toHaveAttribute('aria-selected', 'true');
+  }
+};
 
 /** Choosing a widget's data replaces the panel, with a way back (0008). */
 export const PickingData: Story = {
-  args: { selectedId: 'fuel' },
+  args: { tab: VALUE_TAB, selectedId: 'fuel' },
   play: async ({ canvasElement, userEvent }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Signal: Hydrogen fuel' }));
 
@@ -405,29 +504,52 @@ export const SwapAsksFirst: Story = {
 /** Picking data copies the signal's default thresholds (0023). */
 export const PickingDataCopiesDefaults: Story = {
   tags: ['!dev', '!visual'],
-  args: { selectedId: 'empty' },
+  args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'empty' },
   play: async ({ canvasElement, userEvent }) => {
     const panel = within(canvasElement);
 
     await userEvent.click(panel.getByRole('button', { name: 'Signal: Not connected' }));
     await userEvent.click(await panel.findByRole('option', { name: /^G-force/ }));
 
-    await expect(panel.getByRole('switch', { name: 'Warn when high' })).toBeChecked();
-    await expect(panel.getByRole('switch', { name: 'Warn when low' })).toBeChecked();
+    for (const side of ['When low', 'When high']) {
+      const group = within(panel.getByRole('group', { name: side }));
+
+      await expect(group.getByRole('switch', { name: 'Warning' })).toHaveAttribute('aria-checked', 'true');
+      await expect(group.getByRole('switch', { name: 'Critical' })).toHaveAttribute('aria-checked', 'true');
+    }
   }
 };
 
-/** Switching a side on shows its levels; switching it off hides them. */
-export const SwitchingASide: Story = {
+/**
+ * Each level is switched on and off by itself. Off, it's greyed out but shows where it would start;
+ * switched off again, it keeps the value it was given (0023).
+ */
+export const SwitchingALevel: Story = {
   tags: ['!dev', '!visual'],
-  args: { selectedId: 'speed' },
+  args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'speed' },
   play: async ({ canvasElement, userEvent }) => {
-    const panel = within(canvasElement);
+    const high = within(within(canvasElement).getByRole('group', { name: 'When high' }));
+    const critical = high.getByRole('textbox', { name: 'Critical' });
 
-    await expect(panel.queryByRole('textbox', { name: 'Warning' })).not.toBeInTheDocument();
-    await userEvent.click(panel.getByRole('switch', { name: 'Warn when high' }));
-    await expect(panel.getByRole('textbox', { name: 'Warning' })).toHaveValue('1,050');
+    await expect(critical).toBeDisabled();
+    await expect(critical).toHaveValue('1,260');
+    await userEvent.click(high.getByRole('switch', { name: 'Critical' }));
+    await expect(critical).toBeEnabled();
+    await expect(high.getByRole('textbox', { name: 'Warning' })).toBeDisabled();
+    await userEvent.clear(critical);
+    await userEvent.type(critical, '1300');
+    await userEvent.tab();
+    await userEvent.click(high.getByRole('switch', { name: 'Critical' }));
+    await expect(critical).toBeDisabled();
+    await expect(critical).toHaveValue('1,300');
+    await userEvent.click(high.getByRole('switch', { name: 'Critical' }));
+    await expect(critical).toHaveValue('1,300');
   }
+};
+
+/** A light that only turns red: its warning is switched off but keeps the 30 % it was set to (0023). */
+export const AlertSwitchedOff: Story = {
+  args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'fuel-critical' }
 };
 
 /** Duplicating selects the copy; removing goes back to the page. */

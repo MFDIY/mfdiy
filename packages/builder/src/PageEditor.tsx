@@ -52,6 +52,7 @@ import { withPageSignals, type Catalogue } from './palette/choices.js';
 import { useWidgetLibrary } from './palette/useWidgetLibrary.js';
 import { PropertiesPanel } from './properties/PropertiesPanel.js';
 import { SubgridProperties } from './properties/SubgridProperties.js';
+import { WIDGET_TAB } from './properties/tabs.js';
 import { propertiesTitle, type PageChoice } from './properties/title.js';
 import {
   splitSubgridsFromPage,
@@ -218,6 +219,8 @@ export function PageEditor({
   const [widgetDragging, setWidgetDragging] = useState(false);
   /** Whether the properties show the profile's settings, after its label was pressed. */
   const [profileShown, setProfileShown] = useState(false);
+  const [propertiesTab, setPropertiesTab] = useState<string>(WIDGET_TAB);
+  const [propertiesSection, setPropertiesSection] = useState<string | null>(null);
   const dragRef = useRef<Drag | null>(null);
   const canvasRef = useRef<CanvasHandle>(null);
   /** A drag that ends on its own row also clicks it; that click mustn't count. */
@@ -385,6 +388,7 @@ export function PageEditor({
     const id = newWidgetId(edited.page, type);
 
     edited.onChange(addWidget(edited.page, layout, { id, type }, place(type, point)));
+    setPropertiesTab(WIDGET_TAB);
     handleSelect(id);
   }
 
@@ -631,11 +635,15 @@ export function PageEditor({
               onDelete={onDeletePage}
               onDuplicate={onDuplicatePage}
               onProfileChange={onProfileChange}
+              onSectionChange={setPropertiesSection}
               onSelect={handleSelect}
+              onTabChange={setPropertiesTab}
               page={entered ? edited.page : page}
               pages={pages}
               profile={profileShown ? profile : undefined}
+              section={propertiesSection}
               selectedId={selectedId}
+              tab={propertiesTab}
               unreachable={unreachable}
             />
           ),

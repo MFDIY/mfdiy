@@ -29,6 +29,11 @@ const inputClass = (hasUnit: boolean) =>
 export type NumberFieldProps = {
   /** Explains the field: a hint in a toggletip by the label (0022). */
   description?: string | undefined;
+  /**
+   * Greys the number out and stops it changing. With `onDisabledChange`, the switch in the label row
+   * shows it's off and stays usable, and the number still shows, so switching it back on brings it
+   * back as it was.
+   */
   disabled?: boolean | undefined;
   /** Explains what's wrong with the value. Shown under the field, which turns red. */
   error?: string | undefined;
@@ -37,6 +42,8 @@ export type NumberFieldProps = {
   min?: number | undefined;
   /** Fires with the new value, or `null` when the field is emptied. */
   onChange: (value: number | null) => void;
+  /** Fires with the new state when the field's switch is pressed: a switch at the end of its label row, which turns it on and off. */
+  onDisabledChange?: ((disabled: boolean) => void) | undefined;
   /** How much the buttons and arrow keys change the value. Defaults to 1. */
   step?: number | undefined;
   /** What the value is counted in, shown after it, e.g. "%" or "m/s". */
@@ -46,7 +53,8 @@ export type NumberFieldProps = {
 
 /**
  * A labelled number with − and + buttons, built on Base UI's NumberField (0003): arrow keys step it,
- * and it stays between `min` and `max`. The number is right-aligned, next to its unit (0022).
+ * and it stays between `min` and `max`. The number is right-aligned, next to its unit (0022). With
+ * `onDisabledChange`, a switch in its label row turns it on and off, keeping its value.
  * Controlled: the page owns the value.
  */
 export function NumberField({
@@ -57,12 +65,19 @@ export function NumberField({
   max,
   min,
   onChange,
+  onDisabledChange,
   step,
   unit,
   value
 }: NumberFieldProps) {
   return (
-    <Field description={description} disabled={disabled} error={error} label={label}>
+    <Field
+      description={description}
+      disabled={disabled}
+      error={error}
+      label={label}
+      onDisabledChange={onDisabledChange}
+    >
       <BaseNumberField.Root
         disabled={disabled}
         max={max}
@@ -75,7 +90,7 @@ export function NumberField({
           <BaseNumberField.Input className={inputClass(Boolean(unit))} />
           {unit ? (
             <Box alignSelf='center' paddingRight='3x'>
-              <Text color='text.dim' variant='body'>
+              <Text color={disabled ? 'text.faint' : 'text.dim'} variant='body'>
                 {unit}
               </Text>
             </Box>

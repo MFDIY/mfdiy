@@ -2,6 +2,7 @@ import { Field as BaseField } from '@base-ui/react/field';
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
 
 import { designSystem } from '../../styles/design-system.js';
+import { switchRowClass, switchThumbClass, switchTrackClass } from '../../styles/switch.js';
 import { visuallyHidden } from '../../styles/visuallyHidden.css.js';
 import { Box } from '../Box/Box.js';
 import { Text } from '../Text/Text.js';
@@ -17,31 +18,8 @@ const rowClass = [
     justifyContent: 'space-between',
     minHeight: 'control'
   }),
-  styles.row
+  switchRowClass
 ].join(' ');
-
-const trackClass = (disabled: boolean) =>
-  [
-    designSystem({
-      alignItems: 'center',
-      appearance: 'none',
-      borderWidth: 'hairline',
-      cursor: disabled ? 'not-allowed' : 'default',
-      display: 'flex',
-      flexShrink: '0',
-      height: '5x',
-      outlineColor: 'focus',
-      outlineOffset: 'focus',
-      outlineStyle: { default: 'none', focusVisible: 'solid' },
-      outlineWidth: 'focus',
-      padding: 'none',
-      paddingInline: '1x',
-      width: '6x'
-    }),
-    styles.track
-  ].join(' ');
-
-const thumbClass = [designSystem({ display: 'block', height: '4x', width: '4x' }), styles.thumb].join(' ');
 
 export type SwitchProps = {
   checked: boolean;
@@ -84,8 +62,12 @@ export function Switch({ checked, description, disabled = false, error, label, o
             </BaseField.Error>
           ) : null}
         </Box>
-        <BaseSwitch.Root checked={checked} className={trackClass(disabled)} onCheckedChange={next => onChange(next)}>
-          <BaseSwitch.Thumb className={thumbClass} />
+        <BaseSwitch.Root
+          checked={checked}
+          className={switchTrackClass(disabled)}
+          onCheckedChange={next => onChange(next)}
+        >
+          <BaseSwitch.Thumb className={switchThumbClass} />
         </BaseSwitch.Root>
       </Box>
     </BaseField.Root>
