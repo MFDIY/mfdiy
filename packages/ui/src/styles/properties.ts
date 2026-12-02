@@ -47,7 +47,7 @@ export const backgroundColor = {
   'critical.pressed': v['critical.pressed'],
   'canvas.cross': v['canvas.cross'],
   'canvas.ghost': v['canvas.ghost'],
-  'canvas.handle': v['canvas.handle'],
+  'canvas.selection.light': v['canvas.selection.light'],
   inherit: 'inherit',
   transparent: 'transparent'
 } as const;
@@ -69,6 +69,7 @@ export const borderColor = {
   'status.critical': v['status.critical'],
   'canvas.edit': v['canvas.edit'],
   'canvas.overlap': v['canvas.overlap'],
+  'canvas.selection.dark': v['canvas.selection.dark'],
   inherit: 'inherit',
   transparent: 'transparent'
 } as const;

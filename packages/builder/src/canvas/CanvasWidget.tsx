@@ -92,11 +92,10 @@ export function CanvasWidget({ widget, area, selected, lifted, onSelect, onPoint
               width='canvas.handle'
             >
               <Box
-                backgroundColor='canvas.handle'
-                borderColor='canvas.edit'
+                backgroundColor='canvas.selection.light'
+                borderColor='canvas.selection.dark'
                 borderStyle='solid'
                 borderWidth='edit'
-                boxShadow='canvas.halo'
                 className={[styles.knob, styles.knobColumn[column], styles.knobRow[row]]}
                 height='4x'
                 pointerEvents='none'

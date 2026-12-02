@@ -53,8 +53,8 @@ export const content = style({ backgroundColor: token('background') });
 const antsWidth = '2px';
 const dash = 4;
 
-const light = uiVars['canvas.ants.light'];
-const dark = uiVars['canvas.ants.dark'];
+const light = uiVars['canvas.selection.light'];
+const dark = uiVars['canvas.selection.dark'];
 
 const along = (angle: string) => `linear-gradient(${angle}, ${light} 50%, ${dark} 50%)`;
 
@@ -113,8 +113,11 @@ export const handleRow = styleVariants({
   '1': { bottom: `calc(${insetY} - ${handleSize})` }
 });
 
-/** The visible part of a handle, on the widget's edge wherever that runs through the hit target. */
-export const knob = style({ transform: 'translate(-50%, -50%)' });
+/**
+ * The visible part of a handle, on the widget's edge wherever that runs through the hit target. Its
+ * fill stops inside its rim, or it shows around the rim where the edge falls between pixels.
+ */
+export const knob = style({ backgroundClip: 'padding-box', transform: 'translate(-50%, -50%)' });
 
 export const knobColumn = styleVariants({
   '-1': { left: `calc(100% - ${insetX})` },
