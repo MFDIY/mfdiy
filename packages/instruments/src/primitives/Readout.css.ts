@@ -16,8 +16,10 @@ const gap = '4cqmin';
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
 const labelShare = '40cqi';
+/** How high the top line is: the label's size at the line height it's set in. */
+const headerHeight = `1.2 * ${labelFontSize}`;
 /** The value's size, and so its height: the most characters it's sized for across, up to the height under the label. */
-const valueSize = `min(${insideWidth} / (${advance} * ${characters}), ${insideHeight} - ${gap} - 1.2 * ${labelFontSize})`;
+const valueSize = `min(${insideWidth} / (${advance} * ${characters}), ${insideHeight} - ${gap} - ${headerHeight})`;
 /** The value's size in a wide cell, next to the label. */
 const wideValueSize = `min((${insideWidth} - ${labelShare} - ${gap}) / (${advance} * ${characters}), ${insideHeight})`;
 
@@ -55,25 +57,24 @@ export const header = style({
 });
 
 /**
- * Behind the value, exactly as high as its digits, inside the same margins as the label and digits,
- * so the label and unit always stay clear of it. In a wide cell it starts after the label.
+ * Behind the value, filling the readout inside its margins under the top line, so the label and
+ * unit stay clear of it and it never touches the edges. In a wide cell it starts after the label
+ * and runs from top to bottom.
  */
 export const surface = style({
   bottom: padding,
   color: token('history'),
-  height: valueSize,
   left: padding,
   opacity: 0.85,
   position: 'absolute',
   right: padding,
+  top: `calc(${padding} + ${headerHeight} + ${gap})`,
   transition: transition('color'),
 
   '@container': {
     [WIDE]: {
-      bottom: 'auto',
-      height: wideValueSize,
       left: `calc(${padding} + ${labelShare} + ${gap})`,
-      top: `calc(50% - ${wideValueSize} / 2)`
+      top: padding
     }
   },
 

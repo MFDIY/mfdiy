@@ -60,11 +60,7 @@ export function Readout({ boxed = false, characters, label, state = 'normal', su
       display='flex'
       justifyContent='space-between'
     >
-      {surface ? (
-        <Box className={styles.surface} cssVariables={assignInlineVars({ [styles.characters]: String(size) })}>
-          {surface}
-        </Box>
-      ) : null}
+      {surface ? <Box className={styles.surface}>{surface}</Box> : null}
       <Name
         className={styles.header}
         label={label}
