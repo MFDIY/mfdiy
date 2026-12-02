@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { DEFAULT_SHAPE } from '@mfdiy/schema';
 import { useState, type ComponentProps } from 'react';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { ShapeField } from './ShapeField.js';
 
@@ -57,5 +57,24 @@ export const PickingAPreset: Story = {
   play: async ({ canvasElement, userEvent }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Phone' }));
     await expect(within(canvasElement).getByRole('textbox', { name: 'Shape' })).toHaveValue('9:19.5');
+  }
+};
+
+/** The screen it's on, measured fullscreen for a moment where the browser allows it (0006). */
+export const UsingThisScreen: Story = {
+  tags: ['!dev', '!visual'],
+  play: async ({ canvasElement, userEvent }) => {
+    const field = within(canvasElement).getByRole('textbox', { name: 'Shape' });
+
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Use this screen' }));
+
+    await waitFor(() => expect(field).not.toHaveValue('16:10'));
+
+    const [width = 0, height = 0] = String((field as HTMLInputElement).value)
+      .split(':')
+      .map(Number);
+
+    await expect(width).toBeGreaterThan(height);
+    await waitFor(() => expect(document.fullscreenElement).toBeNull());
   }
 };

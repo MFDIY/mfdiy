@@ -4,6 +4,8 @@ import { formatShape, parseShape } from '@mfdiy/schema';
 import { Box, Button, Inline, Stack, TextField } from '@mfdiy/ui/components';
 import { useState } from 'react';
 
+import { measureScreen } from './measureScreen.js';
+
 /** Common screens, to pick without typing. */
 export const shapePresets = [
   { label: '16:10', shape: { width: 16, height: 10 } },
@@ -22,7 +24,7 @@ export type ShapeFieldProps = {
 
 /**
  * A profile's shape (0006): typed as a ratio (16:10, 1920 × 1080), picked from common screens, or
- * taken from the screen it's on, such as the tablet that will show it.
+ * taken from the screen it's on, such as the tablet that will show it, measured fullscreen.
  */
 export function ShapeField({ focus = false, onChange, value }: ShapeFieldProps) {
   /** The text as typed, while it's being typed; it may not be a shape yet. */
@@ -60,7 +62,7 @@ export function ShapeField({ focus = false, onChange, value }: ShapeFieldProps) 
             {preset.label}
           </Button>
         ))}
-        <Button icon='fit_screen' onClick={() => pick({ width: window.screen.width, height: window.screen.height })}>
+        <Button icon='fit_screen' onClick={() => void measureScreen().then(pick)}>
           Use this screen
         </Button>
       </Inline>
