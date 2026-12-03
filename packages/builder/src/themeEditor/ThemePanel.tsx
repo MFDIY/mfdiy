@@ -5,7 +5,7 @@ import { Box, ColorSwatch, Stack, Sticky, Text } from '@mfdiy/ui/components';
 
 import * as styles from './ThemePanel.css.js';
 import { resolvedValue, TokenField } from './TokenField.js';
-import { ReferenceGrid, ReferenceWidget } from './WidgetArea.js';
+import { ReferenceGrid, ReferencePage, ReferenceWidget } from './WidgetArea.js';
 import { drawings } from './drawings.js';
 import { scaleSection, themeSections } from './sections.js';
 import { specimens } from './specimens.js';
@@ -40,6 +40,10 @@ export function ThemePanel({ onChange, values }: ThemePanelProps) {
                 <ReferenceGrid size={section.size} values={values}>
                   {section.grid.map(name => specimens[name])}
                 </ReferenceGrid>
+              ) : section.page ? (
+                <ReferencePage columns={2} size={section.size} values={values}>
+                  {section.page.map(name => specimens[name])}
+                </ReferencePage>
               ) : (
                 <ReferenceWidget size={section.size} values={values}>
                   {specimens[section.specimen]}

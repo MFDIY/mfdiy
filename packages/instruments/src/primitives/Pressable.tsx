@@ -17,7 +17,18 @@ export type PressableProps = {
   current?: boolean | undefined;
   /** The action can't be used: its corners hide, and pressing it shows it refused, without sending it. */
   disabled?: boolean | undefined;
+  /**
+   * Holds what it shows still, the game's answer and the waiting lights paused at their start, so a
+   * specimen shows each state as it first appears (the theme editor, 0028).
+   */
+  frozen?: boolean | undefined;
   onPress: () => void;
+  /**
+   * A tap's ripple held still, partway spread, from this point: shares of the widget's width and
+   * height from its top left corner. For a specimen (the theme editor, 0028); shown with reduced
+   * motion too, as it doesn't move.
+   */
+  ripple?: { x: number; y: number } | undefined;
   status?: PressStatus | undefined;
 };
 
@@ -30,7 +41,15 @@ const rims = { failed: 'refused', idle: undefined, ok: 'accepted', pending: 'pen
  * look, since the MFD is used by touch. Widgets without an action keep the same room in a
  * `CornerBox`, so the two line up.
  */
-export function Pressable({ children, current = false, disabled = false, onPress, status = 'idle' }: PressableProps) {
+export function Pressable({
+  children,
+  current = false,
+  disabled = false,
+  frozen = false,
+  onPress,
+  ripple: heldRipple,
+  status = 'idle'
+}: PressableProps) {
   const layer = useRef<HTMLDivElement>(null);
   const [tap, setTap] = useState<{ key: number; x: number; y: number } | null>(null);
   const [refusal, setRefusal] = useState({ active: false, replay: 0 });
@@ -63,6 +82,7 @@ export function Pressable({ children, current = false, disabled = false, onPress
       aria-current={current ? 'page' : undefined}
       aria-disabled={disabled ? true : undefined}
       className={[styles.cornerBox, styles.pressable]}
+      data-frozen={frozen ? '' : undefined}
       data-rim={rim}
       onPointerDown={event => {
         ripple(event);
@@ -76,7 +96,16 @@ export function Pressable({ children, current = false, disabled = false, onPress
     >
       {children}
       <Box aria-hidden className={styles.tapLayer} pointerEvents='none' position='absolute' ref={layer}>
-        {tap ? (
+        {heldRipple ? (
+          <Box
+            className={[styles.tap, styles.heldTap]}
+            cssVariables={assignInlineVars({
+              [styles.tapX]: `${heldRipple.x * 100}%`,
+              [styles.tapY]: `${heldRipple.y * 100}%`
+            })}
+            position='absolute'
+          />
+        ) : tap ? (
           <Box
             className={styles.tap}
             cssVariables={assignInlineVars({ [styles.tapX]: `${tap.x}px`, [styles.tapY]: `${tap.y}px` })}

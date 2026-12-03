@@ -10,6 +10,8 @@ export type ThemeSection = {
   /** Four specimens shown two by two, around where they meet, in place of `specimen`. */
   grid?: readonly [SpecimenName, SpecimenName, SpecimenName, SpecimenName] | undefined;
   id: string;
+  /** Several specimens on one page, two to a row, in place of `specimen`. */
+  page?: readonly SpecimenName[] | undefined;
   /**
    * The specimen's size, in cells: as large as fits the narrowest phone's column at the reference
    * screen's cell, so the widget is shown as it is, never magnified.
@@ -66,9 +68,10 @@ export const themeSections: readonly ThemeSection[] = [
   },
   {
     id: 'pressing',
-    title: 'Pressing',
+    title: 'Interaction',
+    page: ['pressIdle', 'pressPressed', 'pressWaiting', 'pressAccepted', 'pressRefused', 'pressUnavailable'],
     specimen: 'keyPending',
-    size: { columns: 4, rows: 3 },
+    size: { columns: 3, rows: 2 },
     tokens: ['press.cue', 'press.pending', 'press.accepted', 'press.failed', 'press.ripple', 'duration']
   },
   {

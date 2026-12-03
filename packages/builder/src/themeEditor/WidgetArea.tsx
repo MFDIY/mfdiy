@@ -60,19 +60,56 @@ export type ReferenceWidgetProps = {
  * Phosphor's gap, so the theme's moves nothing here. Inert: it shows the theme and can't be pressed.
  */
 export function ReferenceWidget({ children, size, values }: ReferenceWidgetProps) {
+  return (
+    <ReferencePage columns={1} size={size} values={values}>
+      {[children]}
+    </ReferencePage>
+  );
+}
+
+export type ReferencePageProps = {
+  /** The widgets, in reading order. */
+  children: readonly ReactNode[];
+  /** How many widgets to a row. */
+  columns: number;
+  /** Each widget's size, in cells. */
+  size: Size;
+  /** The theme being edited. */
+  values: TokenValues;
+};
+
+/**
+ * Widgets as they look on the reference screen (0028), side by side on a patch of page, `columns`
+ * to a row, with the gap around them. Phosphor's gap, so the theme's moves nothing here. Inert: it
+ * shows the theme and can't be pressed.
+ */
+export function ReferencePage({ children, columns, size, values }: ReferencePageProps) {
   const shown = withReferenceGap(values);
+  const gap = lengthPixels('gap', shown);
+  const page = { columns: size.columns * columns, rows: size.rows * Math.ceil(children.length / columns) };
 
   return (
     <Box
       className={[mfdRoot, styles.page]}
-      cssVariables={pageVariables(size, shown)}
+      cssVariables={pageVariables(page, shown)}
       flexShrink='0'
       inert
       position='relative'
     >
-      <WidgetArea scale={1} size={size} values={shown}>
-        {children}
-      </WidgetArea>
+      {children.map((child, index) => (
+        <WidgetArea
+          key={index}
+          place={{
+            left: gap + (index % columns) * size.columns * REFERENCE_CELL,
+            top: gap + Math.floor(index / columns) * size.rows * REFERENCE_CELL
+          }}
+          scale={1}
+          size={size}
+          values={shown}
+        >
+          {child}
+        </WidgetArea>
+      ))}
     </Box>
   );
 }

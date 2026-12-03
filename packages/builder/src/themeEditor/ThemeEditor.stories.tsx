@@ -61,3 +61,12 @@ export const Spacing = {
   },
   tags: ['!dev']
 } satisfies Story;
+
+/** The Interaction section on a tablet: every state of a pressable widget, held still. */
+export const Interaction = {
+  globals: { viewport: { value: 'tablet', isRotated: false } },
+  play: () => {
+    document.getElementById('theme-section-pressing')?.scrollIntoView();
+  },
+  tags: ['!dev']
+} satisfies Story;

@@ -115,6 +115,36 @@ export const specimens = {
       <Readout boxed label='SCM speed' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
     </Pressable>
   ),
+  pressAccepted: (
+    <Pressable frozen onPress={noop} status='ok'>
+      <Label text='Accepted' />
+    </Pressable>
+  ),
+  pressIdle: (
+    <Pressable frozen onPress={noop}>
+      <Label text='Idle' />
+    </Pressable>
+  ),
+  pressPressed: (
+    <Pressable frozen onPress={noop} ripple={{ x: 0.35, y: 0.6 }}>
+      <Label text='Pressed' />
+    </Pressable>
+  ),
+  pressRefused: (
+    <Pressable frozen onPress={noop} status='failed'>
+      <Label text='Refused' />
+    </Pressable>
+  ),
+  pressUnavailable: (
+    <Pressable disabled frozen onPress={noop}>
+      <Label text='Unavailable' />
+    </Pressable>
+  ),
+  pressWaiting: (
+    <Pressable frozen onPress={noop} status='pending'>
+      <Label text='Waiting' />
+    </Pressable>
+  ),
   readout: (
     <CornerBox>
       <Readout boxed label='SCM speed' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
