@@ -77,8 +77,8 @@ function TokenSection({ level = 'h2', onChange, section, values }: TokenSectionP
               {section.grid.map(name => specimens[name])}
             </ReferenceGrid>
           ) : section.page ? (
-            <ReferencePage columns={2} size={section.size} values={values}>
-              {section.page.map(name => specimens[name])}
+            <ReferencePage columns={section.page.columns} size={section.size} values={values}>
+              {section.page.specimens.map(name => specimens[name])}
             </ReferencePage>
           ) : (
             <ReferenceWidget size={section.size} values={values}>

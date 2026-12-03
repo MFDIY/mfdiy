@@ -10,8 +10,8 @@ export type ThemeSection = {
   /** Four specimens shown two by two, around where they meet, in place of `specimen`. */
   grid?: readonly [SpecimenName, SpecimenName, SpecimenName, SpecimenName] | undefined;
   id: string;
-  /** Several specimens on one page, two to a row, in place of `specimen`. */
-  page?: readonly SpecimenName[] | undefined;
+  /** Several specimens on one page, `columns` to a row, in place of `specimen`. */
+  page?: { columns: number; specimens: readonly SpecimenName[] } | undefined;
   /**
    * The specimen's size, in cells: as large as fits the narrowest phone's column at the reference
    * screen's cell, so the widget is shown as it is, never magnified.
@@ -49,6 +49,7 @@ export const themeSections: readonly ThemeSection[] = [
   {
     id: 'alerts',
     title: 'Warning and critical',
+    page: { columns: 1, specimens: ['shieldWarning', 'readoutCritical'] },
     specimen: 'readoutCritical',
     size: { columns: 7, rows: 4 },
     tokens: ['status.warning', 'status.critical', 'status.critical.text']
@@ -71,7 +72,10 @@ export const themeSections: readonly ThemeSection[] = [
   {
     id: 'pressing',
     title: 'Interaction',
-    page: ['pressIdle', 'pressPressed', 'pressWaiting', 'pressAccepted', 'pressRefused', 'pressUnavailable'],
+    page: {
+      columns: 2,
+      specimens: ['pressIdle', 'pressPressed', 'pressWaiting', 'pressAccepted', 'pressRefused', 'pressUnavailable']
+    },
     specimen: 'keyPending',
     size: { columns: 3, rows: 2 },
     tokens: ['press.cue', 'press.pending', 'press.accepted', 'press.failed', 'press.ripple', 'duration']

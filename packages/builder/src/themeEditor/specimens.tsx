@@ -171,6 +171,17 @@ export const specimens = {
         value={{ digits: '812', sign: '', value: 812, zeros: '0' }}
       />
     </CornerBox>
+  ),
+  shieldWarning: (
+    <CornerBox>
+      <Readout
+        boxed
+        label='Shield'
+        state='warning'
+        unit='%'
+        value={{ digits: '14', sign: '', value: 14, zeros: '0' }}
+      />
+    </CornerBox>
   )
 } satisfies Record<string, ReactNode>;
 
