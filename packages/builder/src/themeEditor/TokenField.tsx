@@ -1,14 +1,25 @@
 import { phosphor } from '@mfdiy/instruments';
 import {
+  isScaleTokenName,
   isValidTokenValue,
   lengthToUnits,
   resolveToken,
+  scaleNames,
+  scaleSteps,
   tokens as contract,
   unitsToLength,
   type TokenName,
   type TokenValues
 } from '@mfdiy/schema';
-import { ColorField, NumberField, SegmentedControl, Select, TextField } from '@mfdiy/ui/components';
+import {
+  ColorField,
+  NumberField,
+  PaletteField,
+  SegmentedControl,
+  Select,
+  TextField,
+  type PaletteGroup
+} from '@mfdiy/ui/components';
 import { useState } from 'react';
 
 type Spec = { description: string; fallback?: string; type: string; values?: readonly string[] };
@@ -16,6 +27,18 @@ type Spec = { description: string; fallback?: string; type: string; values?: rea
 /** A token's value in the theme: its own, or the first set along its fallback chain, Phosphor's last. */
 export function resolvedValue(name: TokenName, values: TokenValues): string {
   return resolveToken(name, { ...phosphor, ...values }) ?? '';
+}
+
+/** The theme's palette as it stands, a group per scale, for a colour to be picked from (0028). */
+export function paletteGroups(values: TokenValues): PaletteGroup[] {
+  return scaleNames.map(scale => ({
+    colors: scaleSteps.map(step => {
+      const name = `${scale}.${step}` as const;
+
+      return { color: resolvedValue(name, values), label: name, value: name };
+    }),
+    label: scale
+  }));
 }
 
 export type TokenFieldProps = {
@@ -27,10 +50,11 @@ export type TokenFieldProps = {
 };
 
 /**
- * One token of the theme being edited, in the field its type takes (0028): a colour, a choice of
- * fonts or keywords, a length in units (0022), letter spacing in `em`, a share of the cell as a
- * percentage, or a percentage or a duration typed out. A token that falls back to
- * another shows what it follows while it has no value of its own; clearing it follows again.
+ * One token of the theme being edited, in the field its type takes (0028): a colour picked from the
+ * palette, which the palette's own steps set in hex; a choice of fonts or keywords; a length in
+ * units (0022), letter spacing in `em`, a share of the cell as a percentage, or a percentage or a
+ * duration typed out. A token that falls back to another shows what it follows while it has no
+ * value of its own; clearing it follows again.
  * Labelled by the token's name for now; the words players read are to be chosen (0025).
  */
 export function TokenField({ name, onChange, values }: TokenFieldProps) {
@@ -41,7 +65,7 @@ export function TokenField({ name, onChange, values }: TokenFieldProps) {
 
   switch (spec.type) {
     case 'color':
-      return (
+      return isScaleTokenName(name) ? (
         <ColorField
           clearable={follows !== undefined}
           description={spec.description}
@@ -49,6 +73,16 @@ export function TokenField({ name, onChange, values }: TokenFieldProps) {
           onChange={set}
           placeholder={follows === undefined ? undefined : { color: resolvedValue(name, values), text: follows }}
           value={own}
+        />
+      ) : (
+        <PaletteField
+          clearable={follows !== undefined}
+          description={spec.description}
+          groups={paletteGroups(values)}
+          label={name}
+          onChange={value => set(value ?? '')}
+          placeholder={follows === undefined ? undefined : { color: resolvedValue(name, values), text: follows }}
+          value={own || null}
         />
       );
     case 'font':

@@ -65,6 +65,16 @@ export type ScaleStep = (typeof scaleSteps)[number];
 
 export type ScaleTokenName = `${ScaleName}.${ScaleStep}`;
 
+/** Every step of every scale, scale by scale: the palette (0028). */
+export const scaleTokenNames: readonly ScaleTokenName[] = scaleNames.flatMap(scale =>
+  scaleSteps.map(step => `${scale}.${step}` as const)
+);
+
+/** Whether a value names a step of the palette, such as `neutral.5`. */
+export function isScaleTokenName(value: string): value is ScaleTokenName {
+  return (scaleTokenNames as readonly string[]).includes(value);
+}
+
 const scaleDescriptions: Record<ScaleName, string> = {
   neutral: 'Neutral: backgrounds, lines and text.',
   accent: 'Accent: the theme’s colour, and whatever is on.',
@@ -383,13 +393,15 @@ export function token(name: TokenName): string {
 
 /**
  * The value a token ends up with in a theme: its own, or the first one set along its fallback
- * chain. For themes that never change at runtime, such as the brand's (`mfdiy`), so their tokens
+ * chain, and where that names a palette step (`neutral.5`), the step's. For themes that never change at runtime, such as the brand's (`mfdiy`), so their tokens
  * can be resolved once at build time.
  */
 export function resolveToken(name: TokenName, values: Partial<Record<TokenName, string>>): string | undefined {
-  return fallbackChain(name)
+  const value = fallbackChain(name)
     .map(link => values[link])
-    .find(value => value !== undefined);
+    .find(found => found !== undefined);
+
+  return value !== undefined && isScaleTokenName(value) && !isScaleTokenName(name) ? values[value] : value;
 }
 
 export type FontTokenName = {
@@ -415,7 +427,10 @@ const UNSAFE_VALUE = /url\(|image\(|image-set\(|src\(|var\(|env\(|attr\(|express
 
 const NUMBER = String.raw`-?(?:\d+\.?\d*|\.\d+)`;
 
-/** Hex only (0022): `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`. */
+/**
+ * Hex (0022): `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`. A colour other than the palette's own steps
+ * may name a step instead (`neutral.5`), and follows it (0028).
+ */
 const HEX_COLOR_PATTERN = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
 /** Units only, never negative (0022): `0`, or `cqmin` measured against the screen. */
@@ -463,7 +478,7 @@ export function isValidTokenValue(token: TokenName, value: string): boolean {
 
   switch (spec.type) {
     case 'color':
-      return HEX_COLOR_PATTERN.test(trimmed);
+      return HEX_COLOR_PATTERN.test(trimmed) || (!isScaleTokenName(token) && isScaleTokenName(trimmed));
     case 'length':
       return LENGTH_PATTERN.test(trimmed);
     case 'tracking':

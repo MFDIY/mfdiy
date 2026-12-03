@@ -39,6 +39,13 @@ export { Menu, MenuItem, MenuSeparator, type MenuItemProps, type MenuProps } fro
 export { NumberField, type NumberFieldProps } from './NumberField/NumberField.js';
 
 export {
+  PaletteField,
+  type PaletteColor,
+  type PaletteFieldProps,
+  type PaletteGroup
+} from './PaletteField/PaletteField.js';
+
+export {
   PanelLayout,
   panelForms,
   panelSides,

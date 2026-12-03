@@ -85,6 +85,22 @@ export const Open = {
   }
 } satisfies Story;
 
+/** Open over another field: its list covers the next field's toggletip button, which is lifted over its row. */
+export const OpenOverToggletip = {
+  tags: ['!dev'],
+  args: { label: 'Colour when lit', value: 'warning' },
+  render: args => (
+    <div style={{ display: 'grid', gap: '16px' }}>
+      <ChoosableSelect {...args} />
+      <ChoosableSelect {...args} description='What the light shows while on.' label='Colour when off' />
+    </div>
+  ),
+  play: async () => {
+    await userEvent.click(screen.getByRole('combobox', { name: 'Colour when lit' }));
+    await expect(await screen.findByRole('option', { name: 'Critical' })).toBeVisible();
+  }
+} satisfies Story;
+
 /** Clearable: a button beside the field empties the choice, while there is one. */
 export const Clearable = {
   args: { clearable: true, label: 'Colour when lit', placeholder: 'Theme default', value: 'warning' }

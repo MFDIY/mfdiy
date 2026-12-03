@@ -8,8 +8,8 @@ import { Light } from './primitives/Light.js';
 import { Pressable } from './primitives/Pressable.js';
 import { Readout } from './primitives/Readout.js';
 import { applyTokens } from './theme/applyTokens.js';
-import { findStorybookTheme } from './theme/exploration/storybookThemes.js';
 import { root } from './theme/root.css.js';
+import { findStorybookTheme } from './theme/storybookThemes.js';
 
 function Showcase({ themeName }: { themeName: string }) {
   const theme = findStorybookTheme(themeName);

@@ -28,7 +28,9 @@ describe('isValidTokenValue', () => {
     ['duration', '200ms'],
     ['font.text', 'Martian Mono'],
     ['label.case', 'uppercase'],
-    ['label.case', 'none']
+    ['label.case', 'none'],
+    ['line', 'neutral.5'],
+    ['light.on', 'accent.8']
   ] as const)('accepts %s = %s', (token, value) => {
     expect(isValidTokenValue(token, value)).toBe(true);
   });
@@ -37,6 +39,9 @@ describe('isValidTokenValue', () => {
     ['accent.8', 'url(https://example.com/track.png)'],
     ['accent.8', 'red; background: url(x)'],
     ['accent.8', 'var(--secret)'],
+    ['accent.8', 'neutral.5'],
+    ['line', 'neutral.10'],
+    ['line', 'background'],
     ['accent.8', '#59ff9c /* */'],
     ['accent.8', '12px'],
     // Hex only (0022).
@@ -149,6 +154,11 @@ describe('token', () => {
     expect(resolveToken('light.on', { 'accent.8': '#ffffff' })).toBe('#ffffff');
     expect(resolveToken('light.on', { 'accent.8': '#ffffff', 'status.on': '#000000' })).toBe('#000000');
     expect(resolveToken('light.on', {})).toBeUndefined();
+  });
+
+  it('follows a palette step a colour names', () => {
+    expect(resolveToken('line', { line: 'neutral.5', 'neutral.5': '#123456' })).toBe('#123456');
+    expect(resolveToken('light.on', { 'status.on': 'warning.8', 'warning.8': '#ffaa00' })).toBe('#ffaa00');
   });
 
   it('reads a primitive directly', () => {

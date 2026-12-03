@@ -73,7 +73,7 @@ export function Toggletip({ children, icon = 'info', label }: ToggletipProps) {
         <Icon name={icon} size='small' />
       </Popover.Trigger>
       <Popover.Portal {...layer.portal}>
-        <Popover.Positioner {...layer.positioner} className={styles.positioner} side='top' sideOffset={OFFSET}>
+        <Popover.Positioner {...layer.positioner} side='top' sideOffset={OFFSET}>
           <Popover.Popup className={popupClass}>
             <Text variant='body'>{children}</Text>
           </Popover.Popup>

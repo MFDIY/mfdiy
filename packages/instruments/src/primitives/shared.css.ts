@@ -15,7 +15,7 @@ export const radius = createVar({ syntax: '<length>', inherits: true, initialVal
  * How wide the numeric font's digits are, as a share of its size, for values sized to fill a width.
  * Each font has its own; unless set, Martian Mono's at the MFD's width (87.5 %).
  */
-export const digitAdvance = createVar();
+const digitAdvance = createVar();
 
 /** `digitAdvance`, or Martian Mono's. */
 export const advance = fallbackVar(digitAdvance, '0.65');

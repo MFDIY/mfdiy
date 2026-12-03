@@ -5,8 +5,8 @@ import { mfdiy } from '@mfdiy/ui';
 import { Box } from '@mfdiy/ui/components';
 
 import { applyTokens } from './theme/applyTokens.js';
-import { findStorybookTheme } from './theme/exploration/storybookThemes.js';
 import { root } from './theme/root.css.js';
+import { findStorybookTheme } from './theme/storybookThemes.js';
 import { phosphor } from './theme/themes.js';
 
 type Values = Partial<Record<TokenName, string>>;

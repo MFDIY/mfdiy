@@ -3,7 +3,7 @@ import type { Catalogue } from '../palette/choices.js';
 import type { Layout, Page as PageData, ProfileThemes } from '@mfdiy/schema';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { findStorybookTheme } from '@mfdiy/instruments/exploration';
+import { findStorybookTheme } from '@mfdiy/instruments/storybook';
 import { Box } from '@mfdiy/ui/components';
 import { useState } from 'react';
 import { expect, screen, userEvent, within } from 'storybook/test';

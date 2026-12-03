@@ -58,7 +58,7 @@ const isScaleStep = (name: TokenName): boolean => /\.\d$/.test(name);
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { recursive: true, encoding: 'utf8' })
-    .filter(file => /\.tsx?$/.test(file) && !/\.(test|stories)\.tsx?$/.test(file) && !file.includes('exploration'))
+    .filter(file => /\.tsx?$/.test(file) && !/\.(test|stories)\.tsx?$/.test(file))
     .map(file => join(directory, file));
 }
 

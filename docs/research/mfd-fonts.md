@@ -1,6 +1,6 @@
 # Fonts for MFD themes: candidates
 
-Collected on 2026-11-30 while exploring a theme per ship manufacturer (`Exploration/Manufacturers`), and narrowed on 2026-12-01 (below). **Which fonts to ship isn't decided.** 0022 says themes pick from a limited set of bundled fonts, starting with Martian Mono; this note is for choosing what comes next, together.
+Collected on 2026-11-30 while exploring a theme per ship manufacturer (`Exploration/Manufacturers`), and narrowed on 2026-12-01 (below). That exploration, its `Exploration/Fonts` stories and the Fontsource packages behind them were removed on 2026-12-03, as the theming system had moved on; they're in the repository's history before then. **Which fonts to ship isn't decided.** 0022 says themes pick from a limited set of bundled fonts, starting with Martian Mono; this note is for choosing what comes next, together.
 
 ## Why more fonts
 
