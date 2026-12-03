@@ -70,7 +70,7 @@ export function NewThemeDialog({ onClose, onCreate }: NewThemeDialogProps) {
           <SegmentedControl
             description='A light theme has a light background, and its colours run dark from it.'
             items={themeBrightnesses}
-            label='Background'
+            label='Display mode'
             onChange={setBrightness}
             value={brightness}
           />
