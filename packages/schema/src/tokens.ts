@@ -25,18 +25,16 @@ export const THEME_SCHEMA_VERSION = 3;
  * What a token's value is. A `length` is in units, thousandths of the screen's shorter side, written
  * as `cqmin` (`0.1cqmin` is a unit), so everything on an MFD scales with the screen (0022);
  * `tracking` is letter spacing, in `em`; `cells` is a share of the page's cell, a plain number
- * (`0.12` is 12 % of a cell), for what keeps its proportion to the widget's labels on any grid (0018).
+ * (`0.12` is 12 % of a cell), for what keeps its proportion to the widget's labels on any grid
+ * (0018); `steps` is a whole number of the blink's steps, from 0 to `BLINK_STEPS` (0018).
  */
-export const tokenTypes = [
-  'color',
-  'length',
-  'tracking',
-  'cells',
-  'percentage',
-  'font',
-  'duration',
-  'keyword'
-] as const;
+export const tokenTypes = ['color', 'length', 'tracking', 'cells', 'percentage', 'font', 'keyword', 'steps'] as const;
+
+/**
+ * How many steps the blink's beat, one second, is cut into (0018). Every blinking widget counts
+ * them on one clock, so however many steps each stays on, they wink in step.
+ */
+export const BLINK_STEPS = 12;
 
 export type TokenType = (typeof tokenTypes)[number];
 
@@ -120,9 +118,12 @@ const scaleTokens = Object.fromEntries(
 
 /* ---------------- The contract ---------------- */
 
+/** `sharesBeatWith` names the `steps` token a fade shares the beat with: together they never exceed `BLINK_STEPS` (0018). */
+type StepsLimits = { sharesBeatWith?: string };
+
 type TokenSpec =
-  | { tier: 'primitive'; type: TokenType; description: string; values?: readonly string[] }
-  | { tier: 'semantic' | 'component'; type: TokenType; fallback: string; description: string };
+  | ({ tier: 'primitive'; type: TokenType; description: string; values?: readonly string[] } & StepsLimits)
+  | ({ tier: 'semantic' | 'component'; type: TokenType; fallback: string; description: string } & StepsLimits);
 
 export const tokens = {
   /* ---------------- Primitive ---------------- */
@@ -140,6 +141,12 @@ export const tokens = {
     tier: 'primitive',
     type: 'percentage',
     description: 'Light: how much of the colour it lights in an unlit legend shows, mixed into `light.off.text`.'
+  },
+  'bar.track.tint': {
+    tier: 'primitive',
+    type: 'percentage',
+    description:
+      "Bar: how much of its alert's colour tints its empty tracks at warning and while critical winks, mixed into the surface."
   },
   'light.fill': {
     tier: 'primitive',
@@ -185,7 +192,19 @@ export const tokens = {
     type: 'length',
     description: 'Blur radius of the glow around lit elements. 0 turns it off.'
   },
-  duration: { tier: 'primitive', type: 'duration', description: 'Duration of value and state transitions.' },
+  'blink.on': {
+    tier: 'primitive',
+    type: 'steps',
+    description:
+      "Critical blinks: how many of the beat's twelve steps it's red before it fades or winks. 10 is five sixths of a second; 12 never blinks; 0 never lights up, showing only the wink."
+  },
+  'blink.fade': {
+    tier: 'primitive',
+    type: 'steps',
+    sharesBeatWith: 'blink.on',
+    description:
+      'Critical blinks: how many steps it takes to fade into the wink after its steps on, then red again at once on the beat, like a CRT. Together with its steps on, never more than twelve; 0 cuts at once.'
+  },
 
   /* ---------------- Semantic ---------------- */
   background: {
@@ -351,11 +370,24 @@ export const tokens = {
     description: 'Light: label when critical.'
   },
   'bar.fill': { tier: 'component', type: 'color', fallback: 'status.on', description: 'Bar: fill.' },
-  'bar.fill.warning': {
+  'bar.warning': {
     tier: 'component',
     type: 'color',
     fallback: 'status.warning',
-    description: 'Bar: fill, warning.'
+    description: 'Bar: at warning, its label, unit, end labels, box and the tint of its tracks.'
+  },
+  'bar.critical': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'status.critical',
+    description:
+      'Bar: when critical, its fill; while it winks, its fill, value, label, unit, end labels, box and the tint of its tracks.'
+  },
+  'bar.fill.warning': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'bar.warning',
+    description: 'Bar: fill and value, warning.'
   },
   'bar.fill.radius': {
     tier: 'component',
@@ -406,6 +438,57 @@ export const tokens = {
   'readout.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Readout: value.' },
   'readout.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: unit.' },
   'readout.label': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: label.' },
+  'readout.warning': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'status.warning',
+    description: 'Readout: at warning, its value, zeros, label, unit and box.'
+  },
+  'readout.critical': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'status.critical',
+    description: 'Readout: when critical, its fill; while it winks, its value, zeros, label, unit and box.'
+  },
+  'light.blink.on': {
+    tier: 'component',
+    type: 'steps',
+    fallback: 'blink.on',
+    description: 'Light: how many steps of the beat it stays on while critical blinks.'
+  },
+  'light.blink.fade': {
+    tier: 'component',
+    type: 'steps',
+    fallback: 'blink.fade',
+    sharesBeatWith: 'light.blink.on',
+    description: 'Light: how many steps of the beat it takes to fade into the wink while critical blinks.'
+  },
+  'readout.blink.on': {
+    tier: 'component',
+    type: 'steps',
+    fallback: 'blink.on',
+    description: 'Readout: how many steps of the beat it stays on while critical blinks.'
+  },
+  'readout.blink.fade': {
+    tier: 'component',
+    type: 'steps',
+    fallback: 'blink.fade',
+    sharesBeatWith: 'readout.blink.on',
+    description: 'Readout: how many steps of the beat it takes to fade into the wink while critical blinks.'
+  },
+  'bar.blink.on': {
+    tier: 'component',
+    type: 'steps',
+    fallback: 'blink.on',
+    description: 'Bar: how many steps of the beat it stays on while critical blinks.'
+  },
+  'bar.blink.fade': {
+    tier: 'component',
+    type: 'steps',
+    fallback: 'blink.fade',
+    sharesBeatWith: 'bar.blink.on',
+    description: 'Bar: how many steps of the beat it takes to fade into the wink while critical blinks.'
+  },
   'readout.history': {
     tier: 'component',
     type: 'color',
@@ -576,7 +659,7 @@ const CELLS_PATTERN = /^(?:0(?:\.\d+)?|\.\d+|1(?:\.0+)?)$/;
 /** A whole or decimal percentage from 0 to 100. */
 const PERCENTAGE_PATTERN = /^(?:100|\d{1,2}(?:\.\d+)?)%$/;
 
-const DURATION_PATTERN = new RegExp(`^${NUMBER}(?:ms|s)$`, 'i');
+const STEPS_PATTERN = /^\d{1,2}$/;
 
 export function isValidTokenValue(token: TokenName, value: string): boolean {
   const trimmed = value.trim();
@@ -598,8 +681,8 @@ export function isValidTokenValue(token: TokenName, value: string): boolean {
       return CELLS_PATTERN.test(trimmed);
     case 'percentage':
       return PERCENTAGE_PATTERN.test(trimmed);
-    case 'duration':
-      return DURATION_PATTERN.test(trimmed);
+    case 'steps':
+      return STEPS_PATTERN.test(trimmed) && Number(trimmed) <= BLINK_STEPS;
     case 'font':
     case 'keyword':
       return 'values' in spec && spec.values !== undefined && spec.values.includes(trimmed);

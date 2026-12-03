@@ -3,9 +3,9 @@ import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/c
 import { fontFamily, token } from '../theme/token.js';
 
 import { zeros, zerosColor } from './Digits.css.js';
-import { advance, labelFontSize, radius } from './shared.css.js';
+import { advance, blinkFade, blinkOn, labelFontSize, radius } from './shared.css.js';
 import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LANE, THIN_LANE } from './sizes.js';
-import { cells, glow, transition } from './styleHelpers.js';
+import { cells, critical, glow, transition, TRANSITION, valueTransition, warned } from './styleHelpers.js';
 
 /** Where a part starts along the scale, from 0 (low end) to 1 (high end). */
 export const from = createVar();
@@ -55,8 +55,18 @@ const trackMinimum = `calc(2 * ${laneThickness})`;
 /** The least room the plot keeps for its track, lanes and end labels, so the value gives way first. */
 const plotMinimum = createVar();
 
+/** The fill's and value's colour at warning: `bar.fill.warning`, or `bar.critical` while it winks (0018). */
+const alarm = createVar();
+
+/** The colour at warning of the label, unit, end labels, outline and tracks' tint: `bar.warning`, or `bar.critical` while it winks (0018). */
+const alert = createVar();
+
 export const bar = style({
   vars: {
+    [alarm]: token('bar.fill.warning'),
+    [alert]: token('bar.warning'),
+    [blinkOn]: token('bar.blink.on'),
+    [blinkFade]: token('bar.blink.fade'),
     [zerosColor]: token('bar.zeros'),
     [radius]: token('radius'),
     [laneThickness]: cells(LANE),
@@ -77,22 +87,28 @@ export const bar = style({
   transition: transition('background-color', 'border-color', 'box-shadow'),
 
   selectors: {
-    '&[data-state="critical"]': {
-      backgroundColor: token('status.critical'),
-      borderColor: token('status.critical'),
-      boxShadow: glow(token('status.critical'), token('bar.critical.glow'))
+    [`&${warned}`]: { borderColor: alert },
+    '&[data-state="critical"]': { vars: { [alarm]: token('bar.critical'), [alert]: token('bar.critical') } },
+    [`&${critical}`]: {
+      backgroundColor: token('bar.critical'),
+      borderColor: token('bar.critical'),
+      boxShadow: glow(token('bar.critical'), token('bar.critical.glow'))
     }
   }
 });
 
 /** On a critical bar's red, everything on it takes the text colour, as red on red can't be seen. */
 const onCritical = (properties: Record<string, string>) => ({
-  selectors: { [`${bar}[data-state="critical"] &`]: properties }
+  selectors: { [`${bar}${critical} &`]: properties }
 });
+
+/** At warning, or while critical winks, the alert's colour (0018). */
+const onWarned = { selectors: { [`${bar}${warned} &`]: { color: alert } } };
 
 /** The label, in the text colour on a critical bar. */
 export const label = style([
   { color: token('bar.label'), transition: transition('color') },
+  onWarned,
   onCritical({ color: token('status.critical.text') })
 ]);
 
@@ -113,6 +129,7 @@ export const minimum = styleVariants({
 /** The unit opposite the label, as on a Readout. */
 export const unit = style([
   { color: token('bar.unit'), fontSize: labelFontSize, transition: transition('color') },
+  onWarned,
   onCritical({ color: token('status.critical.text') })
 ]);
 
@@ -128,8 +145,8 @@ const valueLook = {
   transition: transition('color'),
 
   selectors: {
-    [`${bar}[data-state="warning"] &`]: { color: token('bar.fill.warning') },
-    [`${bar}[data-state="critical"] &`]: { color: token('status.critical.text') }
+    [`${bar}${warned} &`]: { color: alarm },
+    [`${bar}${critical} &`]: { color: token('status.critical.text') }
   }
 } as const;
 
@@ -189,7 +206,7 @@ export const overlay = style({
   vars: { [inkAhead]: ahead, [inkBehind]: behind },
   fontSize: `min(${cells(LABEL)}, 70cqh)`,
   paddingInline: gap,
-  transition: `${inkAhead} ${token('duration')} ease, ${inkBehind} ${token('duration')} ease`
+  transition: `${inkAhead} ${TRANSITION} ease, ${inkBehind} ${TRANSITION} ease`
 });
 
 globalStyle(`${bar} ${overlay} *`, { fontSize: 'inherit' });
@@ -201,9 +218,10 @@ export const offFill = style({
 export const onFill = style({
   clipPath: `inset(0 calc((1 - ${inkAhead}) * 100%) 0 calc(${inkBehind} * 100%))`,
   color: token('surface'),
+  transition: transition('color'),
 
   selectors: {
-    [`${bar}[data-state="critical"] &`]: { color: token('status.critical') }
+    [`${bar}${critical} &`]: { color: token('bar.critical') }
   }
 });
 
@@ -230,6 +248,7 @@ export const plot = styleVariants({
 
 export const end = style([
   { color: token('text.dim'), fontSize: endSize, lineHeight: 1, transition: transition('color') },
+  onWarned,
   onCritical({ color: token('status.critical.text') })
 ]);
 
@@ -248,8 +267,9 @@ export const low = styleVariants({
 });
 
 /**
- * The empty track, as round as `bar.track.radius`, tinted like a Readout's leading zeros when the bar
- * turns amber (0022). On a critical bar's red, the fill takes the text colour and the track a quarter of it.
+ * The empty track, as round as `bar.track.radius`, tinted when the bar turns amber, or red while
+ * critical winks: the alert's colour on the surface, never on the track's own colour, so warning
+ * and critical can't mix into the same shade (0018, 0022). On a critical bar's red, the fill takes the text colour and the track a quarter of it.
  */
 export const track = style({
   backgroundColor: token('bar.track'),
@@ -258,12 +278,12 @@ export const track = style({
   transition: transition('color', 'background-color'),
 
   selectors: {
-    [`${bar}[data-state="warning"] &`]: {
-      backgroundColor: `color-mix(in srgb, ${token('bar.fill.warning')} 25%, ${token('bar.track')})`,
-      color: token('bar.fill.warning')
+    [`${bar}${warned} &`]: {
+      backgroundColor: `color-mix(in srgb, ${alert} ${token('bar.track.tint')}, ${token('surface')})`,
+      color: alarm
     },
-    [`${bar}[data-state="critical"] &`]: {
-      backgroundColor: `color-mix(in srgb, ${token('status.critical.text')} 25%, ${token('status.critical')})`,
+    [`${bar}${critical} &`]: {
+      backgroundColor: `color-mix(in srgb, ${token('status.critical.text')} 25%, ${token('bar.critical')})`,
       color: token('status.critical.text')
     }
   }
@@ -307,7 +327,7 @@ export const fill = style({
   backgroundColor: 'currentColor',
   borderRadius: fillRadius,
   boxShadow: glow('currentColor', token('bar.fill.glow')),
-  transition: transition('transform', 'background-color')
+  transition: `${valueTransition('transform')}, ${transition('background-color')}`
 });
 
 export const fillPlace = {
@@ -341,14 +361,17 @@ const cutAlong = (radius: string) => ({
 /** The recent range, as round as `bar.range.radius`; its parts past a threshold are cut by its shape. */
 export const range = styleVariants(cutAlong(rangeRadius), along => [
   along,
-  { backgroundColor: token('bar.history'), transition: transition('clip-path', 'background-color') },
+  {
+    backgroundColor: token('bar.history'),
+    transition: `${valueTransition('clip-path')}, ${transition('background-color')}`
+  },
   onCritical({ backgroundColor: token('status.critical.text') })
 ]);
 
 /** A threshold's part, on the band or on the recent range, as round as `bar.threshold.radius`. */
 export const threshold = styleVariants(cutAlong(thresholdRadius), along => [
   along,
-  { transition: transition('clip-path') }
+  { transition: `${valueTransition('clip-path')}, ${transition('background-color', 'opacity')}` }
 ]);
 
 /** A threshold's colour; on a critical bar, the text colour, dimmed for warning. */

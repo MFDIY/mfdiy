@@ -116,26 +116,10 @@ function fixed(name: SignalName) {
 }
 
 /** The recent range over the last `seconds` of a history, as a live one draws it. */
-function recentOf(
-  signal: Signal,
-  history: SignalHistory,
-  seconds: number,
-  orientation: BarOrientation,
-  reversed = false
-) {
+function recentOf(signal: Signal, history: SignalHistory, seconds: number) {
   const range = history.range(FIXED_NOW - seconds * 1000, FIXED_NOW) ?? { high: signal.min, low: signal.min };
 
-  return (
-    <RecentRange
-      high={range.high}
-      low={range.low}
-      max={signal.max}
-      min={signal.min}
-      orientation={orientation}
-      reversed={reversed}
-      thresholds={signal.thresholds}
-    />
-  );
+  return <RecentRange high={range.high} low={range.low} />;
 }
 
 function barProps(signal: Signal, value: number | null, shown: number | null = value): BarProps {
@@ -298,7 +282,7 @@ function SizeComparison({
                 {...barProps(signal, value)}
                 ends={endsOf(signal, row.ends)}
                 orientation={orientation}
-                recent={recentOf(signal, history, 10, orientation, reversed)}
+                recent={recentOf(signal, history, 10)}
                 reversed={reversed}
               />
             </CornerBox>
@@ -484,16 +468,7 @@ export const Collapsing: Story = {
                       min={0}
                       number={formatNumber(row.value, { locale: 'en' })}
                       recent={
-                        row.withAll ? (
-                          <RecentRange
-                            high={row.value + 6}
-                            low={Math.max(0, row.value - 8)}
-                            max={100}
-                            min={0}
-                            orientation='horizontal'
-                            thresholds={signals.fuel.thresholds}
-                          />
-                        ) : undefined
+                        row.withAll ? <RecentRange high={row.value + 6} low={Math.max(0, row.value - 8)} /> : undefined
                       }
                       state={row.state}
                       thresholds={row.withAll ? signals.fuel.thresholds : undefined}
@@ -537,7 +512,7 @@ export const History: Story = {
             <CornerBox key={entry.name}>
               <Bar
                 {...barProps(signal, value)}
-                recent={entry.seconds ? recentOf(signal, history, entry.seconds, 'vertical') : undefined}
+                recent={entry.seconds ? recentOf(signal, history, entry.seconds) : undefined}
               />
             </CornerBox>
           ))
@@ -615,18 +590,7 @@ function LiveBar({ live, orientation, rangeless = false, signal, steady }: LiveB
       <Bar
         {...bar}
         orientation={orientation}
-        recent={
-          rangeless ? undefined : (
-            <HistoryRange
-              max={signal.max}
-              min={signal.min}
-              orientation={orientation}
-              recorded={live.history}
-              seconds={10}
-              thresholds={signal.thresholds}
-            />
-          )
-        }
+        recent={rangeless ? undefined : <HistoryRange recorded={live.history} seconds={10} />}
         state={held['value']}
       />
     </CornerBox>

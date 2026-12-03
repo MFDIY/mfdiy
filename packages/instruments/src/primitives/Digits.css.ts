@@ -4,6 +4,7 @@ import { token } from '../theme/token.js';
 
 import { drumBlurMask } from './drumBlur.js';
 import { drumBlur } from './shared.css.js';
+import { TRANSITION } from './styleHelpers.js';
 
 /** The colour of leading zeros, set by the widget showing the digits (`readout.zeros`, `bar.zeros`). */
 export const zerosColor = createVar();
@@ -33,7 +34,7 @@ export const offset = createVar();
 
 export const strip = style({
   transform: `translateY(calc(${step} * ${position}))`,
-  transition: `transform ${token('duration')} ease-out`,
+  transition: `transform ${TRANSITION} ease-out`,
 
   '@media': {
     '(prefers-reduced-motion: reduce)': { transition: 'none' }
@@ -75,7 +76,7 @@ export const blurredDigits = style({
 const blurOpacity = (opacities: Record<0 | BlurLevel, number>) =>
   styleVariants(opacities, opacity => ({
     opacity,
-    transition: `opacity ${token('duration')} ease-out`
+    transition: `opacity ${TRANSITION} ease-out`
   }));
 
 export const blurredOpacity = blurOpacity({ 0: 0, 1: 0.5, 2: 0.8, 3: 1 });

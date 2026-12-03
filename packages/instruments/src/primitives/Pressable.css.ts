@@ -3,7 +3,7 @@ import { createVar, keyframes, style } from '@vanilla-extract/css';
 import { token } from '../theme/token.js';
 
 import { radius } from './shared.css.js';
-import { cells, glow, transition } from './styleHelpers.js';
+import { cells, glow, transition, TRANSITION } from './styleHelpers.js';
 
 const thickness = token('corner.width');
 const corner = `calc(${cells(0.64)} + ${thickness})`;
@@ -178,7 +178,7 @@ export const tapLayer = style({
 });
 
 export const tap = style({
-  animation: `${spread} calc(${token('duration')} * 2) ease-out forwards`,
+  animation: `${spread} calc(${TRANSITION} * 2) ease-out forwards`,
   aspectRatio: '1',
   backgroundColor: token('press.ripple'),
   borderRadius: '50%',

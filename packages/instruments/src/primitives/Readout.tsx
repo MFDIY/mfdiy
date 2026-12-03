@@ -2,12 +2,14 @@ import type { ReactNode } from 'react';
 
 import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
+import { useRef } from 'react';
 
 import { zeros } from './Digits.css.js';
 import { Digits, type ReadoutNumber } from './Digits.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
 import * as styles from './Readout.css.js';
+import { useBlink } from './useBlink.js';
 
 export type { ReadoutNumber } from './Digits.js';
 
@@ -46,11 +48,14 @@ function lengthOf(value: ReadoutNumber | string | null): number {
 /**
  * A labelled value, e.g. speed or aUEC balance. The label and unit share the top line, so the value
  * gets the whole width, and the value sits at the bottom, so a row of readouts lines up; in a wide,
- * low cell the label moves to its left. Digits roll into place on drums (0018).
+ * low cell the label moves to its left. Digits roll into place on drums; critical blinks (0018).
  */
 export function Readout({ boxed = false, characters, label, state = 'normal', surface, unit, value }: ReadoutProps) {
   const size = Math.max(characters ?? 0, lengthOf(value), 1);
   const kind = value === null || typeof value === 'object' ? 'number' : 'text';
+  const frame = useRef<HTMLDivElement>(null);
+
+  useBlink(frame, state === 'critical');
 
   return (
     <Frame
@@ -59,6 +64,7 @@ export function Readout({ boxed = false, characters, label, state = 'normal', su
       data-state={state}
       display='flex'
       justifyContent='space-between'
+      ref={frame}
     >
       {surface ? <Box className={styles.surface}>{surface}</Box> : null}
       <Name

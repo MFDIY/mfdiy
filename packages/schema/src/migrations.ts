@@ -35,7 +35,8 @@ const tokenMoves: readonly (readonly [string, readonly TokenName[]])[] = [
   ['size.radius', ['radius']],
   ['size.border', ['border.width']],
   ['size.glow', ['glow']],
-  ['motion.duration', ['duration']],
+  // Timing isn't themable any more: transitions and rolling digits take an internal 250 ms (0022).
+  ['motion.duration', []],
 
   ['surface', ['surface']],
   ['text', ['text']],

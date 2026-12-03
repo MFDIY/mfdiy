@@ -2,7 +2,7 @@ import { style, styleVariants } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
-import { cells } from './styleHelpers.js';
+import { cells, transition } from './styleHelpers.js';
 
 export const trace = style({
   display: 'block',
@@ -20,10 +20,11 @@ export const line = style({
 
 export const fill = style({
   fill: 'currentColor',
-  opacity: 0.35
+  opacity: 0.35,
+  transition: transition('opacity')
 });
 
 export const stateColour = styleVariants({
-  critical: { color: token('status.critical') },
-  warning: { color: token('status.warning') }
+  critical: { color: token('status.critical'), transition: transition('color') },
+  warning: { color: token('status.warning'), transition: transition('color') }
 });

@@ -13,9 +13,11 @@ import { zeros } from './Digits.css.js';
 import { Digits, type ReadoutNumber } from './Digits.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
+import { BarScaleContext } from './RecentRange.js';
 import { fitHorizontalBar, type BarFit } from './barFit.js';
 import { barScale, barSpan, barZones, type BarZone } from './barScale.js';
 import { pageCell } from './shared.css.js';
+import { useBlink } from './useBlink.js';
 
 export const barOrientations = ['horizontal', 'vertical'] as const;
 
@@ -38,7 +40,7 @@ export type BarProps = {
   /** The value as shown, steadied and padded as its binding and options ask (0018), or `null`. */
   number: ReadoutNumber | null;
   orientation?: BarOrientation | undefined;
-  /** The value's recent history, on a rail beside the bar: a `RecentRange` (0018). */
+  /** The value's recent history, on a rail beside the bar: a `RecentRange`, which takes the bar's scale (0018). */
   recent?: ReactNode | undefined;
   /** Fills from the top or the right, such as a value counting down; the scale runs the other way. */
   reversed?: boolean | undefined;
@@ -300,9 +302,10 @@ function lengthOf(number: ReadoutNumber | null): number {
  * at the ends they name. Without end labels, a recent range or thresholds, the track grows into
  * their room. A horizontal bar too short for all of it gives way in steps (`barFit`): the value
  * moves onto the top line, then the end labels go, then the lanes thin, and last the top line is
- * drawn over the track, without the lanes. Warning and critical turn the fill amber or red and tint the empty track;
- * critical fills the whole widget red, as on a Readout. A reversed bar runs the other way; segments
- * are cut out of the track while each is at least a sixth of a cell long.
+ * drawn over the track, without the lanes. Warning turns the fill, label, unit, end labels and box
+ * amber and tints the empty track; critical fills the whole widget red, as on a Readout. A reversed
+ * bar runs the other way; segments are cut out of the track while each is at least a sixth of a
+ * cell long.
  */
 export function Bar({
   characters,
@@ -329,7 +332,12 @@ export function Bar({
     () => barZones(thresholds, barScale(min, max, reversed), min, max),
     [thresholds, min, max, reversed]
   );
+  const scale = useMemo(
+    () => ({ max, min, orientation, reversed, thresholds }),
+    [max, min, orientation, reversed, thresholds]
+  );
   const frame = useRef<HTMLDivElement>(null);
+  useBlink(frame, state === 'critical');
   const fit = useBarFit(frame, {
     band: zones.length > 0,
     ends: ends !== undefined,
@@ -382,7 +390,7 @@ export function Bar({
         ) : null}
         {recent && !single ? (
           <Box className={[styles.track, styles.rail[orientation]]} overflow='hidden' position='relative'>
-            {recent}
+            <BarScaleContext value={scale}>{recent}</BarScaleContext>
           </Box>
         ) : null}
         <Box

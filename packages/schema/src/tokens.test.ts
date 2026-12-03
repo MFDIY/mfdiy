@@ -25,7 +25,6 @@ describe('isValidTokenValue', () => {
     ['border.width', '.13cqmin'],
     ['label.tracking', '0.12em'],
     ['label.tracking', '-0.02em'],
-    ['duration', '200ms'],
     ['font.text', 'Martian Mono'],
     ['font.numeric', 'JetBrains Mono'],
     ['label.case', 'uppercase'],
@@ -67,7 +66,6 @@ describe('isValidTokenValue', () => {
     ['font.text', '"Share Tech Mono", ui-monospace, monospace'],
     ['font.text', 'martian mono'],
     ['font.text', 'JetBrains Mono Variable'],
-    ['duration', '200'],
     ['label.case', 'lowercase'],
     ['label.case', 'UPPERCASE'],
     ['accent.8', '']

@@ -104,15 +104,7 @@ function BarWidget(props: WidgetProps) {
       orientation={orientation}
       recent={
         input?.history && input.recorded ? (
-          <HistoryRange
-            max={max}
-            min={min}
-            orientation={orientation}
-            recorded={input.recorded}
-            reversed={reversed}
-            seconds={input.history.seconds}
-            thresholds={input.thresholds}
-          />
+          <HistoryRange recorded={input.recorded} seconds={input.history.seconds} />
         ) : undefined
       }
       reversed={reversed}
@@ -275,7 +267,10 @@ export const barManifest: WidgetManifest = {
   minSize: { columns: 1, rows: 1 },
   tokens: [
     'bar.fill',
+    'bar.warning',
     'bar.fill.warning',
+    'bar.critical',
+    'bar.track.tint',
     'bar.critical.glow',
     'bar.fill.glow',
     'bar.history',
@@ -311,6 +306,8 @@ export const readoutManifest: WidgetManifest = {
     'readout.label',
     'readout.value',
     'readout.unit',
+    'readout.warning',
+    'readout.critical',
     'readout.history',
     'readout.glow',
     'readout.zeros',

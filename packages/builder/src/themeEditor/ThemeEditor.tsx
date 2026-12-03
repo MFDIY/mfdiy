@@ -31,7 +31,7 @@ export function ThemeEditor({ onChange, values }: ThemeEditorProps) {
 
   return (
     <Box display='flex' flexDirection='column' height='full' minHeight='none'>
-      <Box flexGrow='1' minHeight='none'>
+      <Box display='flex' flexDirection='column' flexGrow='1' minHeight='none'>
         <ScrollContainer hideEdges>
           <Box display='flex' justifyContent='center'>
             <Box

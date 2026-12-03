@@ -62,7 +62,7 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Warning and critical',
     page: { columns: 1, specimens: ['shieldWarning', 'readoutCritical'] },
     specimen: 'readoutCritical',
-    tokens: ['status.warning', 'status.critical', 'status.critical.text', 'critical.glow']
+    tokens: ['status.warning', 'status.critical', 'status.critical.text', 'critical.glow', 'blink.on', 'blink.fade']
   },
   {
     id: 'text',
@@ -92,32 +92,48 @@ export const themeSections: readonly ThemeSection[] = [
     },
     size: { columns: 3, rows: 2 },
     specimen: 'keyPending',
-    tokens: ['press.pending', 'press.accepted', 'press.failed', 'press.glow', 'press.ripple', 'duration']
+    tokens: ['press.pending', 'press.accepted', 'press.failed', 'press.glow', 'press.ripple']
   },
   {
     id: 'readout',
     title: 'Readout',
-    page: { columns: 1, specimens: ['readout', 'readoutCritical'] },
+    page: { columns: 1, specimens: ['readout', 'readoutWarning', 'readoutCritical'] },
     specimen: 'readout',
-    tokens: ['readout.label', 'readout.value', 'readout.unit', 'readout.history', 'readout.zeros', 'readout.glow'],
+    tokens: [
+      'readout.label',
+      'readout.value',
+      'readout.unit',
+      'readout.history',
+      'readout.zeros',
+      'readout.warning',
+      'readout.critical',
+      'readout.glow',
+      'readout.blink.on',
+      'readout.blink.fade'
+    ],
     widget: true
   },
   {
     id: 'bar',
     title: 'Bar',
-    page: { columns: 1, specimens: ['bar', 'barCritical'] },
+    page: { columns: 1, specimens: ['bar', 'barWarning', 'barCritical'] },
     specimen: 'bar',
     tokens: [
       'bar.track',
       'bar.history',
       'bar.fill',
-      'bar.fill.warning',
       'bar.fill.glow',
       'bar.critical.glow',
+      'bar.blink.on',
+      'bar.blink.fade',
       'bar.label',
       'bar.unit',
       'bar.value',
       'bar.zeros',
+      'bar.warning',
+      'bar.fill.warning',
+      'bar.track.tint',
+      'bar.critical',
       'bar.track.radius',
       'bar.fill.radius',
       'bar.range.radius',
@@ -144,7 +160,9 @@ export const themeSections: readonly ThemeSection[] = [
       'light.critical',
       'light.critical.text',
       'light.glow',
-      'light.critical.glow'
+      'light.critical.glow',
+      'light.blink.on',
+      'light.blink.fade'
     ],
     widget: true
   },
