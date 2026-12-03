@@ -1,7 +1,7 @@
 # 0025: Vocabulary
 
 - **Status:** Accepted
-- **Date:** 2026-11-27 (updated 2026-12-02: alerts; theme and override; profile editor, theme editor and seed; unit)
+- **Date:** 2026-11-27 (updated 2026-12-02: alerts; theme and override; profile editor, theme editor and seed; unit; 2026-12-03: built-in theme)
 
 ## Context
 
@@ -34,6 +34,7 @@ Help text called the same thing a screen, a display and a profile, and the landi
 | Where a theme is made and changed (0028)                                                 | **theme editor**                                                          | editor (on its own), theme creator       |
 | A page of widgets showing a theme as it's made (0028)                                    | **preview** ("Preview")                                                   |
 | What a theme starts from: its colours, roundness and thickness (0028)                    | **seed** ("Seed the theme", "Seed again")                                 | base, preset, template                   |
+| A theme that comes with MFDIY and can't be changed (0028)                                | **built-in theme** ("Phosphor is built in"; a copy: "Duplicate")          | shipped, stock, preset, default, clone   |
 | What a theme's lengths are measured in: a thousandth of the screen's shorter side (0022) | **unit** ("Gap: 15 units")                                                | px, pixel, point                         |
 
 - **Page** is the MFD term, kept even though people also know web pages. Where the browser page is meant, say something else ("Reload and try again").

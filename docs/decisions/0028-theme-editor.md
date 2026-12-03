@@ -2,7 +2,7 @@
 
 - **Status:** Proposed (the layout is being tried; what's below is agreed)
 - **Scope:** in the first public beta (0020)
-- **Date:** 2026-12-02 (updated 2026-12-02: one column, the reference screen, drawings; 2026-12-03: the order of sections, the palette, the head's width)
+- **Date:** 2026-12-02 (updated 2026-12-02: one column, the reference screen, drawings; 2026-12-03: the order of sections, the palette, the head's width; where it opens, built-in themes, the new theme dialog)
 
 ## Context
 
@@ -12,6 +12,7 @@ Themes are data (0002), with a fixed contract of tokens in three tiers (0022), a
 
 - **Seeded first.** A theme editor never opens on a blank theme. A new theme starts from a seed: its colour palette, a roundness and a thickness.
   - **Palette:** the core colours only, one per scale, and a **Dark / Light** switch, dark by default. The generator builds each scale's nine steps from its colour (0022). Warning and critical may be left out: then they take sensible defaults for a dark or a light theme.
+  - **New theme** (the maintainer, 2026-12-03) asks for the palette only, in a dialog (`NewThemeDialog`): Background, Dark or Light, which decides whether the scales run light from a dark background or dark from a light one, then the **accent**, which it needs, and the **neutral**, **warning** and **critical**, which it doesn't. Left empty, each shows the colour it will take: the neutral a grey tinted towards the accent's hue (only a neutral's hue and strength count, up to a strongly tinted grey), warning an amber and critical a red that suit dark or light. The accent, warning and critical are pinned at step 8 of their scales (`seedTokens` in instruments, `theme/seed.ts`). Roundness and thickness start at the defaults and are changed in the theme editor.
   - **Roundness** sets `radius`.
   - **Thickness** sets every thickness the contract has (`border.width`, `corner.width`, `light.rim.width`) to the same value. Each can then be thickened or thinned on its own in the editor.
   - **Seeding again** is allowed from inside the editor. It regenerates what the seed sets, overwriting edits to those tokens, and can be undone.
@@ -26,12 +27,13 @@ Themes are data (0002), with a fixed contract of tokens in three tiers (0022), a
 - **Clicking a part of the preview** (a Bar's track, a Light's rim) opens its token, later.
 - **Every colour but the palette's is picked from the palette** (the maintainer, 2026-12-03): that's what a palette is for, so the theme editor takes no colour of its own. A field opens the palette (`PaletteField` in ui) as a grid like the Palette table's, with the steps numbered across and a row per scale (chosen over a list of names, the maintainer, 2026-12-03), and keeps the step's name (`line: 'neutral.5'`), so the colour follows the step when the palette changes. Emptying the field follows its fallback again. Only the palette's own steps are picked with the browser's picker, beside the hex value. A theme still accepts hex for any colour (0022), so a player can change one widget's colour in the profile editor later (out of scope for now).
 - **Each step of the palette says what it's generally for**, in a tooltip, briefly and by scale ("Label text", "Bar tracks"; `palette.ts`), rather than which tokens follow it (the maintainer, 2026-12-03). The tooltips are grouped, so moving along the steps shows each at once, and can't be hovered, so one never covers the step next to it (`Tooltip` in ui, for every tooltip).
-- **Where it opens** (the maintainer, 2026-12-03): the home page has two tabs, **Profiles** (`/`) and **Themes** (`/themes`), in its header after the logomark, as the profile editor's page tabs are (0008, 0009). Themes lists the player's themes as cards, each its preview (`ThemePreview`, 0027) over its name; a card opens the theme at an address of its own, `/theme/<id>`, in the theme editor, under the app's header, whose logomark takes the theme's accent and leads back to Themes. For now the list is the built-in themes, and changes made to one aren't saved.
+- **Where it opens** (the maintainer, 2026-12-03): the home page has two tabs, **Profiles** (`/`) and **Themes** (`/themes`), in its header after the logomark, as the profile editor's page tabs are (0008, 0009). Themes lists the player's themes as cards, each its preview (`ThemePreview`, 0027) over its name; a card opens the theme at an address of its own, `/theme/<id>`, in the theme editor, under the app's header, whose logomark takes the theme's accent and leads back to Themes. For now the list is the built-in themes; a theme the player starts opens at `/theme/new`, carried in the navigation state (so it lasts a refresh), and isn't saved yet.
+- **Built-in themes can't be changed** (the maintainer, 2026-12-03), so there's always a safe one to fall back to. Choosing one on the Themes tab says so, and offers to **Duplicate** it as a starting point ("Phosphor copy", the word profiles use, 0019, 0025) or start a **New theme**, which opens the new theme dialog (`BuiltInThemeDialog`). The Themes tab also has New.
 - **Contrast checks run live** as values change, like the checks the built-in themes are held to (`themes.test.ts`): text and lit legends against what they sit on, and steps distinct from their neighbours.
 
 ## Open questions
 
-- **How a player's own theme is kept** (0019, 0027): on the bridge beside the profiles, presumably, with explicit saving as profiles have; whether a built-in theme can be changed or only copied (and what a copy is called, 0025); how a new theme is started (seeded, or from a copy); and renaming and deleting one, and what happens to the profiles and pages that chose it (0027: a theme that no longer exists counts as not chosen).
+- **How a player's own theme is kept** (0019, 0027): on the bridge beside the profiles, presumably, with explicit saving as profiles have; where its name is set; and renaming and deleting one, and what happens to the profiles and pages that chose it (0027: a theme that no longer exists counts as not chosen).
 - Which sections get a drawing after the box model.
 - The words fields are labelled with: token names for now, in the drawing and the fields alike.
 

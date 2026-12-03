@@ -18,6 +18,8 @@ export { Columns, order as columnsOrder, tagNames as columnsTagNames, type Colum
 
 export { Dialog, type DialogProps } from './Dialog/Dialog.js';
 
+export { DialogPresentationContext } from './Dialog/DialogPresentation.js';
+
 export { Divider, type DividerProps } from './Divider/Divider.js';
 
 export { Field, type FieldProps } from './Field/Field.js';
