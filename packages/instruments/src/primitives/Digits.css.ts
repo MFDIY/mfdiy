@@ -8,6 +8,9 @@ import { drumBlur } from './shared.css.js';
 /** The colour of leading zeros, set by the widget showing the digits (`readout.zeros`, `bar.zeros`). */
 export const zerosColor = createVar();
 
+/** How long a digit takes to roll, set by each widget from its own token (`readout.roll`, `bar.roll`). */
+export const rollDuration = createVar();
+
 /** Leading zeros, dimmer than the digits that count (0022). */
 export const zeros = style({
   color: fallbackVar(zerosColor, token('zeros'))
@@ -33,7 +36,7 @@ export const offset = createVar();
 
 export const strip = style({
   transform: `translateY(calc(${step} * ${position}))`,
-  transition: `transform ${token('duration')} ease-out`,
+  transition: `transform ${fallbackVar(rollDuration, token('digits.roll'))} ease-out`,
 
   '@media': {
     '(prefers-reduced-motion: reduce)': { transition: 'none' }
@@ -75,7 +78,7 @@ export const blurredDigits = style({
 const blurOpacity = (opacities: Record<0 | BlurLevel, number>) =>
   styleVariants(opacities, opacity => ({
     opacity,
-    transition: `opacity ${token('duration')} ease-out`
+    transition: `opacity ${fallbackVar(rollDuration, token('digits.roll'))} ease-out`
   }));
 
 export const blurredOpacity = blurOpacity({ 0: 0, 1: 0.5, 2: 0.8, 3: 1 });

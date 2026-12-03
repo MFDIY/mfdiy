@@ -14,7 +14,7 @@ export type ReadoutNumber = {
 };
 
 const DRUM_TEXT = Array.from({ length: drumLines }, (_, index) => (10 - (index % 10)) % 10).join(' ');
-/** How long a roll takes, the theme's `duration`, in seconds; a guess until themes change it. */
+/** How long a roll takes, the theme's `readout.roll` or `bar.roll`, in seconds; a guess until themes change it. */
 const ROLL_SECONDS = 0.25;
 /**
  * A ratchet, like steady numbers' (0018): a drum that keeps rolling the way it went blurs by its

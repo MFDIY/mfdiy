@@ -2,13 +2,16 @@ import { createVar, globalStyle, style } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { zeros, zerosColor } from './Digits.css.js';
+import { rollDuration, zeros, zerosColor } from './Digits.css.js';
 import { fill as traceFill } from './Trace.css.js';
-import { advance, labelFontSize } from './shared.css.js';
-import { cells, glow, transition } from './styleHelpers.js';
+import { advance, blinkFade, blinkOn, labelFontSize } from './shared.css.js';
+import { cells, critical, glow, transition, warned } from './styleHelpers.js';
 
 /** How many characters the value is sized for, so it fills the width without changing size as it changes. */
 export const characters = createVar();
+
+/** The value's colour at warning: amber, or red while critical winks (0018). */
+const alarm = createVar();
 
 const WIDE = '(min-aspect-ratio: 3 / 1)';
 const padding = cells(token('padding'));
@@ -24,7 +27,13 @@ const valueSize = `min(${insideWidth} / (${advance} * ${characters}), ${insideHe
 const wideValueSize = `min((${insideWidth} - ${labelShare} - ${gap}) / (${advance} * ${characters}), ${insideHeight})`;
 
 export const readout = style({
-  vars: { [zerosColor]: token('readout.zeros') },
+  vars: {
+    [alarm]: token('status.warning'),
+    [blinkOn]: token('readout.blink.on'),
+    [blinkFade]: token('readout.blink.fade'),
+    [rollDuration]: token('readout.roll'),
+    [zerosColor]: token('readout.zeros')
+  },
   backgroundColor: token('surface'),
   border: `${token('border.width')} solid ${token('line')}`,
   borderRadius: token('radius'),
@@ -35,7 +44,8 @@ export const readout = style({
 
   selectors: {
     '&[data-boxed="false"]': { backgroundColor: 'transparent', borderColor: 'transparent' },
-    '&[data-state="critical"]': {
+    '&[data-state="critical"]': { vars: { [alarm]: token('status.critical') } },
+    [`&${critical}`]: {
       backgroundColor: token('status.critical'),
       borderColor: token('status.critical'),
       boxShadow: glow(token('status.critical'), token('readout.glow'))
@@ -80,22 +90,22 @@ export const surface = style({
   },
 
   selectors: {
-    [`${readout}[data-state="critical"] &`]: { color: token('status.critical.text') }
+    [`${readout}${critical} &`]: { color: token('status.critical.text') }
   }
 });
 
 /** On a critical readout's red, the whole surface takes the readout's text colour, as red on red can't be seen. */
-globalStyle(`${readout}[data-state="critical"] ${surface} *`, { color: 'inherit' });
+globalStyle(`${readout}${critical} ${surface} *`, { color: 'inherit' });
 
 /** A critical readout shows only its history's line, never an area that would dim its red (0018). */
-globalStyle(`${readout}[data-state="critical"] ${surface} .${traceFill}`, { display: 'none' });
+globalStyle(`${readout}${critical} ${surface} .${traceFill}`, { display: 'none' });
 
 export const label = style({
   color: token('readout.label'),
   transition: transition('color'),
 
   selectors: {
-    [`${readout}[data-state="critical"] &`]: { color: token('status.critical.text') }
+    [`${readout}${critical} &`]: { color: token('status.critical.text') }
   }
 });
 
@@ -104,7 +114,7 @@ export const unit = style({
   transition: transition('color'),
 
   selectors: {
-    [`${readout}[data-state="critical"] &`]: { color: token('status.critical.text') }
+    [`${readout}${critical} &`]: { color: token('status.critical.text') }
   }
 });
 
@@ -118,8 +128,8 @@ export const value = style({
   transition: transition('color'),
 
   selectors: {
-    [`${readout}[data-state="warning"] &`]: { color: token('status.warning') },
-    [`${readout}[data-state="critical"] &`]: { color: token('status.critical.text') }
+    [`${readout}${warned} &`]: { color: alarm },
+    [`${readout}${critical} &`]: { color: token('status.critical.text') }
   },
 
   '@container': {

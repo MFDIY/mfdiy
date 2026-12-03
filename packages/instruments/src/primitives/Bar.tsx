@@ -16,6 +16,7 @@ import { Name } from './Name.js';
 import { fitHorizontalBar, type BarFit } from './barFit.js';
 import { barScale, barSpan, barZones, type BarZone } from './barScale.js';
 import { pageCell } from './shared.css.js';
+import { useBlink } from './useBlink.js';
 
 export const barOrientations = ['horizontal', 'vertical'] as const;
 
@@ -330,6 +331,7 @@ export function Bar({
     [thresholds, min, max, reversed]
   );
   const frame = useRef<HTMLDivElement>(null);
+  useBlink(frame, state === 'critical');
   const fit = useBarFit(frame, {
     band: zones.length > 0,
     ends: ends !== undefined,

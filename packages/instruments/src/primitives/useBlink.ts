@@ -1,0 +1,20 @@
+import { useMatchesMediaQuery } from '@mfdiy/ui/hooks';
+import { useLayoutEffect, type RefObject } from 'react';
+
+import { joinBlink } from './blinkClock.js';
+
+/**
+ * Blinks the widget's element while `critical`, on the clock every blinking widget shares (0018);
+ * never with reduced motion, where critical stays red.
+ */
+export function useBlink(element: RefObject<HTMLElement | null>, critical: boolean) {
+  const reduced = useMatchesMediaQuery('(prefers-reduced-motion: reduce)');
+
+  useLayoutEffect(() => {
+    if (!critical || reduced || !element.current) {
+      return;
+    }
+
+    return joinBlink(element.current);
+  }, [critical, element, reduced]);
+}

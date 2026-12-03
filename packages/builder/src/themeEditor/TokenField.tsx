@@ -1,5 +1,6 @@
 import { phosphor } from '@mfdiy/instruments';
 import {
+  BLINK_STEPS,
   isScaleTokenName,
   isValidTokenValue,
   lengthToUnits,
@@ -52,8 +53,8 @@ export type TokenFieldProps = {
 /**
  * One token of the theme being edited, in the field its type takes (0028): a colour picked from the
  * palette, which the palette's own steps set in hex; a choice of fonts or keywords; a length in
- * units (0022), letter spacing in `em`, a share of the cell as a percentage, or a percentage or a
- * duration typed out. A token that falls back to another shows what it follows while it has no
+ * units (0022), letter spacing in `em`, a share of the cell as a percentage, the blink's steps out
+ * of twelve, or a percentage or a duration typed out. A token that falls back to another shows what it follows while it has no
  * value of its own; clearing it follows again.
  * Labelled by the token's name for now; the words players read are to be chosen (0025).
  */
@@ -151,6 +152,18 @@ export function TokenField({ name, onChange, values }: TokenFieldProps) {
           min={0}
           onChange={percent => set(percent === null ? '' : String(Math.round(percent * 10) / 1000))}
           unit='%'
+        />
+      );
+    case 'steps':
+      return (
+        <NumberField
+          {...following(value => Number(value) || BLINK_STEPS)}
+          description={spec.description}
+          label={name}
+          max={BLINK_STEPS}
+          min={1}
+          onChange={steps => set(steps === null ? '' : String(steps))}
+          unit={`of ${BLINK_STEPS}`}
         />
       );
     default:

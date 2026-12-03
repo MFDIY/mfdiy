@@ -62,13 +62,21 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Warning and critical',
     page: { columns: 1, specimens: ['shieldWarning', 'readoutCritical'] },
     specimen: 'readoutCritical',
-    tokens: ['status.warning', 'status.critical', 'status.critical.text', 'critical.glow']
+    tokens: [
+      'status.warning',
+      'status.critical',
+      'status.critical.text',
+      'critical.glow',
+      'blink.on',
+      'blink.fade',
+      'transition'
+    ]
   },
   {
     id: 'text',
     title: 'Typography',
     specimen: 'typography',
-    tokens: ['font.text', 'font.numeric', 'label.case', 'label.tracking']
+    tokens: ['font.text', 'font.numeric', 'label.case', 'label.tracking', 'digits.roll']
   },
   {
     id: 'box',
@@ -99,7 +107,17 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Readout',
     page: { columns: 1, specimens: ['readout', 'readoutCritical'] },
     specimen: 'readout',
-    tokens: ['readout.label', 'readout.value', 'readout.unit', 'readout.history', 'readout.zeros', 'readout.glow'],
+    tokens: [
+      'readout.label',
+      'readout.value',
+      'readout.unit',
+      'readout.history',
+      'readout.zeros',
+      'readout.roll',
+      'readout.glow',
+      'readout.blink.on',
+      'readout.blink.fade'
+    ],
     widget: true
   },
   {
@@ -114,10 +132,13 @@ export const themeSections: readonly ThemeSection[] = [
       'bar.fill.warning',
       'bar.fill.glow',
       'bar.critical.glow',
+      'bar.blink.on',
+      'bar.blink.fade',
       'bar.label',
       'bar.unit',
       'bar.value',
       'bar.zeros',
+      'bar.roll',
       'bar.track.radius',
       'bar.fill.radius',
       'bar.range.radius',
@@ -144,7 +165,9 @@ export const themeSections: readonly ThemeSection[] = [
       'light.critical',
       'light.critical.text',
       'light.glow',
-      'light.critical.glow'
+      'light.critical.glow',
+      'light.blink.on',
+      'light.blink.fade'
     ],
     widget: true
   },

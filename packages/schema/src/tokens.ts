@@ -25,7 +25,8 @@ export const THEME_SCHEMA_VERSION = 3;
  * What a token's value is. A `length` is in units, thousandths of the screen's shorter side, written
  * as `cqmin` (`0.1cqmin` is a unit), so everything on an MFD scales with the screen (0022);
  * `tracking` is letter spacing, in `em`; `cells` is a share of the page's cell, a plain number
- * (`0.12` is 12 % of a cell), for what keeps its proportion to the widget's labels on any grid (0018).
+ * (`0.12` is 12 % of a cell), for what keeps its proportion to the widget's labels on any grid
+ * (0018); `steps` is a whole number of the blink's steps, from 1 to `BLINK_STEPS` (0018).
  */
 export const tokenTypes = [
   'color',
@@ -35,8 +36,15 @@ export const tokenTypes = [
   'percentage',
   'font',
   'duration',
-  'keyword'
+  'keyword',
+  'steps'
 ] as const;
+
+/**
+ * How many steps the blink's beat, one second, is cut into (0018). Every blinking widget counts
+ * them on one clock, so however many steps each stays on, they wink in step.
+ */
+export const BLINK_STEPS = 12;
 
 export type TokenType = (typeof tokenTypes)[number];
 
@@ -186,6 +194,18 @@ export const tokens = {
     description: 'Blur radius of the glow around lit elements. 0 turns it off.'
   },
   duration: { tier: 'primitive', type: 'duration', description: 'Duration of value and state transitions.' },
+  'blink.on': {
+    tier: 'primitive',
+    type: 'steps',
+    description:
+      "Critical blinks: how many of the beat's twelve steps it stays on before it winks. 10 is five sixths of a second; 12 never blinks."
+  },
+  'blink.fade': {
+    tier: 'primitive',
+    type: 'percentage',
+    description:
+      'Critical blinks: how much of a wink is spent fading, half out and half back. 0% cuts at once; 100% never rests.'
+  },
 
   /* ---------------- Semantic ---------------- */
   background: {
@@ -230,6 +250,18 @@ export const tokens = {
     type: 'length',
     fallback: 'glow',
     description: 'Blur radius of the glow around what is critical. 0 turns it off.'
+  },
+  transition: {
+    tier: 'semantic',
+    type: 'duration',
+    fallback: 'duration',
+    description: 'How long a change of state or value takes to show, such as a colour turning amber.'
+  },
+  'digits.roll': {
+    tier: 'semantic',
+    type: 'duration',
+    fallback: 'transition',
+    description: 'How long a digit takes to roll to the next, on every widget that rolls its digits.'
   },
   track: {
     tier: 'semantic',
@@ -406,6 +438,54 @@ export const tokens = {
   'readout.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Readout: value.' },
   'readout.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: unit.' },
   'readout.label': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: label.' },
+  'light.blink.on': {
+    tier: 'component',
+    type: 'steps',
+    fallback: 'blink.on',
+    description: 'Light: how many steps of the beat it stays on while critical blinks.'
+  },
+  'light.blink.fade': {
+    tier: 'component',
+    type: 'percentage',
+    fallback: 'blink.fade',
+    description: 'Light: how much of its wink is spent fading while critical blinks.'
+  },
+  'readout.blink.on': {
+    tier: 'component',
+    type: 'steps',
+    fallback: 'blink.on',
+    description: 'Readout: how many steps of the beat it stays on while critical blinks.'
+  },
+  'readout.blink.fade': {
+    tier: 'component',
+    type: 'percentage',
+    fallback: 'blink.fade',
+    description: 'Readout: how much of its wink is spent fading while critical blinks.'
+  },
+  'bar.blink.on': {
+    tier: 'component',
+    type: 'steps',
+    fallback: 'blink.on',
+    description: 'Bar: how many steps of the beat it stays on while critical blinks.'
+  },
+  'bar.blink.fade': {
+    tier: 'component',
+    type: 'percentage',
+    fallback: 'blink.fade',
+    description: 'Bar: how much of its wink is spent fading while critical blinks.'
+  },
+  'readout.roll': {
+    tier: 'component',
+    type: 'duration',
+    fallback: 'digits.roll',
+    description: 'Readout: how long a digit takes to roll to the next.'
+  },
+  'bar.roll': {
+    tier: 'component',
+    type: 'duration',
+    fallback: 'digits.roll',
+    description: 'Bar: how long a digit takes to roll to the next.'
+  },
   'readout.history': {
     tier: 'component',
     type: 'color',
@@ -578,6 +658,8 @@ const PERCENTAGE_PATTERN = /^(?:100|\d{1,2}(?:\.\d+)?)%$/;
 
 const DURATION_PATTERN = new RegExp(`^${NUMBER}(?:ms|s)$`, 'i');
 
+const STEPS_PATTERN = /^\d{1,2}$/;
+
 export function isValidTokenValue(token: TokenName, value: string): boolean {
   const trimmed = value.trim();
 
@@ -600,6 +682,8 @@ export function isValidTokenValue(token: TokenName, value: string): boolean {
       return PERCENTAGE_PATTERN.test(trimmed);
     case 'duration':
       return DURATION_PATTERN.test(trimmed);
+    case 'steps':
+      return STEPS_PATTERN.test(trimmed) && Number(trimmed) >= 1 && Number(trimmed) <= BLINK_STEPS;
     case 'font':
     case 'keyword':
       return 'values' in spec && spec.values !== undefined && spec.values.includes(trimmed);

@@ -2,14 +2,28 @@ import { fallbackVar } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
-import { cell } from './shared.css.js';
+import { cell, stateDuration } from './shared.css.js';
 
 /** A glow of a colour, as wide as the theme's `glow` unless a widget passes its own (`light.glow`). */
 export const glow = (color: string, radius = token('glow')) =>
   `0 0 ${radius} color-mix(in srgb, ${color} 60%, transparent)`;
 
+/**
+ * Eases a change of state, such as a colour turning amber, over `transition`; while critical
+ * blinks, over the wink's fade instead (0018).
+ */
 export const transition = (...properties: string[]) =>
-  properties.map(property => `${property} ${token('duration')} ease`).join(', ');
+  properties.map(property => `${property} ${fallbackVar(stateDuration, token('transition'))} ease`).join(', ');
+
+/** Eases a change of value, such as a bar's fill moving, over `transition`, blinking or not. */
+export const valueTransition = (...properties: string[]) =>
+  properties.map(property => `${property} ${token('transition')} ease`).join(', ');
+
+/** A critical widget, between winks: filled red (0018). */
+export const critical = '[data-state="critical"]:not([data-wink])';
+
+/** A widget at warning, or a critical one winking, which looks as warning does, in red (0018). */
+export const warned = ':is([data-state="warning"], [data-state="critical"][data-wink])';
 
 /** A length in the page's cells (`cell`, 0018); outside a page, as if the widget were 4 cells square. */
 export const cells = (count: number | string) => `calc(${count} * ${fallbackVar(cell, '25cqmin')})`;

@@ -38,6 +38,21 @@ export const pageCell = createVar({ syntax: '<length>', inherits: true, initialV
 export const cell = createVar();
 
 /**
+ * How many steps of the beat a widget stays on while critical blinks, and how much of its wink is
+ * spent fading: each widget sets them from its own tokens (`readout.blink.on`, …), and the blink's
+ * clock reads them from the element (0018).
+ */
+export const blinkOn = createVar();
+
+export const blinkFade = createVar();
+
+/**
+ * How long a blinking widget's colours take to change, set by the blink's clock from the fade, so a
+ * wink cuts or fades as the theme says; unset, a change takes `transition` (0018).
+ */
+export const stateDuration = createVar();
+
+/**
  * The size of a value's name, which the value's own size leaves room for: the same on every widget
  * of a page, so labels line up; smaller only in a widget less than 1.25 cells across. A share of the
  * cell, never pixels, so a page looks the same at any size, on the canvas as on the MFD (0018).

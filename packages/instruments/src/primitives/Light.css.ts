@@ -3,7 +3,8 @@ import { createVar, fallbackVar, style } from '@vanilla-extract/css';
 import { token } from '../theme/token.js';
 
 import { legendFramePadding } from './Legend.css.js';
-import { glow, transition } from './styleHelpers.js';
+import { blinkFade, blinkOn } from './shared.css.js';
+import { critical, glow, transition } from './styleHelpers.js';
 
 const lit = createVar();
 const litLegend = createVar();
@@ -12,15 +13,19 @@ const tint = createVar();
 /** 1 when a theme fills lit Lights (`light.fill`), written by `applyTokens`; 0 otherwise. */
 export const lightFill = createVar();
 
-const filled = `calc(${fallbackVar(lightFill, '0')} * 100%)`;
+/** How much a lit Light fills: by `light.fill`, but never while critical winks, or it would look critical. */
+const fillShare = createVar();
+
+const filled = `calc(${fillShare} * 100%)`;
 
 const rimSpread = `max(0px, calc(${token('light.rim.width')} - ${token('border.width')}))`;
 
 /**
  * Lit, the legend and the rim (`light.rim.width`) glow in the light's colour over a dark lens, or,
  * with `light.fill` on, the lens fills with it under `light.fill.text`; critical always fills, red,
- * as on a Readout and a Bar. Off, the legend shows faintly in the colour it lights in first, mixed
- * into `light.off.text`, like an unlit annunciator's lens (0018).
+ * as on a Readout and a Bar, and each wink lights it red instead, never filled, so the wink shows
+ * in every theme. Off, the legend shows faintly in the colour it lights in first, mixed into
+ * `light.off.text`, like an unlit annunciator's lens (0018).
  */
 export const light = style({
   backgroundColor: token('light.off.surface'),
@@ -30,12 +35,17 @@ export const light = style({
   padding: legendFramePadding,
   transition: transition('background-color', 'border-color', 'box-shadow', 'color', 'text-shadow'),
 
-  vars: { [tint]: token('light.on') },
+  vars: {
+    [blinkFade]: token('light.blink.fade'),
+    [blinkOn]: token('light.blink.on'),
+    [fillShare]: fallbackVar(lightFill, '0'),
+    [tint]: token('light.on')
+  },
 
   selectors: {
     '&[data-tint="warning"]': { vars: { [tint]: token('light.warning') } },
     '&[data-tint="critical"]': { vars: { [tint]: token('light.critical') } },
-    '&:is([data-state="on"], [data-state="warning"])': {
+    '&:is([data-state="on"], [data-state="warning"], [data-state="critical"][data-wink])': {
       backgroundColor: `color-mix(in srgb, ${lit} ${filled}, ${token('light.off.surface')})`,
       borderColor: lit,
       boxShadow: `${glow(lit, token('light.glow'))}, inset ${glow(lit, token('light.glow'))}, inset 0 0 0 ${rimSpread} ${lit}`,
@@ -45,6 +55,9 @@ export const light = style({
     '&[data-state="on"]': { vars: { [lit]: token('light.on'), [litLegend]: token('light.on.text') } },
     '&[data-state="warning"]': { vars: { [lit]: token('light.warning'), [litLegend]: token('light.warning.text') } },
     '&[data-state="critical"]': {
+      vars: { [fillShare]: '0', [lit]: token('light.critical'), [litLegend]: token('light.critical') }
+    },
+    [`&${critical}`]: {
       backgroundColor: token('light.critical'),
       borderColor: token('light.critical'),
       boxShadow: glow(token('light.critical'), token('light.critical.glow')),

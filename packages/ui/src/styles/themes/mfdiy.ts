@@ -66,5 +66,7 @@ export const mfdiy: Record<PrimitiveTokenName, string> = {
   'corner.width': '0.26cqmin',
   'corner.gap': '0.39cqmin',
   glow: '1cqmin',
-  duration: '150ms'
+  duration: '150ms',
+  'blink.on': '10',
+  'blink.fade': '0%'
 };
