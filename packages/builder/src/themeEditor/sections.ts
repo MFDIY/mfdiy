@@ -8,7 +8,10 @@ import { scaleNames, scaleSteps, type TokenName } from '@mfdiy/schema';
  */
 export type ThemeSection = {
   id: string;
-  /** The specimen's size, in cells. */
+  /**
+   * The specimen's size, in cells: as large as fits the narrowest phone's column at the reference
+   * screen's cell, so the widget is shown as it is, never magnified.
+   */
   size: { columns: number; rows: number };
   specimen: SpecimenName;
   title: string;
@@ -17,45 +20,67 @@ export type ThemeSection = {
 
 export const scaleSection = {
   id: 'colours',
-  title: 'Colours',
+  title: 'Palette',
   tokens: scaleNames.flatMap(scale => scaleSteps.map(step => `${scale}.${step}` as const))
 } as const;
 
 /** The sections, in the order they're shown, after the colours. Every token is in exactly one. */
 export const themeSections: readonly ThemeSection[] = [
   {
-    id: 'box',
-    title: 'Box',
-    specimen: 'pressableReadout',
-    size: { columns: 5, rows: 3 },
-    tokens: ['radius', 'corner.width', 'corner.gap', 'border.width', 'padding']
-  },
-  {
     id: 'surfaces',
-    title: 'Background and box colours',
+    title: 'Colours',
     specimen: 'pressableReadout',
-    size: { columns: 5, rows: 3 },
-    tokens: ['background', 'surface', 'line']
+    size: { columns: 7, rows: 4 },
+    tokens: ['background', 'surface', 'line', 'text', 'text.dim', 'text.faint', 'accent']
   },
   {
     id: 'text',
-    title: 'Text',
+    title: 'Typography',
     specimen: 'readout',
-    size: { columns: 5, rows: 3 },
-    tokens: ['text', 'text.dim', 'text.faint', 'font.text', 'font.numeric', 'label.case', 'label.tracking']
+    size: { columns: 7, rows: 4 },
+    tokens: ['font.text', 'font.numeric', 'label.case', 'label.tracking']
+  },
+  {
+    id: 'alerts',
+    title: 'Warning and critical',
+    specimen: 'readoutCritical',
+    size: { columns: 7, rows: 4 },
+    tokens: ['status.warning', 'status.critical', 'status.critical.text']
+  },
+  {
+    id: 'box',
+    title: 'Shape',
+    specimen: 'boxModel',
+    size: { columns: 7, rows: 4 },
+    tokens: ['radius', 'corner.width', 'corner.gap', 'border.width', 'padding']
+  },
+  {
+    /** Waiting for a view of several widgets side by side, where the gap between them shows. */
+    id: 'spacing',
+    title: 'Spacing',
+    specimen: 'readout',
+    size: { columns: 7, rows: 4 },
+    tokens: ['gap']
+  },
+  {
+    id: 'pressing',
+    title: 'Pressing',
+    specimen: 'keyPending',
+    size: { columns: 4, rows: 3 },
+    tokens: ['press.cue', 'press.pending', 'press.accepted', 'press.failed', 'press.ripple', 'duration']
   },
   {
     id: 'readout',
     title: 'Readout',
     specimen: 'readout',
-    size: { columns: 5, rows: 3 },
+    size: { columns: 7, rows: 4 },
     tokens: ['readout.label', 'readout.value', 'readout.unit', 'digits.zeros', 'history']
   },
   {
     id: 'bar',
     title: 'Bar',
     specimen: 'bar',
-    size: { columns: 5, rows: 3 },
+    size: { columns: 7, rows: 4 },
     tokens: [
       'track',
       'bar.track',
@@ -74,7 +99,7 @@ export const themeSections: readonly ThemeSection[] = [
     id: 'light',
     title: 'Light',
     specimen: 'lightOn',
-    size: { columns: 3, rows: 2 },
+    size: { columns: 4, rows: 3 },
     tokens: [
       'status.on',
       'light.on',
@@ -84,40 +109,17 @@ export const themeSections: readonly ThemeSection[] = [
       'light.rim.width',
       'light.warning',
       'light.warning.text',
+      'light.critical',
+      'light.critical.text',
       'glow'
     ]
   },
   {
-    id: 'alerts',
-    title: 'Warning and critical',
-    specimen: 'readoutCritical',
-    size: { columns: 5, rows: 3 },
-    tokens: ['status.warning', 'status.critical', 'status.critical.text', 'light.critical', 'light.critical.text']
-  },
-  {
-    id: 'pressing',
-    title: 'Pressing',
-    specimen: 'keyPending',
-    size: { columns: 3, rows: 2 },
-    tokens: [
-      'label.key',
-      'accent',
-      'accent.text',
-      'press.cue',
-      'press.pending',
-      'press.accepted',
-      'press.failed',
-      'press.ripple',
-      'duration'
-    ]
-  },
-  {
-    /** Waiting for a view of several widgets side by side, where the gap between them shows. */
-    id: 'spacing',
-    title: 'Spacing',
-    specimen: 'readout',
-    size: { columns: 5, rows: 3 },
-    tokens: ['gap']
+    id: 'label',
+    title: 'Label',
+    specimen: 'key',
+    size: { columns: 4, rows: 3 },
+    tokens: ['label.key']
   }
 ];
 

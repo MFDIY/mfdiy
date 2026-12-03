@@ -29,31 +29,8 @@ export type ThemePanelProps = {
 export function ThemePanel({ onChange, values }: ThemePanelProps) {
   return (
     <Stack spacing='6x'>
-      <Section id={scaleSection.id} title={scaleSection.title}>
-        <Stack spacing='4x'>
-          {scaleNames.map(scale => (
-            <Stack key={scale} spacing='2x'>
-              <Text color='text.dim' variant='label'>
-                {scale}
-              </Text>
-              <Box display='flex' gap='1x'>
-                {scaleSteps.map(step => {
-                  const name = `${scale}.${step}` as const;
-
-                  return (
-                    <Box flexGrow='1' key={step} minWidth='none'>
-                      <ColorSwatch
-                        label={`${name}`}
-                        onChange={value => onChange(name, value)}
-                        value={resolvedValue(name, values)}
-                      />
-                    </Box>
-                  );
-                })}
-              </Box>
-            </Stack>
-          ))}
-        </Stack>
+      <Section id={scaleSection.id} spanning title={scaleSection.title}>
+        <Palette onChange={onChange} values={values} />
       </Section>
       {themeSections.map(section => (
         <Section
@@ -85,11 +62,38 @@ type SectionProps = {
   /** Under the title: above the fields, or beside them where there's room. */
   head?: ReactNode | undefined;
   id: string;
+  /** Spans both columns, its title above it, where two columns fit. */
+  spanning?: boolean | undefined;
   title: string;
 };
 
-function Section({ children, head, id, title }: SectionProps) {
+function Section({ children, head, id, spanning = false, title }: SectionProps) {
   const headingId = `${sectionElementId(id)}-title`;
+  const heading = (
+    <Sticky>
+      <Box paddingBottom='2x' paddingTop='2x'>
+        <Text id={headingId} tagName='h2' variant='heading'>
+          {title}
+        </Text>
+      </Box>
+    </Sticky>
+  );
+
+  if (spanning) {
+    return (
+      <Box
+        aria-labelledby={headingId}
+        display='flex'
+        flexDirection='column'
+        gap='4x'
+        id={sectionElementId(id)}
+        tagName='section'
+      >
+        {heading}
+        {children}
+      </Box>
+    );
+  }
 
   return (
     <Box
@@ -100,19 +104,56 @@ function Section({ children, head, id, title }: SectionProps) {
       id={sectionElementId(id)}
       tagName='section'
     >
-      <Box alignSelf='flex-start' className={styles.aside} flexDirection='column' flexShrink='0' gap='4x' width='panel'>
-        <Sticky>
-          <Box paddingBottom='2x' paddingTop='2x'>
-            <Text id={headingId} tagName='h2' variant='heading'>
-              {title}
-            </Text>
-          </Box>
-        </Sticky>
+      <Box alignSelf='flex-start' className={styles.aside} flexDirection='column' flexShrink='0' gap='4x'>
+        {heading}
         {head}
       </Box>
       <Box flexGrow='1' minWidth='none'>
         {children}
       </Box>
+    </Box>
+  );
+}
+
+/**
+ * The colour scales as a table (0028): a row per scale, named at its start, under a header naming
+ * each step, so `neutral.5` is found without counting.
+ */
+function Palette({ onChange, values }: ThemePanelProps) {
+  return (
+    <Box className={styles.palette} columnGap='1x' display='grid' role='table' rowGap='2x'>
+      <Box className={styles.row} role='row'>
+        <Box role='columnheader' />
+        {scaleSteps.map(step => (
+          <Box key={step} role='columnheader' textAlign='center'>
+            <Text color='text.dim' variant='label'>
+              {step}
+            </Text>
+          </Box>
+        ))}
+      </Box>
+      {scaleNames.map(scale => (
+        <Box className={styles.row} key={scale} role='row'>
+          <Box alignItems='center' display='flex' paddingRight='2x' role='rowheader'>
+            <Text color='text.dim' variant='label'>
+              {scale}
+            </Text>
+          </Box>
+          {scaleSteps.map(step => {
+            const name = `${scale}.${step}` as const;
+
+            return (
+              <Box key={step} minWidth='none' role='cell'>
+                <ColorSwatch
+                  label={name}
+                  onChange={value => onChange(name, value)}
+                  value={resolvedValue(name, values)}
+                />
+              </Box>
+            );
+          })}
+        </Box>
+      ))}
     </Box>
   );
 }

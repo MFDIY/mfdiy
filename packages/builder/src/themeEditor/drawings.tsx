@@ -46,7 +46,7 @@ function BoxDrawing({ values }: { values: TokenValues }) {
         size={{ columns: 5, rows: 3 }}
         values={values}
       >
-        {specimens.pressableReadout}
+        {specimens.boxModel}
       </WidgetArea>
     </Drawing>
   );

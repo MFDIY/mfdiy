@@ -46,7 +46,7 @@ const owners: Record<string, readonly string[]> = {
  * critical apart. Decided by the maintainer on 2026-12-02.
  */
 const sharedDefaults: Partial<Record<TokenName, readonly TokenName[]>> = {
-  'neutral.1': ['background', 'accent.text', 'status.critical.text']
+  'neutral.1': ['background', 'status.critical.text']
 };
 
 const knownViolations: string[] = [];

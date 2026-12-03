@@ -36,7 +36,7 @@ export type TokenFieldProps = {
 export function TokenField({ name, onChange, values }: TokenFieldProps) {
   const spec: Spec = contract[name];
   const own = values[name] ?? '';
-  const follows = spec.fallback === undefined ? undefined : `Follows ${spec.fallback}`;
+  const follows = spec.fallback === undefined ? undefined : spec.fallback;
   const set = (value: string) => onChange(name, value === '' ? undefined : value);
 
   switch (spec.type) {

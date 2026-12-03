@@ -65,6 +65,11 @@ export const specimens = {
       />
     </CornerBox>
   ),
+  boxModel: (
+    <Pressable onPress={noop}>
+      <Readout boxed label='Label' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
+    </Pressable>
+  ),
   key: (
     <Pressable onPress={noop}>
       <Label text='Lights' />

@@ -186,7 +186,6 @@ export const tokens = {
     description:
       "The theme's colour, where it marks rather than reports: the focus ring, the prompt to tap to engage, a press waiting for the game. What's on follows it unless set."
   },
-  'accent.text': { tier: 'semantic', type: 'color', fallback: 'neutral.1', description: 'Text on the accent.' },
   'status.on': { tier: 'semantic', type: 'color', fallback: 'accent', description: 'On, nominal.' },
   'status.warning': { tier: 'semantic', type: 'color', fallback: 'warning.8', description: 'Warning.' },
   'status.critical': { tier: 'semantic', type: 'color', fallback: 'critical.8', description: 'Critical.' },

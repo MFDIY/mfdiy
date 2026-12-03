@@ -28,11 +28,11 @@ const placed: readonly Placed[] = [
   { area: at(1, 7, 4, 2), section: 'light', specimen: 'lightOn' },
   { area: at(5, 7, 4, 2), section: 'light', specimen: 'lightOff' },
   { area: at(9, 7, 4, 2), section: 'light', specimen: 'lightWarning' },
-  { area: at(13, 7, 3, 2), section: 'alerts', specimen: 'lightCritical' },
-  { area: at(1, 9, 4, 2), section: 'pressing', specimen: 'key' },
+  { area: at(13, 7, 3, 2), section: 'light', specimen: 'lightCritical' },
+  { area: at(1, 9, 4, 2), section: 'label', specimen: 'key' },
   { area: at(5, 9, 4, 2), section: 'pressing', specimen: 'keyPending' },
   { area: at(9, 9, 4, 2), section: 'pressing', specimen: 'keyFailed' },
-  { area: at(13, 9, 3, 2), section: 'text', specimen: 'label' }
+  { area: at(13, 9, 3, 2), section: 'label', specimen: 'label' }
 ];
 
 const GRID = { columns: 15, rows: 10 };

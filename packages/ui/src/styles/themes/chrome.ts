@@ -33,13 +33,13 @@ export const chromeTokens = {
   'text.faint': shared('text.faint'),
   line: shared('line'),
   accent: shared('accent'),
-  'accent.text': shared('accent.text'),
   'status.warning': shared('status.warning'),
   'status.critical': shared('status.critical'),
   'status.critical.text': shared('status.critical.text'),
 
   /* Colours: the interface only */
   'surface.raised': mfdiy['neutral.2'],
+  'accent.text': mfdiy['neutral.1'],
   backdrop: alpha(mfdiy['neutral.1'], 'cc'),
   'line.strong': mfdiy['neutral.5'],
   'line.bright': mfdiy['neutral.6'],
