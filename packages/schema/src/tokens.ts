@@ -128,11 +128,8 @@ const scaleTokens = Object.fromEntries(
 
 /* ---------------- The contract ---------------- */
 
-/**
- * `least` is the fewest steps a `steps` token takes; `sharesBeatWith` names the token whose steps
- * it shares the beat with, so the two together never exceed `BLINK_STEPS` (0018).
- */
-type StepsLimits = { least?: number; sharesBeatWith?: string };
+/** `sharesBeatWith` names the `steps` token a fade shares the beat with: together they never exceed `BLINK_STEPS` (0018). */
+type StepsLimits = { sharesBeatWith?: string };
 
 type TokenSpec =
   | ({ tier: 'primitive'; type: TokenType; description: string; values?: readonly string[] } & StepsLimits)
@@ -203,16 +200,15 @@ export const tokens = {
   'blink.on': {
     tier: 'primitive',
     type: 'steps',
-    least: 1,
     description:
-      "Critical blinks: how many of the beat's twelve steps it stays on before it winks. 10 is five sixths of a second; 12 never blinks."
+      "Critical blinks: how many of the beat's twelve steps it's red before it fades or winks. 10 is five sixths of a second; 12 never blinks; 0 never lights up, showing only the wink."
   },
   'blink.fade': {
     tier: 'primitive',
     type: 'steps',
     sharesBeatWith: 'blink.on',
     description:
-      'Critical blinks: how many steps of the beat it takes to fade into the wink, after its steps on; together they never exceed twelve. 0 cuts at once.'
+      'Critical blinks: how many steps it takes to fade into the wink after its steps on, then red again at once on the beat, like a CRT. Together with its steps on, never more than twelve; 0 cuts at once.'
   },
 
   /* ---------------- Semantic ---------------- */
@@ -449,7 +445,6 @@ export const tokens = {
   'light.blink.on': {
     tier: 'component',
     type: 'steps',
-    least: 1,
     fallback: 'blink.on',
     description: 'Light: how many steps of the beat it stays on while critical blinks.'
   },
@@ -463,7 +458,6 @@ export const tokens = {
   'readout.blink.on': {
     tier: 'component',
     type: 'steps',
-    least: 1,
     fallback: 'blink.on',
     description: 'Readout: how many steps of the beat it stays on while critical blinks.'
   },
@@ -477,7 +471,6 @@ export const tokens = {
   'bar.blink.on': {
     tier: 'component',
     type: 'steps',
-    least: 1,
     fallback: 'blink.on',
     description: 'Bar: how many steps of the beat it stays on while critical blinks.'
   },
@@ -697,7 +690,7 @@ export function isValidTokenValue(token: TokenName, value: string): boolean {
     case 'duration':
       return DURATION_PATTERN.test(trimmed);
     case 'steps':
-      return STEPS_PATTERN.test(trimmed) && Number(trimmed) >= (spec.least ?? 0) && Number(trimmed) <= BLINK_STEPS;
+      return STEPS_PATTERN.test(trimmed) && Number(trimmed) <= BLINK_STEPS;
     case 'font':
     case 'keyword':
       return 'values' in spec && spec.values !== undefined && spec.values.includes(trimmed);

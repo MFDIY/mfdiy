@@ -38,16 +38,13 @@ export const pageCell = createVar({ syntax: '<length>', inherits: true, initialV
 export const cell = createVar();
 
 /**
- * How many steps of the beat a widget stays on while critical blinks, and how much of its wink is
- * spent fading: each widget sets them from its own tokens (`readout.blink.on`, …), and the blink's
- * clock reads them from the element (0018).
+ * How many steps of the beat a widget is red while critical blinks, and how many it then takes to
+ * fade into the wink: each widget sets them from its own tokens (`readout.blink.on`, …), and the
+ * blink's clock reads them from the element (0018).
  */
 export const blinkOn = createVar();
 
 export const blinkFade = createVar();
-
-/** Temporary, to compare fades in `Primitives/Blink` (0018): one of `fadeModels`; unset, `wink`. */
-export const blinkModel = createVar();
 
 /**
  * How long a blinking widget's colours take to change, set by the blink's clock from the fade, so a
