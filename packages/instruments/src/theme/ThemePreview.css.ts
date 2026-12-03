@@ -58,10 +58,10 @@ export const lights = style({
 
 /** A Light's lens: off, its legend tinted in; lit, a rim and legend in `light.on` (0018). */
 export const light = style({
-  backgroundColor: token('light.off'),
+  backgroundColor: token('light.off.surface'),
   border: `${token('border.width')} solid ${token('line')}`,
   borderRadius: token('radius'),
-  color: `color-mix(in oklch, ${token('light.on')} ${token('light.off.tint')}, ${token('light.off')})`,
+  color: `color-mix(in oklch, ${token('light.on')} ${token('light.off.tint')}, ${token('light.off.text')})`,
   fontFamily: fontFamily('font.text'),
   fontSize: unit(8),
   letterSpacing: token('label.tracking'),

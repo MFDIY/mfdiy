@@ -12,11 +12,8 @@ export type ThemeSection = {
   id: string;
   /** Several specimens on one page, `columns` to a row, in place of `specimen`. */
   page?: { columns: number; specimens: readonly SpecimenName[] } | undefined;
-  /**
-   * The specimen's size, in cells: as large as fits the narrowest phone's column at the reference
-   * screen's cell, so the widget is shown as it is, never magnified.
-   */
-  size: { columns: number; rows: number };
+  /** Its specimens' size in cells, where it isn't `SPECIMEN_SIZE`, such as small keys shown side by side. */
+  size?: { columns: number; rows: number } | undefined;
   specimen: SpecimenName;
   title: string;
   tokens: readonly TokenName[];
@@ -30,6 +27,13 @@ export const scaleSection = {
   tokens: scaleNames.flatMap(scale => scaleSteps.map(step => `${scale}.${step}` as const))
 } as const;
 
+/**
+ * A specimen's size, in cells, the same in every section unless it sets its own: as large as fits the
+ * narrowest phone's column at the reference screen's cell, so a widget is shown as it is, never
+ * magnified (0028).
+ */
+export const SPECIMEN_SIZE = { columns: 7, rows: 4 } as const;
+
 /** The sections, in the order they're shown, after the colours. Every token is in exactly one. */
 export const themeSections: readonly ThemeSection[] = [
   {
@@ -37,7 +41,6 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Colours',
     page: { columns: 1, specimens: ['pressableReadout', 'bar', 'lightOn'] },
     specimen: 'pressableReadout',
-    size: { columns: 7, rows: 4 },
     tokens: [
       'background',
       'surface',
@@ -45,6 +48,7 @@ export const themeSections: readonly ThemeSection[] = [
       'text',
       'text.dim',
       'text.faint',
+      'zeros',
       'history',
       'press.cue',
       'track',
@@ -58,21 +62,18 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Warning and critical',
     page: { columns: 1, specimens: ['shieldWarning', 'readoutCritical'] },
     specimen: 'readoutCritical',
-    size: { columns: 7, rows: 4 },
     tokens: ['status.warning', 'status.critical', 'status.critical.text', 'critical.glow']
   },
   {
     id: 'text',
     title: 'Typography',
     specimen: 'typography',
-    size: { columns: 7, rows: 4 },
     tokens: ['font.text', 'font.numeric', 'label.case', 'label.tracking']
   },
   {
     id: 'box',
     title: 'Shape',
     specimen: 'boxModel',
-    size: { columns: 7, rows: 4 },
     tokens: ['radius', 'corner.width', 'corner.gap', 'border.width', 'padding']
   },
   {
@@ -80,7 +81,6 @@ export const themeSections: readonly ThemeSection[] = [
     id: 'spacing',
     title: 'Spacing',
     specimen: 'readout',
-    size: { columns: 7, rows: 4 },
     tokens: ['gap']
   },
   {
@@ -90,8 +90,8 @@ export const themeSections: readonly ThemeSection[] = [
       columns: 2,
       specimens: ['pressIdle', 'pressPressed', 'pressWaiting', 'pressAccepted', 'pressRefused', 'pressUnavailable']
     },
-    specimen: 'keyPending',
     size: { columns: 3, rows: 2 },
+    specimen: 'keyPending',
     tokens: ['press.pending', 'press.accepted', 'press.failed', 'press.glow', 'press.ripple', 'duration']
   },
   {
@@ -99,8 +99,7 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Readout',
     page: { columns: 1, specimens: ['readout', 'readoutCritical'] },
     specimen: 'readout',
-    size: { columns: 7, rows: 4 },
-    tokens: ['readout.label', 'readout.value', 'readout.unit', 'readout.history', 'readout.glow', 'digits.zeros'],
+    tokens: ['readout.label', 'readout.value', 'readout.unit', 'readout.history', 'readout.zeros', 'readout.glow'],
     widget: true
   },
   {
@@ -108,7 +107,6 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Bar',
     page: { columns: 1, specimens: ['bar', 'barCritical'] },
     specimen: 'bar',
-    size: { columns: 7, rows: 4 },
     tokens: [
       'bar.track',
       'bar.history',
@@ -119,6 +117,7 @@ export const themeSections: readonly ThemeSection[] = [
       'bar.label',
       'bar.unit',
       'bar.value',
+      'bar.zeros',
       'bar.track.radius',
       'bar.fill.radius',
       'bar.range.radius',
@@ -129,14 +128,16 @@ export const themeSections: readonly ThemeSection[] = [
   {
     id: 'light',
     title: 'Light',
-    page: { columns: 1, specimens: ['lightOn', 'lightCritical'] },
+    page: { columns: 1, specimens: ['lightOffGearDown', 'lightOn', 'lightWarning', 'lightCritical'] },
     specimen: 'lightOn',
-    size: { columns: 4, rows: 3 },
     tokens: [
+      'light.off.surface',
+      'light.off.text',
+      'light.off.tint',
       'light.on',
       'light.on.text',
-      'light.off',
-      'light.off.tint',
+      'light.fill',
+      'light.fill.text',
       'light.rim.width',
       'light.warning',
       'light.warning.text',
@@ -151,7 +152,6 @@ export const themeSections: readonly ThemeSection[] = [
     id: 'label',
     title: 'Label',
     specimen: 'key',
-    size: { columns: 4, rows: 3 },
     tokens: ['label.key'],
     widget: true
   }

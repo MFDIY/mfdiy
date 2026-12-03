@@ -7,7 +7,7 @@ import * as styles from './ThemePanel.css.js';
 import { resolvedValue, TokenField } from './TokenField.js';
 import { ReferenceGrid, ReferencePage, ReferenceWidget } from './WidgetArea.js';
 import { drawings } from './drawings.js';
-import { scaleSection, themeSections, type ThemeSection } from './sections.js';
+import { SPECIMEN_SIZE, scaleSection, themeSections, type ThemeSection } from './sections.js';
 import { specimens } from './specimens.js';
 
 /** The id of a section's element, to scroll it into view when a part of the overview is pressed. */
@@ -73,15 +73,15 @@ function TokenSection({ level = 'h2', onChange, section, values }: TokenSectionP
       head={
         <>
           {section.grid ? (
-            <ReferenceGrid size={section.size} values={values}>
+            <ReferenceGrid size={section.size ?? SPECIMEN_SIZE} values={values}>
               {section.grid.map(name => specimens[name])}
             </ReferenceGrid>
           ) : section.page ? (
-            <ReferencePage columns={section.page.columns} size={section.size} values={values}>
+            <ReferencePage columns={section.page.columns} size={section.size ?? SPECIMEN_SIZE} values={values}>
               {section.page.specimens.map(name => specimens[name])}
             </ReferencePage>
           ) : (
-            <ReferenceWidget size={section.size} values={values}>
+            <ReferenceWidget size={section.size ?? SPECIMEN_SIZE} values={values}>
               {specimens[section.specimen]}
             </ReferenceWidget>
           )}

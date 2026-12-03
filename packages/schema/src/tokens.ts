@@ -139,7 +139,14 @@ export const tokens = {
   'light.off.tint': {
     tier: 'primitive',
     type: 'percentage',
-    description: 'Light: how much of the colour it lights in an unlit legend shows, mixed into the lens.'
+    description: 'Light: how much of the colour it lights in an unlit legend shows, mixed into `light.off.text`.'
+  },
+  'light.fill': {
+    tier: 'primitive',
+    type: 'keyword',
+    values: ['off', 'on'],
+    description:
+      'Light: `on` fills a lit Light with its colour, as a critical one is, its legend in `light.fill.text`; `off` lights only its legend and rim.'
   },
   gap: {
     tier: 'primitive',
@@ -237,6 +244,12 @@ export const tokens = {
     fallback: 'text.dim',
     description: "A value's recent history, as a widget draws it; beyond a threshold, it takes the status colour."
   },
+  zeros: {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'text.faint',
+    description: 'Leading zeros, dimmer than the digits that count.'
+  },
 
   /* ---------------- Component ---------------- */
   'label.key': {
@@ -257,7 +270,25 @@ export const tokens = {
     fallback: 'light.on',
     description: 'Light: legend when on, if not the colour of its rim.'
   },
-  'light.off': { tier: 'component', type: 'color', fallback: 'surface', description: 'Light: lens when off.' },
+  'light.off.surface': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'surface',
+    description: "Light: lens, unless it's lit and filled."
+  },
+  'light.off.text': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'light.off.surface',
+    description:
+      'Light: legend when off, before the colour it lights in is mixed in at `light.off.tint`. The lens unless set, so only that colour shows.'
+  },
+  'light.fill.text': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'status.critical.text',
+    description: 'Light: legend when lit and filled (`light.fill`).'
+  },
   'light.glow': {
     tier: 'component',
     type: 'length',
@@ -369,11 +400,17 @@ export const tokens = {
     fallback: 'critical.glow',
     description: 'Readout: blur radius of the glow around it when critical. 0 turns it off.'
   },
-  'digits.zeros': {
+  'readout.zeros': {
     tier: 'component',
     type: 'color',
-    fallback: 'text.faint',
-    description: 'Readout and Bar: leading zeros, dimmer than the digits that count.'
+    fallback: 'zeros',
+    description: 'Readout: leading zeros, and the dashes shown without a value.'
+  },
+  'bar.zeros': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'zeros',
+    description: 'Bar: leading zeros, and the dashes shown without a value.'
   },
   'press.cue': {
     tier: 'component',

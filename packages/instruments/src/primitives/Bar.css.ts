@@ -2,7 +2,7 @@ import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/c
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { zeros } from './Digits.css.js';
+import { zeros, zerosColor } from './Digits.css.js';
 import { advance, labelFontSize, radius } from './shared.css.js';
 import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LANE, THIN_LANE } from './sizes.js';
 import { cells, glow, transition } from './styleHelpers.js';
@@ -57,6 +57,7 @@ const plotMinimum = createVar();
 
 export const bar = style({
   vars: {
+    [zerosColor]: token('bar.zeros'),
     [radius]: token('radius'),
     [laneThickness]: cells(LANE),
     [railLane]: lane,

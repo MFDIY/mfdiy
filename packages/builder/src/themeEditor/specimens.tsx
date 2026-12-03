@@ -95,12 +95,18 @@ export const specimens = {
   ),
   lightCritical: (
     <CornerBox>
-      <Light label='Hull breach' state='critical' />
+      <Light label='Radar lock' state='critical' />
     </CornerBox>
   ),
   lightOff: (
     <CornerBox>
       <Light label='Decouple' state='off' />
+    </CornerBox>
+  ),
+  /** The lit Light's legend, unlit, so the two can be compared. */
+  lightOffGearDown: (
+    <CornerBox>
+      <Light label='Gear down' state='off' />
     </CornerBox>
   ),
   lightOn: (
@@ -110,7 +116,7 @@ export const specimens = {
   ),
   lightWarning: (
     <CornerBox>
-      <Light label='QT low' state='warning' />
+      <Light label='Prox' state='warning' />
     </CornerBox>
   ),
   pressableReadout: (

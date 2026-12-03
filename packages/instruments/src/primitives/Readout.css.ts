@@ -2,7 +2,7 @@ import { createVar, globalStyle, style } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { zeros } from './Digits.css.js';
+import { zeros, zerosColor } from './Digits.css.js';
 import { fill as traceFill } from './Trace.css.js';
 import { advance, labelFontSize } from './shared.css.js';
 import { cells, glow, transition } from './styleHelpers.js';
@@ -24,6 +24,7 @@ const valueSize = `min(${insideWidth} / (${advance} * ${characters}), ${insideHe
 const wideValueSize = `min((${insideWidth} - ${labelShare} - ${gap}) / (${advance} * ${characters}), ${insideHeight})`;
 
 export const readout = style({
+  vars: { [zerosColor]: token('readout.zeros') },
   backgroundColor: token('surface'),
   border: `${token('border.width')} solid ${token('line')}`,
   borderRadius: token('radius'),

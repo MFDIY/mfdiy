@@ -1,3 +1,4 @@
+import type { TokenValues } from '@mfdiy/schema';
 import type { ReactNode } from 'react';
 
 import { Box } from '@mfdiy/ui/components';
@@ -16,6 +17,8 @@ type ComparisonProps = {
   /** Each widget's size, in the page's cells (`STORY_CELL`); a new widget's, 5 × 3, unless set. */
   size?: { columns: number; rows: number } | undefined;
   themeName: string;
+  /** Token values set over the theme's, such as `light.fill`. */
+  tokens?: TokenValues | undefined;
 };
 
 /**
@@ -32,12 +35,12 @@ export const inCells = (count: number) => `calc(${count * STORY_CELL}px - ${toke
  * Stories only: a table of widgets on an MFD in the theme picked in the toolbar, one row per look
  * being compared, each widget in a grid area of `size` cells of the story's page (`STORY_CELL`), as on a page.
  */
-export function Comparison({ columns, rows, size = { columns: 5, rows: 3 }, themeName }: ComparisonProps) {
+export function Comparison({ columns, rows, size = { columns: 5, rows: 3 }, themeName, tokens }: ComparisonProps) {
   const theme = findStorybookTheme(themeName);
   const template = `minmax(72px, 112px) repeat(${columns.length}, minmax(0, ${inCells(size.columns)}))`;
 
   return (
-    <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+    <Box className={root} cssVariables={applyTokens({ ...theme?.tokens, ...tokens })} padding='4x'>
       <div
         style={{
           display: 'grid',

@@ -9,6 +9,7 @@ import {
 } from '@mfdiy/schema';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 
+import { lightFill } from '../primitives/Light.css.js';
 import { drumBlurMasks } from '../primitives/drumBlurMasks.js';
 import { digitAdvance, drumBlur } from '../primitives/shared.css.js';
 
@@ -22,7 +23,8 @@ import { bundledFontFaces } from './fonts.js';
  * length of `0` becomes `0px`, which, unlike a bare `0`, can be added to other lengths in `calc()`.
  * A colour that names a palette step (`neutral.5`) becomes that step's variable, so it follows it.
  * A font becomes the family its files register, and the numbers font sets its digits' width and the
- * mask a drum blurs with too (Martian Mono's by resetting it, as it's the default).
+ * mask a drum blurs with too (Martian Mono's by resetting it, as it's the default). `light.fill` sets
+ * how much a lit Light fills, 1 or 0, which its styles can mix by.
  */
 export function applyTokens(values: TokenValues | undefined): Record<`--${string}`, string> {
   if (!values) {
@@ -44,6 +46,12 @@ export function applyTokens(values: TokenValues | undefined): Record<`--${string
 
     assignments[digitAdvance] = String(bundledFontFaces[font].advance);
     assignments[drumBlur] = font === 'Martian Mono' ? 'initial' : `url("${drumBlurMasks[font]}")`;
+  }
+
+  const fill = values['light.fill'];
+
+  if (fill !== undefined && isValidTokenValue('light.fill', fill)) {
+    assignments[lightFill] = fill.trim() === 'on' ? '1' : '0';
   }
 
   return assignInlineVars(assignments) as Record<`--${string}`, string>;

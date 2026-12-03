@@ -5,9 +5,12 @@ import { token } from '../theme/token.js';
 import { drumBlurMask } from './drumBlur.js';
 import { drumBlur } from './shared.css.js';
 
+/** The colour of leading zeros, set by the widget showing the digits (`readout.zeros`, `bar.zeros`). */
+export const zerosColor = createVar();
+
 /** Leading zeros, dimmer than the digits that count (0022). */
 export const zeros = style({
-  color: token('digits.zeros')
+  color: fallbackVar(zerosColor, token('zeros'))
 });
 
 /**

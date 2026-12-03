@@ -28,7 +28,6 @@ const exempt = ['ThemePreview.css.ts'];
 /** The files that may read a component token, by its first segment: the part it belongs to. */
 const owners: Record<string, readonly string[]> = {
   bar: ['Bar.css.ts'],
-  digits: ['Digits.css.ts'],
   label: ['Label.css.ts'],
   light: ['Light.css.ts'],
   press: ['Pressable.css.ts'],
@@ -43,6 +42,9 @@ const owners: Record<string, readonly string[]> = {
 const sharedDefaults: Partial<Record<TokenName, readonly TokenName[]>> = {
   'neutral.1': ['background', 'status.critical.text']
 };
+
+/** Read by `applyTokens` into variables of their own rather than through `token()`. */
+const readByApplyTokens: readonly TokenName[] = ['light.fill'];
 
 const knownViolations: string[] = [];
 
@@ -153,6 +155,10 @@ function readViolations(): string[] {
 
 function unreadViolations(): string[] {
   const reached = new Set<TokenName>();
+
+  for (const name of readByApplyTokens) {
+    reached.add(name);
+  }
 
   for (const [, name] of reads) {
     for (let link: TokenName | undefined = name; link !== undefined; link = fallbackOf(link)) {
