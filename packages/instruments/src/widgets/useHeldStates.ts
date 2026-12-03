@@ -2,12 +2,29 @@ import type { SignalState } from '@mfdiy/schema';
 
 import { useEffect, useState } from 'react';
 
+import { BEAT } from '../primitives/blink.js';
+
+/** How long before the beat a held critical alert ends, so it's gone before the clock turns it red again. */
+const BEAT_LEAD = 50;
+
 const severity: Record<SignalState, number> = { normal: 0, warning: 1, critical: 2 };
 
 /**
+ * When a held state falls back, `seconds` after `now` (both on `performance.now()`'s clock). A
+ * critical alert, which blinks, holds on until just before the next beat, so it ends on its wink,
+ * in step with every blinking widget, rather than mid-blink (0018): at most a beat later.
+ */
+export function holdEnds(now: number, seconds: number, held: SignalState): number {
+  const end = now + seconds * 1000;
+
+  return held === 'critical' ? Math.ceil((end + BEAT_LEAD) / BEAT) * BEAT - BEAT_LEAD : end;
+}
+
+/**
  * Steadies states (0023): a state rises at once, so a warning is never late, but falls back only
- * after the value has stayed back for that input's hold, in seconds. Keyed by input; an input
- * without a hold follows its state directly. Only the state is held: the value stays live.
+ * after the value has stayed back for that input's hold, in seconds, and a critical one on the beat
+ * (`holdEnds`). Keyed by input; an input without a hold follows its state directly. Only the state
+ * is held: the value stays live.
  */
 export function useHeldStates(
   states: Readonly<Record<string, SignalState>>,
@@ -33,7 +50,7 @@ export function useHeldStates(
 
   const waiting = Object.entries(next)
     .filter(([input, state]) => states[input] !== state)
-    .map(([input]) => `${input}:${states[input]}:${holdSeconds[input]}`)
+    .map(([input, held]) => `${input}:${states[input]}:${holdSeconds[input]}:${held}`)
     .join(',');
 
   useEffect(() => {
@@ -41,14 +58,15 @@ export function useHeldStates(
       return;
     }
 
+    const now = performance.now();
     const timers = waiting.split(',').map(entry => {
-      const [input = '', state = 'normal', seconds = '0'] = entry.split(':');
+      const [input = '', state = 'normal', seconds = '0', held = 'normal'] = entry.split(':');
 
       return setTimeout(
         () => {
           setShown(current => ({ ...current, [input]: state as SignalState }));
         },
-        Number(seconds) * 1000
+        holdEnds(now, Number(seconds), held as SignalState) - now
       );
     });
 
