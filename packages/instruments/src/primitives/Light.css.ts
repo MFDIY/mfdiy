@@ -40,7 +40,7 @@ export const light = style({
     '&[data-state="critical"]': {
       backgroundColor: token('light.critical'),
       borderColor: token('light.critical'),
-      boxShadow: glow(token('light.critical'), token('light.glow')),
+      boxShadow: glow(token('light.critical'), token('light.critical.glow')),
       color: token('light.critical.text')
     }
   }

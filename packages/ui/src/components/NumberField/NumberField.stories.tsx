@@ -41,17 +41,20 @@ const meta = {
   title: 'Components / NumberField',
   component: NumberField,
   argTypes: {
+    clearable: { control: { type: 'boolean' } },
     description: { control: { type: 'text' } },
     disabled: { control: { type: 'boolean' } },
     error: { control: { type: 'text' } },
     label: { control: { type: 'text' } },
     max: { control: { type: 'number' } },
     min: { control: { type: 'number' } },
+    placeholder: { control: { type: 'object' } },
     step: { control: { type: 'number' } },
     unit: { control: { type: 'text' } },
     value: { control: { type: 'number' } }
   },
   args: {
+    clearable: false,
     description: undefined,
     disabled: false,
     error: undefined,
@@ -60,6 +63,7 @@ const meta = {
     min: undefined,
     onChange: () => undefined,
     onDisabledChange: undefined,
+    placeholder: undefined,
     step: undefined,
     unit: undefined,
     value: null
@@ -143,6 +147,62 @@ export const Stepping = {
 
     await userEvent.click(screen.getByRole('button', { name: 'Decrease' }));
     await expect(field).toHaveValue('26');
+  }
+} satisfies Story;
+
+/** Empty, it shows what it follows instead of a number, without the unit. */
+export const Following = {
+  args: {
+    clearable: true,
+    label: 'readout.glow',
+    min: 0,
+    placeholder: { text: 'critical.glow', value: 3 },
+    step: 0.1,
+    unit: 'units'
+  }
+} satisfies Story;
+
+/** With a value of its own, a button beside it empties it, so it follows again. */
+export const Clearable = {
+  args: {
+    clearable: true,
+    label: 'readout.glow',
+    min: 0,
+    placeholder: { text: 'critical.glow', value: 3 },
+    step: 0.1,
+    unit: 'units',
+    value: 4.5
+  }
+} satisfies Story;
+
+/** From empty, the buttons and arrow keys step from the number it follows; clearing empties it again. */
+export const SteppingFromEmpty = {
+  tags: ['!dev', '!visual'],
+  args: {
+    clearable: true,
+    label: 'readout.glow',
+    min: 0,
+    placeholder: { text: 'critical.glow', value: 3 },
+    step: 0.1,
+    unit: 'units'
+  },
+  play: async () => {
+    const field = screen.getByRole('textbox', { name: 'readout.glow' });
+
+    await expect(field).toHaveValue('');
+    await expect(field).toHaveAttribute('placeholder', 'critical.glow');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Increase' }));
+    await expect(field).toHaveValue('3.1');
+    await expect(screen.getByText('units')).toBeVisible();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    await expect(field).toHaveValue('');
+    await expect(screen.queryByText('units')).not.toBeInTheDocument();
+
+    await userEvent.click(field);
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(field).toHaveValue('2.9');
   }
 } satisfies Story;
 

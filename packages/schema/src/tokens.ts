@@ -218,6 +218,12 @@ export const tokens = {
     fallback: 'neutral.1',
     description: 'Text on critical.'
   },
+  'critical.glow': {
+    tier: 'semantic',
+    type: 'length',
+    fallback: 'glow',
+    description: 'Blur radius of the glow around what is critical. 0 turns it off.'
+  },
   track: {
     tier: 'semantic',
     type: 'color',
@@ -257,6 +263,12 @@ export const tokens = {
     type: 'length',
     fallback: 'glow',
     description: 'Light: blur radius of its glow when lit, and of its legend. 0 turns it off.'
+  },
+  'light.critical.glow': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'critical.glow',
+    description: 'Light: blur radius of the glow around it when critical. 0 turns it off.'
   },
   'light.rim.width': {
     tier: 'component',
@@ -330,6 +342,18 @@ export const tokens = {
     fallback: 'history',
     description: "Bar: the value's recent range, on the rail beside the bar."
   },
+  'bar.fill.glow': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'glow',
+    description: 'Bar: blur radius of the glow around its fill. 0 turns it off.'
+  },
+  'bar.critical.glow': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'critical.glow',
+    description: 'Bar: blur radius of the glow around it when critical. 0 turns it off.'
+  },
   'readout.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Readout: value.' },
   'readout.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: unit.' },
   'readout.label': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: label.' },
@@ -338,6 +362,12 @@ export const tokens = {
     type: 'color',
     fallback: 'history',
     description: "Readout: the value's history, drawn behind it."
+  },
+  'readout.glow': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'critical.glow',
+    description: 'Readout: blur radius of the glow around it when critical. 0 turns it off.'
   },
   'digits.zeros': {
     tier: 'component',
@@ -368,6 +398,13 @@ export const tokens = {
     type: 'color',
     fallback: 'text',
     description: 'Pressable widgets: the ripple from where they were touched.'
+  },
+  'press.glow': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'critical.glow',
+    description:
+      'Pressable widgets: blur radius of the glow around the rim as the game answers a press. 0 turns it off.'
   },
   'press.failed': {
     tier: 'component',

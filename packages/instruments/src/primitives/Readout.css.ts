@@ -37,7 +37,7 @@ export const readout = style({
     '&[data-state="critical"]': {
       backgroundColor: token('status.critical'),
       borderColor: token('status.critical'),
-      boxShadow: glow(token('status.critical'))
+      boxShadow: glow(token('status.critical'), token('readout.glow'))
     }
   },
 

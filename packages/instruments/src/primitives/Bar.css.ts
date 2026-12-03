@@ -79,7 +79,7 @@ export const bar = style({
     '&[data-state="critical"]': {
       backgroundColor: token('status.critical'),
       borderColor: token('status.critical'),
-      boxShadow: glow(token('status.critical'))
+      boxShadow: glow(token('status.critical'), token('bar.critical.glow'))
     }
   }
 });
@@ -305,7 +305,7 @@ export const windowPlace = {
 export const fill = style({
   backgroundColor: 'currentColor',
   borderRadius: fillRadius,
-  boxShadow: glow('currentColor'),
+  boxShadow: glow('currentColor', token('bar.fill.glow')),
   transition: transition('transform', 'background-color')
 });
 

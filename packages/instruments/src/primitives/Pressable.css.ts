@@ -130,7 +130,7 @@ export const accepted = style([
   rim,
   {
     backgroundColor: token('press.accepted'),
-    filter: `drop-shadow(${glow(token('press.accepted'))})`,
+    filter: `drop-shadow(${glow(token('press.accepted'), token('press.glow'))})`,
 
     selectors: {
       [`${pressable}[data-rim="accepted"] &`]: { animation: `${fadeOut} ${answer} ease-in forwards`, opacity: 1 }
@@ -151,7 +151,7 @@ export const refused = style([
   rim,
   {
     backgroundColor: token('press.failed'),
-    filter: `drop-shadow(${glow(token('press.failed'))})`,
+    filter: `drop-shadow(${glow(token('press.failed'), token('press.glow'))})`,
 
     selectors: {
       [`${pressable}[data-rim="refused"] &`]: {

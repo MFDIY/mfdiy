@@ -63,6 +63,19 @@ export function TokenField({ name, onChange, values }: TokenFieldProps) {
   const follows = spec.fallback === undefined ? undefined : spec.fallback;
   const set = (value: string) => onChange(name, value === '' ? undefined : value);
 
+  /**
+   * A number's value, or, for a token that follows another and has none of its own, an empty field
+   * showing what it follows, stepping from its value.
+   */
+  const following = (toNumber: (value: string) => number) =>
+    follows === undefined
+      ? { value: toNumber(own || resolvedValue(name, values)) }
+      : {
+          clearable: true,
+          placeholder: { text: follows, value: toNumber(resolvedValue(name, values)) },
+          value: own === '' ? null : toNumber(own)
+        };
+
   switch (spec.type) {
     case 'color':
       return isScaleTokenName(name) ? (
@@ -108,36 +121,36 @@ export function TokenField({ name, onChange, values }: TokenFieldProps) {
     case 'length':
       return (
         <NumberField
-          description={follows === undefined ? spec.description : `${spec.description} ${follows} unless set.`}
+          {...following(value => lengthToUnits(value) ?? 0)}
+          description={spec.description}
           label={name}
           min={0}
           onChange={units => set(units === null ? '' : unitsToLength(units))}
           step={0.1}
           unit='units'
-          value={lengthToUnits(resolvedValue(name, values)) ?? null}
         />
       );
     case 'tracking':
       return (
         <NumberField
+          {...following(value => Number.parseFloat(value) || 0)}
           description={spec.description}
           label={name}
           onChange={em => set(em === null ? '' : `${Math.round(em * 1000) / 1000}em`)}
           step={0.01}
           unit='em'
-          value={Number.parseFloat(resolvedValue(name, values)) || 0}
         />
       );
     case 'cells':
       return (
         <NumberField
+          {...following(value => Math.round(Number(value) * 1000) / 10)}
           description={`${spec.description} Given here in percent: 12 % is about an eighth of a cell.`}
           label={name}
           max={100}
           min={0}
           onChange={percent => set(percent === null ? '' : String(Math.round(percent * 10) / 1000))}
           unit='%'
-          value={Math.round(Number(resolvedValue(name, values)) * 1000) / 10}
         />
       );
     default:

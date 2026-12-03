@@ -180,7 +180,14 @@ export const defaultSize = { width: 5 / 24, height: 3 / 16 } as const;
 
 const labelOption = { label: 'Label', type: 'string', default: '' } as const;
 
-const pressTokens = ['press.cue', 'press.accepted', 'press.pending', 'press.failed', 'press.ripple'] as const;
+const pressTokens = [
+  'press.cue',
+  'press.accepted',
+  'press.pending',
+  'press.failed',
+  'press.ripple',
+  'press.glow'
+] as const;
 
 export const lightManifest: WidgetManifest = {
   type: 'light',
@@ -201,6 +208,7 @@ export const lightManifest: WidgetManifest = {
     'light.warning.text',
     'light.critical',
     'light.critical.text',
+    'light.critical.glow',
     'light.glow',
     'light.rim.width',
     ...pressTokens
@@ -265,6 +273,8 @@ export const barManifest: WidgetManifest = {
   tokens: [
     'bar.fill',
     'bar.fill.warning',
+    'bar.critical.glow',
+    'bar.fill.glow',
     'bar.history',
     'bar.label',
     'bar.track',
@@ -299,6 +309,7 @@ export const readoutManifest: WidgetManifest = {
     'readout.value',
     'readout.unit',
     'readout.history',
+    'readout.glow',
     'digits.zeros',
     'status.warning',
     'status.critical',

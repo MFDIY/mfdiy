@@ -35,7 +35,7 @@ export const themeSections: readonly ThemeSection[] = [
   {
     id: 'surfaces',
     title: 'Colours',
-    page: { columns: 1, specimens: ['pressableReadout', 'lightOn'] },
+    page: { columns: 1, specimens: ['pressableReadout', 'bar', 'lightOn'] },
     specimen: 'pressableReadout',
     size: { columns: 7, rows: 4 },
     tokens: [
@@ -47,6 +47,7 @@ export const themeSections: readonly ThemeSection[] = [
       'text.faint',
       'history',
       'press.cue',
+      'track',
       'accent',
       'status.on',
       'glow'
@@ -58,7 +59,7 @@ export const themeSections: readonly ThemeSection[] = [
     page: { columns: 1, specimens: ['shieldWarning', 'readoutCritical'] },
     specimen: 'readoutCritical',
     size: { columns: 7, rows: 4 },
-    tokens: ['status.warning', 'status.critical', 'status.critical.text']
+    tokens: ['status.warning', 'status.critical', 'status.critical.text', 'critical.glow']
   },
   {
     id: 'text',
@@ -91,27 +92,30 @@ export const themeSections: readonly ThemeSection[] = [
     },
     specimen: 'keyPending',
     size: { columns: 3, rows: 2 },
-    tokens: ['press.pending', 'press.accepted', 'press.failed', 'press.ripple', 'duration']
+    tokens: ['press.pending', 'press.accepted', 'press.failed', 'press.glow', 'press.ripple', 'duration']
   },
   {
     id: 'readout',
     title: 'Readout',
+    page: { columns: 1, specimens: ['readout', 'readoutCritical'] },
     specimen: 'readout',
     size: { columns: 7, rows: 4 },
-    tokens: ['readout.label', 'readout.value', 'readout.unit', 'readout.history', 'digits.zeros'],
+    tokens: ['readout.label', 'readout.value', 'readout.unit', 'readout.history', 'readout.glow', 'digits.zeros'],
     widget: true
   },
   {
     id: 'bar',
     title: 'Bar',
+    page: { columns: 1, specimens: ['bar', 'barCritical'] },
     specimen: 'bar',
     size: { columns: 7, rows: 4 },
     tokens: [
-      'track',
       'bar.track',
+      'bar.history',
       'bar.fill',
       'bar.fill.warning',
-      'bar.history',
+      'bar.fill.glow',
+      'bar.critical.glow',
       'bar.label',
       'bar.unit',
       'bar.value',
@@ -125,6 +129,7 @@ export const themeSections: readonly ThemeSection[] = [
   {
     id: 'light',
     title: 'Light',
+    page: { columns: 1, specimens: ['lightOn', 'lightCritical'] },
     specimen: 'lightOn',
     size: { columns: 4, rows: 3 },
     tokens: [
@@ -137,7 +142,8 @@ export const themeSections: readonly ThemeSection[] = [
       'light.warning.text',
       'light.critical',
       'light.critical.text',
-      'light.glow'
+      'light.glow',
+      'light.critical.glow'
     ],
     widget: true
   },
