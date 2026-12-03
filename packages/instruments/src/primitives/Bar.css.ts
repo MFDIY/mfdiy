@@ -340,7 +340,7 @@ const cutAlong = (radius: string) => ({
 /** The recent range, as round as `bar.range.radius`; its parts past a threshold are cut by its shape. */
 export const range = styleVariants(cutAlong(rangeRadius), along => [
   along,
-  { backgroundColor: token('history'), transition: transition('clip-path', 'background-color') },
+  { backgroundColor: token('bar.history'), transition: transition('clip-path', 'background-color') },
   onCritical({ backgroundColor: token('status.critical.text') })
 ]);
 

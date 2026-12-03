@@ -63,7 +63,7 @@ export const header = style({
  */
 export const surface = style({
   bottom: padding,
-  color: token('history'),
+  color: token('readout.history'),
   left: padding,
   opacity: 0.85,
   position: 'absolute',

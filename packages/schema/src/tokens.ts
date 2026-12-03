@@ -202,6 +202,12 @@ export const tokens = {
     description:
       "The empty part of anything that fills, such as a bar's track: a step brighter than unlit, so it stands out from the surface."
   },
+  history: {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'text.dim',
+    description: "A value's recent history, as a widget draws it; beyond a threshold, it takes the status colour."
+  },
 
   /* ---------------- Component ---------------- */
   'label.key': {
@@ -289,20 +295,26 @@ export const tokens = {
   'bar.label': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Bar: label.' },
   'bar.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Bar: unit.' },
   'bar.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Bar: value.' },
+  'bar.history': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'history',
+    description: "Bar: the value's recent range, on the rail beside the bar."
+  },
   'readout.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Readout: value.' },
   'readout.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: unit.' },
   'readout.label': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: label.' },
+  'readout.history': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'history',
+    description: "Readout: the value's history, drawn behind it."
+  },
   'digits.zeros': {
     tier: 'component',
     type: 'color',
     fallback: 'text.faint',
     description: 'Readout and Bar: leading zeros, dimmer than the digits that count.'
-  },
-  history: {
-    tier: 'component',
-    type: 'color',
-    fallback: 'text.dim',
-    description: "A value's history under a widget's value; beyond a threshold, it takes the status colour."
   },
   'press.cue': {
     tier: 'component',

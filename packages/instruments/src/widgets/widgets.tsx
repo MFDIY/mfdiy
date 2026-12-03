@@ -263,12 +263,12 @@ export const barManifest: WidgetManifest = {
   tokens: [
     'bar.fill',
     'bar.fill.warning',
+    'bar.history',
     'bar.label',
     'bar.track',
     'bar.unit',
     'bar.value',
     'digits.zeros',
-    'history',
     'status.warning',
     'status.critical',
     ...pressTokens
@@ -296,8 +296,8 @@ export const readoutManifest: WidgetManifest = {
     'readout.label',
     'readout.value',
     'readout.unit',
+    'readout.history',
     'digits.zeros',
-    'history',
     'status.warning',
     'status.critical',
     'status.critical.text',

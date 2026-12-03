@@ -37,7 +37,7 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Colours',
     specimen: 'pressableReadout',
     size: { columns: 7, rows: 4 },
-    tokens: ['background', 'surface', 'line', 'text', 'text.dim', 'text.faint', 'accent']
+    tokens: ['background', 'surface', 'line', 'text', 'text.dim', 'text.faint', 'accent', 'history']
   },
   {
     id: 'text',
@@ -81,7 +81,7 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Readout',
     specimen: 'readout',
     size: { columns: 7, rows: 4 },
-    tokens: ['readout.label', 'readout.value', 'readout.unit', 'digits.zeros', 'history'],
+    tokens: ['readout.label', 'readout.value', 'readout.unit', 'readout.history', 'digits.zeros'],
     widget: true
   },
   {
@@ -94,6 +94,7 @@ export const themeSections: readonly ThemeSection[] = [
       'bar.track',
       'bar.fill',
       'bar.fill.warning',
+      'bar.history',
       'bar.label',
       'bar.unit',
       'bar.value',

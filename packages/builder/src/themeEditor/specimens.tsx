@@ -42,7 +42,7 @@ export const specimens = {
         min={0}
         number={{ digits: '62', sign: '', value: 62, zeros: '0' }}
         orientation='horizontal'
-        recent={<RecentRange high={78} low={54} max={100} min={0} />}
+        recent={<RecentRange high={78} low={54} max={100} min={0} orientation='horizontal' />}
         thresholds={{ low: { critical: 10, warning: 25 } }}
         unit='%'
         value={62}
