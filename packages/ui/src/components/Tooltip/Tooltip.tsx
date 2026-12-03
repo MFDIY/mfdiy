@@ -30,13 +30,15 @@ export type TooltipProps = {
 
 /**
  * Names a control on hover with a mouse or pen, and on keyboard focus; never on touch. Built on
- * Base UI's Tooltip (0003). It only shows a name: give the control its own accessible name too.
+ * Base UI's Tooltip (0003). It only shows a name: give the control its own accessible name too. It
+ * can't be hovered: it closes once the pointer leaves the control, so it never gets in the way of
+ * the control next to it.
  */
 export function Tooltip({ children, label }: TooltipProps) {
   const layer = usePopupLayer();
 
   return (
-    <BaseTooltip.Root>
+    <BaseTooltip.Root disableHoverablePopup>
       <BaseTooltip.Trigger render={children} />
       <BaseTooltip.Portal {...layer.portal}>
         <BaseTooltip.Positioner {...layer.positioner} sideOffset={OFFSET}>

@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { phosphor } from '@mfdiy/instruments';
 import { Box } from '@mfdiy/ui/components';
 import { useState, type ComponentProps } from 'react';
+import { expect, screen } from 'storybook/test';
 
 import { ThemeEditor } from './ThemeEditor.js';
 
@@ -51,6 +52,16 @@ export const Narrowest = {
 /** On a tablet held upright (Storybook's `tablet`, 834 px): wide enough for each section's head beside its fields. */
 export const Tablet = {
   globals: { viewport: { value: 'tablet', isRotated: false } }
+} satisfies Story;
+
+/** A step of the palette, focused, says what it's generally for. */
+export const PaletteTooltip = {
+  globals: { viewport: { value: 'tablet', isRotated: false } },
+  play: async () => {
+    screen.getByLabelText('neutral.4').focus();
+    await expect(await screen.findByText('Outlines')).toBeVisible();
+  },
+  tags: ['!dev']
 } satisfies Story;
 
 /** The Typography section on a tablet, in bundled fonts other than Martian Mono: Jost for labels, Oxanium for numbers. */
