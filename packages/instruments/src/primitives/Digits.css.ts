@@ -1,8 +1,9 @@
-import { createVar, style, styleVariants } from '@vanilla-extract/css';
+import { createVar, fallbackVar, style, styleVariants } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
 import { drumBlurMask } from './drumBlur.js';
+import { drumBlur } from './shared.css.js';
 
 /** Leading zeros, dimmer than the digits that count (0022). */
 export const zeros = style({
@@ -50,11 +51,14 @@ export const blurLevels = [1, 2, 3] as const;
 
 export type BlurLevel = (typeof blurLevels)[number];
 
-/** The drum's digits blurred only vertically, in their own colour; never drawn with reduced motion. */
+/**
+ * The drum's digits blurred only vertically, in their own colour, from the numbers font's mask
+ * (Martian Mono's unless a theme names another); never drawn with reduced motion.
+ */
 export const blurredDigits = style({
   backgroundColor: 'currentColor',
   height: `calc(${step} * ${drumLines})`,
-  maskImage: `url(${drumBlurMask})`,
+  maskImage: fallbackVar(drumBlur, `url(${drumBlurMask})`),
   maskPosition: '0 0',
   maskRepeat: 'repeat-y',
   maskSize: `100% calc(${step} * 10)`,

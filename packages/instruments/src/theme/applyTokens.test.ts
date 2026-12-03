@@ -12,6 +12,23 @@ describe('applyTokens', () => {
     expect(Object.values(applyTokens({ line: 'neutral.5' }))).toEqual(['var(--mfd-neutral-5)']);
   });
 
+  it("draws a font in the family its files register, and sets the numbers font's digit width and drum blur", () => {
+    expect(Object.values(applyTokens({ 'font.text': 'JetBrains Mono' }))).toEqual(["'JetBrains Mono Variable'"]);
+
+    const [family, advance, blur] = Object.values(applyTokens({ 'font.numeric': 'Barlow Condensed' }));
+
+    expect([family, advance]).toEqual(["'Barlow Condensed'", '0.434']);
+    expect(blur).toMatch(/^url\(".*barlow-condensed.*\.png"\)$/);
+  });
+
+  it('resets the drum blur to its default, Martian Mono’s, for Martian Mono', () => {
+    expect(Object.values(applyTokens({ 'font.numeric': 'Martian Mono' }))).toEqual([
+      "'Martian Mono'",
+      '0.65',
+      'initial'
+    ]);
+  });
+
   it('drops invalid values', () => {
     expect(applyTokens({ 'corner.gap': 'red' })).toEqual({});
     expect(applyTokens({ 'corner.gap': '3px' })).toEqual({});

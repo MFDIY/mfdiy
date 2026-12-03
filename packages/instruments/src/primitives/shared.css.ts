@@ -13,9 +13,16 @@ export const radius = createVar({ syntax: '<length>', inherits: true, initialVal
 
 /**
  * How wide the numeric font's digits are, as a share of its size, for values sized to fill a width.
- * Each font has its own; unless set, Martian Mono's at the MFD's width (87.5 %).
+ * Each font has its own, set with the theme's numbers font (`applyTokens`); unless set, Martian
+ * Mono's at the MFD's width (87.5 %).
  */
-const digitAdvance = createVar();
+export const digitAdvance = createVar();
+
+/**
+ * The numbers font's digits blurred vertically, as a mask for a drum rolling fast (`url(…)`), set
+ * with the theme's numbers font (`applyTokens`); unless set, or set to `initial`, Martian Mono's.
+ */
+export const drumBlur = createVar();
 
 /** `digitAdvance`, or Martian Mono's. */
 export const advance = fallbackVar(digitAdvance, '0.65');

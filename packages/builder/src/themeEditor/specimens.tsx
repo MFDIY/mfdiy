@@ -67,7 +67,7 @@ export const specimens = {
   ),
   boxModel: (
     <Pressable onPress={noop}>
-      <Readout boxed label='Label' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
+      <Readout boxed label='Velocity' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
     </Pressable>
   ),
   key: (
@@ -112,7 +112,7 @@ export const specimens = {
   ),
   pressableReadout: (
     <Pressable onPress={noop}>
-      <Readout boxed label='SCM speed' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
+      <Readout boxed label='Velocity' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
     </Pressable>
   ),
   pressAccepted: (
@@ -147,7 +147,7 @@ export const specimens = {
   ),
   readout: (
     <CornerBox>
-      <Readout boxed label='SCM speed' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
+      <Readout boxed label='Velocity' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
     </CornerBox>
   ),
   readoutCritical: (

@@ -44,10 +44,23 @@ export type TokenType = (typeof tokenTypes)[number];
 
 /**
  * The fonts a theme can pick from: bundled with MFDIY, so an MFD looks the same on every screen,
- * and declared in `packages/ui/src/styles/fonts.css.ts`. A theme names one; it never supplies its
- * own font stack (0022). The theme editor offers them in a picker, not a text field.
+ * and loaded in `packages/instruments/src/theme/fonts.ts` (Martian Mono, the interface's too, in
+ * `packages/ui/src/styles/fonts.css.ts`). A theme names one; it never supplies its own font stack
+ * (0022). The theme editor offers them in a picker, not a text field. Martian Mono, then the
+ * candidates from `docs/research/mfd-fonts.md`, all on trial, to be narrowed before the beta.
  */
-export const bundledFonts = ['Martian Mono'] as const;
+export const bundledFonts = [
+  'Martian Mono',
+  'Azeret Mono',
+  'Barlow Condensed',
+  'IBM Plex Mono',
+  'JetBrains Mono',
+  'Jost',
+  'Oxanium',
+  'Saira',
+  'Space Grotesk',
+  'Space Mono'
+] as const;
 
 export type BundledFont = (typeof bundledFonts)[number];
 

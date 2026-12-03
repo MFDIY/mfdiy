@@ -1,5 +1,6 @@
 import {
   isScaleTokenName,
+  type BundledFont,
   isValidTokenValue,
   tokens,
   type ScaleTokenName,
@@ -8,7 +9,11 @@ import {
 } from '@mfdiy/schema';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 
+import { drumBlurMasks } from '../primitives/drumBlurMasks.js';
+import { digitAdvance, drumBlur } from '../primitives/shared.css.js';
+
 import { vars } from './contract.css.js';
+import { bundledFontFaces } from './fonts.js';
 
 /**
  * Turns theme token values into inline CSS variables for a document, page or widget element: pass
@@ -16,6 +21,8 @@ import { vars } from './contract.css.js';
  * defence; themes should already have been validated with `ThemeSchema` when they were loaded. A
  * length of `0` becomes `0px`, which, unlike a bare `0`, can be added to other lengths in `calc()`.
  * A colour that names a palette step (`neutral.5`) becomes that step's variable, so it follows it.
+ * A font becomes the family its files register, and the numbers font sets its digits' width and the
+ * mask a drum blurs with too (Martian Mono's by resetting it, as it's the default).
  */
 export function applyTokens(values: TokenValues | undefined): Record<`--${string}`, string> {
   if (!values) {
@@ -26,13 +33,33 @@ export function applyTokens(values: TokenValues | undefined): Record<`--${string
 
   for (const [name, value] of Object.entries(values)) {
     if (value !== undefined && isValidTokenValue(name as TokenName, value)) {
-      assignments[vars[name as TokenName]] = isScaleTokenName(value.trim())
-        ? vars[value.trim() as ScaleTokenName]
-        : tokens[name as TokenName].type === 'length' && value.trim() === '0'
-          ? '0px'
-          : value;
+      assignments[vars[name as TokenName]] = cssValue(name as TokenName, value.trim());
     }
   }
 
+  const numeric = values['font.numeric'];
+
+  if (numeric !== undefined && isValidTokenValue('font.numeric', numeric)) {
+    const font = numeric.trim() as BundledFont;
+
+    assignments[digitAdvance] = String(bundledFontFaces[font].advance);
+    assignments[drumBlur] = font === 'Martian Mono' ? 'initial' : `url("${drumBlurMasks[font]}")`;
+  }
+
   return assignInlineVars(assignments) as Record<`--${string}`, string>;
+}
+
+function cssValue(name: TokenName, value: string): string {
+  if (isScaleTokenName(value)) {
+    return vars[value as ScaleTokenName];
+  }
+
+  switch (tokens[name].type) {
+    case 'font':
+      return bundledFontFaces[value as BundledFont].family;
+    case 'length':
+      return value === '0' ? '0px' : value;
+    default:
+      return value;
+  }
 }

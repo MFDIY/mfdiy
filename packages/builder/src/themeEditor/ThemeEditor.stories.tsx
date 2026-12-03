@@ -53,6 +53,17 @@ export const Tablet = {
   globals: { viewport: { value: 'tablet', isRotated: false } }
 } satisfies Story;
 
+/** The Typography section on a tablet, in bundled fonts other than Martian Mono: Jost for labels, Oxanium for numbers. */
+export const Typography = {
+  tags: ['!dev'],
+  args: { values: { ...phosphor, 'font.numeric': 'Oxanium', 'font.text': 'Jost' } },
+  globals: { viewport: { value: 'tablet', isRotated: false } },
+  play: async () => {
+    document.getElementById('theme-section-text')?.scrollIntoView();
+    await document.fonts.ready;
+  }
+} satisfies Story;
+
 /** The Warning and critical section on a tablet: the same Readout at warning and at critical. */
 export const WarningAndCritical = {
   globals: { viewport: { value: 'tablet', isRotated: false } },
