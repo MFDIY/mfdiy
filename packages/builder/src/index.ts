@@ -1,9 +1,10 @@
 export { PageEditor, type PageEditorClipboard, type PageEditorProps } from './PageEditor.js';
-export { modifierShortcut } from './keys.js';
+export { modifierShortcut, undoShortcut } from './keys.js';
 export { ConnectDevice, type ConnectDeviceProfile, type ConnectDeviceProps } from './connect/ConnectDevice.js';
 export { Canvas, type CanvasHandle, type CanvasProps, type CanvasView } from './canvas/Canvas.js';
 export { AppHeader, keepAwakeMethods, type AppHeaderProps, type KeepAwakeMethod } from './header/AppHeader.js';
 export { EditorHeader, type EditorHeaderProps } from './header/EditorHeader.js';
+export { ThemeEditorHeader, type ThemeEditorHeaderProps } from './header/ThemeEditorHeader.js';
 export { PropertiesPanel, type PropertiesPanelProps } from './properties/PropertiesPanel.js';
 export type { Catalogue } from './palette/choices.js';
 export { ShapeField, shapePresets, type ShapeFieldProps } from './properties/ShapeField.js';

@@ -1,5 +1,5 @@
 import { AppHeader } from '@mfdiy/builder';
-import { EngageScreen, pageToken, shownTheme } from '@mfdiy/instruments';
+import { EngageScreen, pageToken, shownTheme, useThemeOptions } from '@mfdiy/instruments';
 import { Box } from '@mfdiy/ui/components';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
@@ -34,6 +34,7 @@ function ProfileView({ id }: { id: string }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const fullscreen = useFullscreen();
   const keepAwake = useKeepAwake();
+  const options = useThemeOptions();
   const [editing, setEditing] = useState(() => (location.state as ProfileState | null)?.edit === true);
 
   useEffect(() => {
@@ -65,7 +66,7 @@ function ProfileView({ id }: { id: string }) {
   const page = document?.pages.find(candidate => candidate.id === pageId) ?? document?.pages[0];
   const themes = watched.status === 'ready' ? watched.stored.themes : undefined;
   /** The theme the page wears (0027), under the document's own overrides. */
-  const tokens = { ...(page && shownTheme(themes, page.id).theme.tokens), ...document?.tokens };
+  const tokens = { ...(page && shownTheme(themes, page.id, options).theme.tokens), ...document?.tokens };
 
   return (
     <Box

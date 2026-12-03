@@ -11,7 +11,7 @@ import {
   type CanvasView,
   type PageEditorClipboard
 } from '@mfdiy/builder';
-import { pageToken, shownTheme } from '@mfdiy/instruments';
+import { pageToken, shownTheme, useThemeOptions } from '@mfdiy/instruments';
 import {
   addPage,
   duplicatePage,
@@ -61,6 +61,7 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
   const toast = useToast();
 
   const { hello } = useConnection();
+  const options = useThemeOptions();
 
   const [lastEdit, setEdit] = useState<Edit | null>(null);
   const [saving, setSaving] = useState(false);
@@ -120,7 +121,10 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
   // Shared subgrids don't nest (0026).
   const pastable = copied !== null && (copied.kind === 'widget' || !entered);
   /** The page in the theme it wears (0027), under the document's own overrides. */
-  const documentTokens: TokenValues = { ...(page && shownTheme(themes, page.id).theme.tokens), ...document.tokens };
+  const documentTokens: TokenValues = {
+    ...(page && shownTheme(themes, page.id, options).theme.tokens),
+    ...document.tokens
+  };
   const overlapping = pagesWithSubgridOverlap(document);
   const unreachable = unreachablePages(document);
 

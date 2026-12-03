@@ -1,13 +1,8 @@
 import type { ReactNode } from 'react';
 
-import { ThemePreview, themeOptions } from '@mfdiy/instruments';
+import { ThemePreview, useThemeOptions } from '@mfdiy/instruments';
 import { ChoiceCards } from '@mfdiy/ui/components';
-
-const items = themeOptions.map(({ id, theme }) => ({
-  label: theme.name,
-  preview: <ThemePreview theme={theme} />,
-  value: id
-}));
+import { useMemo } from 'react';
 
 export type ThemeFieldProps = {
   /** A hint in a toggletip by the label (0022). */
@@ -21,8 +16,17 @@ export type ThemeFieldProps = {
   value: string | null;
 };
 
-/** A choice of theme, each shown by its preview (0027): for a profile, a page, or a new profile. */
+/**
+ * A choice of theme, each shown by its preview (0027): for a profile, a page, or a new profile.
+ * Offers every theme the player has, built-in ones first (`useThemeOptions`, 0028).
+ */
 export function ThemeField({ description, impliedId, note, onChange, value }: ThemeFieldProps) {
+  const options = useThemeOptions();
+  const items = useMemo(
+    () => options.map(({ id, theme }) => ({ label: theme.name, preview: <ThemePreview theme={theme} />, value: id })),
+    [options]
+  );
+
   return (
     <ChoiceCards
       description={description}

@@ -1,6 +1,6 @@
 import type { Layout, Page } from '@mfdiy/schema';
 
-import { findThemeOption } from '@mfdiy/instruments';
+import { findThemeOption, useThemeOptions } from '@mfdiy/instruments';
 import { MAX_GRID_SIZE, MAX_PAGE_NAME_LENGTH } from '@mfdiy/schema';
 import {
   Box,
@@ -186,7 +186,7 @@ type ThemeNoteProps = {
 /** Says that a page's theme overrides the profile's, which it links to, or that it wears it (0027). */
 function ThemeNote({ onReset, onShowProfile, overridden, profileTheme }: ThemeNoteProps) {
   const profiles = onShowProfile ? <TextButton onClick={onShowProfile}>profile’s theme</TextButton> : 'profile’s theme';
-  const name = findThemeOption(profileTheme)?.theme.name;
+  const name = findThemeOption(profileTheme, useThemeOptions())?.theme.name;
 
   return overridden ? (
     <>

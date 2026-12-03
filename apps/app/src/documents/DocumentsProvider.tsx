@@ -1,7 +1,16 @@
-import type { DocumentSummary } from '@mfdiy/schema';
+import type { DocumentSummary, StoredTheme } from '@mfdiy/schema';
 
+import { ThemeOptionsContext, themeOptions, type ThemeOption } from '@mfdiy/instruments';
 import { DocumentIdSchema } from '@mfdiy/schema';
-import { createContext, useCallback, useContext, useState, useSyncExternalStore, type PropsWithChildren } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type PropsWithChildren
+} from 'react';
 import * as v from 'valibot';
 
 import { useTelemetryStore } from '../telemetry/TelemetryProvider.js';
@@ -15,12 +24,28 @@ import {
 
 const DocumentsContext = createContext<DocumentStore | undefined>(undefined);
 
-/** Must be inside `<TelemetryProvider>`, whose connection it shares. */
+/**
+ * Must be inside `<TelemetryProvider>`, whose connection it shares. Offers every theme the player
+ * has, built-in ones first, then their own by name, to whatever chooses or wears one (0027, 0028).
+ */
 export function DocumentsProvider({ children }: PropsWithChildren) {
   const link = useTelemetryStore();
   const [store] = useState(() => new DocumentStore(link));
+  const themes = useSyncExternalStore(store.subscribeThemes, store.getThemes);
+  const options = useMemo(() => [...themeOptions, ...playerThemeOptions(themes ?? [])], [themes]);
 
-  return <DocumentsContext.Provider value={store}>{children}</DocumentsContext.Provider>;
+  return (
+    <DocumentsContext.Provider value={store}>
+      <ThemeOptionsContext value={options}>{children}</ThemeOptionsContext>
+    </DocumentsContext.Provider>
+  );
+}
+
+/** The player's own themes as options to choose, by name. */
+function playerThemeOptions(themes: readonly StoredTheme[]): ThemeOption[] {
+  return themes
+    .toSorted((a, b) => a.theme.name.localeCompare(b.theme.name) || a.id.localeCompare(b.id))
+    .map(({ id, theme }) => ({ id, theme }));
 }
 
 function useDocumentStore(): DocumentStore {
@@ -38,6 +63,13 @@ export function useLibrary(): readonly DocumentSummary[] | undefined {
   const store = useDocumentStore();
 
   return useSyncExternalStore(store.subscribeLibrary, store.getLibrary);
+}
+
+/** The player's own themes (0028); undefined until the bridge has sent them. */
+export function useThemes(): readonly StoredTheme[] | undefined {
+  const store = useDocumentStore();
+
+  return useSyncExternalStore(store.subscribeThemes, store.getThemes);
 }
 
 const MISSING: WatchedDocument = { status: 'missing' };

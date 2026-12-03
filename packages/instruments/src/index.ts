@@ -44,6 +44,7 @@ export {
 } from './theme/themes.js';
 export { defaultNeutral, seedDefaults, seedTokens, type ThemeSeed } from './theme/seed.js';
 export { ThemePreview, type ThemePreviewProps } from './theme/ThemePreview.js';
+export { ThemeOptionsContext, useThemeOptions } from './theme/ThemeOptionsContext.js';
 export { token } from './theme/token.js';
 
 export { formatNumber, formatValue, longestValue, type NumberFormat } from './widgets/format.js';

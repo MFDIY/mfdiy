@@ -1,7 +1,7 @@
 import type { PageChoice } from './title.js';
 import type { Layout, Page, ProfileThemes, TokenValues } from '@mfdiy/schema';
 
-import { defaultThemeOption, findThemeOption, widgetManifests } from '@mfdiy/instruments';
+import { defaultThemeOption, findThemeOption, useThemeOptions, widgetManifests } from '@mfdiy/instruments';
 import { withPageTheme, withProfileTheme } from '@mfdiy/schema';
 
 import { withPageSignals, type Catalogue } from '../palette/choices.js';
@@ -68,6 +68,7 @@ export function PropertiesPanel({
   ...props
 }: PropertiesPanelProps) {
   const { layout, onChange, page } = props;
+  const options = useThemeOptions();
   const widget = page.widgets.find(candidate => candidate.id === selectedId);
   const manifest = widget ? widgetManifests[widget.type] : undefined;
 
@@ -113,7 +114,7 @@ export function PropertiesPanel({
       onShowProfile={onShowProfile}
       onThemeChange={onThemesChange && (id => onThemesChange(withPageTheme(themes, page.id, id)))}
       page={page}
-      profileTheme={(findThemeOption(themes?.profile) ?? defaultThemeOption).id}
+      profileTheme={(findThemeOption(themes?.profile, options) ?? defaultThemeOption).id}
       theme={themes?.pages?.[page.id]}
       unreachable={unreachable}
     />

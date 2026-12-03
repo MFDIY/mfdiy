@@ -4,9 +4,11 @@ import { MAX_DOCUMENT_NAME_LENGTH } from '@mfdiy/schema';
 import { Box, Button, Dialog, Stack, Text, TextField } from '@mfdiy/ui/components';
 import { useId, useState, type FormEvent } from 'react';
 
-import { failureText } from './documentText.js';
+import { failureText, type FailedOutcome } from './documentText.js';
 
 type NameDialogProps = {
+  /** What to say when the bridge refuses; a profile's words by default. */
+  failures?: Record<FailedOutcome['status'], string> | undefined;
   initialName?: string;
   onClose: () => void;
   /** Fires once the bridge has accepted the name, with the document's id. */
@@ -17,8 +19,16 @@ type NameDialogProps = {
   title: string;
 };
 
-/** Asks for a profile's name, and stays open with an explanation if the bridge refuses. */
-export function NameDialog({ initialName = '', onClose, onDone, onSubmit, submitLabel, title }: NameDialogProps) {
+/** Asks for a profile's or a theme's name, and stays open with an explanation if the bridge refuses. */
+export function NameDialog({
+  failures = failureText,
+  initialName = '',
+  onClose,
+  onDone,
+  onSubmit,
+  submitLabel,
+  title
+}: NameDialogProps) {
   const [name, setName] = useState(initialName);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,7 +52,7 @@ export function NameDialog({ initialName = '', onClose, onDone, onSubmit, submit
     if (outcome.status === 'ok') {
       onDone(outcome.id);
     } else {
-      setError(failureText[outcome.status]);
+      setError(failures[outcome.status]);
     }
   }
 

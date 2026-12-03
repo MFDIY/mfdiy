@@ -1,6 +1,10 @@
-import { Button, Dialog, Text } from '@mfdiy/ui/components';
+import { Button, Dialog, Stack, Text } from '@mfdiy/ui/components';
 
 export type BuiltInThemeDialogProps = {
+  /** The copy is being made: Duplicate can't be pressed again. */
+  busy?: boolean | undefined;
+  /** Why the copy couldn't be made, shown until the next try. */
+  error?: string | undefined;
   /** The built-in theme's name. */
   name: string;
   onClose: () => void;
@@ -15,12 +19,19 @@ export type BuiltInThemeDialogProps = {
  * always one to fall back to; it can be duplicated as a starting point instead, or a new theme
  * started.
  */
-export function BuiltInThemeDialog({ name, onClose, onDuplicate, onNew }: BuiltInThemeDialogProps) {
+export function BuiltInThemeDialog({
+  busy = false,
+  error,
+  name,
+  onClose,
+  onDuplicate,
+  onNew
+}: BuiltInThemeDialogProps) {
   return (
     <Dialog
       actions={
         <>
-          <Button onClick={onDuplicate} variant='primary'>
+          <Button disabled={busy} onClick={onDuplicate} variant='primary'>
             Duplicate
           </Button>
           <Button onClick={onNew}>New theme</Button>
@@ -33,10 +44,17 @@ export function BuiltInThemeDialog({ name, onClose, onDuplicate, onNew }: BuiltI
       onClose={onClose}
       title={name}
     >
-      <Text variant='body'>
-        {name} is built in, so it can&rsquo;t be changed, and there&rsquo;s always a theme to fall back to. Duplicate it
-        to start from it, or start a new theme.
-      </Text>
+      <Stack spacing='5x'>
+        <Text variant='body'>
+          {name} is built in, so it can&rsquo;t be changed, and there&rsquo;s always a theme to fall back to. Duplicate
+          it to start from it, or start a new theme.
+        </Text>
+        {error ? (
+          <Text color='status.critical' role='alert' variant='body'>
+            {error}
+          </Text>
+        ) : null}
+      </Stack>
     </Dialog>
   );
 }

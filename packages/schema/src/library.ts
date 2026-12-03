@@ -2,6 +2,7 @@ import * as v from 'valibot';
 
 import { MfdDocumentSchema, PageIdSchema, type MfdDocument } from './document.js';
 import { IdSchema } from './signals.js';
+import { ThemeSchema } from './tokens.js';
 
 /*
  * The library of saved documents (called profiles in the interface). It lives on the bridge, so
@@ -43,6 +44,20 @@ export const StoredDocumentSchema = v.object({
 });
 
 export type StoredDocument = v.InferOutput<typeof StoredDocumentSchema>;
+
+/**
+ * A theme of the player's own as the bridge stores and sends it (0028), with an id from the
+ * bridge, which never matches a built-in theme's. Built-in themes are never stored.
+ */
+export const StoredThemeSchema = v.object({
+  id: DocumentIdSchema,
+  revision: RevisionSchema,
+  /** Milliseconds since the Unix epoch. */
+  updatedAt: v.number(),
+  theme: ThemeSchema
+});
+
+export type StoredTheme = v.InferOutput<typeof StoredThemeSchema>;
 
 /** Enough to list a document without sending all of it. */
 export const DocumentSummarySchema = v.object({

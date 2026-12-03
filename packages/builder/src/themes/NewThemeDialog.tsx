@@ -9,6 +9,10 @@ export const themeBrightnesses = [
 ] as const;
 
 export type NewThemeDialogProps = {
+  /** The theme is being made: Create can't be pressed again. */
+  busy?: boolean | undefined;
+  /** Why the theme couldn't be made, shown until the next try. */
+  error?: string | undefined;
   onClose: () => void;
   /** Fires with the seed the player chose, to seed the new theme from (0028). */
   onCreate: (seed: ThemeSeed) => void;
@@ -19,7 +23,7 @@ export type NewThemeDialogProps = {
  * needs, and its neutral, warning and critical, which it doesn't: left empty, each shows the
  * colour it will take, and the warning and critical follow the choice of dark or light.
  */
-export function NewThemeDialog({ onClose, onCreate }: NewThemeDialogProps) {
+export function NewThemeDialog({ busy = false, error, onClose, onCreate }: NewThemeDialogProps) {
   const [brightness, setBrightness] = useState<string>('dark');
   const [accent, setAccent] = useState('');
   const [neutral, setNeutral] = useState('');
@@ -33,7 +37,7 @@ export function NewThemeDialog({ onClose, onCreate }: NewThemeDialogProps) {
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
 
-    if (accent === '') {
+    if (accent === '' || busy) {
       return;
     }
 
@@ -51,7 +55,7 @@ export function NewThemeDialog({ onClose, onCreate }: NewThemeDialogProps) {
       actions={
         <>
           {/* Outside the form, so it names the form it submits. */}
-          <Button disabled={accent === ''} form={formId} type='submit' variant='primary'>
+          <Button disabled={accent === '' || busy} form={formId} type='submit' variant='primary'>
             Create
           </Button>
           <Button onClick={onClose}>Cancel</Button>
@@ -99,6 +103,11 @@ export function NewThemeDialog({ onClose, onCreate }: NewThemeDialogProps) {
             placeholder={{ color: defaults.critical, text: 'Red' }}
             value={critical}
           />
+          {error ? (
+            <Text color='status.critical' role='alert' variant='body'>
+              {error}
+            </Text>
+          ) : null}
         </Stack>
       </Box>
     </Dialog>
