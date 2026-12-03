@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { phosphor } from '@mfdiy/instruments';
-import { Box } from '@mfdiy/ui/components';
+import { Box, ScrollContainer } from '@mfdiy/ui/components';
 import { fn } from 'storybook/test';
 
 import { ThemeOverview } from './ThemeOverview.js';
@@ -19,7 +19,11 @@ const meta = {
   decorators: [
     Story => (
       <Box height='viewport'>
-        <Story />
+        <ScrollContainer hideEdges>
+          <Box padding='4x'>
+            <Story />
+          </Box>
+        </ScrollContainer>
       </Box>
     )
   ]
@@ -28,5 +32,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The start of the theme editor's preview, which comes later (0028). */
+/** The theme editor's preview, as wide as a laptop's sheet: each widget's group wraps to the width. */
 export const Default = {} satisfies Story;
+
+/** As wide as a phone's sheet. */
+export const Phone = {
+  decorators: [
+    Story => (
+      <div style={{ width: '358px' }}>
+        <Story />
+      </div>
+    )
+  ]
+} satisfies Story;

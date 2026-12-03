@@ -32,6 +32,7 @@ Help text called the same thing a screen, a display and a profile, and the landi
 | A page's own theme, worn instead of its profile's (0027)                                 | **override** ("Overrides the profile's theme, Amber CRT. Reset")          | custom, exception                        |
 | Where a profile is built and changed, opened by Edit (0008, 0009)                        | **profile editor**                                                        | editor (on its own), builder             |
 | Where a theme is made and changed (0028)                                                 | **theme editor**                                                          | editor (on its own), theme creator       |
+| A page of widgets showing a theme as it's made (0028)                                    | **preview** ("Preview")                                                   |
 | What a theme starts from: its colours, roundness and thickness (0028)                    | **seed** ("Seed the theme", "Seed again")                                 | base, preset, template                   |
 | What a theme's lengths are measured in: a thousandth of the screen's shorter side (0022) | **unit** ("Gap: 15 units")                                                | px, pixel, point                         |
 

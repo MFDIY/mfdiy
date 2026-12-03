@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { phosphor } from '@mfdiy/instruments';
 import { Box } from '@mfdiy/ui/components';
 import { useState, type ComponentProps } from 'react';
-import { expect, screen } from 'storybook/test';
+import { expect, screen, userEvent } from 'storybook/test';
 
 import { ThemeEditor } from './ThemeEditor.js';
 
@@ -51,6 +51,22 @@ export const Narrowest = {
 
 /** On a tablet held upright (Storybook's `tablet`, 834 px): wide enough for each section's head beside its fields. */
 export const Tablet = {
+  globals: { viewport: { value: 'tablet', isRotated: false } }
+} satisfies Story;
+
+/** On a phone, the preview opened from its handle: the theme on a page of widgets, in a sheet. */
+export const Preview = {
+  globals: { viewport: { value: 'mobile2', isRotated: false } },
+  play: async () => {
+    await userEvent.click(await screen.findByRole('button', { name: 'Open Preview' }));
+    await expect(await screen.findAllByRole('button', { name: 'Edit Readout' })).not.toHaveLength(0);
+  },
+  tags: ['!dev']
+} satisfies Story;
+
+/** On a tablet, the preview over the fields: nothing the panel lifts, such as a field's toggletip, shows through the sheet. */
+export const PreviewOnATablet = {
+  ...Preview,
   globals: { viewport: { value: 'tablet', isRotated: false } }
 } satisfies Story;
 

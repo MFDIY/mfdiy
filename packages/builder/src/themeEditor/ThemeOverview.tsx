@@ -1,41 +1,11 @@
-import type { SpecimenName } from './specimens.js';
-import type { Area, TokenValues } from '@mfdiy/schema';
+import type { PreviewItem } from './preview.js';
+import type { TokenValues } from '@mfdiy/schema';
 
-import { applyTokens, LayoutArea, LayoutGrid, mfdRoot } from '@mfdiy/instruments';
-import { Box } from '@mfdiy/ui/components';
+import { Box, Stack, Text } from '@mfdiy/ui/components';
 
-import * as styles from './ThemeOverview.css.js';
+import { ReferenceWidget } from './WidgetArea.js';
+import { previewGroups } from './preview.js';
 import { themeSections } from './sections.js';
-import { specimens } from './specimens.js';
-
-type Placed = { area: Area; section: string; specimen: SpecimenName };
-
-const at = (column: number, row: number, columnSpan: number, rowSpan: number): Area => ({
-  column,
-  columnSpan,
-  row,
-  rowSpan
-});
-
-/** A page of every specimen, each opening the section that edits it most. */
-const placed: readonly Placed[] = [
-  { area: at(1, 1, 5, 3), section: 'readout', specimen: 'readout' },
-  { area: at(6, 1, 5, 3), section: 'alerts', specimen: 'readoutWarning' },
-  { area: at(11, 1, 5, 3), section: 'alerts', specimen: 'readoutCritical' },
-  { area: at(1, 4, 5, 3), section: 'bar', specimen: 'bar' },
-  { area: at(6, 4, 5, 3), section: 'bar', specimen: 'barWarning' },
-  { area: at(11, 4, 5, 3), section: 'alerts', specimen: 'barCritical' },
-  { area: at(1, 7, 4, 2), section: 'light', specimen: 'lightOn' },
-  { area: at(5, 7, 4, 2), section: 'light', specimen: 'lightOff' },
-  { area: at(9, 7, 4, 2), section: 'light', specimen: 'lightWarning' },
-  { area: at(13, 7, 3, 2), section: 'light', specimen: 'lightCritical' },
-  { area: at(1, 9, 4, 2), section: 'label', specimen: 'key' },
-  { area: at(5, 9, 4, 2), section: 'pressing', specimen: 'keyPending' },
-  { area: at(9, 9, 4, 2), section: 'pressing', specimen: 'keyFailed' },
-  { area: at(13, 9, 3, 2), section: 'label', specimen: 'label' }
-];
-
-const GRID = { columns: 15, rows: 10 };
 
 export type ThemeOverviewProps = {
   /** Fires with the id of the section that edits the specimen pressed. */
@@ -44,49 +14,70 @@ export type ThemeOverviewProps = {
   values: TokenValues;
 };
 
+const titleOf = (section: string) => themeSections.find(entry => entry.id === section)?.title ?? section;
+
 /**
- * The theme being edited on a page of widgets in fixed states, filling the room it's given as a
- * screen would (0028). Pressing a widget opens the section of the panel that edits it.
+ * The theme editor's preview (0028): the theme being edited on every widget, a group each, at the
+ * sizes and in the states that change how it's laid out, each on the reference screen. A group wraps
+ * to the width it's given, and the preview scrolls. Pressing a widget opens the section of the panel
+ * that edits it.
  */
 export function ThemeOverview({ onPick, values }: ThemeOverviewProps) {
   return (
-    <Box
-      className={mfdRoot}
-      containerType='size'
-      cssVariables={applyTokens(values)}
-      height='full'
-      overflow='hidden'
-      width='full'
-    >
-      <Box className={styles.screen} height='full'>
-        <LayoutGrid className={styles.page} grid={GRID} height='full' measuresCell>
-          {placed.map(({ area, section, specimen }) => (
-            <LayoutArea area={area} key={specimen} minHeight='none' minWidth='none' position='relative'>
-              <Box height='full' inert>
-                {specimens[specimen]}
-              </Box>
-              <Box
-                appearance='none'
-                aria-label={`Edit ${themeSections.find(entry => entry.id === section)?.title ?? section}`}
-                backgroundColor='transparent'
-                borderStyle='hidden'
-                cursor='pointer'
-                height='full'
-                inset='none'
-                onClick={() => onPick(section)}
-                outlineColor='focus'
-                outlineStyle={{ default: 'none', focusVisible: 'solid' }}
-                outlineWidth='focus'
-                padding='none'
-                position='absolute'
-                tagName='button'
-                type='button'
-                width='full'
+    <Stack spacing='6x'>
+      {previewGroups.map(group => (
+        <Stack key={group.section} spacing='3x'>
+          <Text tagName='h3' variant='heading'>
+            {titleOf(group.section)}
+          </Text>
+          <Box alignItems='flex-start' display='flex' flexWrap='wrap' gap='2x'>
+            {group.items.map((entry, index) => (
+              <Specimen
+                item={entry}
+                key={index}
+                label={`Edit ${titleOf(group.section)}`}
+                onPick={() => onPick(group.section)}
+                values={values}
               />
-            </LayoutArea>
-          ))}
-        </LayoutGrid>
-      </Box>
+            ))}
+          </Box>
+        </Stack>
+      ))}
+    </Stack>
+  );
+}
+
+type SpecimenProps = {
+  item: PreviewItem;
+  label: string;
+  onPick: () => void;
+  values: TokenValues;
+};
+
+function Specimen({ item, label, onPick, values }: SpecimenProps) {
+  return (
+    <Box position='relative'>
+      <ReferenceWidget size={item.size} values={values}>
+        {item.specimen}
+      </ReferenceWidget>
+      <Box
+        appearance='none'
+        aria-label={label}
+        backgroundColor='transparent'
+        borderStyle='hidden'
+        cursor='pointer'
+        height='full'
+        inset='none'
+        onClick={onPick}
+        outlineColor='focus'
+        outlineStyle={{ default: 'none', focusVisible: 'solid' }}
+        outlineWidth='focus'
+        padding='none'
+        position='absolute'
+        tagName='button'
+        type='button'
+        width='full'
+      />
     </Box>
   );
 }
