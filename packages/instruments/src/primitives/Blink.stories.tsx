@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { BLINK_STEPS } from '@mfdiy/schema';
 import { Box, Button } from '@mfdiy/ui/components';
+import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { useState } from 'react';
 
 import { formatNumber } from '../widgets/format.js';
@@ -11,6 +12,8 @@ import { Comparison } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
 import { Light } from './Light.js';
 import { Readout } from './Readout.js';
+import { fadeModels, type FadeModel } from './blink.js';
+import { blinkModel } from './shared.css.js';
 
 type BlinkArgs = {
   /** `blink.fade`, in percent. */
@@ -106,4 +109,45 @@ function Blinking({ fade, on, themeName }: BlinkArgs & { themeName: string }) {
  */
 export const Default: Story = {
   render: (args, context) => <Blinking {...args} themeName={String(context.globals['theme'] ?? '')} />
+};
+
+const fadeNames: Record<FadeModel, string> = {
+  both: 'Both ways: out over the end of the red, back after the beat',
+  decay: 'Decay: out over the end of the red, red again at once',
+  wink: 'Within the wink (as built)'
+};
+
+function Fading({ fade, on, themeName }: BlinkArgs & { themeName: string }) {
+  const [critical, setCritical] = useState(true);
+
+  return (
+    <Box display='flex' flexDirection='column' gap='4x'>
+      <Comparison
+        columns={widgets}
+        rows={fadeModels.map(model => ({
+          cells: widgets.map(widget => (
+            <Box cssVariables={assignInlineVars({ [blinkModel]: model })} height='full' key={widget} width='full'>
+              <CornerBox>{draw(widget, critical)}</CornerBox>
+            </Box>
+          )),
+          name: fadeNames[model]
+        }))}
+        themeName={themeName}
+        tokens={{ 'blink.fade': `${fade}%`, 'blink.on': String(on) }}
+      />
+      <Box display='flex' flexWrap='wrap' gap='2x'>
+        <Button onClick={() => setCritical(current => !current)}>{critical ? 'Back to normal' : 'Critical'}</Button>
+      </Box>
+    </Box>
+  );
+}
+
+/**
+ * Temporary, to choose how a wink fades (0018), at the same steps and fade: within the wink, which
+ * leaves it at most half a wink each way; or out over the end of the red time, back at once or after
+ * the beat, where the fade is a share of the red time.
+ */
+export const Fades: Story = {
+  args: { fade: 40 },
+  render: (args, context) => <Fading {...args} themeName={String(context.globals['theme'] ?? '')} />
 };

@@ -1,5 +1,5 @@
-import { blinkAt, fadeTime, readBlinkTiming } from './blink.js';
-import { blinkFade, blinkOn, stateDuration } from './shared.css.js';
+import { blinkAt, readBlinkTiming, winkOf } from './blink.js';
+import { blinkFade, blinkModel, blinkOn, stateDuration } from './shared.css.js';
 
 type Blinker = { element: HTMLElement; since: number };
 
@@ -16,11 +16,17 @@ function tick() {
 
   for (const { element, since } of blinkers) {
     const style = getComputedStyle(element);
-    const timing = readBlinkTiming(style.getPropertyValue(nameOf(blinkOn)), style.getPropertyValue(nameOf(blinkFade)));
+    const timing = readBlinkTiming(
+      style.getPropertyValue(nameOf(blinkOn)),
+      style.getPropertyValue(nameOf(blinkFade)),
+      style.getPropertyValue(nameOf(blinkModel))
+    );
     const { next, winking } = blinkAt(now, since, timing);
 
     if (winking !== element.hasAttribute('data-wink')) {
-      element.style.setProperty(nameOf(stateDuration), `${fadeTime(timing)}ms`);
+      const { back, out } = winkOf(timing);
+
+      element.style.setProperty(nameOf(stateDuration), `${winking ? out : back}ms`);
       element.toggleAttribute('data-wink', winking);
     }
 

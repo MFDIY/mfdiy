@@ -46,6 +46,9 @@ export const blinkOn = createVar();
 
 export const blinkFade = createVar();
 
+/** Temporary, to compare fades in `Primitives/Blink` (0018): one of `fadeModels`; unset, `wink`. */
+export const blinkModel = createVar();
+
 /**
  * How long a blinking widget's colours take to change, set by the blink's clock from the fade, so a
  * wink cuts or fades as the theme says; unset, a change takes `transition` (0018).
