@@ -58,9 +58,13 @@ const plotMinimum = createVar();
 /** The fill's and value's colour at warning: amber, or red while critical winks (0018). */
 const alarm = createVar();
 
+/** The colour at warning of the label, unit, end labels and outline: amber, or red while critical winks (0018). */
+const alert = createVar();
+
 export const bar = style({
   vars: {
     [alarm]: token('bar.fill.warning'),
+    [alert]: token('status.warning'),
     [blinkOn]: token('bar.blink.on'),
     [blinkFade]: token('bar.blink.fade'),
     [rollDuration]: token('bar.roll'),
@@ -84,7 +88,8 @@ export const bar = style({
   transition: transition('background-color', 'border-color', 'box-shadow'),
 
   selectors: {
-    '&[data-state="critical"]': { vars: { [alarm]: token('status.critical') } },
+    [`&${warned}`]: { borderColor: alert },
+    '&[data-state="critical"]': { vars: { [alarm]: token('status.critical'), [alert]: token('status.critical') } },
     [`&${critical}`]: {
       backgroundColor: token('status.critical'),
       borderColor: token('status.critical'),
@@ -98,9 +103,13 @@ const onCritical = (properties: Record<string, string>) => ({
   selectors: { [`${bar}${critical} &`]: properties }
 });
 
+/** At warning, or while critical winks, the alert's colour (0018). */
+const onWarned = { selectors: { [`${bar}${warned} &`]: { color: alert } } };
+
 /** The label, in the text colour on a critical bar. */
 export const label = style([
   { color: token('bar.label'), transition: transition('color') },
+  onWarned,
   onCritical({ color: token('status.critical.text') })
 ]);
 
@@ -121,6 +130,7 @@ export const minimum = styleVariants({
 /** The unit opposite the label, as on a Readout. */
 export const unit = style([
   { color: token('bar.unit'), fontSize: labelFontSize, transition: transition('color') },
+  onWarned,
   onCritical({ color: token('status.critical.text') })
 ]);
 
@@ -239,6 +249,7 @@ export const plot = styleVariants({
 
 export const end = style([
   { color: token('text.dim'), fontSize: endSize, lineHeight: 1, transition: transition('color') },
+  onWarned,
   onCritical({ color: token('status.critical.text') })
 ]);
 
@@ -257,8 +268,9 @@ export const low = styleVariants({
 });
 
 /**
- * The empty track, as round as `bar.track.radius`, tinted like a Readout's leading zeros when the bar
- * turns amber (0022). On a critical bar's red, the fill takes the text colour and the track a quarter of it.
+ * The empty track, as round as `bar.track.radius`, tinted when the bar turns amber, or red while
+ * critical winks: the alert's colour on the surface, never on the track's own colour, so warning
+ * and critical can't mix into the same shade (0018, 0022). On a critical bar's red, the fill takes the text colour and the track a quarter of it.
  */
 export const track = style({
   backgroundColor: token('bar.track'),
@@ -268,7 +280,7 @@ export const track = style({
 
   selectors: {
     [`${bar}${warned} &`]: {
-      backgroundColor: `color-mix(in srgb, ${alarm} 25%, ${token('bar.track')})`,
+      backgroundColor: `color-mix(in srgb, ${alarm} 25%, ${token('surface')})`,
       color: alarm
     },
     [`${bar}${critical} &`]: {

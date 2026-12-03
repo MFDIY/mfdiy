@@ -302,9 +302,10 @@ function lengthOf(number: ReadoutNumber | null): number {
  * at the ends they name. Without end labels, a recent range or thresholds, the track grows into
  * their room. A horizontal bar too short for all of it gives way in steps (`barFit`): the value
  * moves onto the top line, then the end labels go, then the lanes thin, and last the top line is
- * drawn over the track, without the lanes. Warning and critical turn the fill amber or red and tint the empty track;
- * critical fills the whole widget red, as on a Readout. A reversed bar runs the other way; segments
- * are cut out of the track while each is at least a sixth of a cell long.
+ * drawn over the track, without the lanes. Warning turns the fill, label, unit, end labels and box
+ * amber and tints the empty track; critical fills the whole widget red, as on a Readout. A reversed
+ * bar runs the other way; segments are cut out of the track while each is at least a sixth of a
+ * cell long.
  */
 export function Bar({
   characters,

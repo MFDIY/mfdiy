@@ -10,7 +10,7 @@ import { cells, critical, glow, transition, warned } from './styleHelpers.js';
 /** How many characters the value is sized for, so it fills the width without changing size as it changes. */
 export const characters = createVar();
 
-/** The value's colour at warning: amber, or red while critical winks (0018). */
+/** The colour at warning, of the value, label, unit and outline: amber, or red while critical winks (0018). */
 const alarm = createVar();
 
 const WIDE = '(min-aspect-ratio: 3 / 1)';
@@ -43,6 +43,7 @@ export const readout = style({
   transition: transition('background-color', 'border-color', 'box-shadow'),
 
   selectors: {
+    [`&${warned}:not([data-boxed="false"])`]: { borderColor: alarm },
     '&[data-boxed="false"]': { backgroundColor: 'transparent', borderColor: 'transparent' },
     '&[data-state="critical"]': { vars: { [alarm]: token('status.critical') } },
     [`&${critical}`]: {
@@ -105,6 +106,7 @@ export const label = style({
   transition: transition('color'),
 
   selectors: {
+    [`${readout}${warned} &`]: { color: alarm },
     [`${readout}${critical} &`]: { color: token('status.critical.text') }
   }
 });
@@ -114,6 +116,7 @@ export const unit = style({
   transition: transition('color'),
 
   selectors: {
+    [`${readout}${warned} &`]: { color: alarm },
     [`${readout}${critical} &`]: { color: token('status.critical.text') }
   }
 });
