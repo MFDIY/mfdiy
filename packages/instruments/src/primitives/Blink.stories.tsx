@@ -68,7 +68,7 @@ function draw(widget: Widget, critical: boolean) {
           max={100}
           min={0}
           number={hull}
-          recent={<RecentRange high={22} low={7} max={100} min={0} thresholds={thresholds} />}
+          recent={<RecentRange high={22} low={7} />}
           state={state}
           thresholds={thresholds}
           unit='%'

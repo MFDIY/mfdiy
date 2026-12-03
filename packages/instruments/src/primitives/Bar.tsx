@@ -13,6 +13,7 @@ import { zeros } from './Digits.css.js';
 import { Digits, type ReadoutNumber } from './Digits.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
+import { BarScaleContext } from './RecentRange.js';
 import { fitHorizontalBar, type BarFit } from './barFit.js';
 import { barScale, barSpan, barZones, type BarZone } from './barScale.js';
 import { pageCell } from './shared.css.js';
@@ -39,7 +40,7 @@ export type BarProps = {
   /** The value as shown, steadied and padded as its binding and options ask (0018), or `null`. */
   number: ReadoutNumber | null;
   orientation?: BarOrientation | undefined;
-  /** The value's recent history, on a rail beside the bar: a `RecentRange` (0018). */
+  /** The value's recent history, on a rail beside the bar: a `RecentRange`, which takes the bar's scale (0018). */
   recent?: ReactNode | undefined;
   /** Fills from the top or the right, such as a value counting down; the scale runs the other way. */
   reversed?: boolean | undefined;
@@ -330,6 +331,10 @@ export function Bar({
     () => barZones(thresholds, barScale(min, max, reversed), min, max),
     [thresholds, min, max, reversed]
   );
+  const scale = useMemo(
+    () => ({ max, min, orientation, reversed, thresholds }),
+    [max, min, orientation, reversed, thresholds]
+  );
   const frame = useRef<HTMLDivElement>(null);
   useBlink(frame, state === 'critical');
   const fit = useBarFit(frame, {
@@ -384,7 +389,7 @@ export function Bar({
         ) : null}
         {recent && !single ? (
           <Box className={[styles.track, styles.rail[orientation]]} overflow='hidden' position='relative'>
-            {recent}
+            <BarScaleContext value={scale}>{recent}</BarScaleContext>
           </Box>
         ) : null}
         <Box

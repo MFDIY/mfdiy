@@ -22,7 +22,7 @@ const shieldFront: BarProps = {
   min: 0,
   number: { digits: '67', sign: '', value: 67, zeros: '0' },
   orientation: 'horizontal',
-  recent: <RecentRange high={78} low={54} max={100} min={0} orientation='horizontal' />,
+  recent: <RecentRange high={78} low={54} />,
   thresholds: { low: { critical: 10, warning: 25 } },
   unit: '%',
   value: 67
@@ -35,7 +35,7 @@ const bar = (props: Partial<BarProps> = {}) => (
 );
 
 const vertical = bar({
-  recent: <RecentRange high={78} low={54} max={100} min={0} orientation='vertical' />,
+  recent: <RecentRange high={78} low={54} />,
   orientation: 'vertical'
 });
 

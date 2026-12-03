@@ -104,15 +104,7 @@ function BarWidget(props: WidgetProps) {
       orientation={orientation}
       recent={
         input?.history && input.recorded ? (
-          <HistoryRange
-            max={max}
-            min={min}
-            orientation={orientation}
-            recorded={input.recorded}
-            reversed={reversed}
-            seconds={input.history.seconds}
-            thresholds={input.thresholds}
-          />
+          <HistoryRange recorded={input.recorded} seconds={input.history.seconds} />
         ) : undefined
       }
       reversed={reversed}
