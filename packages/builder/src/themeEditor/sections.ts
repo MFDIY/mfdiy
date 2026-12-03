@@ -42,7 +42,7 @@ export const themeSections: readonly ThemeSection[] = [
   {
     id: 'text',
     title: 'Typography',
-    specimen: 'readout',
+    specimen: 'typography',
     size: { columns: 7, rows: 4 },
     tokens: ['font.text', 'font.numeric', 'label.case', 'label.tracking']
   },

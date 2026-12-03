@@ -10,11 +10,14 @@ import { Bar, CornerBox, Label, Light, Pressable, Readout, RecentRange, Trace } 
 const noop = () => undefined;
 
 const wave = {
-  value: Array.from({ length: 48 }, (_, index) => 180 + 40 * Math.sin(index / 5) + 12 * Math.sin(index / 1.7)),
+  value: Array.from({ length: 48 }, (_, index) => 400 + 40 * Math.sin(index / 5) + 12 * Math.sin(index / 1.7)),
   x: Array.from({ length: 48 }, (_, index) => index / 47)
 };
 
-const speed = { digits: '212', sign: '', value: 212, zeros: '0' };
+const speed = { digits: '420', sign: '', value: 420, zeros: '0' };
+
+/** Every digit, with a leading zero, for the fonts to be judged by. */
+const allDigits = { digits: '123456789', sign: '', value: 123456789, zeros: '0' };
 
 export const specimens = {
   barCritical: (
@@ -40,12 +43,12 @@ export const specimens = {
         label='Shield front'
         max={100}
         min={0}
-        number={{ digits: '62', sign: '', value: 62, zeros: '0' }}
+        number={{ digits: '67', sign: '', value: 67, zeros: '0' }}
         orientation='horizontal'
         recent={<RecentRange high={78} low={54} max={100} min={0} orientation='horizontal' />}
         thresholds={{ low: { critical: 10, warning: 25 } }}
         unit='%'
-        value={62}
+        value={67}
       />
     </CornerBox>
   ),
@@ -67,7 +70,7 @@ export const specimens = {
   ),
   boxModel: (
     <Pressable onPress={noop}>
-      <Readout boxed label='Velocity' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
+      <Readout boxed label='Velocity' surface={<Trace max={480} min={320} points={wave} />} unit='m/s' value={speed} />
     </Pressable>
   ),
   key: (
@@ -112,7 +115,7 @@ export const specimens = {
   ),
   pressableReadout: (
     <Pressable onPress={noop}>
-      <Readout boxed label='Velocity' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
+      <Readout boxed label='Velocity' surface={<Trace max={480} min={320} points={wave} />} unit='m/s' value={speed} />
     </Pressable>
   ),
   pressAccepted: (
@@ -145,9 +148,21 @@ export const specimens = {
       <Label text='Waiting' />
     </Pressable>
   ),
+  /** A word with ascenders and descenders, seen once labels aren't in capitals, over every digit. */
+  typography: (
+    <CornerBox>
+      <Readout
+        boxed
+        label='Hydrogen supply'
+        surface={<Trace max={480} min={320} points={wave} />}
+        unit='kg'
+        value={allDigits}
+      />
+    </CornerBox>
+  ),
   readout: (
     <CornerBox>
-      <Readout boxed label='Velocity' surface={<Trace max={260} min={100} points={wave} />} unit='m/s' value={speed} />
+      <Readout boxed label='Velocity' surface={<Trace max={480} min={320} points={wave} />} unit='m/s' value={speed} />
     </CornerBox>
   ),
   readoutCritical: (
