@@ -345,7 +345,7 @@ export const labelManifest: WidgetManifest = {
   actionable: true,
   defaultSize,
   minSize: { columns: 1, rows: 1 },
-  tokens: ['text', 'label.key', 'line', ...pressTokens],
+  tokens: ['label.text', 'label.key.text', 'label.key.surface', 'label.key.line', ...pressTokens],
   Component: LabelWidget
 };
 

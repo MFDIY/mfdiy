@@ -252,11 +252,29 @@ export const tokens = {
   },
 
   /* ---------------- Component ---------------- */
-  'label.key': {
+  'label.text': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'text',
+    description: 'Label: its text, without an action, on the page.'
+  },
+  'label.key.text': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'text',
+    description: "Label: its text, when it has an action, on its key's surface."
+  },
+  'label.key.surface': {
     tier: 'component',
     type: 'color',
     fallback: 'surface',
     description: 'Label: its key, when it has an action, so it sits among Lights as one more key.'
+  },
+  'label.key.line': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'line',
+    description: "Label: its key's outline, when it has an action."
   },
   'light.on': {
     tier: 'component',

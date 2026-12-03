@@ -9,10 +9,14 @@ import { pressable } from './Pressable.css.js';
 export const label = style({
   border: `${token('border.width')} solid transparent`,
   borderRadius: token('radius'),
-  color: token('text'),
+  color: token('label.text'),
   padding: legendFramePadding,
 
   selectors: {
-    [`${pressable} &`]: { backgroundColor: token('label.key'), borderColor: token('line') }
+    [`${pressable} &`]: {
+      backgroundColor: token('label.key.surface'),
+      borderColor: token('label.key.line'),
+      color: token('label.key.text')
+    }
   }
 });

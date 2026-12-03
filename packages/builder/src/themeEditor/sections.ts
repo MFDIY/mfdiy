@@ -151,8 +151,9 @@ export const themeSections: readonly ThemeSection[] = [
   {
     id: 'label',
     title: 'Label',
-    specimen: 'key',
-    tokens: ['label.key'],
+    page: { columns: 1, specimens: ['label', 'key'] },
+    specimen: 'label',
+    tokens: ['label.text', 'label.key.surface', 'label.key.line', 'label.key.text'],
     widget: true
   }
 ];
