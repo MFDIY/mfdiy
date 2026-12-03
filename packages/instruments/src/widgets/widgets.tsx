@@ -201,6 +201,8 @@ export const lightManifest: WidgetManifest = {
     'light.warning.text',
     'light.critical',
     'light.critical.text',
+    'light.glow',
+    'light.rim.width',
     ...pressTokens
   ],
   Component: LightWidget

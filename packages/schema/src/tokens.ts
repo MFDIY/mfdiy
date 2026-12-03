@@ -252,6 +252,12 @@ export const tokens = {
     description: 'Light: legend when on, if not the colour of its rim.'
   },
   'light.off': { tier: 'component', type: 'color', fallback: 'surface', description: 'Light: lens when off.' },
+  'light.glow': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'glow',
+    description: 'Light: blur radius of its glow when lit, and of its legend. 0 turns it off.'
+  },
   'light.rim.width': {
     tier: 'component',
     type: 'length',

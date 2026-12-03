@@ -70,9 +70,9 @@ export const light = style({
   selectors: {
     '&[data-lit]': {
       borderColor: token('light.on'),
-      boxShadow: `${glow(token('light.on'))}, inset ${glow(token('light.on'))}, inset 0 0 0 max(0px, calc(${token('light.rim.width')} - ${token('border.width')})) ${token('light.on')}`,
+      boxShadow: `${glow(token('light.on'), token('light.glow'))}, inset ${glow(token('light.on'), token('light.glow'))}, inset 0 0 0 max(0px, calc(${token('light.rim.width')} - ${token('border.width')})) ${token('light.on')}`,
       color: token('light.on.text'),
-      textShadow: `0 0 ${token('glow')} ${token('light.on')}`
+      textShadow: `0 0 ${token('light.glow')} ${token('light.on')}`
     }
   }
 });

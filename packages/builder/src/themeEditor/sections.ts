@@ -35,16 +35,22 @@ export const themeSections: readonly ThemeSection[] = [
   {
     id: 'surfaces',
     title: 'Colours',
+    page: { columns: 1, specimens: ['pressableReadout', 'lightOn'] },
     specimen: 'pressableReadout',
     size: { columns: 7, rows: 4 },
-    tokens: ['background', 'surface', 'line', 'text', 'text.dim', 'text.faint', 'accent', 'history']
-  },
-  {
-    id: 'text',
-    title: 'Typography',
-    specimen: 'typography',
-    size: { columns: 7, rows: 4 },
-    tokens: ['font.text', 'font.numeric', 'label.case', 'label.tracking']
+    tokens: [
+      'background',
+      'surface',
+      'line',
+      'text',
+      'text.dim',
+      'text.faint',
+      'history',
+      'press.cue',
+      'accent',
+      'status.on',
+      'glow'
+    ]
   },
   {
     id: 'alerts',
@@ -53,6 +59,13 @@ export const themeSections: readonly ThemeSection[] = [
     specimen: 'readoutCritical',
     size: { columns: 7, rows: 4 },
     tokens: ['status.warning', 'status.critical', 'status.critical.text']
+  },
+  {
+    id: 'text',
+    title: 'Typography',
+    specimen: 'typography',
+    size: { columns: 7, rows: 4 },
+    tokens: ['font.text', 'font.numeric', 'label.case', 'label.tracking']
   },
   {
     id: 'box',
@@ -78,7 +91,7 @@ export const themeSections: readonly ThemeSection[] = [
     },
     specimen: 'keyPending',
     size: { columns: 3, rows: 2 },
-    tokens: ['press.cue', 'press.pending', 'press.accepted', 'press.failed', 'press.ripple', 'duration']
+    tokens: ['press.pending', 'press.accepted', 'press.failed', 'press.ripple', 'duration']
   },
   {
     id: 'readout',
@@ -115,7 +128,6 @@ export const themeSections: readonly ThemeSection[] = [
     specimen: 'lightOn',
     size: { columns: 4, rows: 3 },
     tokens: [
-      'status.on',
       'light.on',
       'light.on.text',
       'light.off',
@@ -125,7 +137,7 @@ export const themeSections: readonly ThemeSection[] = [
       'light.warning.text',
       'light.critical',
       'light.critical.text',
-      'glow'
+      'light.glow'
     ],
     widget: true
   },

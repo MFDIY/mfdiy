@@ -31,16 +31,16 @@ export const light = style({
     '&[data-tint="critical"]': { vars: { [tint]: token('light.critical') } },
     '&:is([data-state="on"], [data-state="warning"])': {
       borderColor: lit,
-      boxShadow: `${glow(lit)}, inset ${glow(lit)}, inset 0 0 0 ${rimSpread} ${lit}`,
+      boxShadow: `${glow(lit, token('light.glow'))}, inset ${glow(lit, token('light.glow'))}, inset 0 0 0 ${rimSpread} ${lit}`,
       color: litLegend,
-      textShadow: `0 0 ${token('glow')} ${lit}`
+      textShadow: `0 0 ${token('light.glow')} ${lit}`
     },
     '&[data-state="on"]': { vars: { [lit]: token('light.on'), [litLegend]: token('light.on.text') } },
     '&[data-state="warning"]': { vars: { [lit]: token('light.warning'), [litLegend]: token('light.warning.text') } },
     '&[data-state="critical"]': {
       backgroundColor: token('light.critical'),
       borderColor: token('light.critical'),
-      boxShadow: glow(token('light.critical')),
+      boxShadow: glow(token('light.critical'), token('light.glow')),
       color: token('light.critical.text')
     }
   }
