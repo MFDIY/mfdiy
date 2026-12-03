@@ -70,3 +70,12 @@ export const Interaction = {
   },
   tags: ['!dev']
 } satisfies Story;
+
+/** The Widgets heading on a tablet, over the sections each kind of widget has of its own. */
+export const Widgets = {
+  globals: { viewport: { value: 'tablet', isRotated: false } },
+  play: () => {
+    document.getElementById('theme-widgets-title')?.scrollIntoView();
+  },
+  tags: ['!dev']
+} satisfies Story;

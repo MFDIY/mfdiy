@@ -7,7 +7,7 @@ import * as styles from './ThemePanel.css.js';
 import { resolvedValue, TokenField } from './TokenField.js';
 import { ReferenceGrid, ReferencePage, ReferenceWidget } from './WidgetArea.js';
 import { drawings } from './drawings.js';
-import { scaleSection, themeSections } from './sections.js';
+import { scaleSection, themeSections, type ThemeSection } from './sections.js';
 import { specimens } from './specimens.js';
 
 /** The id of a section's element, to scroll it into view when a part of the overview is pressed. */
@@ -32,38 +32,72 @@ export function ThemePanel({ onChange, values }: ThemePanelProps) {
       <Section id={scaleSection.id} spanning title={scaleSection.title}>
         <Palette onChange={onChange} values={values} />
       </Section>
-      {themeSections.map(section => (
-        <Section
-          head={
-            <>
-              {section.grid ? (
-                <ReferenceGrid size={section.size} values={values}>
-                  {section.grid.map(name => specimens[name])}
-                </ReferenceGrid>
-              ) : section.page ? (
-                <ReferencePage columns={2} size={section.size} values={values}>
-                  {section.page.map(name => specimens[name])}
-                </ReferencePage>
-              ) : (
-                <ReferenceWidget size={section.size} values={values}>
-                  {specimens[section.specimen]}
-                </ReferenceWidget>
-              )}
-              {drawings[section.id]?.(values)}
-            </>
-          }
-          id={section.id}
-          key={section.id}
-          title={section.title}
-        >
-          <Stack spacing='4x'>
-            {section.tokens.map(name => (
-              <TokenField key={name} name={name} onChange={onChange} values={values} />
-            ))}
+      {themeSections
+        .filter(section => !section.widget)
+        .map(section => (
+          <TokenSection key={section.id} onChange={onChange} section={section} values={values} />
+        ))}
+      <Box aria-labelledby={WIDGETS_HEADING} tagName='section'>
+        <Stack spacing='6x'>
+          <Stack spacing='2x'>
+            <Text id={WIDGETS_HEADING} tagName='h2' variant='heading'>
+              Widgets
+            </Text>
+            <Text color='text.dim' variant='body'>
+              Widgets follow the choices above. Change any of them here for one kind of widget.
+            </Text>
           </Stack>
-        </Section>
-      ))}
+          {themeSections
+            .filter(section => section.widget)
+            .map(section => (
+              <TokenSection key={section.id} level='h3' onChange={onChange} section={section} values={values} />
+            ))}
+        </Stack>
+      </Box>
     </Stack>
+  );
+}
+
+const WIDGETS_HEADING = 'theme-widgets-title';
+
+type TokenSectionProps = ThemePanelProps & {
+  /** The title's heading level: `h3` under the Widgets heading. */
+  level?: 'h2' | 'h3' | undefined;
+  section: ThemeSection;
+};
+
+/** A section of tokens, headed by its widget and, where it sets lengths, a drawing. */
+function TokenSection({ level = 'h2', onChange, section, values }: TokenSectionProps) {
+  return (
+    <Section
+      head={
+        <>
+          {section.grid ? (
+            <ReferenceGrid size={section.size} values={values}>
+              {section.grid.map(name => specimens[name])}
+            </ReferenceGrid>
+          ) : section.page ? (
+            <ReferencePage columns={2} size={section.size} values={values}>
+              {section.page.map(name => specimens[name])}
+            </ReferencePage>
+          ) : (
+            <ReferenceWidget size={section.size} values={values}>
+              {specimens[section.specimen]}
+            </ReferenceWidget>
+          )}
+          {drawings[section.id]?.(values)}
+        </>
+      }
+      id={section.id}
+      level={level}
+      title={section.title}
+    >
+      <Stack spacing='4x'>
+        {section.tokens.map(name => (
+          <TokenField key={name} name={name} onChange={onChange} values={values} />
+        ))}
+      </Stack>
+    </Section>
   );
 }
 
@@ -72,17 +106,19 @@ type SectionProps = {
   /** Under the title: above the fields, or beside them where there's room. */
   head?: ReactNode | undefined;
   id: string;
+  /** The title's heading level. Defaults to `h2`. */
+  level?: 'h2' | 'h3' | undefined;
   /** Spans both columns, its title above it, where two columns fit. */
   spanning?: boolean | undefined;
   title: string;
 };
 
-function Section({ children, head, id, spanning = false, title }: SectionProps) {
+function Section({ children, head, id, level = 'h2', spanning = false, title }: SectionProps) {
   const headingId = `${sectionElementId(id)}-title`;
   const heading = (
     <Sticky>
       <Box paddingBottom='2x' paddingTop='2x'>
-        <Text id={headingId} tagName='h2' variant='heading'>
+        <Text id={headingId} tagName={level} variant='heading'>
           {title}
         </Text>
       </Box>

@@ -20,6 +20,8 @@ export type ThemeSection = {
   specimen: SpecimenName;
   title: string;
   tokens: readonly TokenName[];
+  /** One kind of widget's own tokens: shown last, under the Widgets heading. */
+  widget?: boolean | undefined;
 };
 
 export const scaleSection = {
@@ -79,7 +81,8 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Readout',
     specimen: 'readout',
     size: { columns: 7, rows: 4 },
-    tokens: ['readout.label', 'readout.value', 'readout.unit', 'digits.zeros', 'history']
+    tokens: ['readout.label', 'readout.value', 'readout.unit', 'digits.zeros', 'history'],
+    widget: true
   },
   {
     id: 'bar',
@@ -98,7 +101,8 @@ export const themeSections: readonly ThemeSection[] = [
       'bar.fill.radius',
       'bar.range.radius',
       'bar.threshold.radius'
-    ]
+    ],
+    widget: true
   },
   {
     id: 'light',
@@ -117,14 +121,16 @@ export const themeSections: readonly ThemeSection[] = [
       'light.critical',
       'light.critical.text',
       'glow'
-    ]
+    ],
+    widget: true
   },
   {
     id: 'label',
     title: 'Label',
     specimen: 'key',
     size: { columns: 4, rows: 3 },
-    tokens: ['label.key']
+    tokens: ['label.key'],
+    widget: true
   }
 ];
 
