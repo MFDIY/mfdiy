@@ -65,6 +65,8 @@ export type SegmentedControlProps = {
   disabled?: boolean | undefined;
   /** Explains what's wrong with the choice. Shown under the field, which turns red. */
   error?: string | undefined;
+  /** Keeps the label for assistive technology only, where what's around the control already names it, such as a filter under a heading. */
+  hideLabel?: boolean | undefined;
   /** Two to four short options; use `Select` for more. */
   items: readonly SegmentedControlItem[];
   label: string;
@@ -84,6 +86,7 @@ export function SegmentedControl({
   description,
   disabled = false,
   error,
+  hideLabel = false,
   items,
   label,
   onChange,
@@ -92,7 +95,7 @@ export function SegmentedControl({
   const id = useId();
 
   return (
-    <Field description={description} disabled={disabled} error={error} label={label}>
+    <Field description={description} disabled={disabled} error={error} hideLabel={hideLabel} label={label}>
       <RadioGroup
         className={frameClass({ disabled, invalid: Boolean(error) })}
         disabled={disabled}

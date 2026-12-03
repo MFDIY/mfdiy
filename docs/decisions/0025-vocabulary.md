@@ -1,7 +1,7 @@
 # 0025: Vocabulary
 
 - **Status:** Accepted
-- **Date:** 2026-11-27 (updated 2026-12-02: alerts; theme and override; profile editor, theme editor and seed; unit; 2026-12-03: built-in theme, display mode, import and export)
+- **Date:** 2026-11-27 (updated 2026-12-02: alerts; theme and override; profile editor, theme editor and seed; unit; 2026-12-03: built-in theme, display mode, import and export, the Themes tab's filter)
 
 ## Context
 
@@ -37,6 +37,7 @@ Help text called the same thing a screen, a display and a profile, and the landi
 | Making a theme from a file, and saving one as a file (0028)                              | **import**, **export** ("Import", "Export")                               | upload, download, load, open, share      |
 | Whether a theme is dark or light (0028)                                                  | **display mode** ("Display mode": Dark, Light)                            | background, brightness, scheme           |
 | A theme that comes with MFDIY and can't be changed (0028)                                | **built-in theme** ("Phosphor is built in"; a copy: "Duplicate")          | shipped, stock, preset, default, clone   |
+| The Themes tab's filter (0028): every theme, the built-in themes, the player's own       | **All themes**, **Official**, **Custom** (the maintainer, 2026-12-03)     | Built-in, Mine, Yours                    |
 | What a theme's lengths are measured in: a thousandth of the screen's shorter side (0022) | **unit** ("Gap: 15 units")                                                | px, pixel, point                         |
 
 - **Page** is the MFD term, kept even though people also know web pages. Where the browser page is meant, say something else ("Reload and try again").

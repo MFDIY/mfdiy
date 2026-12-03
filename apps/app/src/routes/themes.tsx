@@ -4,7 +4,18 @@ import type { ReactNode } from 'react';
 import { BuiltInThemeDialog, NewThemeDialog } from '@mfdiy/builder';
 import { findThemeOption, seedTokens, ThemePreview, themeOptions } from '@mfdiy/instruments';
 import { THEME_SCHEMA_VERSION, type Theme } from '@mfdiy/schema';
-import { Box, Button, IconButton, Inline, Link, Stack, Text, Tiles, useToast } from '@mfdiy/ui/components';
+import {
+  Box,
+  Button,
+  IconButton,
+  Inline,
+  Link,
+  SegmentedControl,
+  Stack,
+  Text,
+  Tiles,
+  useToast
+} from '@mfdiy/ui/components';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
@@ -16,11 +27,20 @@ import { ThemeDialog } from '../themes/ThemeDialog.js';
 import { pickThemeFile, unreadableThemeText } from '../themes/themeFiles.js';
 import { NEW_THEME_NAME, themeFailureText } from '../themes/themeText.js';
 
+const themeFilters = [
+  { label: 'All themes', value: 'all' },
+  { label: 'Official', value: 'official' },
+  { label: 'Custom', value: 'custom' }
+] as const;
+
+type ThemeFilter = (typeof themeFilters)[number]['value'];
+
 /**
  * The home page's Themes tab, at `/themes` (0028): the built-in themes, which can't be changed, so
  * choosing one offers to duplicate it or start a new theme, then the player's own, kept on the
  * bridge, each opening in the theme editor, with Rename, Duplicate, Export and Delete behind "…".
- * New starts a theme from a seed; Import makes one from a file.
+ * New starts a theme from a seed; Import makes one from a file. A filter under the heading shows all
+ * of them, only the built-in themes (Official) or only the player's own (Custom).
  */
 export default function Themes() {
   const { status } = useConnection();
@@ -33,6 +53,7 @@ export default function Themes() {
   const [creating, setCreating] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
+  const [filter, setFilter] = useState<ThemeFilter>('all');
 
   const builtIn = findThemeOption(builtInId ?? undefined, themeOptions);
   const more = stored?.find(candidate => candidate.id === moreId);
@@ -93,8 +114,22 @@ export default function Themes() {
             </Button>
           </Inline>
         </Inline>
+        <Box maxWidth='column'>
+          <SegmentedControl
+            hideLabel
+            items={themeFilters}
+            label='Show'
+            onChange={value => setFilter(themeFilters.find(item => item.value === value)?.value ?? 'all')}
+            value={filter}
+          />
+        </Box>
+        {filter === 'custom' && own?.length === 0 ? (
+          <Text color='text.dim' variant='body'>
+            No custom themes yet. Start a new one, or duplicate an official one.
+          </Text>
+        ) : null}
         <Tiles spacing='4x' tagName='ul'>
-          {themeOptions.map(({ id, theme }) => (
+          {(filter === 'custom' ? [] : themeOptions).map(({ id, theme }) => (
             <ThemeCard key={id} theme={theme}>
               {card => (
                 <Box {...cardFrame} {...buttonReset} onClick={() => setBuiltInId(id)} tagName='button' type='button'>
@@ -103,7 +138,7 @@ export default function Themes() {
               )}
             </ThemeCard>
           ))}
-          {own?.map(({ id, theme }) => (
+          {(filter === 'official' ? [] : (own ?? [])).map(({ id, theme }) => (
             <ThemeCard key={id} onMore={() => setMoreId(id)} theme={theme}>
               {card => (
                 <Link {...cardFrame} to={themePath(id)}>
