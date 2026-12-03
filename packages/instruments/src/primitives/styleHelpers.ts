@@ -9,15 +9,24 @@ export const glow = (color: string, radius = token('glow')) =>
   `0 0 ${radius} color-mix(in srgb, ${color} 60%, transparent)`;
 
 /**
- * Eases a change of state, such as a colour turning amber, over `transition`; while critical
+ * How long a change of state or value takes to show, and a digit to roll to the next: the same on
+ * every MFD, not a theme's to set (0022). Only the blink is themable, in steps of its beat (0018).
+ */
+export const TRANSITION_MS = 250;
+
+/** `TRANSITION_MS` as CSS. */
+export const TRANSITION = `${TRANSITION_MS}ms`;
+
+/**
+ * Eases a change of state, such as a colour turning amber, over `TRANSITION`; while critical
  * blinks, over the wink's fade instead (0018).
  */
 export const transition = (...properties: string[]) =>
-  properties.map(property => `${property} ${fallbackVar(stateDuration, token('transition'))} ease`).join(', ');
+  properties.map(property => `${property} ${fallbackVar(stateDuration, TRANSITION)} ease`).join(', ');
 
-/** Eases a change of value, such as a bar's fill moving, over `transition`, blinking or not. */
+/** Eases a change of value, such as a bar's fill moving, over `TRANSITION`, blinking or not. */
 export const valueTransition = (...properties: string[]) =>
-  properties.map(property => `${property} ${token('transition')} ease`).join(', ');
+  properties.map(property => `${property} ${TRANSITION} ease`).join(', ');
 
 /** A critical widget, between winks: filled red (0018). */
 export const critical = '[data-state="critical"]:not([data-wink])';

@@ -107,7 +107,7 @@ export const chromeTokens = {
 
   /* Motion */
   'duration.click': '60ms',
-  'duration.short': mfdiy['duration'],
+  'duration.short': '150ms',
   'duration.long': '300ms'
 } as const;
 

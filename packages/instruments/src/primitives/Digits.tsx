@@ -4,6 +4,7 @@ import { memo, useRef, useState, type TransitionEvent } from 'react';
 
 import * as styles from './Digits.css.js';
 import { drumLines, drumReach, type BlurLevel } from './Digits.css.js';
+import { TRANSITION_MS } from './styleHelpers.js';
 
 /** A number split for display: its sign, the leading zeros drawn dim, then the digits that count (0022). */
 export type ReadoutNumber = {
@@ -14,8 +15,8 @@ export type ReadoutNumber = {
 };
 
 const DRUM_TEXT = Array.from({ length: drumLines }, (_, index) => (10 - (index % 10)) % 10).join(' ');
-/** How long a roll takes, the theme's `readout.roll` or `bar.roll`, in seconds; a guess until themes change it. */
-const ROLL_SECONDS = 0.25;
+/** How long a roll takes, in seconds: the same on every MFD (`TRANSITION_MS`, 0022). */
+const ROLL_SECONDS = TRANSITION_MS / 1000;
 /**
  * A ratchet, like steady numbers' (0018): a drum that keeps rolling the way it went blurs by its
  * speed, but one that turns back blurs only past this many digits, as a digit jittering between two

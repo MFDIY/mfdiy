@@ -63,7 +63,6 @@ export const phosphor: PrimitiveTokenValues = {
   'corner.width': '0.26cqmin',
   'corner.gap': '0.39cqmin',
   glow: '0.3cqmin',
-  duration: '250ms',
   'blink.on': '10',
   'blink.fade': '0'
 };

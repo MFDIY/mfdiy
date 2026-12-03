@@ -28,17 +28,7 @@ export const THEME_SCHEMA_VERSION = 3;
  * (`0.12` is 12 % of a cell), for what keeps its proportion to the widget's labels on any grid
  * (0018); `steps` is a whole number of the blink's steps, from 0 to `BLINK_STEPS` (0018).
  */
-export const tokenTypes = [
-  'color',
-  'length',
-  'tracking',
-  'cells',
-  'percentage',
-  'font',
-  'duration',
-  'keyword',
-  'steps'
-] as const;
+export const tokenTypes = ['color', 'length', 'tracking', 'cells', 'percentage', 'font', 'keyword', 'steps'] as const;
 
 /**
  * How many steps the blink's beat, one second, is cut into (0018). Every blinking widget counts
@@ -202,7 +192,6 @@ export const tokens = {
     type: 'length',
     description: 'Blur radius of the glow around lit elements. 0 turns it off.'
   },
-  duration: { tier: 'primitive', type: 'duration', description: 'Duration of value and state transitions.' },
   'blink.on': {
     tier: 'primitive',
     type: 'steps',
@@ -260,18 +249,6 @@ export const tokens = {
     type: 'length',
     fallback: 'glow',
     description: 'Blur radius of the glow around what is critical. 0 turns it off.'
-  },
-  transition: {
-    tier: 'semantic',
-    type: 'duration',
-    fallback: 'duration',
-    description: 'How long a change of state or value takes to show, such as a colour turning amber.'
-  },
-  'digits.roll': {
-    tier: 'semantic',
-    type: 'duration',
-    fallback: 'transition',
-    description: 'How long a digit takes to roll to the next, on every widget that rolls its digits.'
   },
   track: {
     tier: 'semantic',
@@ -512,18 +489,6 @@ export const tokens = {
     sharesBeatWith: 'bar.blink.on',
     description: 'Bar: how many steps of the beat it takes to fade into the wink while critical blinks.'
   },
-  'readout.roll': {
-    tier: 'component',
-    type: 'duration',
-    fallback: 'digits.roll',
-    description: 'Readout: how long a digit takes to roll to the next.'
-  },
-  'bar.roll': {
-    tier: 'component',
-    type: 'duration',
-    fallback: 'digits.roll',
-    description: 'Bar: how long a digit takes to roll to the next.'
-  },
   'readout.history': {
     tier: 'component',
     type: 'color',
@@ -694,8 +659,6 @@ const CELLS_PATTERN = /^(?:0(?:\.\d+)?|\.\d+|1(?:\.0+)?)$/;
 /** A whole or decimal percentage from 0 to 100. */
 const PERCENTAGE_PATTERN = /^(?:100|\d{1,2}(?:\.\d+)?)%$/;
 
-const DURATION_PATTERN = new RegExp(`^${NUMBER}(?:ms|s)$`, 'i');
-
 const STEPS_PATTERN = /^\d{1,2}$/;
 
 export function isValidTokenValue(token: TokenName, value: string): boolean {
@@ -718,8 +681,6 @@ export function isValidTokenValue(token: TokenName, value: string): boolean {
       return CELLS_PATTERN.test(trimmed);
     case 'percentage':
       return PERCENTAGE_PATTERN.test(trimmed);
-    case 'duration':
-      return DURATION_PATTERN.test(trimmed);
     case 'steps':
       return STEPS_PATTERN.test(trimmed) && Number(trimmed) <= BLINK_STEPS;
     case 'font':

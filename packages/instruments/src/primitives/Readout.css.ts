@@ -2,7 +2,7 @@ import { createVar, globalStyle, style } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { rollDuration, zeros, zerosColor } from './Digits.css.js';
+import { zeros, zerosColor } from './Digits.css.js';
 import { fill as traceFill } from './Trace.css.js';
 import { advance, blinkFade, blinkOn, labelFontSize } from './shared.css.js';
 import { cells, critical, glow, transition, warned } from './styleHelpers.js';
@@ -31,7 +31,6 @@ export const readout = style({
     [alarm]: token('readout.warning'),
     [blinkOn]: token('readout.blink.on'),
     [blinkFade]: token('readout.blink.fade'),
-    [rollDuration]: token('readout.roll'),
     [zerosColor]: token('readout.zeros')
   },
   backgroundColor: token('surface'),

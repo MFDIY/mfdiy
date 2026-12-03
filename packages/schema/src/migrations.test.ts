@@ -21,8 +21,7 @@ describe('migrateTokenValuesV1', () => {
       'neutral.9': '#b9ffd3',
       'accent.8': '#59ff9c',
       'accent.2': '#0f2017',
-      radius: '0.5cqmin',
-      duration: '250ms'
+      radius: '0.5cqmin'
     });
   });
 

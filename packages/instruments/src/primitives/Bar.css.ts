@@ -2,10 +2,10 @@ import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/c
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { rollDuration, zeros, zerosColor } from './Digits.css.js';
+import { zeros, zerosColor } from './Digits.css.js';
 import { advance, blinkFade, blinkOn, labelFontSize, radius } from './shared.css.js';
 import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LANE, THIN_LANE } from './sizes.js';
-import { cells, critical, glow, transition, valueTransition, warned } from './styleHelpers.js';
+import { cells, critical, glow, transition, TRANSITION, valueTransition, warned } from './styleHelpers.js';
 
 /** Where a part starts along the scale, from 0 (low end) to 1 (high end). */
 export const from = createVar();
@@ -67,7 +67,6 @@ export const bar = style({
     [alert]: token('bar.warning'),
     [blinkOn]: token('bar.blink.on'),
     [blinkFade]: token('bar.blink.fade'),
-    [rollDuration]: token('bar.roll'),
     [zerosColor]: token('bar.zeros'),
     [radius]: token('radius'),
     [laneThickness]: cells(LANE),
@@ -207,7 +206,7 @@ export const overlay = style({
   vars: { [inkAhead]: ahead, [inkBehind]: behind },
   fontSize: `min(${cells(LABEL)}, 70cqh)`,
   paddingInline: gap,
-  transition: `${inkAhead} ${token('transition')} ease, ${inkBehind} ${token('transition')} ease`
+  transition: `${inkAhead} ${TRANSITION} ease, ${inkBehind} ${TRANSITION} ease`
 });
 
 globalStyle(`${bar} ${overlay} *`, { fontSize: 'inherit' });

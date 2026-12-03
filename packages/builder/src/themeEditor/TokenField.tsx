@@ -57,7 +57,7 @@ export type TokenFieldProps = {
  * palette, which the palette's own steps set in hex; a choice of fonts or keywords; a length in
  * units (0022), letter spacing in `em`, a share of the cell as a percentage, the blink's steps out
  * of twelve (a fade at most what its steps on leave, and lowered to fit when they change; idle at
- * 0 on), or a percentage or a duration typed out. A token that falls back to another shows what it follows while it has no
+ * 0 on), or a percentage typed out. A token that falls back to another shows what it follows while it has no
  * value of its own; clearing it follows again.
  * Labelled by the token's name for now; the words players read are to be chosen (0025).
  */
@@ -195,7 +195,7 @@ type TypedFieldProps = {
   value: string;
 };
 
-/** A length, percentage or duration as typed: passed on only once it's valid, as a colour is. */
+/** A length or percentage as typed: passed on only once it's valid, as a colour is. */
 function TypedField({ description, follows, name, onChange, value }: TypedFieldProps) {
   const [draft, setDraft] = useState<string | null>(null);
   const text = draft ?? value;

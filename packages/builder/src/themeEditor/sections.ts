@@ -62,21 +62,13 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Warning and critical',
     page: { columns: 1, specimens: ['shieldWarning', 'readoutCritical'] },
     specimen: 'readoutCritical',
-    tokens: [
-      'status.warning',
-      'status.critical',
-      'status.critical.text',
-      'critical.glow',
-      'blink.on',
-      'blink.fade',
-      'transition'
-    ]
+    tokens: ['status.warning', 'status.critical', 'status.critical.text', 'critical.glow', 'blink.on', 'blink.fade']
   },
   {
     id: 'text',
     title: 'Typography',
     specimen: 'typography',
-    tokens: ['font.text', 'font.numeric', 'label.case', 'label.tracking', 'digits.roll']
+    tokens: ['font.text', 'font.numeric', 'label.case', 'label.tracking']
   },
   {
     id: 'box',
@@ -100,7 +92,7 @@ export const themeSections: readonly ThemeSection[] = [
     },
     size: { columns: 3, rows: 2 },
     specimen: 'keyPending',
-    tokens: ['press.pending', 'press.accepted', 'press.failed', 'press.glow', 'press.ripple', 'duration']
+    tokens: ['press.pending', 'press.accepted', 'press.failed', 'press.glow', 'press.ripple']
   },
   {
     id: 'readout',
@@ -115,7 +107,6 @@ export const themeSections: readonly ThemeSection[] = [
       'readout.zeros',
       'readout.warning',
       'readout.critical',
-      'readout.roll',
       'readout.glow',
       'readout.blink.on',
       'readout.blink.fade'
@@ -143,7 +134,6 @@ export const themeSections: readonly ThemeSection[] = [
       'bar.fill.warning',
       'bar.track.tint',
       'bar.critical',
-      'bar.roll',
       'bar.track.radius',
       'bar.fill.radius',
       'bar.range.radius',
