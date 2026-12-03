@@ -16,8 +16,8 @@ const wave = {
 
 const speed = { digits: '420', sign: '', value: 420, zeros: '0' };
 
-/** Every digit, with a leading zero, for the fonts to be judged by. */
-const allDigits = { digits: '123456789', sign: '', value: 123456789, zeros: '0' };
+/** Digits with a leading zero, for the fonts to be judged by. */
+const sampleDigits = { digits: '6789', sign: '', value: 6789, zeros: '0' };
 
 export const specimens = {
   barCritical: (
@@ -148,7 +148,7 @@ export const specimens = {
       <Label text='Waiting' />
     </Pressable>
   ),
-  /** A word with ascenders and descenders, seen once labels aren't in capitals, over every digit. */
+  /** A word with ascenders and descenders, seen once labels aren't in capitals, over sample digits. */
   typography: (
     <CornerBox>
       <Readout
@@ -156,7 +156,7 @@ export const specimens = {
         label='Hydrogen supply'
         surface={<Trace max={480} min={320} points={wave} />}
         unit='kg'
-        value={allDigits}
+        value={sampleDigits}
       />
     </CornerBox>
   ),
@@ -172,7 +172,7 @@ export const specimens = {
         label='Shield'
         state='critical'
         unit='%'
-        value={{ digits: '4', sign: '', value: 4, zeros: '00' }}
+        value={{ digits: '5', sign: '', value: 5, zeros: '00' }}
       />
     </CornerBox>
   ),
@@ -194,7 +194,7 @@ export const specimens = {
         label='Shield'
         state='warning'
         unit='%'
-        value={{ digits: '14', sign: '', value: 14, zeros: '0' }}
+        value={{ digits: '13', sign: '', value: 13, zeros: '0' }}
       />
     </CornerBox>
   )
