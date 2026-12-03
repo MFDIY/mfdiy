@@ -10,7 +10,7 @@ import { cells, critical, glow, transition, warned } from './styleHelpers.js';
 /** How many characters the value is sized for, so it fills the width without changing size as it changes. */
 export const characters = createVar();
 
-/** The colour at warning, of the value, label, unit and outline: amber, or red while critical winks (0018). */
+/** The colour at warning of the value, zeros, label, unit and outline: `readout.warning`, or `readout.critical` while it winks (0018). */
 const alarm = createVar();
 
 const WIDE = '(min-aspect-ratio: 3 / 1)';
@@ -28,7 +28,7 @@ const wideValueSize = `min((${insideWidth} - ${labelShare} - ${gap}) / (${advanc
 
 export const readout = style({
   vars: {
-    [alarm]: token('status.warning'),
+    [alarm]: token('readout.warning'),
     [blinkOn]: token('readout.blink.on'),
     [blinkFade]: token('readout.blink.fade'),
     [rollDuration]: token('readout.roll'),
@@ -45,11 +45,11 @@ export const readout = style({
   selectors: {
     [`&${warned}:not([data-boxed="false"])`]: { borderColor: alarm },
     '&[data-boxed="false"]': { backgroundColor: 'transparent', borderColor: 'transparent' },
-    '&[data-state="critical"]': { vars: { [alarm]: token('status.critical') } },
+    '&[data-state="critical"]': { vars: { [alarm]: token('readout.critical') } },
     [`&${critical}`]: {
-      backgroundColor: token('status.critical'),
-      borderColor: token('status.critical'),
-      boxShadow: glow(token('status.critical'), token('readout.glow'))
+      backgroundColor: token('readout.critical'),
+      borderColor: token('readout.critical'),
+      boxShadow: glow(token('readout.critical'), token('readout.glow'))
     }
   },
 

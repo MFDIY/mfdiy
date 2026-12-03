@@ -152,6 +152,12 @@ export const tokens = {
     type: 'percentage',
     description: 'Light: how much of the colour it lights in an unlit legend shows, mixed into `light.off.text`.'
   },
+  'bar.track.tint': {
+    tier: 'primitive',
+    type: 'percentage',
+    description:
+      "Bar: how much of its alert's colour tints its empty tracks at warning and while critical winks, mixed into the surface."
+  },
   'light.fill': {
     tier: 'primitive',
     type: 'keyword',
@@ -387,11 +393,24 @@ export const tokens = {
     description: 'Light: label when critical.'
   },
   'bar.fill': { tier: 'component', type: 'color', fallback: 'status.on', description: 'Bar: fill.' },
-  'bar.fill.warning': {
+  'bar.warning': {
     tier: 'component',
     type: 'color',
     fallback: 'status.warning',
-    description: 'Bar: fill, warning.'
+    description: 'Bar: at warning, its label, unit, end labels, box and the tint of its tracks.'
+  },
+  'bar.critical': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'status.critical',
+    description:
+      'Bar: when critical, its fill; while it winks, its fill, value, label, unit, end labels, box and the tint of its tracks.'
+  },
+  'bar.fill.warning': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'bar.warning',
+    description: 'Bar: fill and value, warning.'
   },
   'bar.fill.radius': {
     tier: 'component',
@@ -442,6 +461,18 @@ export const tokens = {
   'readout.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Readout: value.' },
   'readout.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: unit.' },
   'readout.label': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: label.' },
+  'readout.warning': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'status.warning',
+    description: 'Readout: at warning, its value, zeros, label, unit and box.'
+  },
+  'readout.critical': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'status.critical',
+    description: 'Readout: when critical, its fill; while it winks, its value, zeros, label, unit and box.'
+  },
   'light.blink.on': {
     tier: 'component',
     type: 'steps',

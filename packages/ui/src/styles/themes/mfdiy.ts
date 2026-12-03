@@ -56,6 +56,7 @@ export const mfdiy: Record<PrimitiveTokenName, string> = {
   'font.numeric': 'Martian Mono',
   'label.case': 'uppercase',
   'label.tracking': '0.14em',
+  'bar.track.tint': '25%',
   'light.off.tint': '40%',
   'light.fill': 'off',
   // MFD lengths, in units (0022); the interface has its own sizes, in pixels.

@@ -55,16 +55,16 @@ const trackMinimum = `calc(2 * ${laneThickness})`;
 /** The least room the plot keeps for its track, lanes and end labels, so the value gives way first. */
 const plotMinimum = createVar();
 
-/** The fill's and value's colour at warning: amber, or red while critical winks (0018). */
+/** The fill's and value's colour at warning: `bar.fill.warning`, or `bar.critical` while it winks (0018). */
 const alarm = createVar();
 
-/** The colour at warning of the label, unit, end labels and outline: amber, or red while critical winks (0018). */
+/** The colour at warning of the label, unit, end labels, outline and tracks' tint: `bar.warning`, or `bar.critical` while it winks (0018). */
 const alert = createVar();
 
 export const bar = style({
   vars: {
     [alarm]: token('bar.fill.warning'),
-    [alert]: token('status.warning'),
+    [alert]: token('bar.warning'),
     [blinkOn]: token('bar.blink.on'),
     [blinkFade]: token('bar.blink.fade'),
     [rollDuration]: token('bar.roll'),
@@ -89,11 +89,11 @@ export const bar = style({
 
   selectors: {
     [`&${warned}`]: { borderColor: alert },
-    '&[data-state="critical"]': { vars: { [alarm]: token('status.critical'), [alert]: token('status.critical') } },
+    '&[data-state="critical"]': { vars: { [alarm]: token('bar.critical'), [alert]: token('bar.critical') } },
     [`&${critical}`]: {
-      backgroundColor: token('status.critical'),
-      borderColor: token('status.critical'),
-      boxShadow: glow(token('status.critical'), token('bar.critical.glow'))
+      backgroundColor: token('bar.critical'),
+      borderColor: token('bar.critical'),
+      boxShadow: glow(token('bar.critical'), token('bar.critical.glow'))
     }
   }
 });
@@ -222,7 +222,7 @@ export const onFill = style({
   transition: transition('color'),
 
   selectors: {
-    [`${bar}${critical} &`]: { color: token('status.critical') }
+    [`${bar}${critical} &`]: { color: token('bar.critical') }
   }
 });
 
@@ -280,11 +280,11 @@ export const track = style({
 
   selectors: {
     [`${bar}${warned} &`]: {
-      backgroundColor: `color-mix(in srgb, ${alarm} 25%, ${token('surface')})`,
+      backgroundColor: `color-mix(in srgb, ${alert} ${token('bar.track.tint')}, ${token('surface')})`,
       color: alarm
     },
     [`${bar}${critical} &`]: {
-      backgroundColor: `color-mix(in srgb, ${token('status.critical.text')} 25%, ${token('status.critical')})`,
+      backgroundColor: `color-mix(in srgb, ${token('status.critical.text')} 25%, ${token('bar.critical')})`,
       color: token('status.critical.text')
     }
   }
