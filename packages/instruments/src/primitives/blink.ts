@@ -1,23 +1,20 @@
 import { BLINK_STEPS } from '@mfdiy/schema';
 
-/** The blink's beat, in milliseconds: every critical widget turns red again at its start (0018). */
+/** The blink's beat, in milliseconds: every critical widget's red is counted from its start (0018). */
 export const BEAT = 1000;
 
 const STEP = BEAT / BLINK_STEPS;
 
 /**
- * Temporary, to compare with the maintainer (0018): how a wink fades. `wink` fades within the wink,
- * half out and half back; `decay` fades out over the end of the red time and turns red again at
- * once on the beat, like a CRT's phosphor; `both` fades out the same way and back in after the beat.
+ * Temporary, to compare with the maintainer (0018): how a wink fades. `decay` fades into the wink
+ * after its steps on and turns red again at once on the beat, like a CRT's phosphor; `both` also
+ * fades back in from the beat, as many steps again, before its steps on.
  */
-export const fadeModels = ['wink', 'decay', 'both'] as const;
+export const fadeModels = ['decay', 'both'] as const;
 
 export type FadeModel = (typeof fadeModels)[number];
 
-/**
- * How a widget blinks: how many steps of the beat it stays on, and the share spent fading: of the
- * wink for `wink`, of the red time for `decay` and `both`.
- */
+/** How a widget blinks: how many steps of the beat it's fully red, and how many it takes to fade each way. */
 export type BlinkTiming = {
   fade: number;
   model?: FadeModel | undefined;
@@ -26,34 +23,21 @@ export type BlinkTiming = {
 
 /**
  * When in each beat a widget winks, in milliseconds from the beat: `data-wink` is set at `start`
- * and taken off at `end`, its colours changing over `out` and `back`.
+ * and taken off at `end` (the next beat), its colours changing over `out` and `back`. The steps on
+ * and fading never exceed the beat's; a fade that would is cut short, so the red always lasts its
+ * steps on (0018).
  */
-export function winkOf({ fade, model = 'wink', on }: BlinkTiming): {
+export function winkOf({ fade, model = 'decay', on }: BlinkTiming): {
   back: number;
   end: number;
   out: number;
   start: number;
 } {
-  const red = on * STEP;
-  const off = (BLINK_STEPS - on) * STEP;
+  const left = BLINK_STEPS - on;
+  const fades = model === 'both' ? Math.min(fade, Math.floor(left / 2)) : Math.min(fade, left);
+  const backSteps = model === 'both' ? fades : 0;
 
-  switch (model) {
-    case 'wink': {
-      const half = (fade * off) / 2;
-
-      return { back: half, end: BEAT - half, out: half, start: red };
-    }
-    case 'decay': {
-      const out = Math.min(fade * red, red - STEP);
-
-      return { back: 0, end: BEAT, out, start: red - out };
-    }
-    case 'both': {
-      const half = (fade * red) / 2;
-
-      return { back: half, end: BEAT, out: half, start: red - half };
-    }
-  }
+  return { back: backSteps * STEP, end: BEAT, out: fades * STEP, start: (backSteps + on) * STEP };
 }
 
 /**
@@ -68,23 +52,25 @@ export function blinkAt(now: number, since: number, timing: BlinkTiming): { next
   }
 
   const wink = winkOf(timing);
-  const off = (BLINK_STEPS - timing.on) * STEP;
   const beat = Math.floor(now / BEAT) * BEAT;
   const start = beat + wink.start;
   const end = beat + wink.end;
-  const winking = now >= start && now < end && start >= since + off;
+  const winking = now >= start && now < end && start >= since + wink.end - wink.start;
 
   return { next: [start, end, start + BEAT].find(time => time > now) ?? start + BEAT, winking };
 }
 
-/** A theme's `steps` and `percentage` values as a timing; anything unreadable as the defaults, 10 steps and no fade. */
-export function readBlinkTiming(on: string, fade: string, model?: string): BlinkTiming {
-  const steps = Math.round(Number(on.trim() || Number.NaN));
-  const share = parseFloat(fade) / 100;
+const wholeSteps = (value: string, least: number, fallback: number) => {
+  const steps = Math.round(Number(value.trim() || Number.NaN));
 
+  return Number.isFinite(steps) ? Math.min(Math.max(steps, least), BLINK_STEPS) : fallback;
+};
+
+/** A theme's `steps` values as a timing; anything unreadable as the defaults, 10 steps on and no fade. */
+export function readBlinkTiming(on: string, fade: string, model?: string): BlinkTiming {
   return {
-    fade: Number.isFinite(share) ? Math.min(Math.max(share, 0), 1) : 0,
+    fade: wholeSteps(fade, 0, 0),
     model: fadeModels.find(name => name === model?.trim()),
-    on: Number.isFinite(steps) && steps >= 1 ? Math.min(steps, BLINK_STEPS) : 10
+    on: wholeSteps(on, 1, 10)
   };
 }

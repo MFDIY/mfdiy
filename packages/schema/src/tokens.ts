@@ -26,7 +26,7 @@ export const THEME_SCHEMA_VERSION = 3;
  * as `cqmin` (`0.1cqmin` is a unit), so everything on an MFD scales with the screen (0022);
  * `tracking` is letter spacing, in `em`; `cells` is a share of the page's cell, a plain number
  * (`0.12` is 12 % of a cell), for what keeps its proportion to the widget's labels on any grid
- * (0018); `steps` is a whole number of the blink's steps, from 1 to `BLINK_STEPS` (0018).
+ * (0018); `steps` is a whole number of the blink's steps, from 0 to `BLINK_STEPS` (0018).
  */
 export const tokenTypes = [
   'color',
@@ -128,9 +128,15 @@ const scaleTokens = Object.fromEntries(
 
 /* ---------------- The contract ---------------- */
 
+/**
+ * `least` is the fewest steps a `steps` token takes; `sharesBeatWith` names the token whose steps
+ * it shares the beat with, so the two together never exceed `BLINK_STEPS` (0018).
+ */
+type StepsLimits = { least?: number; sharesBeatWith?: string };
+
 type TokenSpec =
-  | { tier: 'primitive'; type: TokenType; description: string; values?: readonly string[] }
-  | { tier: 'semantic' | 'component'; type: TokenType; fallback: string; description: string };
+  | ({ tier: 'primitive'; type: TokenType; description: string; values?: readonly string[] } & StepsLimits)
+  | ({ tier: 'semantic' | 'component'; type: TokenType; fallback: string; description: string } & StepsLimits);
 
 export const tokens = {
   /* ---------------- Primitive ---------------- */
@@ -197,14 +203,16 @@ export const tokens = {
   'blink.on': {
     tier: 'primitive',
     type: 'steps',
+    least: 1,
     description:
       "Critical blinks: how many of the beat's twelve steps it stays on before it winks. 10 is five sixths of a second; 12 never blinks."
   },
   'blink.fade': {
     tier: 'primitive',
-    type: 'percentage',
+    type: 'steps',
+    sharesBeatWith: 'blink.on',
     description:
-      'Critical blinks: how much of a wink is spent fading, half out and half back. 0% cuts at once; 100% never rests.'
+      'Critical blinks: how many steps of the beat it takes to fade into the wink, after its steps on; together they never exceed twelve. 0 cuts at once.'
   },
 
   /* ---------------- Semantic ---------------- */
@@ -441,38 +449,44 @@ export const tokens = {
   'light.blink.on': {
     tier: 'component',
     type: 'steps',
+    least: 1,
     fallback: 'blink.on',
     description: 'Light: how many steps of the beat it stays on while critical blinks.'
   },
   'light.blink.fade': {
     tier: 'component',
-    type: 'percentage',
+    type: 'steps',
     fallback: 'blink.fade',
-    description: 'Light: how much of its wink is spent fading while critical blinks.'
+    sharesBeatWith: 'light.blink.on',
+    description: 'Light: how many steps of the beat it takes to fade into the wink while critical blinks.'
   },
   'readout.blink.on': {
     tier: 'component',
     type: 'steps',
+    least: 1,
     fallback: 'blink.on',
     description: 'Readout: how many steps of the beat it stays on while critical blinks.'
   },
   'readout.blink.fade': {
     tier: 'component',
-    type: 'percentage',
+    type: 'steps',
     fallback: 'blink.fade',
-    description: 'Readout: how much of its wink is spent fading while critical blinks.'
+    sharesBeatWith: 'readout.blink.on',
+    description: 'Readout: how many steps of the beat it takes to fade into the wink while critical blinks.'
   },
   'bar.blink.on': {
     tier: 'component',
     type: 'steps',
+    least: 1,
     fallback: 'blink.on',
     description: 'Bar: how many steps of the beat it stays on while critical blinks.'
   },
   'bar.blink.fade': {
     tier: 'component',
-    type: 'percentage',
+    type: 'steps',
     fallback: 'blink.fade',
-    description: 'Bar: how much of its wink is spent fading while critical blinks.'
+    sharesBeatWith: 'bar.blink.on',
+    description: 'Bar: how many steps of the beat it takes to fade into the wink while critical blinks.'
   },
   'readout.roll': {
     tier: 'component',
@@ -683,7 +697,7 @@ export function isValidTokenValue(token: TokenName, value: string): boolean {
     case 'duration':
       return DURATION_PATTERN.test(trimmed);
     case 'steps':
-      return STEPS_PATTERN.test(trimmed) && Number(trimmed) >= 1 && Number(trimmed) <= BLINK_STEPS;
+      return STEPS_PATTERN.test(trimmed) && Number(trimmed) >= (spec.least ?? 0) && Number(trimmed) <= BLINK_STEPS;
     case 'font':
     case 'keyword':
       return 'values' in spec && spec.values !== undefined && spec.values.includes(trimmed);

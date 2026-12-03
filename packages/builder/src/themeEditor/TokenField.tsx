@@ -23,7 +23,14 @@ import {
 } from '@mfdiy/ui/components';
 import { useState } from 'react';
 
-type Spec = { description: string; fallback?: string; type: string; values?: readonly string[] };
+type Spec = {
+  description: string;
+  fallback?: string;
+  least?: number;
+  sharesBeatWith?: string;
+  type: string;
+  values?: readonly string[];
+};
 
 /** A token's value in the theme: its own, or the first set along its fallback chain, Phosphor's last. */
 export function resolvedValue(name: TokenName, values: TokenValues): string {
@@ -54,7 +61,7 @@ export type TokenFieldProps = {
  * One token of the theme being edited, in the field its type takes (0028): a colour picked from the
  * palette, which the palette's own steps set in hex; a choice of fonts or keywords; a length in
  * units (0022), letter spacing in `em`, a share of the cell as a percentage, the blink's steps out
- * of twelve, or a percentage or a duration typed out. A token that falls back to another shows what it follows while it has no
+ * of twelve (a fade at most what its steps on leave), or a percentage or a duration typed out. A token that falls back to another shows what it follows while it has no
  * value of its own; clearing it follows again.
  * Labelled by the token's name for now; the words players read are to be chosen (0025).
  */
@@ -157,11 +164,15 @@ export function TokenField({ name, onChange, values }: TokenFieldProps) {
     case 'steps':
       return (
         <NumberField
-          {...following(value => Number(value) || BLINK_STEPS)}
+          {...following(value => Number(value) || 0)}
           description={spec.description}
           label={name}
-          max={BLINK_STEPS}
-          min={1}
+          max={
+            spec.sharesBeatWith === undefined
+              ? BLINK_STEPS
+              : BLINK_STEPS - (Number(resolvedValue(spec.sharesBeatWith as TokenName, values)) || 0)
+          }
+          min={spec.least ?? 0}
           onChange={steps => set(steps === null ? '' : String(steps))}
           unit={`of ${BLINK_STEPS}`}
         />

@@ -64,7 +64,7 @@ export const phosphor: PrimitiveTokenValues = {
   glow: '0.3cqmin',
   duration: '250ms',
   'blink.on': '10',
-  'blink.fade': '0%'
+  'blink.fade': '0'
 };
 
 /** A built-in theme: recolours three scales and leaves everything else to the defaults. */

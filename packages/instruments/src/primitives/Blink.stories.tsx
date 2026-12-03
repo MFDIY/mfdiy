@@ -16,7 +16,7 @@ import { fadeModels, type FadeModel } from './blink.js';
 import { blinkModel } from './shared.css.js';
 
 type BlinkArgs = {
-  /** `blink.fade`, in percent. */
+  /** `blink.fade`: how many steps it takes to fade into the wink, after its steps on. */
   fade: number;
   /** `blink.on`: how many of the beat's twelve steps critical stays on. */
   on: number;
@@ -26,7 +26,7 @@ const meta = {
   title: 'Primitives / Blink',
   tags: ['!autodocs'],
   argTypes: {
-    fade: { control: { type: 'range', min: 0, max: 100, step: 5 } },
+    fade: { control: { type: 'range', min: 0, max: BLINK_STEPS - 1, step: 1 } },
     on: { control: { type: 'range', min: 1, max: BLINK_STEPS, step: 1 } }
   },
   args: { fade: 0, on: 10 }
@@ -83,11 +83,11 @@ function Blinking({ fade, on, themeName }: BlinkArgs & { themeName: string }) {
         rows={[
           {
             cells: widgets.map(widget => <CornerBox key={widget}>{draw(widget, critical[widget])}</CornerBox>),
-            name: `${on} of ${BLINK_STEPS}, fade ${fade}%`
+            name: `${on} of ${BLINK_STEPS} on, ${fade} fading`
           }
         ]}
         themeName={themeName}
-        tokens={{ 'blink.fade': `${fade}%`, 'blink.on': String(on) }}
+        tokens={{ 'blink.fade': String(fade), 'blink.on': String(on) }}
       />
       <Box display='flex' flexWrap='wrap' gap='2x'>
         {widgets.map(widget => (
@@ -112,9 +112,8 @@ export const Default: Story = {
 };
 
 const fadeNames: Record<FadeModel, string> = {
-  both: 'Both ways: out over the end of the red, back after the beat',
-  decay: 'Decay: out over the end of the red, red again at once',
-  wink: 'Within the wink (as built)'
+  both: 'Both ways: back in from the beat, then out',
+  decay: 'Decay: out after the red, red again at once'
 };
 
 function Fading({ fade, on, themeName }: BlinkArgs & { themeName: string }) {
@@ -133,7 +132,7 @@ function Fading({ fade, on, themeName }: BlinkArgs & { themeName: string }) {
           name: fadeNames[model]
         }))}
         themeName={themeName}
-        tokens={{ 'blink.fade': `${fade}%`, 'blink.on': String(on) }}
+        tokens={{ 'blink.fade': String(fade), 'blink.on': String(on) }}
       />
       <Box display='flex' flexWrap='wrap' gap='2x'>
         <Button onClick={() => setCritical(current => !current)}>{critical ? 'Back to normal' : 'Critical'}</Button>
@@ -143,11 +142,11 @@ function Fading({ fade, on, themeName }: BlinkArgs & { themeName: string }) {
 }
 
 /**
- * Temporary, to choose how a wink fades (0018), at the same steps and fade: within the wink, which
- * leaves it at most half a wink each way; or out over the end of the red time, back at once or after
- * the beat, where the fade is a share of the red time.
+ * Temporary, to choose how a wink fades (0018), at the same steps: fading into the wink after its
+ * steps on and red again at once on the beat, or fading back in from the beat too. Fades are counted
+ * in steps and never take steps from the red; one too long for what's left is cut short.
  */
 export const Fades: Story = {
-  args: { fade: 40 },
+  args: { fade: 2, on: 8 },
   render: (args, context) => <Fading {...args} themeName={String(context.globals['theme'] ?? '')} />
 };

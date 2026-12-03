@@ -68,5 +68,5 @@ export const mfdiy: Record<PrimitiveTokenName, string> = {
   glow: '1cqmin',
   duration: '150ms',
   'blink.on': '10',
-  'blink.fade': '0%'
+  'blink.fade': '0'
 };
