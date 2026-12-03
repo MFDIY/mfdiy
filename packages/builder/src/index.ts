@@ -8,5 +8,6 @@ export { PropertiesPanel, type PropertiesPanelProps } from './properties/Propert
 export type { Catalogue } from './palette/choices.js';
 export { ShapeField, shapePresets, type ShapeFieldProps } from './properties/ShapeField.js';
 export { ThemeField, type ThemeFieldProps } from './properties/ThemeField.js';
+export { ThemeEditor, type ThemeEditorProps } from './themeEditor/ThemeEditor.js';
 export type { ProfileSettings } from './properties/ProfileProperties.js';
 export { subgridWidgetId } from './subgrids/subgrids.js';

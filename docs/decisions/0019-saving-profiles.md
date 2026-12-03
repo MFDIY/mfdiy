@@ -8,8 +8,8 @@
 ### A library on the bridge
 
 - Saved MFDs live **on the bridge**, as one JSON file each in the operating system's app-data folder. Every device on the network shares them. They travel over the same WebSocket as telemetry.
-- The **home page is the library**: create, rename, duplicate and delete, and opening one, which shows it (0009). Creating one asks only for its shape and opens it in the editor (0006).
-- **The address decides** which profile a device shows: `/<id>`, with the page in `?page=`, so a bookmark or refresh opens the same one. Editing happens at the same address (0009). There is no switcher on the MFD.
+- The **home page is the library**, in two tabs, each an address of its own: **Profiles** (`/`) and **Themes** (`/themes`, 0028). Profiles: create, rename, duplicate and delete, and opening one, which shows it (0009). Creating one asks only for its shape and opens it in the editor (0006).
+- **The address decides** which profile a device shows: `/profile/<id>`, with the page in `?page=`, so a bookmark or refresh opens the same one. Editing happens at the same address (0009). There is no switcher on the MFD.
 
 ### Explicit saving
 

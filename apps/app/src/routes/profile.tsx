@@ -22,7 +22,7 @@ export default function Profile() {
 }
 
 /**
- * One address per profile (0009): `/<id>`, with the page shown in `?page=`. It shows the MFD,
+ * One address per profile (0009): `/profile/<id>`, with the page shown in `?page=`. It shows the MFD,
  * working and following every save, under a header with Edit and Fullscreen. Editing is a mode of
  * the same address, so a refresh or a bookmark shows the profile. Until a tap keeps the screen on,
  * the MFD waits behind "Tap to engage" (0005).

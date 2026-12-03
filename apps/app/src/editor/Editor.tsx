@@ -32,6 +32,7 @@ import { copyName, failureText } from '../documents/documentText.js';
 import { change, changedPageId, changeThemes, isDirty, redo, saved, startEdit, undo } from '../documents/edit.js';
 import { MfdWidget } from '../mfd/MfdWidget.js';
 import { PageNavigationProvider } from '../mfd/PageNavigation.js';
+import { profilePath } from '../paths.js';
 import { useConnection } from '../telemetry/TelemetryProvider.js';
 
 /** Says why saving failed, until it's dismissed or saving works. */
@@ -427,7 +428,7 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
           onClose={() => setDialog(null)}
           onDone={newId => {
             leavingRef.current = true;
-            void navigate(`/${newId}?page=${encodeURIComponent(page?.id ?? '')}`, {
+            void navigate(profilePath(newId, page?.id ?? ''), {
               state: { edit: true } satisfies ProfileState
             });
           }}

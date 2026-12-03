@@ -12,6 +12,8 @@ import {
   type TabsItem
 } from '@mfdiy/ui/components';
 
+import { HeaderDivider } from './HeaderDivider.js';
+
 export type EditorHeaderProps = {
   /** The accent of the page shown, which the logomark takes. */
   accent?: string | undefined;
@@ -66,7 +68,7 @@ export function EditorHeader({
     <Box alignItems='center' display='flex' paddingRight={{ default: 'none', 900: '3x' }} tagName='header'>
       <Box alignItems='center' display={{ default: 'none', 900: 'flex' }} flexShrink='0'>
         <Logomark color={accent} />
-        <Divider />
+        <HeaderDivider />
       </Box>
       <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
         <Tabs
@@ -100,13 +102,6 @@ export function EditorHeader({
       </Menu>
       <IconButton icon='close' label={exitLabel} onClick={onExit} />
     </Box>
-  );
-}
-
-/** A hairline as tall as the row, hugging what's beside it. */
-function Divider() {
-  return (
-    <Box borderLeftColor='line' borderLeftStyle='solid' borderLeftWidth='hairline' flexShrink='0' height='control' />
   );
 }
 

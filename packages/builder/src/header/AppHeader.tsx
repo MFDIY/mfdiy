@@ -1,4 +1,6 @@
-import { Box, IconButton, Logomark, Toggletip } from '@mfdiy/ui/components';
+import { Box, IconButton, Logomark, Tabs, Toggletip, type TabsProps } from '@mfdiy/ui/components';
+
+import { HeaderDivider } from './HeaderDivider.js';
 
 /** How the screen is kept on (0005), as the header shows it. */
 export const keepAwakeMethods = ['unavailable', 'video', 'wake-lock'] as const;
@@ -30,14 +32,17 @@ export type AppHeaderProps = {
   onFullscreen?: (() => void) | undefined;
   /** Leads home from the logomark. */
   onHome?: (() => void) | undefined;
+  /** Tabs after the logomark, behind a divider, as the editor's pages are (0008): the home page's Profiles and Themes. */
+  tabs?: Pick<TabsProps, 'items' | 'label' | 'onValueChange' | 'value'> | undefined;
 };
 
 /**
- * The header on the home page and on a profile (0009): the same one row over a hairline as the
- * editor's (0008), with the logomark on the left, which leads home, and Connect a device (0004),
- * Edit and Fullscreen on the right, after how the screen is kept on (0005). It draws no hairline: what it's placed in does.
+ * The header on the home page, a profile (0009) and a theme: the same one row over a hairline as
+ * the editor's (0008), with the logomark on the left, which leads home, then any tabs, and Connect
+ * a device (0004), Edit and Fullscreen on the right, after how the screen is kept on (0005). It
+ * draws no hairline: what it's placed in does.
  */
-export function AppHeader({ accent, keepAwake, onConnect, onEdit, onFullscreen, onHome }: AppHeaderProps) {
+export function AppHeader({ accent, keepAwake, onConnect, onEdit, onFullscreen, onHome, tabs }: AppHeaderProps) {
   return (
     <Box
       alignItems='center'
@@ -50,7 +55,7 @@ export function AppHeader({ accent, keepAwake, onConnect, onEdit, onFullscreen, 
         <Box
           alignItems='center'
           appearance='none'
-          aria-label='All profiles'
+          aria-label='Home'
           backgroundColor={{ default: 'transparent', hover: 'hover', active: 'pressed' }}
           borderStyle='hidden'
           display='flex'
@@ -73,7 +78,16 @@ export function AppHeader({ accent, keepAwake, onConnect, onEdit, onFullscreen, 
           <Logomark color={accent} />
         </Box>
       )}
-      <Box flexGrow='1' />
+      {tabs ? (
+        <>
+          <HeaderDivider />
+          <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
+            <Tabs {...tabs} />
+          </Box>
+        </>
+      ) : (
+        <Box flexGrow='1' />
+      )}
       {keepAwake ? (
         <Box alignItems='center' display='flex' flexShrink='0' height='control' justifyContent='center' width='control'>
           <Toggletip

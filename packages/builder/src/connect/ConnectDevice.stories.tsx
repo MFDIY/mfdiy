@@ -103,7 +103,9 @@ export const ChoosingAProfile = {
       await within(canvasElement.ownerDocument.body).findByRole('option', { name: 'Shields and power' })
     );
     await expect(args.onProfileChange).toHaveBeenCalledWith('p7q1z8w2');
-    await expect(canvas.getByText('http://192.168.1.20/p7q1z8w2')).toBeVisible();
-    await expect(canvas.getByRole('img', { name: 'QR code that opens http://192.168.1.20/p7q1z8w2' })).toBeVisible();
+    await expect(canvas.getByText('http://192.168.1.20/profile/p7q1z8w2')).toBeVisible();
+    await expect(
+      canvas.getByRole('img', { name: 'QR code that opens http://192.168.1.20/profile/p7q1z8w2' })
+    ).toBeVisible();
   }
 } satisfies Story;

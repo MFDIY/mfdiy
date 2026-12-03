@@ -90,6 +90,8 @@ export { Tabs, type TabsItem, type TabsProps } from './Tabs/Tabs.js';
 
 export { Text, tagNames as textTagNames, variants as textVariants, type TextProps } from './Text/Text.js';
 
+export { Tiles, tagNames as tilesTagNames, type TilesProps } from './Tiles/Tiles.js';
+
 export {
   SegmentedControl,
   type SegmentedControlItem,
