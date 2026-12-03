@@ -6,8 +6,8 @@ import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { useEffect, useRef, useState } from 'react';
 
 import { applyTokens } from '../theme/applyTokens.js';
-import { findStorybookTheme } from '../theme/exploration/storybookThemes.js';
 import { root } from '../theme/root.css.js';
+import { findStorybookTheme } from '../theme/storybookThemes.js';
 import { HistoryRange } from '../widgets/HistoryRange.js';
 import { formatNumber } from '../widgets/format.js';
 import { HISTORY_SECONDS, SignalHistory } from '../widgets/history.js';

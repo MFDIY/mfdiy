@@ -11,8 +11,8 @@ import { Light } from '../primitives/Light.js';
 import { Readout } from '../primitives/Readout.js';
 import { cell, pageCell } from '../primitives/shared.css.js';
 import { applyTokens } from '../theme/applyTokens.js';
-import { findStorybookTheme } from '../theme/exploration/storybookThemes.js';
 import { root } from '../theme/root.css.js';
+import { findStorybookTheme } from '../theme/storybookThemes.js';
 import { formatNumber } from '../widgets/format.js';
 
 import { LayoutArea, LayoutGrid } from './Layout.js';

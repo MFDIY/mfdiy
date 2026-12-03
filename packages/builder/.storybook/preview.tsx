@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/react-vite';
 
 import '@mfdiy/ui';
-import { storybookThemes } from '@mfdiy/instruments/exploration';
+import { storybookThemes } from '@mfdiy/instruments/storybook';
 import { ToastProvider } from '@mfdiy/ui/components';
 
 /** Editing controls must stay visible on any theme: switch between them from the toolbar. */

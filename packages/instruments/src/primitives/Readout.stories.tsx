@@ -5,8 +5,8 @@ import { Box } from '@mfdiy/ui/components';
 import { Fragment } from 'react';
 
 import { applyTokens } from '../theme/applyTokens.js';
-import { findStorybookTheme } from '../theme/exploration/storybookThemes.js';
 import { root } from '../theme/root.css.js';
+import { findStorybookTheme } from '../theme/storybookThemes.js';
 import { formatNumber } from '../widgets/format.js';
 
 import { Comparison } from './Comparison.js';

@@ -46,7 +46,7 @@ const tokenMoves: readonly (readonly [string, readonly TokenName[]])[] = [
   ['state.warning', ['status.critical']],
 
   ['light.on', ['light.on']],
-  ['light.off', ['light.off']],
+  ['light.off', ['light.off.surface']],
   // Text on every lit cap; a lit legend now glows in its light's colour, and only critical fills (0018).
   ['light.text', ['light.critical.text']],
   ['bar.fill', ['bar.fill']],

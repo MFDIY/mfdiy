@@ -18,8 +18,3 @@ export const trigger = style({
     }
   }
 });
-
-/** Above sheets and their backdrops, which open in later layers. */
-export const positioner = style({
-  zIndex: 10
-});

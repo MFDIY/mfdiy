@@ -4,7 +4,9 @@ import { token } from '../theme/token.js';
 
 import { cell } from './shared.css.js';
 
-export const glow = (color: string) => `0 0 ${token('glow')} color-mix(in srgb, ${color} 60%, transparent)`;
+/** A glow of a colour, as wide as the theme's `glow` unless a widget passes its own (`light.glow`). */
+export const glow = (color: string, radius = token('glow')) =>
+  `0 0 ${radius} color-mix(in srgb, ${color} 60%, transparent)`;
 
 export const transition = (...properties: string[]) =>
   properties.map(property => `${property} ${token('duration')} ease`).join(', ');

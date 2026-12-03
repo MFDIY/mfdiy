@@ -24,9 +24,19 @@ export const THEME_SCHEMA_VERSION = 3;
 /**
  * What a token's value is. A `length` is in units, thousandths of the screen's shorter side, written
  * as `cqmin` (`0.1cqmin` is a unit), so everything on an MFD scales with the screen (0022);
- * `tracking` is letter spacing, in `em`.
+ * `tracking` is letter spacing, in `em`; `cells` is a share of the page's cell, a plain number
+ * (`0.12` is 12 % of a cell), for what keeps its proportion to the widget's labels on any grid (0018).
  */
-export const tokenTypes = ['color', 'length', 'tracking', 'percentage', 'font', 'duration', 'keyword'] as const;
+export const tokenTypes = [
+  'color',
+  'length',
+  'tracking',
+  'cells',
+  'percentage',
+  'font',
+  'duration',
+  'keyword'
+] as const;
 
 export type TokenType = (typeof tokenTypes)[number];
 
@@ -34,10 +44,23 @@ export type TokenType = (typeof tokenTypes)[number];
 
 /**
  * The fonts a theme can pick from: bundled with MFDIY, so an MFD looks the same on every screen,
- * and declared in `packages/ui/src/styles/fonts.css.ts`. A theme names one; it never supplies its
- * own font stack (0022). The theme editor offers them in a picker, not a text field.
+ * and loaded in `packages/instruments/src/theme/fonts.ts` (Martian Mono, the interface's too, in
+ * `packages/ui/src/styles/fonts.css.ts`). A theme names one; it never supplies its own font stack
+ * (0022). The theme editor offers them in a picker, not a text field. Martian Mono, then the
+ * candidates from `docs/research/mfd-fonts.md`, all on trial, to be narrowed before the beta.
  */
-export const bundledFonts = ['Martian Mono'] as const;
+export const bundledFonts = [
+  'Martian Mono',
+  'Azeret Mono',
+  'Barlow Condensed',
+  'IBM Plex Mono',
+  'JetBrains Mono',
+  'Jost',
+  'Oxanium',
+  'Saira',
+  'Space Grotesk',
+  'Space Mono'
+] as const;
 
 export type BundledFont = (typeof bundledFonts)[number];
 
@@ -54,6 +77,16 @@ export const scaleSteps = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 export type ScaleStep = (typeof scaleSteps)[number];
 
 export type ScaleTokenName = `${ScaleName}.${ScaleStep}`;
+
+/** Every step of every scale, scale by scale: the palette (0028). */
+export const scaleTokenNames: readonly ScaleTokenName[] = scaleNames.flatMap(scale =>
+  scaleSteps.map(step => `${scale}.${step}` as const)
+);
+
+/** Whether a value names a step of the palette, such as `neutral.5`. */
+export function isScaleTokenName(value: string): value is ScaleTokenName {
+  return (scaleTokenNames as readonly string[]).includes(value);
+}
 
 const scaleDescriptions: Record<ScaleName, string> = {
   neutral: 'Neutral: backgrounds, lines and text.',
@@ -106,12 +139,25 @@ export const tokens = {
   'light.off.tint': {
     tier: 'primitive',
     type: 'percentage',
-    description: 'Light: how much of the colour it lights in an unlit legend shows, mixed into the lens.'
+    description: 'Light: how much of the colour it lights in an unlit legend shows, mixed into `light.off.text`.'
+  },
+  'light.fill': {
+    tier: 'primitive',
+    type: 'keyword',
+    values: ['off', 'on'],
+    description:
+      'Light: `on` fills a lit Light with its colour, as a critical one is, its legend in `light.fill.text`; `off` lights only its legend and rim.'
   },
   gap: {
     tier: 'primitive',
     type: 'length',
     description: 'Space between widgets, and around them.'
+  },
+  padding: {
+    tier: 'primitive',
+    type: 'cells',
+    description:
+      "Space inside a widget's box, around what it shows, as a share of the page's cell, so labels and padding keep their proportion on any grid."
   },
   radius: {
     tier: 'primitive',
@@ -170,7 +216,6 @@ export const tokens = {
     description:
       "The theme's colour, where it marks rather than reports: the focus ring, the prompt to tap to engage, a press waiting for the game. What's on follows it unless set."
   },
-  'accent.text': { tier: 'semantic', type: 'color', fallback: 'neutral.1', description: 'Text on the accent.' },
   'status.on': { tier: 'semantic', type: 'color', fallback: 'accent', description: 'On, nominal.' },
   'status.warning': { tier: 'semantic', type: 'color', fallback: 'warning.8', description: 'Warning.' },
   'status.critical': { tier: 'semantic', type: 'color', fallback: 'critical.8', description: 'Critical.' },
@@ -180,6 +225,12 @@ export const tokens = {
     fallback: 'neutral.1',
     description: 'Text on critical.'
   },
+  'critical.glow': {
+    tier: 'semantic',
+    type: 'length',
+    fallback: 'glow',
+    description: 'Blur radius of the glow around what is critical. 0 turns it off.'
+  },
   track: {
     tier: 'semantic',
     type: 'color',
@@ -187,13 +238,43 @@ export const tokens = {
     description:
       "The empty part of anything that fills, such as a bar's track: a step brighter than unlit, so it stands out from the surface."
   },
+  history: {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'text.dim',
+    description: "A value's recent history, as a widget draws it; beyond a threshold, it takes the status colour."
+  },
+  zeros: {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'text.faint',
+    description: 'Leading zeros, dimmer than the digits that count.'
+  },
 
   /* ---------------- Component ---------------- */
-  'label.key': {
+  'label.text': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'text',
+    description: 'Label: its text, without an action, on the page.'
+  },
+  'label.key.text': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'text',
+    description: "Label: its text, when it has an action, on its key's surface."
+  },
+  'label.key.surface': {
     tier: 'component',
     type: 'color',
     fallback: 'surface',
     description: 'Label: its key, when it has an action, so it sits among Lights as one more key.'
+  },
+  'label.key.line': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'line',
+    description: "Label: its key's outline, when it has an action."
   },
   'light.on': {
     tier: 'component',
@@ -207,7 +288,37 @@ export const tokens = {
     fallback: 'light.on',
     description: 'Light: legend when on, if not the colour of its rim.'
   },
-  'light.off': { tier: 'component', type: 'color', fallback: 'surface', description: 'Light: lens when off.' },
+  'light.off.surface': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'surface',
+    description: "Light: lens, unless it's lit and filled."
+  },
+  'light.off.text': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'light.off.surface',
+    description:
+      'Light: legend when off, before the colour it lights in is mixed in at `light.off.tint`. The lens unless set, so only that colour shows.'
+  },
+  'light.fill.text': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'status.critical.text',
+    description: 'Light: legend when lit and filled (`light.fill`).'
+  },
+  'light.glow': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'glow',
+    description: 'Light: blur radius of its glow when lit, and of its legend. 0 turns it off.'
+  },
+  'light.critical.glow': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'critical.glow',
+    description: 'Light: blur radius of the glow around it when critical. 0 turns it off.'
+  },
   'light.rim.width': {
     tier: 'component',
     type: 'length',
@@ -274,20 +385,50 @@ export const tokens = {
   'bar.label': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Bar: label.' },
   'bar.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Bar: unit.' },
   'bar.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Bar: value.' },
+  'bar.history': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'history',
+    description: "Bar: the value's recent range, on the rail beside the bar."
+  },
+  'bar.fill.glow': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'glow',
+    description: 'Bar: blur radius of the glow around its fill. 0 turns it off.'
+  },
+  'bar.critical.glow': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'critical.glow',
+    description: 'Bar: blur radius of the glow around it when critical. 0 turns it off.'
+  },
   'readout.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Readout: value.' },
   'readout.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: unit.' },
   'readout.label': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: label.' },
-  'digits.zeros': {
+  'readout.history': {
     tier: 'component',
     type: 'color',
-    fallback: 'text.faint',
-    description: 'Readout and Bar: leading zeros, dimmer than the digits that count.'
+    fallback: 'history',
+    description: "Readout: the value's history, drawn behind it."
   },
-  history: {
+  'readout.glow': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'critical.glow',
+    description: 'Readout: blur radius of the glow around it when critical. 0 turns it off.'
+  },
+  'readout.zeros': {
     tier: 'component',
     type: 'color',
-    fallback: 'text.dim',
-    description: "A value's history under a widget's value; beyond a threshold, it takes the status colour."
+    fallback: 'zeros',
+    description: 'Readout: leading zeros, and the dashes shown without a value.'
+  },
+  'bar.zeros': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'zeros',
+    description: 'Bar: leading zeros, and the dashes shown without a value.'
   },
   'press.cue': {
     tier: 'component',
@@ -312,6 +453,13 @@ export const tokens = {
     type: 'color',
     fallback: 'text',
     description: 'Pressable widgets: the ripple from where they were touched.'
+  },
+  'press.glow': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'critical.glow',
+    description:
+      'Pressable widgets: blur radius of the glow around the rim as the game answers a press. 0 turns it off.'
   },
   'press.failed': {
     tier: 'component',
@@ -356,13 +504,15 @@ export function token(name: TokenName): string {
 
 /**
  * The value a token ends up with in a theme: its own, or the first one set along its fallback
- * chain. For themes that never change at runtime, such as the brand's (`mfdiy`), so their tokens
+ * chain, and where that names a palette step (`neutral.5`), the step's. For themes that never change at runtime, such as the brand's (`mfdiy`), so their tokens
  * can be resolved once at build time.
  */
 export function resolveToken(name: TokenName, values: Partial<Record<TokenName, string>>): string | undefined {
-  return fallbackChain(name)
+  const value = fallbackChain(name)
     .map(link => values[link])
-    .find(value => value !== undefined);
+    .find(found => found !== undefined);
+
+  return value !== undefined && isScaleTokenName(value) && !isScaleTokenName(name) ? values[value] : value;
 }
 
 export type FontTokenName = {
@@ -388,7 +538,10 @@ const UNSAFE_VALUE = /url\(|image\(|image-set\(|src\(|var\(|env\(|attr\(|express
 
 const NUMBER = String.raw`-?(?:\d+\.?\d*|\.\d+)`;
 
-/** Hex only (0022): `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`. */
+/**
+ * Hex (0022): `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`. A colour other than the palette's own steps
+ * may name a step instead (`neutral.5`), and follows it (0028).
+ */
 const HEX_COLOR_PATTERN = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
 /** Units only, never negative (0022): `0`, or `cqmin` measured against the screen. */
@@ -417,6 +570,9 @@ export function unitsToLength(units: number): string {
 
 const TRACKING_PATTERN = new RegExp(`^(?:0|${NUMBER}em)$`);
 
+/** A share of the cell: a plain number from 0 to 1, such as `0.12`. */
+const CELLS_PATTERN = /^(?:0(?:\.\d+)?|\.\d+|1(?:\.0+)?)$/;
+
 /** A whole or decimal percentage from 0 to 100. */
 const PERCENTAGE_PATTERN = /^(?:100|\d{1,2}(?:\.\d+)?)%$/;
 
@@ -433,11 +589,13 @@ export function isValidTokenValue(token: TokenName, value: string): boolean {
 
   switch (spec.type) {
     case 'color':
-      return HEX_COLOR_PATTERN.test(trimmed);
+      return HEX_COLOR_PATTERN.test(trimmed) || (!isScaleTokenName(token) && isScaleTokenName(trimmed));
     case 'length':
       return LENGTH_PATTERN.test(trimmed);
     case 'tracking':
       return TRACKING_PATTERN.test(trimmed);
+    case 'cells':
+      return CELLS_PATTERN.test(trimmed);
     case 'percentage':
       return PERCENTAGE_PATTERN.test(trimmed);
     case 'duration':

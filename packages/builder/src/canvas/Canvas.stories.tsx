@@ -2,7 +2,7 @@ import type { Layout, Page, SignalDefinition, WidgetInstance } from '@mfdiy/sche
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { resolveInput, widgetManifests } from '@mfdiy/instruments';
-import { findStorybookTheme } from '@mfdiy/instruments/exploration';
+import { findStorybookTheme } from '@mfdiy/instruments/storybook';
 import { DEFAULT_GRID } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
 import { useEffect, useRef, useState } from 'react';

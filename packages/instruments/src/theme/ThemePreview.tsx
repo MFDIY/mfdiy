@@ -10,11 +10,6 @@ import { root } from './root.css.js';
 import { builtInThemes } from './themes.js';
 
 export type ThemePreviewProps = {
-  /**
-   * Stories only: fonts the theme can't name yet, as variables set after the theme's, for the font
-   * exploration's pairings.
-   */
-  fontVariables?: Record<string, string> | undefined;
   /** Defaults to the first built-in theme, Phosphor. */
   theme?: Theme | undefined;
 };
@@ -26,14 +21,9 @@ export type ThemePreviewProps = {
  * and its accent, warning and critical scales. Stylised rather than real widgets, so it reads at
  * the size of a card. Fills the width it's given, at 16:10.
  */
-export function ThemePreview({ fontVariables, theme = builtInThemes[0] }: ThemePreviewProps) {
+export function ThemePreview({ theme = builtInThemes[0] }: ThemePreviewProps) {
   return (
-    <Box
-      aria-hidden
-      className={[root, styles.preview]}
-      cssVariables={{ ...applyTokens(theme?.tokens), ...fontVariables }}
-      width='full'
-    >
+    <Box aria-hidden className={[root, styles.preview]} cssVariables={applyTokens(theme?.tokens)} width='full'>
       <Box className={styles.sheet} display='grid' height='full'>
         <Box className={styles.top} display='grid' minHeight='none'>
           <Box className={styles.box} display='grid' minHeight='none' minWidth='none' overflow='hidden'>

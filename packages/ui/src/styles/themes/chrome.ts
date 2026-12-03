@@ -33,13 +33,13 @@ export const chromeTokens = {
   'text.faint': shared('text.faint'),
   line: shared('line'),
   accent: shared('accent'),
-  'accent.text': shared('accent.text'),
   'status.warning': shared('status.warning'),
   'status.critical': shared('status.critical'),
   'status.critical.text': shared('status.critical.text'),
 
   /* Colours: the interface only */
   'surface.raised': mfdiy['neutral.2'],
+  'accent.text': mfdiy['neutral.1'],
   backdrop: alpha(mfdiy['neutral.1'], 'cc'),
   'line.strong': mfdiy['neutral.5'],
   'line.bright': mfdiy['neutral.6'],
@@ -94,6 +94,10 @@ export const chromeTokens = {
   'size.canvas.handle': '24px',
   /** A side panel beside the canvas, such as the widget library (0008). */
   'size.panel': '280px',
+  /** A page in one column, padding included, as wide as the narrowest phone, so it's laid out the same on every device (0028). */
+  'size.column': '320px',
+  /** Two such columns side by side, where they fit (0028). */
+  'size.columns': '640px',
   /** The widest a tab gets; a longer name is cut short with an ellipsis. */
   'size.tab': '110px',
   'border.hairline': '1px',

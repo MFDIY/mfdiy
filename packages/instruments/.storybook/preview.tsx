@@ -3,9 +3,9 @@ import type { Preview } from '@storybook/react-vite';
 import '@mfdiy/ui';
 
 import { storyCell } from '../src/primitives/storyCell.js';
-import { storybookThemes } from '../src/theme/exploration/storybookThemes.js';
+import { storybookThemes } from '../src/theme/storybookThemes.js';
 
-/** Theme playground: switch between built-in themes, and the manufacturers' exploration themes, from the toolbar. */
+/** Theme playground: switch between the built-in themes from the toolbar. */
 export default {
   tags: ['autodocs', 'visual'],
   decorators: [storyCell],

@@ -58,10 +58,10 @@ export const lights = style({
 
 /** A Light's lens: off, its legend tinted in; lit, a rim and legend in `light.on` (0018). */
 export const light = style({
-  backgroundColor: token('light.off'),
+  backgroundColor: token('light.off.surface'),
   border: `${token('border.width')} solid ${token('line')}`,
   borderRadius: token('radius'),
-  color: `color-mix(in oklch, ${token('light.on')} ${token('light.off.tint')}, ${token('light.off')})`,
+  color: `color-mix(in oklch, ${token('light.on')} ${token('light.off.tint')}, ${token('light.off.text')})`,
   fontFamily: fontFamily('font.text'),
   fontSize: unit(8),
   letterSpacing: token('label.tracking'),
@@ -70,9 +70,9 @@ export const light = style({
   selectors: {
     '&[data-lit]': {
       borderColor: token('light.on'),
-      boxShadow: `${glow(token('light.on'))}, inset ${glow(token('light.on'))}, inset 0 0 0 max(0px, calc(${token('light.rim.width')} - ${token('border.width')})) ${token('light.on')}`,
+      boxShadow: `${glow(token('light.on'), token('light.glow'))}, inset ${glow(token('light.on'), token('light.glow'))}, inset 0 0 0 max(0px, calc(${token('light.rim.width')} - ${token('border.width')})) ${token('light.on')}`,
       color: token('light.on.text'),
-      textShadow: `0 0 ${token('glow')} ${token('light.on')}`
+      textShadow: `0 0 ${token('light.glow')} ${token('light.on')}`
     }
   }
 });

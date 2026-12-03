@@ -21,14 +21,18 @@ const meta = {
     children: { control: false },
     current: { control: { type: 'boolean' } },
     disabled: { control: { type: 'boolean' } },
+    frozen: { control: { type: 'boolean' } },
     onPress: { control: false },
+    ripple: { control: 'object' },
     status: { control: 'select', options: pressStatuses }
   },
   args: {
     children: <Label text='Lights' />,
     current: false,
     disabled: false,
+    frozen: false,
     onPress: fn(),
+    ripple: undefined,
     status: undefined
   }
 } satisfies Meta<typeof Pressable>;
@@ -125,6 +129,40 @@ export const States: Story = {
           cells: states.map(state => (
             <Pressable key={state.name} onPress={() => undefined} {...state.props}>
               <Light label='Gear' state='on' />
+            </Pressable>
+          ))
+        }
+      ]}
+      themeName={String(context.globals['theme'] ?? '')}
+    />
+  )
+};
+
+const heldStates: { name: string; props: Partial<PressableProps> }[] = [
+  { name: 'Idle', props: {} },
+  { name: 'Pressed', props: { ripple: { x: 0.35, y: 0.6 } } },
+  { name: 'Waiting', props: { status: 'pending' } },
+  { name: 'Accepted', props: { status: 'ok' } },
+  { name: 'Refused', props: { status: 'failed' } },
+  { name: 'Unavailable', props: { disabled: true } }
+];
+
+/**
+ * Every state held still (`frozen`, and a `ripple` held partway spread), as a specimen shows them
+ * in the theme editor (0028): the answers and the waiting lights paused as they first appear.
+ */
+export const Held: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <Comparison
+      columns={heldStates.map(state => state.name)}
+      rows={[
+        {
+          name: 'Label',
+          cells: heldStates.map(state => (
+            <Pressable frozen key={state.name} onPress={() => undefined} {...state.props}>
+              <Label text='Lights' />
             </Pressable>
           ))
         }

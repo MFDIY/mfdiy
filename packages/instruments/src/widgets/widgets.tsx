@@ -180,7 +180,14 @@ export const defaultSize = { width: 5 / 24, height: 3 / 16 } as const;
 
 const labelOption = { label: 'Label', type: 'string', default: '' } as const;
 
-const pressTokens = ['press.cue', 'press.accepted', 'press.pending', 'press.failed', 'press.ripple'] as const;
+const pressTokens = [
+  'press.cue',
+  'press.accepted',
+  'press.pending',
+  'press.failed',
+  'press.ripple',
+  'press.glow'
+] as const;
 
 export const lightManifest: WidgetManifest = {
   type: 'light',
@@ -195,12 +202,18 @@ export const lightManifest: WidgetManifest = {
   tokens: [
     'light.on',
     'light.on.text',
-    'light.off',
+    'light.off.surface',
+    'light.off.text',
     'light.off.tint',
+    'light.fill',
+    'light.fill.text',
     'light.warning',
     'light.warning.text',
     'light.critical',
     'light.critical.text',
+    'light.critical.glow',
+    'light.glow',
+    'light.rim.width',
     ...pressTokens
   ],
   Component: LightWidget
@@ -263,12 +276,14 @@ export const barManifest: WidgetManifest = {
   tokens: [
     'bar.fill',
     'bar.fill.warning',
+    'bar.critical.glow',
+    'bar.fill.glow',
+    'bar.history',
     'bar.label',
     'bar.track',
     'bar.unit',
     'bar.value',
-    'digits.zeros',
-    'history',
+    'bar.zeros',
     'status.warning',
     'status.critical',
     ...pressTokens
@@ -296,8 +311,9 @@ export const readoutManifest: WidgetManifest = {
     'readout.label',
     'readout.value',
     'readout.unit',
-    'digits.zeros',
-    'history',
+    'readout.history',
+    'readout.glow',
+    'readout.zeros',
     'status.warning',
     'status.critical',
     'status.critical.text',
@@ -329,7 +345,7 @@ export const labelManifest: WidgetManifest = {
   actionable: true,
   defaultSize,
   minSize: { columns: 1, rows: 1 },
-  tokens: ['text', 'label.key', 'line', ...pressTokens],
+  tokens: ['label.text', 'label.key.text', 'label.key.surface', 'label.key.line', ...pressTokens],
   Component: LabelWidget
 };
 

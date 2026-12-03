@@ -1,4 +1,4 @@
-import { createVar, style } from '@vanilla-extract/css';
+import { createVar, fallbackVar, style } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
@@ -9,18 +9,24 @@ const lit = createVar();
 const litLegend = createVar();
 const tint = createVar();
 
+/** 1 when a theme fills lit Lights (`light.fill`), written by `applyTokens`; 0 otherwise. */
+export const lightFill = createVar();
+
+const filled = `calc(${fallbackVar(lightFill, '0')} * 100%)`;
+
 const rimSpread = `max(0px, calc(${token('light.rim.width')} - ${token('border.width')}))`;
 
 /**
- * Lit, the legend and the rim (`light.rim.width`) glow in the light's colour over a dark lens;
- * only critical fills, red, as on a Readout and a Bar. Off, the legend shows faintly in the colour it lights in first,
- * like an unlit annunciator's lens (0018).
+ * Lit, the legend and the rim (`light.rim.width`) glow in the light's colour over a dark lens, or,
+ * with `light.fill` on, the lens fills with it under `light.fill.text`; critical always fills, red,
+ * as on a Readout and a Bar. Off, the legend shows faintly in the colour it lights in first, mixed
+ * into `light.off.text`, like an unlit annunciator's lens (0018).
  */
 export const light = style({
-  backgroundColor: token('light.off'),
+  backgroundColor: token('light.off.surface'),
   border: `${token('border.width')} solid ${token('line')}`,
   borderRadius: token('radius'),
-  color: `color-mix(in oklch, ${tint} ${token('light.off.tint')}, ${token('light.off')})`,
+  color: `color-mix(in oklch, ${tint} ${token('light.off.tint')}, ${token('light.off.text')})`,
   padding: legendFramePadding,
   transition: transition('background-color', 'border-color', 'box-shadow', 'color', 'text-shadow'),
 
@@ -30,17 +36,18 @@ export const light = style({
     '&[data-tint="warning"]': { vars: { [tint]: token('light.warning') } },
     '&[data-tint="critical"]': { vars: { [tint]: token('light.critical') } },
     '&:is([data-state="on"], [data-state="warning"])': {
+      backgroundColor: `color-mix(in srgb, ${lit} ${filled}, ${token('light.off.surface')})`,
       borderColor: lit,
-      boxShadow: `${glow(lit)}, inset ${glow(lit)}, inset 0 0 0 ${rimSpread} ${lit}`,
-      color: litLegend,
-      textShadow: `0 0 ${token('glow')} ${lit}`
+      boxShadow: `${glow(lit, token('light.glow'))}, inset ${glow(lit, token('light.glow'))}, inset 0 0 0 ${rimSpread} ${lit}`,
+      color: `color-mix(in srgb, ${token('light.fill.text')} ${filled}, ${litLegend})`,
+      textShadow: `0 0 ${token('light.glow')} ${lit}`
     },
     '&[data-state="on"]': { vars: { [lit]: token('light.on'), [litLegend]: token('light.on.text') } },
     '&[data-state="warning"]': { vars: { [lit]: token('light.warning'), [litLegend]: token('light.warning.text') } },
     '&[data-state="critical"]': {
       backgroundColor: token('light.critical'),
       borderColor: token('light.critical'),
-      boxShadow: glow(token('light.critical')),
+      boxShadow: glow(token('light.critical'), token('light.critical.glow')),
       color: token('light.critical.text')
     }
   }

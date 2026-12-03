@@ -54,7 +54,9 @@ export const phosphor: PrimitiveTokenValues = {
   'label.case': 'uppercase',
   'label.tracking': '0.12em',
   'light.off.tint': '40%',
+  'light.fill': 'off',
   gap: '1.5cqmin',
+  padding: '0.12',
   radius: '0.1cqmin',
   'border.width': '0.13cqmin',
   'corner.width': '0.26cqmin',
@@ -163,7 +165,7 @@ export const paper: Theme = {
 
     'bar.track': '#d3cfc5',
     history: '#7d796f',
-    'digits.zeros': '#bdb9ae'
+    zeros: '#bdb9ae'
   }
 };
 

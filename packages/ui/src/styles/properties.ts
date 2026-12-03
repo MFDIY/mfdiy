@@ -332,6 +332,8 @@ export const width = {
   ...spacing,
   auto: 'auto',
   control: v['size.control'],
+  column: v['size.column'],
+  columns: v['size.columns'],
   panel: v['size.panel'],
   tab: v['size.tab'],
   'canvas.handle': v['size.canvas.handle'],

@@ -25,14 +25,9 @@ const scanned = ['packages/instruments/src', 'packages/builder/src', 'apps/app/s
 /** Draw the theme itself rather than a widget, so they may read any token, by any name. */
 const exempt = ['ThemePreview.css.ts'];
 
-/**
- * The files that may read a component token, by its first segment: the part it belongs to.
- * `history` is shared on purpose: the Readout draws it as a trace and the Bar as a range (0018).
- */
+/** The files that may read a component token, by its first segment: the part it belongs to. */
 const owners: Record<string, readonly string[]> = {
   bar: ['Bar.css.ts'],
-  digits: ['Digits.css.ts'],
-  history: ['Bar.css.ts', 'Readout.css.ts'],
   label: ['Label.css.ts'],
   light: ['Light.css.ts'],
   press: ['Pressable.css.ts'],
@@ -42,12 +37,14 @@ const owners: Record<string, readonly string[]> = {
 /**
  * Semantic tokens that share a default on purpose, by that default: they mean different things that
  * only start out alike. A theme may set its background to a mid tone (0022), while text on a fill
- * needs the far end of the scale to stay readable; and themes set text on the accent and on
- * critical apart. Decided by the maintainer on 2026-12-02.
+ * needs the far end of the scale to stay readable. Decided by the maintainer on 2026-12-02.
  */
 const sharedDefaults: Partial<Record<TokenName, readonly TokenName[]>> = {
-  'neutral.1': ['background', 'accent.text', 'status.critical.text']
+  'neutral.1': ['background', 'status.critical.text']
 };
+
+/** Read by `applyTokens` into variables of their own rather than through `token()`. */
+const readByApplyTokens: readonly TokenName[] = ['light.fill'];
 
 const knownViolations: string[] = [];
 
@@ -63,7 +60,7 @@ const isScaleStep = (name: TokenName): boolean => /\.\d$/.test(name);
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { recursive: true, encoding: 'utf8' })
-    .filter(file => /\.tsx?$/.test(file) && !/\.(test|stories)\.tsx?$/.test(file) && !file.includes('exploration'))
+    .filter(file => /\.tsx?$/.test(file) && !/\.(test|stories)\.tsx?$/.test(file))
     .map(file => join(directory, file));
 }
 
@@ -158,6 +155,10 @@ function readViolations(): string[] {
 
 function unreadViolations(): string[] {
   const reached = new Set<TokenName>();
+
+  for (const name of readByApplyTokens) {
+    reached.add(name);
+  }
 
   for (const [, name] of reads) {
     for (let link: TokenName | undefined = name; link !== undefined; link = fallbackOf(link)) {

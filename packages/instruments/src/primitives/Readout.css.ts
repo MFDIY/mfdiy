@@ -2,17 +2,16 @@ import { createVar, globalStyle, style } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { zeros } from './Digits.css.js';
+import { zeros, zerosColor } from './Digits.css.js';
 import { fill as traceFill } from './Trace.css.js';
 import { advance, labelFontSize } from './shared.css.js';
-import { PADDING } from './sizes.js';
 import { cells, glow, transition } from './styleHelpers.js';
 
 /** How many characters the value is sized for, so it fills the width without changing size as it changes. */
 export const characters = createVar();
 
 const WIDE = '(min-aspect-ratio: 3 / 1)';
-const padding = cells(PADDING);
+const padding = cells(token('padding'));
 const gap = cells(0.16);
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
@@ -25,6 +24,7 @@ const valueSize = `min(${insideWidth} / (${advance} * ${characters}), ${insideHe
 const wideValueSize = `min((${insideWidth} - ${labelShare} - ${gap}) / (${advance} * ${characters}), ${insideHeight})`;
 
 export const readout = style({
+  vars: { [zerosColor]: token('readout.zeros') },
   backgroundColor: token('surface'),
   border: `${token('border.width')} solid ${token('line')}`,
   borderRadius: token('radius'),
@@ -38,7 +38,7 @@ export const readout = style({
     '&[data-state="critical"]': {
       backgroundColor: token('status.critical'),
       borderColor: token('status.critical'),
-      boxShadow: glow(token('status.critical'))
+      boxShadow: glow(token('status.critical'), token('readout.glow'))
     }
   },
 
@@ -64,7 +64,7 @@ export const header = style({
  */
 export const surface = style({
   bottom: padding,
-  color: token('history'),
+  color: token('readout.history'),
   left: padding,
   opacity: 0.85,
   position: 'absolute',

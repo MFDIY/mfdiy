@@ -10,6 +10,10 @@ export { ButtonLink, type ButtonLinkProps } from './ButtonLink/ButtonLink.js';
 
 export { ChoiceCards, type ChoiceCardsItem, type ChoiceCardsProps } from './ChoiceCards/ChoiceCards.js';
 
+export { ColorField, type ColorFieldProps } from './ColorField/ColorField.js';
+
+export { ColorSwatch, type ColorSwatchProps } from './ColorSwatch/ColorSwatch.js';
+
 export { Columns, order as columnsOrder, tagNames as columnsTagNames, type ColumnsProps } from './Columns/Columns.js';
 
 export { Dialog, type DialogProps } from './Dialog/Dialog.js';
@@ -33,6 +37,13 @@ export { Logomark, type LogomarkProps } from './Logomark/Logomark.js';
 export { Menu, MenuItem, MenuSeparator, type MenuItemProps, type MenuProps } from './Menu/Menu.js';
 
 export { NumberField, type NumberFieldProps } from './NumberField/NumberField.js';
+
+export {
+  PaletteField,
+  type PaletteColor,
+  type PaletteFieldProps,
+  type PaletteGroup
+} from './PaletteField/PaletteField.js';
 
 export {
   PanelLayout,

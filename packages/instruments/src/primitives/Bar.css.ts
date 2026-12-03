@@ -2,9 +2,9 @@ import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/c
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { zeros } from './Digits.css.js';
+import { zeros, zerosColor } from './Digits.css.js';
 import { advance, labelFontSize, radius } from './shared.css.js';
-import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LANE, PADDING, THIN_LANE } from './sizes.js';
+import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LANE, THIN_LANE } from './sizes.js';
 import { cells, glow, transition } from './styleHelpers.js';
 
 /** Where a part starts along the scale, from 0 (low end) to 1 (high end). */
@@ -31,7 +31,7 @@ const thresholdRadius = createVar({ syntax: '<length>', inherits: true, initialV
 /** How many characters the value is sized for. */
 export const characters = createVar();
 
-const padding = cells(PADDING);
+const padding = cells(token('padding'));
 const gap = cells(BAR_GAP);
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
@@ -57,6 +57,7 @@ const plotMinimum = createVar();
 
 export const bar = style({
   vars: {
+    [zerosColor]: token('bar.zeros'),
     [radius]: token('radius'),
     [laneThickness]: cells(LANE),
     [railLane]: lane,
@@ -79,7 +80,7 @@ export const bar = style({
     '&[data-state="critical"]': {
       backgroundColor: token('status.critical'),
       borderColor: token('status.critical'),
-      boxShadow: glow(token('status.critical'))
+      boxShadow: glow(token('status.critical'), token('bar.critical.glow'))
     }
   }
 });
@@ -305,7 +306,7 @@ export const windowPlace = {
 export const fill = style({
   backgroundColor: 'currentColor',
   borderRadius: fillRadius,
-  boxShadow: glow('currentColor'),
+  boxShadow: glow('currentColor', token('bar.fill.glow')),
   transition: transition('transform', 'background-color')
 });
 
@@ -340,7 +341,7 @@ const cutAlong = (radius: string) => ({
 /** The recent range, as round as `bar.range.radius`; its parts past a threshold are cut by its shape. */
 export const range = styleVariants(cutAlong(rangeRadius), along => [
   along,
-  { backgroundColor: token('history'), transition: transition('clip-path', 'background-color') },
+  { backgroundColor: token('bar.history'), transition: transition('clip-path', 'background-color') },
   onCritical({ backgroundColor: token('status.critical.text') })
 ]);
 

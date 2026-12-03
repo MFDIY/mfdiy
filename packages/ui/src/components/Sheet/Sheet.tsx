@@ -12,6 +12,7 @@ import {
   type RefObject
 } from 'react';
 
+import { sheetLayer } from '../../contexts/PopupLayer/popupLayer.css.js';
 import { designSystem } from '../../styles/design-system.js';
 import { onRaisedSurface } from '../../styles/surface.css.js';
 import { Box } from '../Box/Box.js';
@@ -23,17 +24,21 @@ import * as styles from './Sheet.css.js';
 export { stops } from './props/Stop.js';
 
 /** Covers the screen, but lets everything outside the sheet be pressed, unless the sheet is modal. */
-const viewportClass = designSystem({
-  alignItems: 'flex-end',
-  display: 'flex',
-  inset: 'none',
-  pointerEvents: 'none',
-  position: 'fixed'
-});
+const viewportClass = [
+  designSystem({
+    alignItems: 'flex-end',
+    display: 'flex',
+    inset: 'none',
+    pointerEvents: 'none',
+    position: 'fixed'
+  }),
+  sheetLayer
+].join(' ');
 
 /** Flat, like everything else (0022): darkened, never blurred. One per stack of sheets, under all of them. */
 const backdropClass = [
   designSystem({ backgroundColor: 'backdrop', inset: 'none', position: 'fixed' }),
+  sheetLayer,
   styles.backdrop
 ].join(' ');
 

@@ -12,9 +12,6 @@ export const LABEL_IN_SMALL = 0.24;
 /** A label's line, as a multiple of its size. */
 export const LABEL_LINE = 1.2;
 
-/** The padding inside a widget's box, the same on every widget so their insides line up. */
-export const PADDING = 0.12;
-
 /** The gap between a Bar's track, its lanes and its end labels. */
 export const BAR_GAP = 0.12;
 

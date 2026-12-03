@@ -89,7 +89,11 @@ const rim = style({
   mask: 'linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)',
   opacity: 0,
   padding: thickness,
-  transition: transition('opacity')
+  transition: transition('opacity'),
+
+  selectors: {
+    [`${pressable}[data-frozen][data-rim] &`]: { animationPlayState: 'paused' }
+  }
 });
 
 /**
@@ -126,7 +130,7 @@ export const accepted = style([
   rim,
   {
     backgroundColor: token('press.accepted'),
-    filter: `drop-shadow(${glow(token('press.accepted'))})`,
+    filter: `drop-shadow(${glow(token('press.accepted'), token('press.glow'))})`,
 
     selectors: {
       [`${pressable}[data-rim="accepted"] &`]: { animation: `${fadeOut} ${answer} ease-in forwards`, opacity: 1 }
@@ -147,7 +151,7 @@ export const refused = style([
   rim,
   {
     backgroundColor: token('press.failed'),
-    filter: `drop-shadow(${glow(token('press.failed'))})`,
+    filter: `drop-shadow(${glow(token('press.failed'), token('press.glow'))})`,
 
     selectors: {
       [`${pressable}[data-rim="refused"] &`]: {
@@ -184,5 +188,16 @@ export const tap = style({
 
   '@media': {
     '(prefers-reduced-motion: reduce)': { display: 'none' }
+  }
+});
+
+/** A ripple held still, partway spread (`ripple`): it doesn't move, so it shows with reduced motion too. */
+export const heldTap = style({
+  animation: 'none',
+  opacity: 0.3,
+  transform: 'translate(-50%, -50%) scale(0.12)',
+
+  '@media': {
+    '(prefers-reduced-motion: reduce)': { display: 'block' }
   }
 });

@@ -4,7 +4,7 @@ import type { Copied, CopiedWidget, Page, SharedSubgrid, WidgetInstance } from '
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { resolveInput, widgetManifests } from '@mfdiy/instruments';
-import { findStorybookTheme } from '@mfdiy/instruments/exploration';
+import { findStorybookTheme } from '@mfdiy/instruments/storybook';
 import { addWidget, createBlankDocument, gameActionOf, shapeRatio } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
 import { useState } from 'react';

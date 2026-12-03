@@ -5,6 +5,9 @@ import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
+import { vars } from '../theme/contract.css.js';
+import { phosphor } from '../theme/themes.js';
+
 import * as styles from './Bar.css.js';
 import { zeros } from './Digits.css.js';
 import { Digits, type ReadoutNumber } from './Digits.js';
@@ -212,6 +215,7 @@ function Overlay({
 }
 
 const cellName = pageCell.replace(/^var\((--[^,)]+).*$/, '$1');
+const paddingName = vars.padding.replace(/^var\((--[^,)]+).*$/, '$1');
 
 /** The bar's room inside its outline, in the page's cells, along one axis. */
 function cellsOf(element: HTMLElement, cell: number, axis: 'columns' | 'rows'): number {
@@ -256,6 +260,7 @@ function useBarFit(
             band,
             columns: cellsOf(element, cell, 'columns'),
             ends,
+            padding: paddingOf(element),
             rail,
             rows: cellsOf(element, cell, 'rows')
           })
@@ -273,6 +278,13 @@ function useBarFit(
   }, [band, ends, frame, horizontal, rail]);
 
   return horizontal ? fit : 'below';
+}
+
+/** The theme's `padding` where the bar is, in cells; Phosphor's where no theme sets it. */
+function paddingOf(element: HTMLElement): number {
+  const padding = parseFloat(getComputedStyle(element).getPropertyValue(paddingName));
+
+  return Number.isNaN(padding) ? parseFloat(phosphor.padding) : padding;
 }
 
 function lengthOf(number: ReadoutNumber | null): number {

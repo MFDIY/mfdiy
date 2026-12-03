@@ -4,8 +4,8 @@ import { Box } from '@mfdiy/ui/components';
 
 import { measuresLengths } from '../layout/Layout.css.js';
 import { applyTokens } from '../theme/applyTokens.js';
-import { findStorybookTheme } from '../theme/exploration/storybookThemes.js';
 import { root } from '../theme/root.css.js';
+import { findStorybookTheme } from '../theme/storybookThemes.js';
 
 /**
  * Stories only: draws a primitive on an MFD in the theme picked in the toolbar, at roughly the size

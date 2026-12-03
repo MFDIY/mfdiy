@@ -1,3 +1,4 @@
+import type { TokenValues } from '@mfdiy/schema';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Comparison } from './Comparison.js';
@@ -41,31 +42,41 @@ const states: { label: string; name: string; state: LightState }[] = [
   { label: 'Hull', name: 'Critical', state: 'critical' }
 ];
 
+/** Every state, without and with an action, in a theme with these token values on top. */
+const statesTable = (themeName: string, tokens?: TokenValues) => (
+  <Comparison
+    columns={states.map(entry => entry.name)}
+    rows={[false, true].map(pressable => ({
+      name: pressable ? 'With an action' : 'Without',
+      cells: states.map(entry => {
+        const light = <Light label={entry.label} state={entry.state} />;
+
+        return pressable ? (
+          <Pressable current={entry.state === 'on'} key={entry.name} onPress={() => undefined}>
+            {light}
+          </Pressable>
+        ) : (
+          <CornerBox key={entry.name}>{light}</CornerBox>
+        );
+      })
+    }))}
+    size={{ columns: 3, rows: 2 }}
+    themeName={themeName}
+    tokens={tokens}
+  />
+);
+
 /** Every state, without and with an action; with one, as a page button, lit while its page is shown. */
 export const States: Story = {
   tags: ['!autodocs'],
   parameters: { mfdFrame: false },
-  render: (_args, context) => (
-    <Comparison
-      columns={states.map(entry => entry.name)}
-      rows={[false, true].map(pressable => ({
-        name: pressable ? 'With an action' : 'Without',
-        cells: states.map(entry => {
-          const light = <Light label={entry.label} state={entry.state} />;
+  render: (_args, context) => statesTable(String(context.globals['theme'] ?? ''))
+};
 
-          return pressable ? (
-            <Pressable current={entry.state === 'on'} key={entry.name} onPress={() => undefined}>
-              {light}
-            </Pressable>
-          ) : (
-            <CornerBox key={entry.name}>{light}</CornerBox>
-          );
-        })
-      }))}
-      size={{ columns: 3, rows: 2 }}
-      themeName={String(context.globals['theme'] ?? '')}
-    />
-  )
+/** Every state with `light.fill` on: a lit Light fills with its colour, as a critical one does, its legend in `light.fill.text`. */
+export const StatesFilled: Story = {
+  ...States,
+  render: (_args, context) => statesTable(String(context.globals['theme'] ?? ''), { 'light.fill': 'on' })
 };
 
 const legends = [
@@ -83,10 +94,10 @@ const cells = [
   { name: 'Wide', size: { columns: 5, rows: 2 } }
 ];
 
-/** Long legends go on two lines, then shrink until their widest word fits and they fit on two lines. */
 /** Every state in Paper, the light theme: nothing glows, so a lit Light has a heavy ink rim (`light.rim.width`). */
 export const StatesOnPaper: Story = { ...States, globals: { theme: 'Paper' } };
 
+/** Long legends go on two lines, then shrink until their widest word fits and they fit on two lines. */
 export const LongLegends: Story = {
   tags: ['!autodocs'],
   parameters: { mfdFrame: false },
