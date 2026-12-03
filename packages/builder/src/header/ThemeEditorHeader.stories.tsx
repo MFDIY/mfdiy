@@ -40,7 +40,7 @@ type Story = StoryObj<typeof meta>;
 
 const menu = (
   <>
-    <MenuItem icon='file_open' onClick={fn()}>
+    <MenuItem icon='quick_reference_all' onClick={fn()}>
       Import
     </MenuItem>
     <MenuItem icon='file_export' onClick={fn()}>

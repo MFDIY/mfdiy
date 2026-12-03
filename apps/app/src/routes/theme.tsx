@@ -165,7 +165,7 @@ function ThemeView({ id }: { id: string }) {
           dirty={dirty}
           menu={
             <>
-              <MenuItem icon='file_open' onClick={() => void importTheme()}>
+              <MenuItem icon='quick_reference_all' onClick={() => void importTheme()}>
                 Import
               </MenuItem>
               <MenuItem icon='file_export' onClick={() => downloadTheme(theme)}>
