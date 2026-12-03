@@ -105,7 +105,7 @@ export const themeSections: readonly ThemeSection[] = [
   {
     id: 'readout',
     title: 'Readout',
-    page: { columns: 1, specimens: ['readout', 'readoutCritical'] },
+    page: { columns: 1, specimens: ['readout', 'readoutWarning', 'readoutCritical'] },
     specimen: 'readout',
     tokens: [
       'readout.label',
@@ -125,7 +125,7 @@ export const themeSections: readonly ThemeSection[] = [
   {
     id: 'bar',
     title: 'Bar',
-    page: { columns: 1, specimens: ['bar', 'barCritical'] },
+    page: { columns: 1, specimens: ['bar', 'barWarning', 'barCritical'] },
     specimen: 'bar',
     tokens: [
       'bar.track',
