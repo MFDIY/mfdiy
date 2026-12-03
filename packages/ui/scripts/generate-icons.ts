@@ -16,6 +16,8 @@ const names = [
   'content_paste',
   'delete',
   'edit',
+  'file_export',
+  'file_open',
   'fit_screen',
   'fullscreen',
   'info',

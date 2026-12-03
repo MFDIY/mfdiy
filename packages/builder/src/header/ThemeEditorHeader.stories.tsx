@@ -40,10 +40,10 @@ type Story = StoryObj<typeof meta>;
 
 const menu = (
   <>
-    <MenuItem inset onClick={fn()}>
-      Import…
+    <MenuItem icon='file_open' onClick={fn()}>
+      Import
     </MenuItem>
-    <MenuItem inset onClick={fn()}>
+    <MenuItem icon='file_export' onClick={fn()}>
       Export
     </MenuItem>
   </>
@@ -75,7 +75,7 @@ export const PhoneMenu = {
   globals: phone,
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Menu' }));
-    await expect(await screen.findByRole('menuitem', { name: 'Import…' })).toBeVisible();
+    await expect(await screen.findByRole('menuitem', { name: 'Import' })).toBeVisible();
   }
 } satisfies Story;
 
