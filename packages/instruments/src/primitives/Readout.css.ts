@@ -97,8 +97,8 @@ export const surface = style({
 /** On a critical readout's red, the whole surface takes the readout's text colour, as red on red can't be seen. */
 globalStyle(`${readout}${critical} ${surface} *`, { color: 'inherit' });
 
-/** A critical readout shows only its history's line, never an area that would dim its red (0018). */
-globalStyle(`${readout}${critical} ${surface} .${traceFill}`, { display: 'none' });
+/** A critical readout shows only its history's line, never an area that would dim its red (0018); it fades, as a wink can. */
+globalStyle(`${readout}${critical} ${surface} .${traceFill}`, { opacity: 0 });
 
 export const label = style({
   color: token('readout.label'),

@@ -209,6 +209,7 @@ export const offFill = style({
 export const onFill = style({
   clipPath: `inset(0 calc((1 - ${inkAhead}) * 100%) 0 calc(${inkBehind} * 100%))`,
   color: token('surface'),
+  transition: transition('color'),
 
   selectors: {
     [`${bar}${critical} &`]: { color: token('status.critical') }
@@ -359,7 +360,7 @@ export const range = styleVariants(cutAlong(rangeRadius), along => [
 /** A threshold's part, on the band or on the recent range, as round as `bar.threshold.radius`. */
 export const threshold = styleVariants(cutAlong(thresholdRadius), along => [
   along,
-  { transition: valueTransition('clip-path') }
+  { transition: `${valueTransition('clip-path')}, ${transition('background-color', 'opacity')}` }
 ]);
 
 /** A threshold's colour; on a critical bar, the text colour, dimmed for warning. */

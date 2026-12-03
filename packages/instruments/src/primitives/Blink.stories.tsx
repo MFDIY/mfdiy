@@ -11,6 +11,8 @@ import { Comparison } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
 import { Light } from './Light.js';
 import { Readout } from './Readout.js';
+import { RecentRange } from './RecentRange.js';
+import { Trace } from './Trace.js';
 
 type BlinkArgs = {
   /** `blink.fade`: how many steps it takes to fade into the wink, after its steps on. */
@@ -37,13 +39,27 @@ const widgets = ['Readout', 'Bar', 'Light'] as const;
 type Widget = (typeof widgets)[number];
 
 const hull = formatNumber(9, { digits: 3, locale: 'en-GB' });
+const thresholds = { low: { critical: 10, warning: 25 } };
+const columns = Array.from({ length: 40 }, (_, index) => index / 39);
+/** Hull falling through warning into critical, so the history shows every band. */
+const falling = { value: columns.map(x => 40 - 31 * x + 2 * Math.sin(x * 19)), x: columns };
 
 function draw(widget: Widget, critical: boolean) {
   const state = critical ? 'critical' : 'normal';
 
   switch (widget) {
     case 'Readout':
-      return <Readout boxed characters={3} label='Hull' state={state} unit='%' value={hull} />;
+      return (
+        <Readout
+          boxed
+          characters={3}
+          label='Hull'
+          state={state}
+          surface={<Trace fill max={100} min={0} points={falling} thresholds={thresholds} />}
+          unit='%'
+          value={hull}
+        />
+      );
     case 'Bar':
       return (
         <Bar
@@ -52,8 +68,9 @@ function draw(widget: Widget, critical: boolean) {
           max={100}
           min={0}
           number={hull}
+          recent={<RecentRange high={22} low={7} max={100} min={0} thresholds={thresholds} />}
           state={state}
-          thresholds={{ low: { critical: 10, warning: 25 } }}
+          thresholds={thresholds}
           unit='%'
           value={9}
         />
