@@ -6,7 +6,7 @@ import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 
 import * as styles from './WidgetArea.css.js';
-import { lengthPixels, REFERENCE_CELL, referenceVariables } from './reference.js';
+import { lengthPixels, REFERENCE_CELL, referenceVariables, withReferenceGap } from './reference.js';
 
 type Size = { columns: number; rows: number };
 
@@ -57,29 +57,90 @@ export type ReferenceWidgetProps = {
 
 /**
  * A widget as it looks on the reference screen (0028), on a patch of page with the gap around it.
- * Inert: it shows the theme and can't be pressed.
+ * Phosphor's gap, so the theme's moves nothing here. Inert: it shows the theme and can't be pressed.
  */
 export function ReferenceWidget({ children, size, values }: ReferenceWidgetProps) {
-  const gap = lengthPixels('gap', values);
+  const shown = withReferenceGap(values);
 
   return (
     <Box
       className={[mfdRoot, styles.page]}
-      cssVariables={{
-        ...applyTokens(values),
-        ...referenceVariables(values),
-        ...assignInlineVars({
-          [styles.pageHeight]: `${size.rows * REFERENCE_CELL + gap}px`,
-          [styles.pageWidth]: `${size.columns * REFERENCE_CELL + gap}px`
-        })
-      }}
+      cssVariables={pageVariables(size, shown)}
       flexShrink='0'
       inert
       position='relative'
     >
-      <WidgetArea scale={1} size={size} values={values}>
+      <WidgetArea scale={1} size={size} values={shown}>
         {children}
       </WidgetArea>
     </Box>
   );
+}
+
+export type ReferenceGridProps = {
+  /** The widgets, in reading order: top left, top right, bottom left, bottom right. */
+  children: readonly ReactNode[];
+  /** Each widget's size, in cells. */
+  size: Size;
+  /** The theme being edited. */
+  values: TokenValues;
+};
+
+/**
+ * Four widgets as they look on the reference screen (0028), two by two as on a page, seen through
+ * a patch of page one widget in size, centred where they meet, so the gap between them shows. The
+ * patch keeps its size, as a `ReferenceWidget`'s does; only the widgets in it follow the theme's gap.
+ * Inert: it shows the theme and can't be pressed.
+ */
+export function ReferenceGrid({ children, size, values }: ReferenceGridProps) {
+  const gap = lengthPixels('gap', values);
+  const patch = patchSize(size, values);
+  const area = { height: size.rows * REFERENCE_CELL - gap, width: size.columns * REFERENCE_CELL - gap };
+  const centre = { x: patch.width / 2, y: patch.height / 2 };
+  const lefts = [centre.x - gap / 2 - area.width, centre.x + gap / 2];
+  const tops = [centre.y - gap / 2 - area.height, centre.y + gap / 2];
+
+  return (
+    <Box
+      className={[mfdRoot, styles.page]}
+      cssVariables={pageVariables(size, values)}
+      flexShrink='0'
+      inert
+      overflow='hidden'
+      position='relative'
+    >
+      {children.slice(0, 4).map((child, index) => (
+        <WidgetArea
+          key={index}
+          place={{ left: lefts[index % 2] ?? 0, top: tops[Math.floor(index / 2)] ?? 0 }}
+          scale={1}
+          size={size}
+          values={values}
+        >
+          {child}
+        </WidgetArea>
+      ))}
+    </Box>
+  );
+}
+
+/** A patch of page one widget of `size` in size with Phosphor's gap around it, in pixels, whatever the theme's gap. */
+function patchSize(size: Size, values: TokenValues) {
+  const gap = lengthPixels('gap', withReferenceGap(values));
+
+  return { height: size.rows * REFERENCE_CELL + gap, width: size.columns * REFERENCE_CELL + gap };
+}
+
+/** The theme and the reference screen on a patch of page one widget of `size` in size (`patchSize`). */
+function pageVariables(size: Size, values: TokenValues) {
+  const patch = patchSize(size, values);
+
+  return {
+    ...applyTokens(values),
+    ...referenceVariables(values),
+    ...assignInlineVars({
+      [styles.pageHeight]: `${patch.height}px`,
+      [styles.pageWidth]: `${patch.width}px`
+    })
+  };
 }

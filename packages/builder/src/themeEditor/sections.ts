@@ -7,6 +7,8 @@ import { scaleNames, scaleSteps, type TokenName } from '@mfdiy/schema';
  * heads it, as on the reference screen.
  */
 export type ThemeSection = {
+  /** Four specimens shown two by two, around where they meet, in place of `specimen`. */
+  grid?: readonly [SpecimenName, SpecimenName, SpecimenName, SpecimenName] | undefined;
   id: string;
   /**
    * The specimen's size, in cells: as large as fits the narrowest phone's column at the reference
@@ -55,7 +57,7 @@ export const themeSections: readonly ThemeSection[] = [
     tokens: ['radius', 'corner.width', 'corner.gap', 'border.width', 'padding']
   },
   {
-    /** Waiting for a view of several widgets side by side, where the gap between them shows. */
+    grid: ['readout', 'bar', 'lightOn', 'key'],
     id: 'spacing',
     title: 'Spacing',
     specimen: 'readout',

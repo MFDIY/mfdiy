@@ -28,8 +28,8 @@ export type TokenFieldProps = {
 
 /**
  * One token of the theme being edited, in the field its type takes (0028): a colour, a choice of
- * fonts or keywords, a length in units (0022), a share of the cell as a percentage, or a
- * percentage or a duration typed out. A token that falls back to
+ * fonts or keywords, a length in units (0022), letter spacing in `em`, a share of the cell as a
+ * percentage, or a percentage or a duration typed out. A token that falls back to
  * another shows what it follows while it has no value of its own; clearing it follows again.
  * Labelled by the token's name for now; the words players read are to be chosen (0025).
  */
@@ -81,6 +81,17 @@ export function TokenField({ name, onChange, values }: TokenFieldProps) {
           step={0.1}
           unit='units'
           value={lengthToUnits(resolvedValue(name, values)) ?? null}
+        />
+      );
+    case 'tracking':
+      return (
+        <NumberField
+          description={spec.description}
+          label={name}
+          onChange={em => set(em === null ? '' : `${Math.round(em * 1000) / 1000}em`)}
+          step={0.01}
+          unit='em'
+          value={Number.parseFloat(resolvedValue(name, values)) || 0}
         />
       );
     case 'cells':

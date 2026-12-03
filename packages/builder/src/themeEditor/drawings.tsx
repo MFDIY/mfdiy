@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { DRAWING_SCALE, Drawing } from './Drawing.js';
 import { resolvedValue } from './TokenField.js';
 import { WidgetArea } from './WidgetArea.js';
-import { lengthPixels, REFERENCE_CELL } from './reference.js';
+import { lengthPixels, REFERENCE_CELL, withReferenceGap } from './reference.js';
 import { specimens } from './specimens.js';
 
 /*
@@ -54,5 +54,5 @@ function BoxDrawing({ values }: { values: TokenValues }) {
 
 /** Each section's drawing, by its id; sections without one show only their widget. */
 export const drawings: Partial<Record<string, (values: TokenValues) => ReactNode>> = {
-  box: values => <BoxDrawing values={values} />
+  box: values => <BoxDrawing values={withReferenceGap(values)} />
 };

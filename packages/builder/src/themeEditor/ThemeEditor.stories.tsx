@@ -52,3 +52,12 @@ export const Narrowest = {
 export const Tablet = {
   globals: { viewport: { value: 'tablet', isRotated: false } }
 } satisfies Story;
+
+/** The Spacing section on a tablet: four widgets two by two, seen where they meet, so the gap shows. */
+export const Spacing = {
+  globals: { viewport: { value: 'tablet', isRotated: false } },
+  play: () => {
+    document.getElementById('theme-section-spacing')?.scrollIntoView();
+  },
+  tags: ['!dev']
+} satisfies Story;

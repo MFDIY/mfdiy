@@ -1,4 +1,4 @@
-import { cellVariables, vars } from '@mfdiy/instruments';
+import { cellVariables, phosphor, vars } from '@mfdiy/instruments';
 import { lengthToUnits, tokenNames, tokens, type TokenName, type TokenValues } from '@mfdiy/schema';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 
@@ -22,6 +22,14 @@ const lengthTokens = tokenNames.filter(name => tokens[name].type === 'length');
 /** A length token of the theme in pixels on the reference screen, magnified by `scale`. */
 export function lengthPixels(name: TokenName, values: TokenValues, scale = 1): number {
   return (lengthToUnits(resolvedValue(name, values)) ?? 0) * REFERENCE_UNIT * scale;
+}
+
+/**
+ * The theme with Phosphor's `gap`, for widgets shown on their own: they keep their size and place
+ * as the theme's gap changes, which only the Spacing section's widgets follow (0028).
+ */
+export function withReferenceGap(values: TokenValues): TokenValues {
+  return { ...values, gap: phosphor.gap };
 }
 
 /**
