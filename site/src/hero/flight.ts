@@ -1,110 +1,113 @@
 import type { SignalValues } from '@mfdiy/schema';
 
-/** How long the scripted flight lasts before it starts again, in seconds. */
-export const FLIGHT_SECONDS = 40;
+import { along, jitter, type Key } from './curves.js';
 
-type Key = readonly [seconds: number, value: number];
+/** How long the Flight page's scripted flight lasts before it starts again, in seconds. */
+export const FLIGHT_SECONDS = 60;
+
+/** When the ship lifts off and when it touches down, in seconds. */
+export const TAKE_OFF = 3;
+export const TOUCHDOWN = 55;
+
+/** When boost is used and how long it lasts, in seconds. */
+export const BOOST_START = 14;
+export const BOOST_SECONDS = 10;
+
+/** The approach: decoupled from here until touchdown, and the gear down a moment later. */
+export const APPROACH = 45;
+export const GEAR_DOWN = 48;
+
+/** When the landing gear comes up after take-off. */
+export const GEAR_UP = 7;
 
 /*
- * A short flight, told in keys: take off, a hard turn (G-force warns), into NAV, the front shield
- * takes fire (warning), quantum fuel runs low and then critical, back to SCM, decouple, land and
- * refuel. Every alert the hero shows comes from the signals' own default alerts.
+ * An SCM hop, in keys: lift off and creep up to speed, boost through a turn (all of it in 10 s, past
+ * 7 g) to 670 m/s, reached after 8 s, drift back down to SCM's 420 m/s, approach decoupled with the gear down, land and refuel.
  */
 const speed: Key[] = [
   [0, 0],
-  [2, 0],
-  [8, 212],
-  [12, 188],
-  [15, 212],
-  [22, 1186],
-  [26, 1152],
-  [29, 214],
-  [33, 168],
-  [36.5, 24],
-  [38, 0]
+  [TAKE_OFF, 0],
+  [5, 10],
+  [8, 80],
+  [11, 220],
+  [BOOST_START, 370],
+  [16, 490],
+  [19, 615],
+  [BOOST_START + 8, 670],
+  [BOOST_START + BOOST_SECONDS, 670],
+  [30, 590],
+  [36, 500],
+  [41, 440],
+  [43, 425],
+  [46, 340],
+  [49, 190],
+  [52, 65],
+  [54, 10],
+  [TOUCHDOWN, 0],
+  [FLIGHT_SECONDS, 0]
 ];
-const gForce: Key[] = [
-  [0, 1],
-  [5, 1.6],
-  [10, 2.4],
-  [12, 5.2],
-  [13, 7.8],
-  [14.5, 2.2],
-  [17, 1.1],
-  [26, 1.2],
-  [27.5, 3.4],
-  [29, 1.4],
-  [34, 1.9],
-  [37, 1]
-];
+
 const hydrogen: Key[] = [
-  [0, 88],
-  [36, 61],
-  [38, 61],
-  [40, 88]
-];
-const quantum: Key[] = [
-  [0, 38],
-  [6, 35],
-  [20, 12],
-  [24, 8],
-  [28, 8],
-  [33, 27],
-  [40, 38]
-];
-const shieldFront: Key[] = [
   [0, 100],
-  [17, 100],
-  [19, 54],
-  [21, 19],
-  [23, 22],
-  [30, 88],
-  [33, 100]
-];
-const hull: Key[] = [
-  [0, 100],
-  [19, 100],
-  [21, 91],
-  [37, 91],
-  [39.5, 100]
+  [TAKE_OFF, 100],
+  [BOOST_START, 92],
+  [BOOST_START + BOOST_SECONDS, 74],
+  [APPROACH, 61],
+  [TOUCHDOWN, 55],
+  [57, 55],
+  [59.5, 100],
+  [FLIGHT_SECONDS, 100]
 ];
 
-/** The value at `t` between keys, eased in and out so every change starts and ends gently. */
-function along(keys: readonly Key[], t: number): number {
-  const next = keys.findIndex(([at]) => at > t);
+/** Boosting through a turn pulls past 7 g, for as long as boost lasts. */
+const boostPull: Key[] = [
+  [BOOST_START - 0.4, 0],
+  [BOOST_START + 0.4, 7.4],
+  [BOOST_START + 5, 7.9],
+  [BOOST_START + BOOST_SECONDS - 0.4, 7.4],
+  [BOOST_START + BOOST_SECONDS + 0.3, 0]
+];
 
-  if (next <= 0) {
-    return (next === 0 ? keys[0] : keys.at(-1))?.[1] ?? 0;
+/** Boost: full until it's used, empty 10 s later, then recharging after a pause, full again by the loop's end. */
+function boostAt(t: number): number {
+  const used = t - BOOST_START;
+  const recharging = t - (BOOST_START + BOOST_SECONDS + 2);
+
+  if (used < 0) {
+    return 100;
   }
 
-  const [from, start] = keys[next - 1]!;
-  const [to, end] = keys[next]!;
-  const share = (t - from) / (to - from);
+  if (used < BOOST_SECONDS) {
+    return 100 * (1 - used / BOOST_SECONDS);
+  }
 
-  return start + (end - start) * share * share * (3 - 2 * share);
+  return Math.min(100, Math.max(0, (100 * recharging) / (FLIGHT_SECONDS - 2 - (BOOST_START + BOOST_SECONDS + 2))));
 }
 
-/** A small, repeatable wobble, as a value from the game never holds perfectly still. */
-function wobble(t: number, size: number): number {
-  return size * (0.6 * Math.sin(t * 5.3) + 0.4 * Math.sin(t * 2.1 + 1));
+/** The ship's speed without the game's jitter, for the G-force it takes. */
+function speedAt(t: number): number {
+  return along(speed, t);
 }
 
-/** Every signal the hero shows, `seconds` into the flight; it loops every `FLIGHT_SECONDS`. */
+/** G-force from how hard the ship speeds up or slows down, on top of the planet's 1 g, or the boost's turn. */
+function gForceAt(t: number): number {
+  const step = 0.05;
+  const acceleration = (speedAt(t + step) - speedAt(t - step)) / (2 * step);
+
+  return Math.max(Math.hypot(1, acceleration / 9.81), along(boostPull, t));
+}
+
+/** The Flight page's signals, `seconds` into its flight; it loops every `FLIGHT_SECONDS`. */
 export function flightAt(seconds: number): SignalValues {
   const t = ((seconds % FLIGHT_SECONDS) + FLIGHT_SECONDS) % FLIGHT_SECONDS;
-  const flying = t > 2 && t < 37;
+  const flying = t > TAKE_OFF && t < TOUCHDOWN;
 
   return {
-    'flight.g-force': along(gForce, t) + wobble(t * 1.7, 0.06),
-    'flight.master-mode': t >= 15 && t < 28 ? 'nav' : 'scm',
-    'flight.speed': Math.max(0, along(speed, t) + (flying ? wobble(t, 1.2) : 0)),
-    'fuel.hydrogen': along(hydrogen, t),
-    'fuel.quantum': along(quantum, t),
-    hull: along(hull, t),
-    'ifcs.decoupled': t >= 29 && t < 33,
-    'ifcs.esp': true,
-    'ifcs.g-safe': t < 12 || t >= 15,
-    'shields.front': along(shieldFront, t) + (t > 18 && t < 30 ? wobble(t * 2, 0.8) : 0),
-    'vehicle.gear-down': t < 3.5 || t >= 35
+    'flight.boost': boostAt(t),
+    'flight.g-force': Math.max(0, gForceAt(t) + (flying ? jitter(t, 0.04) : 0)),
+    'flight.speed': Math.max(0, speedAt(t) + (flying ? jitter(t * 1.3, 1.6) : 0)),
+    'fuel.hydrogen': Math.min(100, along(hydrogen, t)),
+    'ifcs.decoupled': t >= APPROACH && t < TOUCHDOWN,
+    'vehicle.gear-down': t < GEAR_UP || t >= GEAR_DOWN
   };
 }

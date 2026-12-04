@@ -2,16 +2,17 @@ import type { SignalValue, SignalValues } from '@mfdiy/schema';
 
 import { HISTORY_SECONDS, SignalHistory } from '@mfdiy/instruments';
 
+import { combatAt } from './combat.js';
 import { flightAt } from './flight.js';
 
 /** As often as the game sends a frame: about 20 times a second. */
 const TICK_MS = 50;
 
-/** Where the flight starts, in seconds: already climbing, so the hero moves from the first frame. */
-const START_SECONDS = 9;
+/** Where the flight starts, in seconds: just off the pad, so the hero moves from the first frame. */
+const START_SECONDS = 5;
 
 /**
- * The hero's telemetry: the scripted flight played at the game's rate, with each number's history
+ * The hero's telemetry: the Flight page's scripted flight and the Combat page's fight, each on a loop of its own, played at the game's rate, with each number's history
  * recorded as the app's `TelemetryStore` does, and the history before the start filled in, so the
  * widgets' history is there from the first frame.
  */
@@ -69,7 +70,7 @@ export class FlightStore {
   }
 
   #record(seconds: number, time: number): SignalValues {
-    const values = flightAt(seconds);
+    const values = { ...flightAt(seconds), ...combatAt(seconds) };
 
     for (const [signal, value] of Object.entries(values)) {
       if (typeof value === 'number') {

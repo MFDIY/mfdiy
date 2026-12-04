@@ -26,8 +26,9 @@ export type HeroProps = {
 };
 
 /**
- * The landing page's MFD: a page of real widgets on a scripted flight, under a row of buttons for
- * the themes it shows. The themes take turns until one is pressed, and never with reduced motion.
+ * The landing page's MFD: a profile of real widgets on a scripted flight, under tabs for the themes
+ * it shows. The themes take turns until the tabs are used (focusing them is enough, as pressing the
+ * tab already shown changes nothing), and never with reduced motion.
  */
 export function Hero({ onShownChange, shown }: HeroProps) {
   const narrow = !useMatchesMediaQuery(`(min-width: ${WIDE_PX}px)`);
@@ -59,14 +60,9 @@ export function Hero({ onShownChange, shown }: HeroProps) {
 
   return (
     <Box display='flex' flexDirection='column' gap='4x' width='full'>
-      <ThemeRack
-        onShow={id => {
-          setChosen(true);
-          onShownChange(id);
-        }}
-        options={showcase}
-        shown={option.id}
-      />
+      <Box onFocus={() => setChosen(true)}>
+        <ThemeRack onShow={onShownChange} options={showcase} shown={option.id} />
+      </Box>
       <LiveMfd portrait={narrow} store={store} tokens={option.theme.tokens} />
     </Box>
   );

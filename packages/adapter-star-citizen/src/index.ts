@@ -21,6 +21,8 @@ import { starterDocuments } from './starterDocuments.js';
 /** Drafts until real frames show what players need, as are the steady numbers' limits; users change them per widget (0023). */
 const runningLow: Thresholds = { low: { warning: 25, critical: 10 } };
 
+const overheating: Thresholds = { high: { warning: 75, critical: 90 } };
+
 const percent = (id: string, label: string, group: string, thresholds?: Thresholds): SignalDefinition => ({
   id,
   label,
@@ -95,6 +97,19 @@ const signals: SignalDefinition[] = [
   flag('ifcs.esp', 'ESP', 'Flight assist'),
   flag('ifcs.g-safe', 'G-safe', 'Flight assist'),
   flag('ifcs.cruise', 'Cruise control', 'Flight assist'),
+  percent('weapons.ammo', 'Ammo', 'Weapons', runningLow),
+  {
+    id: 'weapons.missiles',
+    label: 'Missiles',
+    group: 'Weapons',
+    kind: 'number',
+    min: 0,
+    max: 8,
+    counts: true
+  },
+  percent('coolers.1.temperature', 'Cooler 1 temperature', 'Coolers', overheating),
+  percent('coolers.2.temperature', 'Cooler 2 temperature', 'Coolers', overheating),
+  flag('combat.missile-lock', 'Missile lock', 'Combat'),
   flag('vehicle.gear-down', 'Landing gear down', 'Vehicle'),
   flag('vehicle.lights', 'Lights', 'Vehicle'),
   flag('vehicle.doors-open', 'Doors open', 'Vehicle'),

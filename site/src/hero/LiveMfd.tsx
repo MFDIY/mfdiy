@@ -1,5 +1,5 @@
 import type { FlightStore } from './FlightStore.js';
-import type { TokenValues, WidgetInstance } from '@mfdiy/schema';
+import type { Page, TokenValues, WidgetInstance } from '@mfdiy/schema';
 
 import { starCitizen } from '@mfdiy/adapter-star-citizen';
 import {
@@ -15,7 +15,7 @@ import {
   type ResolvedInput,
   type WidgetAction
 } from '@mfdiy/instruments';
-import { gameActionOf, selectLayout } from '@mfdiy/schema';
+import { gameActionOf, pageActionOf, pageOfSignal, pageSignals, selectLayout } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
 import { useState, useSyncExternalStore } from 'react';
 
@@ -37,12 +37,16 @@ export type LiveMfdProps = {
   tokens: TokenValues;
 };
 
+const shownPages = pageSignals(demoProfile.pages);
+
 /**
- * The hero's MFD: the demo profile's page, drawn by the same widgets as the app, on a 16:10 screen,
- * or upright in its portrait layout, that fills the width it's given. Its keys can be pressed, and a pretend game accepts them.
+ * The hero's MFD: the demo profile, drawn by the same widgets as the app, on a 16:10 screen, or
+ * upright in its portrait layout, that fills the width it's given. It starts on its first page;
+ * its page keys show the others, and a pretend game accepts its other keys.
  */
 export function LiveMfd({ portrait, store, tokens }: LiveMfdProps) {
-  const page = demoProfile.pages[0]!;
+  const [pageId, setPageId] = useState(demoProfile.pages[0]!.id);
+  const page = demoProfile.pages.find(candidate => candidate.id === pageId) ?? demoProfile.pages[0]!;
   const layout = selectLayout(page, portrait ? 'portrait' : 'landscape');
 
   return (
@@ -58,7 +62,7 @@ export function LiveMfd({ portrait, store, tokens }: LiveMfdProps) {
 
             return area ? (
               <LayoutArea area={area} key={widget.id} minHeight='none' minWidth='none'>
-                <DemoWidget store={store} widget={widget} />
+                <DemoWidget onShowPage={setPageId} pageId={page.id} store={store} widget={widget} />
               </LayoutArea>
             ) : null;
           })}
@@ -68,22 +72,44 @@ export function LiveMfd({ portrait, store, tokens }: LiveMfdProps) {
   );
 }
 
+type DemoWidgetProps = {
+  onShowPage: (pageId: string) => void;
+  pageId: string;
+  store: FlightStore;
+  widget: WidgetInstance;
+};
+
 /** A widget on the scripted flight, as `MfdWidget` connects one to the game in the app. */
-function DemoWidget({ store, widget }: { store: FlightStore; widget: WidgetInstance }) {
+function DemoWidget({ onShowPage, pageId, store, widget }: DemoWidgetProps) {
   useSyncExternalStore(store.subscribe, store.version);
 
-  const action = useDemoAction(gameActionOf(widget));
+  const gameAction = useDemoAction(gameActionOf(widget));
+  const target = pageActionOf(widget);
+  const targetPage: Page | undefined = demoProfile.pages.find(candidate => candidate.id === target);
+  const action: WidgetAction | undefined =
+    target === undefined
+      ? gameAction
+      : {
+          available: targetPage !== undefined,
+          current: target === pageId,
+          label: targetPage?.name ?? 'Page',
+          status: 'idle',
+          trigger: () => onShowPage(target)
+        };
   const manifest = widgetManifests[widget.type];
   const bindings = Object.entries(widget.bindings ?? {});
   const resolved: Partial<Record<string, ResolvedInput>> = {};
 
   for (const [input, binding] of bindings) {
-    const signal = starCitizen.signals.find(candidate => candidate.id === binding.signal);
+    const page = pageOfSignal(binding.signal);
+    const signal = (page === undefined ? starCitizen.signals : shownPages).find(
+      candidate => candidate.id === binding.signal
+    );
 
     if (signal) {
       resolved[input] = resolveInput(
         signal,
-        store.value(binding.signal),
+        page === undefined ? store.value(binding.signal) : page === pageId,
         binding,
         binding.history ? store.history(binding.signal) : undefined
       );
