@@ -10,7 +10,7 @@ import { AppHeader, keepAwakeMethods, type AppHeaderProps } from './AppHeader.js
 const phone = { viewport: { value: 'mobile2', isRotated: false } };
 
 const accents = {
-  Phosphor: pageToken('accent', undefined, undefined),
+  Cherenkov: pageToken('accent', undefined, undefined),
   'Amber CRT': pageToken('accent', amberCrt.tokens, undefined)
 };
 
@@ -58,7 +58,7 @@ export const HomePhone = {
 
 /** On a profile: the logomark leads home, in the accent of the page shown; Edit and Fullscreen on the right. */
 export const Profile = {
-  args: { accent: accents.Phosphor, onEdit: fn(), onFullscreen: fn(), onHome: fn() }
+  args: { accent: accents.Cherenkov, onEdit: fn(), onFullscreen: fn(), onHome: fn() }
 } satisfies Story;
 
 export const ProfileAmber = {
@@ -67,12 +67,12 @@ export const ProfileAmber = {
 
 /** Once engaged, how the screen is kept on, with a hint behind it (0005). */
 export const KeptAwake = {
-  args: { accent: accents.Phosphor, keepAwake: 'video', onEdit: fn(), onFullscreen: fn(), onHome: fn() }
+  args: { accent: accents.Cherenkov, keepAwake: 'video', onEdit: fn(), onFullscreen: fn(), onHome: fn() }
 } satisfies Story;
 
 /** Where the browser refused, a warning, whose hint points to the device's settings. */
 export const ScreenMayTurnOff = {
-  args: { accent: accents.Phosphor, keepAwake: 'unavailable', onEdit: fn(), onFullscreen: fn(), onHome: fn() },
+  args: { accent: accents.Cherenkov, keepAwake: 'unavailable', onEdit: fn(), onFullscreen: fn(), onHome: fn() },
   globals: phone,
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Screen may turn off' }));
@@ -82,12 +82,12 @@ export const ScreenMayTurnOff = {
 
 /** Where the browser can't go fullscreen (Safari on an iPhone), there's no button for it. */
 export const WithoutFullscreen = {
-  args: { accent: accents.Phosphor, onEdit: fn(), onHome: fn() },
+  args: { accent: accents.Cherenkov, onEdit: fn(), onHome: fn() },
   globals: phone
 } satisfies Story;
 
 export const Phone = {
-  args: { accent: accents.Phosphor, onEdit: fn(), onFullscreen: fn(), onHome: fn() },
+  args: { accent: accents.Cherenkov, onEdit: fn(), onFullscreen: fn(), onHome: fn() },
   globals: phone
 } satisfies Story;
 

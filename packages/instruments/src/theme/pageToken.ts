@@ -1,6 +1,6 @@
 import { resolveToken, type TokenName, type TokenValues } from '@mfdiy/schema';
 
-import { phosphor } from './themes.js';
+import { cherenkov } from './themes.js';
 
 /**
  * What a token comes to on a page, as its MFD shows it: each variable takes the page's value, else
@@ -13,7 +13,7 @@ export function pageToken(
   documentTokens: TokenValues | undefined,
   pageTokens: TokenValues | undefined
 ): string | undefined {
-  return resolveToken(name, { ...phosphor, ...definedValues(documentTokens), ...definedValues(pageTokens) });
+  return resolveToken(name, { ...cherenkov, ...definedValues(documentTokens), ...definedValues(pageTokens) });
 }
 
 function definedValues(values: TokenValues | undefined): Partial<Record<TokenName, string>> {

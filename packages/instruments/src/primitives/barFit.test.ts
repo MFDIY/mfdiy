@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { barFits, fitHorizontalBar, fitVerticalBar, type BarRoom } from './barFit.js';
 
-/** A bar 5 cells wide and `rows` cells tall, with everything shown, padded as in Phosphor. */
+/** A bar 5 cells wide and `rows` cells tall, with everything shown, padded as in Cherenkov. */
 const room = (rows: number, shown: Partial<BarRoom> = {}): BarRoom => ({
   band: true,
   columns: 5,
@@ -37,7 +37,7 @@ describe('fitHorizontalBar', () => {
   });
 });
 
-/** A bar 6 cells tall and `columns` cells wide, with everything shown, padded as in Phosphor. */
+/** A bar 6 cells tall and `columns` cells wide, with everything shown, padded as in Cherenkov. */
 const upright = (columns: number, shown: Partial<BarRoom> = {}): BarRoom => ({
   ...room(6, shown),
   columns,

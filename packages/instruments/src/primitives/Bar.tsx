@@ -6,7 +6,7 @@ import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { vars } from '../theme/contract.css.js';
-import { phosphor } from '../theme/themes.js';
+import { cherenkov } from '../theme/themes.js';
 
 import * as styles from './Bar.css.js';
 import { Dashes, Digits, numberWidth, type ReadoutNumber } from './Digits.js';
@@ -289,11 +289,11 @@ function useBarFit(
   return fit;
 }
 
-/** The theme's `padding` where the bar is, in cells; Phosphor's where no theme sets it. */
+/** The theme's `padding` where the bar is, in cells; Cherenkov's where no theme sets it. */
 function paddingOf(element: HTMLElement): number {
   const padding = parseFloat(getComputedStyle(element).getPropertyValue(paddingName));
 
-  return Number.isNaN(padding) ? parseFloat(phosphor.padding) : padding;
+  return Number.isNaN(padding) ? parseFloat(cherenkov.padding) : padding;
 }
 
 function lengthOf(number: ReadoutNumber | null): number {
