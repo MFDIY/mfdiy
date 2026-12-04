@@ -12,7 +12,7 @@ import { formatNumber } from '../widgets/format.js';
 import { Bar } from './Bar.js';
 import { Comparison, STORY_CELL } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
-import { DecimalsLookContext, decimalsLooks, numberWidth } from './Digits.js';
+import { numberWidth } from './Digits.js';
 import { Pressable } from './Pressable.js';
 import { Readout, readoutStates, type ReadoutProps } from './Readout.js';
 import { mfdFrame } from './mfdFrame.js';
@@ -24,6 +24,7 @@ const meta = {
   argTypes: {
     boxed: { control: { type: 'boolean' } },
     characters: { control: { type: 'number', min: 0, max: 16 } },
+    decimals: { control: { type: 'number', min: 0, max: 3 } },
     label: { control: { type: 'text' } },
     state: { control: 'select', options: readoutStates },
     unit: { control: { type: 'text' } },
@@ -32,6 +33,7 @@ const meta = {
   args: {
     boxed: false,
     characters: undefined,
+    decimals: undefined,
     label: 'Readout',
     state: undefined,
     unit: undefined,
@@ -219,6 +221,7 @@ function decimalCases(values: DecimalValues): { content: ReactNode; name: string
     { name: 'Warning', rows: 3, content: <Readout {...gForce} boxed state='warning' /> },
     { name: 'Critical', rows: 3, content: <Readout {...gForce} boxed state='critical' /> },
     { name: 'Bare', rows: 3, content: <Readout {...gForce} /> },
+    { name: 'No value', rows: 3, content: <Readout {...gForce} boxed decimals={2} value={null} /> },
     {
       name: 'Bar',
       rows: 3,
@@ -233,31 +236,28 @@ function decimalCases(values: DecimalValues): { content: ReactNode; name: string
       name: 'Bar, over its track',
       rows: 1,
       content: <Bar {...shield} number={tenths(values.track)} value={values.track} />
+    },
+    {
+      name: 'Bar, no value',
+      rows: 3,
+      content: <Bar {...shield} decimals={1} ends={['0', '100']} number={null} value={null} />
     }
   ];
 }
 
-function DecimalsComparison({ themeName, values }: { themeName: string; values: DecimalValues }) {
+function DecimalsExamples({ themeName, values }: { themeName: string; values: DecimalValues }) {
   const theme = findStorybookTheme(themeName);
-  const cases = decimalCases(values);
 
   return (
     <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
-      <div style={{ display: 'grid', gap: '16px' }}>
-        {decimalsLooks.map(look => (
-          <DecimalsLookContext key={look} value={look}>
-            <div style={{ font: '12px monospace', opacity: 0.7 }}>{look}</div>
-            <div style={{ alignItems: 'start', display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
-              {cases.map(entry => (
-                <div key={entry.name} style={{ display: 'grid', gap: '4px' }}>
-                  <div style={{ font: '12px monospace', opacity: 0.7 }}>{entry.name}</div>
-                  <div style={{ height: `${entry.rows * STORY_CELL}px`, width: `${5 * STORY_CELL}px` }}>
-                    <CornerBox>{entry.content}</CornerBox>
-                  </div>
-                </div>
-              ))}
+      <div style={{ alignItems: 'start', display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+        {decimalCases(values).map(entry => (
+          <div key={entry.name} style={{ display: 'grid', gap: '4px' }}>
+            <div style={{ font: '12px monospace', opacity: 0.7 }}>{entry.name}</div>
+            <div style={{ height: `${entry.rows * STORY_CELL}px`, width: `${5 * STORY_CELL}px` }}>
+              <CornerBox>{entry.content}</CornerBox>
             </div>
-          </DecimalsLookContext>
+          </div>
         ))}
       </div>
     </Box>
@@ -265,14 +265,14 @@ function DecimalsComparison({ themeName, values }: { themeName: string; values: 
 }
 
 function LiveDecimals({ themeName }: { themeName: string }) {
-  return <DecimalsComparison themeName={themeName} values={useDriftingValues()} />;
+  return <DecimalsExamples themeName={themeName} values={useDriftingValues()} />;
 }
 
 /**
- * Temporary, while the decimals' look is on trial (0018): no decimal separator, the decimals
- * smaller, and where they sit one look per row: raised, on the baseline, or in a window with their
- * neighbours peeking in. On a Readout in every state and on Bars, including one too short for
- * anything but its track. The values change 10 times a second, so the decimals' drums roll.
+ * Decimals without a decimal separator (0018): smaller, on the whole digits' baseline, and counted
+ * smaller when a widget sizes its digits, on a Readout in every state and on Bars, including one too
+ * short for anything but its track; with no value yet, their dashes are smaller too. The values
+ * change 10 times a second, so the decimals' drums roll.
  */
 export const Decimals: Story = {
   tags: ['!autodocs', '!visual'],
@@ -285,6 +285,6 @@ export const DecimalsStill: Story = {
   tags: ['!autodocs', '!dev'],
   parameters: { mfdFrame: false },
   render: (_args, context) => (
-    <DecimalsComparison themeName={String(context.globals['theme'] ?? '')} values={stillValues} />
+    <DecimalsExamples themeName={String(context.globals['theme'] ?? '')} values={stillValues} />
   )
 };

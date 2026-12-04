@@ -35,6 +35,15 @@ export const drumBlur = createVar();
 export const advance = fallbackVar(digitAdvance, '0.65');
 
 /**
+ * How far the numeric font's baseline sits above the bottom of a line set solid, as a share of its
+ * size, set with the theme's numbers font (`applyTokens`); unless set, Martian Mono's.
+ */
+export const digitBaseline = createVar();
+
+/** `digitBaseline`, or Martian Mono's. */
+export const baselineDepth = fallbackVar(digitBaseline, '0.1');
+
+/**
  * One cell of the page's grid (from a cell's edge to the next one's), worked out in pixels where the
  * page's grid measures it (`LayoutGrid`'s `measuresCell`) and inherited as is, by shared subgrids too.
  * Widgets size their spacing in it, so neighbours of any size line up inside as their boxes do (0018).

@@ -11,7 +11,7 @@ import { assignInlineVars } from '@vanilla-extract/dynamic';
 
 import { lightFill } from '../primitives/Light.css.js';
 import { drumBlurMasks } from '../primitives/drumBlurMasks.js';
-import { digitAdvance, drumBlur } from '../primitives/shared.css.js';
+import { digitAdvance, digitBaseline, drumBlur } from '../primitives/shared.css.js';
 
 import { vars } from './contract.css.js';
 import { bundledFontFaces } from './fonts.js';
@@ -45,6 +45,7 @@ export function applyTokens(values: TokenValues | undefined): Record<`--${string
     const font = numeric.trim() as BundledFont;
 
     assignments[digitAdvance] = String(bundledFontFaces[font].advance);
+    assignments[digitBaseline] = String(bundledFontFaces[font].baseline);
     assignments[drumBlur] = font === 'Martian Mono' ? 'initial' : `url("${drumBlurMasks[font]}")`;
   }
 

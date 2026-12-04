@@ -154,6 +154,7 @@ const meta = {
   parameters: { mfdFrameSize: { height: 240, width: 120 } },
   argTypes: {
     characters: { control: { type: 'number' } },
+    decimals: { control: { type: 'number', min: 0, max: 3 } },
     ends: { control: false },
     label: { control: { type: 'text' } },
     max: { control: { type: 'number' } },
@@ -168,6 +169,7 @@ const meta = {
   },
   args: {
     characters: undefined,
+    decimals: undefined,
     ends: undefined,
     label: 'Bar',
     max: 100,

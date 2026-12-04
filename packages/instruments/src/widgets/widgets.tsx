@@ -94,6 +94,7 @@ function BarWidget(props: WidgetProps) {
     props,
     <Bar
       characters={signal ? longestValue(signal, format) : undefined}
+      decimals={format.decimals}
       ends={ends}
       label={inputLabel(props, 'value', 'Bar')}
       max={max}
@@ -141,6 +142,7 @@ function ReadoutWidget(props: WidgetProps) {
     <Readout
       boxed={readOption(props, 'boxed', true)}
       characters={characters}
+      decimals={format.decimals}
       label={inputLabel(props, 'value', 'Readout')}
       state={input?.state ?? 'normal'}
       surface={historyOf(input)}

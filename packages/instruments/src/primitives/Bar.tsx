@@ -9,8 +9,7 @@ import { vars } from '../theme/contract.css.js';
 import { phosphor } from '../theme/themes.js';
 
 import * as styles from './Bar.css.js';
-import { zeros } from './Digits.css.js';
-import { Digits, numberWidth, type ReadoutNumber } from './Digits.js';
+import { Dashes, Digits, numberWidth, type ReadoutNumber } from './Digits.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
 import { BarScaleContext } from './RecentRange.js';
@@ -30,6 +29,8 @@ export type BarState = (typeof barStates)[number];
 export type BarProps = {
   /** How many characters the value is sized for, e.g. the most its signal can show. */
   characters?: number | undefined;
+  /** How many of a number's places are decimals, so with no value yet those dashes are smaller too. */
+  decimals?: number | undefined;
   /** Labels at the low and high ends of the scale, e.g. `0` and `100`, or `Empty` and `Full`. */
   ends?: readonly [low: string, high: string] | undefined;
   label: string;
@@ -150,11 +151,13 @@ const FillSide = memo(function FillSide({
 /** The value on drums, dashes without one, and on the top line its unit after it. */
 function Value({
   className,
+  decimals,
   number,
   size,
   unit
 }: {
   className: string;
+  decimals: number | undefined;
   number: ReadoutNumber | null;
   size: number;
   unit?: string | undefined;
@@ -170,15 +173,9 @@ function Value({
       overflow='hidden'
       whiteSpace='nowrap'
     >
-      {number ? (
-        <Box alignItems='flex-end' display='flex' tagName='span'>
-          <Digits number={number} />
-        </Box>
-      ) : (
-        <Box className={zeros} tagName='span'>
-          {'-'.repeat(size)}
-        </Box>
-      )}
+      <Box alignItems='flex-end' display='flex' tagName='span'>
+        {number ? <Digits number={number} /> : <Dashes decimals={decimals} width={size} />}
+      </Box>
       {unit ? (
         <Box className={styles.unit} tagName='span'>
           {unit}
@@ -190,12 +187,14 @@ function Value({
 
 /** The top line over a single-line bar's track, on the track or, inked, over the fill. */
 function Overlay({
+  decimals,
   label,
   number,
   onFill,
   size,
   unit
 }: {
+  decimals: number | undefined;
   label: string;
   number: ReadoutNumber | null;
   onFill: boolean;
@@ -213,7 +212,7 @@ function Overlay({
       position='absolute'
     >
       <Name flexGrow='1' label={label} labelClassName={styles.label} />
-      <Value className={styles.lineValue} number={number} size={size} unit={unit} />
+      <Value className={styles.lineValue} decimals={decimals} number={number} size={size} unit={unit} />
     </Box>
   );
 }
@@ -311,6 +310,7 @@ function lengthOf(number: ReadoutNumber | null): number {
  */
 export function Bar({
   characters,
+  decimals,
   ends,
   label,
   max,
@@ -371,6 +371,7 @@ export function Bar({
           <Header label={label} unit={onLine ? undefined : unit} />
           <Value
             className={onLine ? styles.lineValue : styles.value}
+            decimals={decimals}
             number={number}
             size={size}
             unit={onLine ? unit : undefined}
@@ -427,8 +428,8 @@ export function Bar({
           </Box>
           {single ? (
             <>
-              <Overlay label={label} number={number} onFill={false} size={size} unit={unit} />
-              <Overlay label={label} number={number} onFill size={size} unit={unit} />
+              <Overlay decimals={decimals} label={label} number={number} onFill={false} size={size} unit={unit} />
+              <Overlay decimals={decimals} label={label} number={number} onFill size={size} unit={unit} />
             </>
           ) : null}
         </Box>

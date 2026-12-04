@@ -1,6 +1,6 @@
 import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
-import { createContext, memo, useContext, useRef, useState, type TransitionEvent } from 'react';
+import { memo, useRef, useState, type TransitionEvent } from 'react';
 
 import * as styles from './Digits.css.js';
 import { drumLines, drumReach, type BlurLevel } from './Digits.css.js';
@@ -18,16 +18,6 @@ export type ReadoutNumber = {
   value: number;
   zeros: string;
 };
-
-export const decimalsLooks = ['raised', 'baseline', 'window'] as const;
-
-export type DecimalsLook = (typeof decimalsLooks)[number];
-
-/**
- * Temporary, while the decimals' look is on trial: which one `Digits` draws, for a story that
- * compares them side by side. Removed once the maintainer picks one.
- */
-export const DecimalsLookContext = createContext<DecimalsLook>('raised');
 
 /**
  * How many characters wide a number is drawn, its decimals counting `FRACTION_SCALE` each, so a
@@ -165,7 +155,6 @@ const Drum = memo(function Drum({ count, dim }: { count: number; dim: boolean })
  * characters.
  */
 export function Digits({ number }: { number: ReadoutNumber }) {
-  const look = useContext(DecimalsLookContext);
   const whole = [...(number.zeros + number.digits)];
   const digits = [...whole, ...number.fraction].filter(character => /\d/.test(character)).join('');
   const places = whole.length + number.fraction.length;
@@ -192,8 +181,32 @@ export function Digits({ number }: { number: ReadoutNumber }) {
       {number.sign}
       {whole.map((character, index) => drum(character, index, index < number.zeros.length))}
       {number.fraction ? (
-        <Box className={styles.fraction} data-look={look} display='inline-flex' tagName='span'>
+        <Box className={styles.fraction} display='inline-flex' tagName='span'>
           {[...number.fraction].map((character, index) => drum(character, whole.length + index, false))}
+        </Box>
+      ) : null}
+    </>
+  );
+}
+
+/**
+ * A number with no value yet: a dim dash in each place, smaller in its decimals' places as `Digits`
+ * draws them, so nothing jumps when a value arrives (0018). `width` is the number's, in characters
+ * (`numberWidth`).
+ */
+export function Dashes({ decimals = 0, width }: { decimals?: number | undefined; width: number }) {
+  const whole = Math.max(decimals > 0 ? 0 : 1, Math.round(width - decimals * FRACTION_SCALE));
+
+  return (
+    <>
+      {whole > 0 ? (
+        <Box className={styles.zeros} tagName='span'>
+          {'-'.repeat(whole)}
+        </Box>
+      ) : null}
+      {decimals > 0 ? (
+        <Box className={[styles.zeros, styles.fraction]} tagName='span'>
+          {'-'.repeat(decimals)}
         </Box>
       ) : null}
     </>
