@@ -5,7 +5,7 @@ import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { useEffect, useRef, useState } from 'react';
 
-import { applyTokens } from '../theme/applyTokens.js';
+import { referenceTheme } from '../layout/referenceScreen.js';
 import { root } from '../theme/root.css.js';
 import { findStorybookTheme } from '../theme/storybookThemes.js';
 import { HistoryRange } from '../widgets/HistoryRange.js';
@@ -391,7 +391,7 @@ export const Segments: Story = {
     const theme = findStorybookTheme(context.globals['theme']);
 
     return (
-      <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+      <Box className={root} cssVariables={referenceTheme(theme?.tokens)} padding='4x'>
         <div style={{ display: 'grid', gap: '16px' }}>
           {counters.map(counter => (
             <div key={counter.label} style={{ alignItems: 'start', display: 'flex', gap: '16px' }}>
@@ -448,7 +448,7 @@ export const Collapsing: Story = {
     const theme = findStorybookTheme(context.globals['theme']);
 
     return (
-      <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+      <Box className={root} cssVariables={referenceTheme(theme?.tokens)} padding='4x'>
         <div
           style={{
             ...assignInlineVars({ [cell]: `${CELL}px`, [pageCell]: `${CELL}px` }),
@@ -502,7 +502,7 @@ function NarrowingBars({
   const theme = findStorybookTheme(themeName);
 
   return (
-    <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+    <Box className={root} cssVariables={referenceTheme(theme?.tokens)} padding='4x'>
       <div
         style={{
           ...assignInlineVars({ [cell]: `${STORY_CELL}px`, [pageCell]: `${STORY_CELL}px` }),
@@ -578,7 +578,7 @@ export const OneLine: Story = {
     const theme = findStorybookTheme(context.globals['theme']);
 
     return (
-      <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+      <Box className={root} cssVariables={referenceTheme(theme?.tokens)} padding='4x'>
         <div
           style={{
             ...assignInlineVars({ [cell]: `${STORY_CELL}px`, [pageCell]: `${STORY_CELL}px` }),
@@ -769,7 +769,7 @@ function ManyBars({ rangeless, themeName }: { rangeless: boolean; themeName: unk
   const theme = findStorybookTheme(themeName);
 
   return (
-    <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+    <Box className={root} cssVariables={referenceTheme(theme?.tokens)} padding='4x'>
       <div style={{ font: '12px monospace', marginBottom: '8px', opacity: 0.7 }}>{rate} frames a second</div>
       <div
         style={{

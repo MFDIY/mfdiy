@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { Box } from '@mfdiy/ui/components';
 
 import { LayoutArea, LayoutGrid } from '../layout/Layout.js';
-import { applyTokens } from '../theme/applyTokens.js';
+import { REFERENCE_CELL, referenceTheme } from '../layout/referenceScreen.js';
 import { root } from '../theme/root.css.js';
 import { findStorybookTheme } from '../theme/storybookThemes.js';
 import { token } from '../theme/token.js';
@@ -22,11 +22,12 @@ type ComparisonProps = {
 };
 
 /**
- * Stories only: the page's cell in the instruments' Storybook, in pixels, about a laptop's canvas at
- * fit, so a widget a story draws in cells looks as it does on a page of that size (0018). Set on every
- * story by `storyCell`; a story that draws a page of its own measures its own.
+ * Stories only: the page's cell in the instruments' Storybook, in pixels: the reference screen's, as in
+ * the theme editor (`REFERENCE_CELL`, 0018, 0028). Set on every story by `storyCell`; a story that
+ * draws a page of its own measures its own. Stories that lay out their own theme take its lengths on
+ * the reference screen too (`referenceTheme`).
  */
-export const STORY_CELL = 40;
+export const STORY_CELL = REFERENCE_CELL;
 
 /** The size in pixels of a widget that takes up this many of the story's cells, as on a page. */
 export const inCells = (count: number) => `calc(${count * STORY_CELL}px - ${token('gap')})`;
@@ -40,7 +41,7 @@ export function Comparison({ columns, rows, size = { columns: 5, rows: 3 }, them
   const template = `minmax(72px, 112px) repeat(${columns.length}, minmax(0, ${inCells(size.columns)}))`;
 
   return (
-    <Box className={root} cssVariables={applyTokens({ ...theme?.tokens, ...tokens })} padding='4x'>
+    <Box className={root} cssVariables={referenceTheme({ ...theme?.tokens, ...tokens })} padding='4x'>
       <div
         style={{
           display: 'grid',

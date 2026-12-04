@@ -3,13 +3,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Box } from '@mfdiy/ui/components';
 
-import { measuresLengths } from './layout/Layout.css.js';
+import { referenceTheme } from './layout/referenceScreen.js';
 import { Bar } from './primitives/Bar.js';
 import { Label } from './primitives/Label.js';
 import { Light } from './primitives/Light.js';
 import { Pressable } from './primitives/Pressable.js';
 import { Readout } from './primitives/Readout.js';
-import { applyTokens } from './theme/applyTokens.js';
 import { root } from './theme/root.css.js';
 import { findStorybookTheme } from './theme/storybookThemes.js';
 
@@ -18,10 +17,10 @@ function Showcase({ themeName, tokens }: { themeName: string; tokens?: TokenValu
 
   return (
     <Box
-      className={tokens ? [root, measuresLengths] : root}
+      className={root}
       display='grid'
       style={{
-        ...applyTokens({ ...theme?.tokens, ...tokens }),
+        ...referenceTheme({ ...theme?.tokens, ...tokens }),
         gap: '12px',
         gridAutoRows: '96px',
         gridTemplateColumns: 'repeat(4, 1fr)',

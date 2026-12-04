@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '@mfdiy/ui/components';
 import { useState } from 'react';
 
-import { applyTokens } from '../theme/applyTokens.js';
+import { referenceTheme } from '../layout/referenceScreen.js';
 import { root } from '../theme/root.css.js';
 import { findStorybookTheme } from '../theme/storybookThemes.js';
 import { formatNumber } from '../widgets/format.js';
@@ -82,7 +82,7 @@ function PhonePage({ themeName }: { themeName: string }) {
           Open page again
         </button>
       </Box>
-      <Box className={root} cssVariables={applyTokens(theme?.tokens)} key={opened} padding='4x'>
+      <Box className={root} cssVariables={referenceTheme(theme?.tokens)} key={opened} padding='4x'>
         <div style={{ display: 'grid', gap: '8px', gridAutoRows: '72px', gridTemplateColumns: 'repeat(4, 80px)' }}>
           {readouts.map(widget => (
             <div key={widget.label} style={{ gridColumn: `span ${widget.width}` }}>

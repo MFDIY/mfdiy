@@ -2,8 +2,7 @@ import type { Decorator } from '@storybook/react-vite';
 
 import { Box } from '@mfdiy/ui/components';
 
-import { measuresLengths } from '../layout/Layout.css.js';
-import { applyTokens } from '../theme/applyTokens.js';
+import { referenceTheme } from '../layout/referenceScreen.js';
 import { root } from '../theme/root.css.js';
 import { findStorybookTheme } from '../theme/storybookThemes.js';
 
@@ -25,8 +24,8 @@ export const mfdFrame: Decorator = (Story, context) => {
   };
 
   return (
-    <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
-      <div className={measuresLengths} style={{ height: `${size.height}px`, width: `${size.width}px` }}>
+    <Box className={root} cssVariables={referenceTheme(theme?.tokens)} padding='4x'>
+      <div style={{ height: `${size.height}px`, width: `${size.width}px` }}>
         <Story />
       </div>
     </Box>

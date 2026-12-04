@@ -1,12 +1,11 @@
 import type { TokenName, TokenValues } from '@mfdiy/schema';
 import type { ReactNode } from 'react';
 
-import { applyTokens, mfdRoot } from '@mfdiy/instruments';
+import { applyTokens, mfdRoot, referenceVariables } from '@mfdiy/instruments';
 import { Box, Text } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 
 import * as styles from './Drawing.css.js';
-import { referenceVariables } from './reference.js';
 
 /** How much the drawing magnifies the reference screen (0028). */
 export const DRAWING_SCALE = 6;
