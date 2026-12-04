@@ -205,6 +205,198 @@ export const paper: Theme = {
   }
 };
 
+/** A candidate for the flagship theme (0020, being chosen): a pale ice cyan on slate, in Saira. */
+export const iceCandidate: Theme = {
+  schema: THEME_SCHEMA_VERSION,
+  name: 'Ice',
+  tokens: {
+    'neutral.1': '#050c11',
+    'neutral.2': '#0e1920',
+    'neutral.3': '#1a2832',
+    'neutral.4': '#263844',
+    'neutral.5': '#354a58',
+    'neutral.6': '#475d6b',
+    'neutral.7': '#5d7382',
+    'neutral.8': '#9eb1be',
+    'neutral.9': '#e5f0f8',
+
+    'accent.1': '#000a0b',
+    'accent.2': '#041f21',
+    'accent.3': '#0b363a',
+    'accent.4': '#164f55',
+    'accent.5': '#226a71',
+    'accent.6': '#2e868e',
+    'accent.7': '#3fa2ac',
+    'accent.8': '#7de8f3',
+    'accent.9': '#d8f5f8',
+
+    'warning.1': '#0d0601',
+    'warning.2': '#1a0f02',
+    'warning.3': '#2a1b05',
+    'warning.4': '#3e290a',
+    'warning.5': '#5c3e13',
+    'warning.6': '#825a1f',
+    'warning.7': '#b27d2f',
+    'warning.8': '#ffb547',
+    'warning.9': '#fee7cc',
+
+    'critical.1': '#130301',
+    'critical.2': '#240704',
+    'critical.3': '#380e09',
+    'critical.4': '#511811',
+    'critical.5': '#75271d',
+    'critical.6': '#a53b2d',
+    'critical.7': '#e15340',
+    'critical.8': '#ff5f4a',
+    'critical.9': '#ffe4df',
+
+    'font.text': 'Saira',
+    'font.numeric': 'Saira',
+    'label.case': 'uppercase',
+    'label.tracking': '0.1em',
+    'bar.track.tint': '25%',
+    'light.off.tint': '35%',
+    'light.fill': 'off',
+    gap: '1.5cqmin',
+    padding: '0.12',
+    radius: '0.4cqmin',
+    'border.width': '0.1cqmin',
+    'corner.width': '0.26cqmin',
+    'corner.gap': '0.39cqmin',
+    glow: '0.5cqmin',
+    'blink.on': '10',
+    'blink.fade': '0'
+  }
+};
+
+/** A candidate for the flagship theme (0020, being chosen): a deeper teal-cyan on a near-neutral grey, in Jost. */
+export const tealCandidate: Theme = {
+  schema: THEME_SCHEMA_VERSION,
+  name: 'Teal',
+  tokens: {
+    'neutral.1': '#050a0c',
+    'neutral.2': '#0f171a',
+    'neutral.3': '#1c272a',
+    'neutral.4': '#29373b',
+    'neutral.5': '#39494e',
+    'neutral.6': '#4c5c61',
+    'neutral.7': '#617278',
+    'neutral.8': '#a2b1b6',
+    'neutral.9': '#e8f0f3',
+
+    'accent.1': '#000a09',
+    'accent.2': '#001f1f',
+    'accent.3': '#023736',
+    'accent.4': '#045150',
+    'accent.5': '#076d6b',
+    'accent.6': '#0a8987',
+    'accent.7': '#03a7a4',
+    'accent.8': '#44ddd9',
+    'accent.9': '#d3f7f5',
+
+    'warning.1': '#0d0601',
+    'warning.2': '#1a0f02',
+    'warning.3': '#2a1b05',
+    'warning.4': '#3e290a',
+    'warning.5': '#5c3e13',
+    'warning.6': '#825a1f',
+    'warning.7': '#b27d2f',
+    'warning.8': '#ffb547',
+    'warning.9': '#fee7cc',
+
+    'critical.1': '#130301',
+    'critical.2': '#240704',
+    'critical.3': '#380e09',
+    'critical.4': '#511811',
+    'critical.5': '#75271d',
+    'critical.6': '#a53b2d',
+    'critical.7': '#e15340',
+    'critical.8': '#ff5f4a',
+    'critical.9': '#ffe4df',
+
+    'font.text': 'Jost',
+    'font.numeric': 'Jost',
+    'label.case': 'uppercase',
+    'label.tracking': '0.14em',
+    'bar.track.tint': '25%',
+    'light.off.tint': '40%',
+    'light.fill': 'off',
+    gap: '1.5cqmin',
+    padding: '0.12',
+    radius: '0.2cqmin',
+    'border.width': '0.13cqmin',
+    'corner.width': '0.26cqmin',
+    'corner.gap': '0.39cqmin',
+    glow: '0.3cqmin',
+    'blink.on': '10',
+    'blink.fade': '0'
+  }
+};
+
+/** A candidate for the flagship theme (0020, being chosen): a cyan leaning blue on navy, in Barlow Condensed. */
+export const skyCandidate: Theme = {
+  schema: THEME_SCHEMA_VERSION,
+  name: 'Sky',
+  tokens: {
+    'neutral.1': '#070e16',
+    'neutral.2': '#111a26',
+    'neutral.3': '#1d2938',
+    'neutral.4': '#29384c',
+    'neutral.5': '#384a61',
+    'neutral.6': '#495c74',
+    'neutral.7': '#5e728a',
+    'neutral.8': '#9fb0c5',
+    'neutral.9': '#e6effc',
+
+    'accent.1': '#00090f',
+    'accent.2': '#031d28',
+    'accent.3': '#0a3444',
+    'accent.4': '#154d63',
+    'accent.5': '#216782',
+    'accent.6': '#2d82a4',
+    'accent.7': '#3d9ec5',
+    'accent.8': '#63ccf8',
+    'accent.9': '#daf3ff',
+
+    'warning.1': '#0d0601',
+    'warning.2': '#1a0f02',
+    'warning.3': '#2a1b05',
+    'warning.4': '#3e290a',
+    'warning.5': '#5c3e13',
+    'warning.6': '#825a1f',
+    'warning.7': '#b27d2f',
+    'warning.8': '#ffb547',
+    'warning.9': '#fee7cc',
+
+    'critical.1': '#130301',
+    'critical.2': '#240704',
+    'critical.3': '#380e09',
+    'critical.4': '#511811',
+    'critical.5': '#75271d',
+    'critical.6': '#a53b2d',
+    'critical.7': '#e15340',
+    'critical.8': '#ff5f4a',
+    'critical.9': '#ffe4df',
+
+    'font.text': 'Barlow Condensed',
+    'font.numeric': 'Barlow Condensed',
+    'label.case': 'uppercase',
+    'label.tracking': '0.08em',
+    'bar.track.tint': '25%',
+    'light.off.tint': '35%',
+    'light.fill': 'off',
+    gap: '1.5cqmin',
+    padding: '0.12',
+    radius: '0.6cqmin',
+    'border.width': '0.1cqmin',
+    'corner.width': '0.26cqmin',
+    'corner.gap': '0.39cqmin',
+    glow: '0.6cqmin',
+    'blink.on': '10',
+    'blink.fade': '0'
+  }
+};
+
 /** A theme a player can choose, by the id their choice is saved under (0027). */
 export type ThemeOption = { id: string; theme: Theme };
 
@@ -212,7 +404,10 @@ export type ThemeOption = { id: string; theme: Theme };
 export const themeOptions: readonly ThemeOption[] = [
   { id: 'phosphor', theme: { schema: THEME_SCHEMA_VERSION, name: 'Phosphor', tokens: phosphor } },
   { id: 'amber-crt', theme: amberCrt },
-  { id: 'paper', theme: paper }
+  { id: 'paper', theme: paper },
+  { id: 'ice', theme: iceCandidate },
+  { id: 'teal', theme: tealCandidate },
+  { id: 'sky', theme: skyCandidate }
 ];
 
 export const builtInThemes: Theme[] = themeOptions.map(option => option.theme);
