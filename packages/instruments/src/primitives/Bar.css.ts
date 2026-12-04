@@ -3,7 +3,8 @@ import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/c
 import { fontFamily, token } from '../theme/token.js';
 
 import { zeros, zerosColor } from './Digits.css.js';
-import { advance, blinkFade, blinkOn, labelFontSize, radius } from './shared.css.js';
+import { pressable } from './Pressable.css.js';
+import { advance, blinkFade, blinkOn, labelFontSize, outline, radius } from './shared.css.js';
 import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LANE, THIN_LANE } from './sizes.js';
 import { cells, critical, glow, transition, TRANSITION, valueTransition, warned } from './styleHelpers.js';
 
@@ -33,8 +34,8 @@ export const characters = createVar();
 
 const padding = cells(token('padding'));
 const gap = cells(BAR_GAP);
-const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
-const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
+const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${outline})`;
+const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${outline})`;
 /** How thick a lane is: `LANE`, or `THIN_LANE` on a bar too short for it (0018). */
 const laneThickness = createVar();
 const hairline = token('border.width');
@@ -63,6 +64,7 @@ const alert = createVar();
 
 export const bar = style({
   vars: {
+    [outline]: token('bar.line.width'),
     [alarm]: token('bar.fill.warning'),
     [alert]: token('bar.warning'),
     [blinkOn]: token('bar.blink.on'),
@@ -79,7 +81,7 @@ export const bar = style({
     [thresholdRadius]: token('bar.threshold.radius')
   },
   backgroundColor: token('surface'),
-  border: `${token('border.width')} solid ${token('line')}`,
+  border: `${outline} solid ${token('bar.line')}`,
   borderRadius: radius,
   gap: rowGap,
   gridTemplateRows: `auto auto minmax(${plotMinimum}, 1fr)`,
@@ -96,6 +98,8 @@ export const bar = style({
     }
   }
 });
+
+globalStyle(`${pressable}:has(${bar})`, { vars: { [outline]: token('bar.line.width') } });
 
 /** On a critical bar's red, everything on it takes the text colour, as red on red can't be seen. */
 const onCritical = (properties: Record<string, string>) => ({

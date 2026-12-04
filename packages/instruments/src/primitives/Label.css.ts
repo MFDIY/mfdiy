@@ -1,13 +1,15 @@
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
 import { legendFramePadding } from './Legend.css.js';
 import { pressable } from './Pressable.css.js';
+import { outline } from './shared.css.js';
 
 /** Bare; in a Light's box when it can be pressed, so it sits among Lights as one more key (0018). */
 export const label = style({
-  border: `${token('border.width')} solid transparent`,
+  vars: { [outline]: token('label.key.line.width') },
+  border: `${outline} solid transparent`,
   borderRadius: token('radius'),
   color: token('label.text'),
   padding: legendFramePadding,
@@ -20,3 +22,5 @@ export const label = style({
     }
   }
 });
+
+globalStyle(`${pressable}:has(${label})`, { vars: { [outline]: token('label.key.line.width') } });

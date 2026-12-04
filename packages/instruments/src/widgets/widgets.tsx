@@ -195,6 +195,8 @@ export const lightManifest: WidgetManifest = {
     'light.on',
     'light.on.text',
     'light.off.surface',
+    'light.line',
+    'light.line.width',
     'light.off.text',
     'light.off.tint',
     'light.fill',
@@ -266,6 +268,8 @@ export const barManifest: WidgetManifest = {
   defaultSize,
   minSize: { columns: 1, rows: 1 },
   tokens: [
+    'bar.line',
+    'bar.line.width',
     'bar.fill',
     'bar.warning',
     'bar.fill.warning',
@@ -303,6 +307,8 @@ export const readoutManifest: WidgetManifest = {
   defaultSize,
   minSize: { columns: 1, rows: 1 },
   tokens: [
+    'readout.line',
+    'readout.line.width',
     'readout.label',
     'readout.value',
     'readout.unit',
@@ -342,7 +348,14 @@ export const labelManifest: WidgetManifest = {
   actionable: true,
   defaultSize,
   minSize: { columns: 1, rows: 1 },
-  tokens: ['label.text', 'label.key.text', 'label.key.surface', 'label.key.line', ...pressTokens],
+  tokens: [
+    'label.text',
+    'label.key.text',
+    'label.key.surface',
+    'label.key.line',
+    'label.key.line.width',
+    ...pressTokens
+  ],
   Component: LabelWidget
 };
 

@@ -295,6 +295,13 @@ export const tokens = {
     fallback: 'line',
     description: "Label: its key's outline, when it has an action."
   },
+  'label.key.line.width': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'border.width',
+    description:
+      "Label: its key's outline width; a bare Label keeps the same room, so its legend sits where a key's would."
+  },
   'light.on': {
     tier: 'component',
     type: 'color',
@@ -306,6 +313,18 @@ export const tokens = {
     type: 'color',
     fallback: 'light.on',
     description: 'Light: legend when on, if not the colour of its rim.'
+  },
+  'light.line': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'line',
+    description: 'Light: its outline while unlit.'
+  },
+  'light.line.width': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'border.width',
+    description: "Light: its outline's width."
   },
   'light.off.surface': {
     tier: 'component',
@@ -341,7 +360,7 @@ export const tokens = {
   'light.rim.width': {
     tier: 'component',
     type: 'length',
-    fallback: 'border.width',
+    fallback: 'light.line.width',
     description:
       'Light: thickness of its rim when lit, drawn inwards from its outline. Unless set, as thick as the outline; a theme without glow thickens it, so a lit Light still stands out.'
   },
@@ -368,6 +387,13 @@ export const tokens = {
     type: 'color',
     fallback: 'status.critical.text',
     description: 'Light: label when critical.'
+  },
+  'bar.line': { tier: 'component', type: 'color', fallback: 'line', description: 'Bar: its outline.' },
+  'bar.line.width': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'border.width',
+    description: "Bar: its outline's width."
   },
   'bar.fill': { tier: 'component', type: 'color', fallback: 'status.on', description: 'Bar: fill.' },
   'bar.warning': {
@@ -434,6 +460,18 @@ export const tokens = {
     type: 'length',
     fallback: 'critical.glow',
     description: 'Bar: blur radius of the glow around it when critical. 0 turns it off.'
+  },
+  'readout.line': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'line',
+    description: 'Readout: its outline, when it is boxed.'
+  },
+  'readout.line.width': {
+    tier: 'component',
+    type: 'length',
+    fallback: 'border.width',
+    description: "Readout: its outline's width, when it is boxed."
   },
   'readout.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Readout: value.' },
   'readout.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: unit.' },
