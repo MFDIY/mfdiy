@@ -37,7 +37,7 @@ export function ConnectDevice({
 }: ConnectDeviceProps) {
   const chosen = address !== undefined && addresses.includes(address) ? address : addresses[0];
   const opened = profiles.find(candidate => candidate.id === profile);
-  const url = chosen === undefined || opened === undefined ? chosen : `${chosen}/${opened.id}`;
+  const url = chosen === undefined || opened === undefined ? chosen : `${chosen}/profile/${opened.id}`;
 
   return (
     <Stack spacing='5x'>

@@ -19,6 +19,7 @@ const meta = {
     description: undefined,
     disabled: false,
     error: undefined,
+    hideLabel: false,
     label: 'Label'
   },
   decorators: [

@@ -1,5 +1,6 @@
 import type { Library } from './library.js';
 import type { TelemetrySource } from './source.js';
+import type { ThemeLibrary } from './themeLibrary.js';
 import type { WebSocket } from 'ws';
 
 import {
@@ -24,18 +25,24 @@ type Client = {
   actionTimes: number[];
 };
 
-/** Enough of a malformed document request to answer it. */
+/** Enough of a malformed document or theme request to answer it. */
 const UnreadableRequestSchema = v.object({
-  type: v.pipe(v.string(), v.startsWith('document-')),
+  type: v.pipe(v.string(), v.regex(/^(document|theme)-/)),
   requestId: v.pipe(v.string(), v.minLength(1), v.maxLength(64))
 });
 
 /**
- * Fans telemetry and saved documents out to connected browsers and validates what they send back.
- * Only actions the adapter declares can be triggered (the allowlist from CLAUDE.md). `addresses`
- * is asked on every connection, as the gaming PC's network can change while the bridge runs.
+ * Fans telemetry, saved documents and the player's themes out to connected browsers and validates
+ * what they send back. Only actions the adapter declares can be triggered (the allowlist from
+ * CLAUDE.md). `addresses` is asked on every connection, as the gaming PC's network can change while
+ * the bridge runs.
  */
-export function createHub(source: TelemetrySource, library: Library, addresses: () => string[] = () => []) {
+export function createHub(
+  source: TelemetrySource,
+  library: Library,
+  themes: ThemeLibrary,
+  addresses: () => string[] = () => []
+) {
   const clients = new Map<WebSocket, Client>();
   let pending: SignalValues = {};
 
@@ -52,6 +59,12 @@ export function createHub(source: TelemetrySource, library: Library, addresses: 
       }
 
       send(socket, { type: 'library', documents: library.list() });
+    }
+  });
+
+  const unsubscribeThemes = themes.subscribe(() => {
+    for (const socket of clients.keys()) {
+      send(socket, { type: 'themes', themes: themes.list() });
     }
   });
 
@@ -133,6 +146,12 @@ export function createHub(source: TelemetrySource, library: Library, addresses: 
         break;
       }
 
+      case 'theme-create':
+      case 'theme-save':
+      case 'theme-delete':
+        send(socket, { type: 'document-result', requestId: message.requestId, ...(await themes.handle(message)) });
+        break;
+
       default:
         send(socket, {
           type: 'document-result',
@@ -159,6 +178,7 @@ export function createHub(source: TelemetrySource, library: Library, addresses: 
 
     send(socket, { type: 'frame', t: Date.now(), values: source.snapshot() });
     send(socket, { type: 'library', documents: library.list() });
+    send(socket, { type: 'themes', themes: themes.list() });
 
     socket.on('message', raw => void handleMessage(socket, client, safeJson(String(raw))));
     socket.on('close', () => clients.delete(socket));
@@ -169,6 +189,7 @@ export function createHub(source: TelemetrySource, library: Library, addresses: 
     clearInterval(timer);
     unsubscribeSource();
     unsubscribeLibrary();
+    unsubscribeThemes();
 
     for (const socket of clients.keys()) {
       socket.close();

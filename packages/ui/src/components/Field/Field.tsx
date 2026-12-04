@@ -20,6 +20,8 @@ export type FieldProps = {
   disabled?: boolean | undefined;
   /** Explains what's wrong with the value, under the control, in the critical colour. */
   error?: string | undefined;
+  /** Keeps the label for assistive technology only, where what's around the field already names it, such as a filter under a heading. */
+  hideLabel?: boolean | undefined;
   label: string;
   /** Fires with the new state when the field's switch is pressed: a switch at the end of its label row, which turns it on and off. */
   onDisabledChange?: ((disabled: boolean) => void) | undefined;
@@ -31,10 +33,18 @@ export type FieldProps = {
  * `onDisabledChange`, a switch at the end of the label row turns the field on and off, such as an
  * alert level (0023): the label names both.
  */
-export function Field({ children, description, disabled = false, error, label, onDisabledChange }: FieldProps) {
+export function Field({
+  children,
+  description,
+  disabled = false,
+  error,
+  hideLabel = false,
+  label,
+  onDisabledChange
+}: FieldProps) {
   return (
     <BaseField.Root className={rootClass} disabled={disabled} invalid={Boolean(error)}>
-      <Box alignItems='center' display='flex' gap='1x'>
+      <Box alignItems='center' className={hideLabel ? visuallyHidden : undefined} display='flex' gap='1x'>
         <BaseField.Label
           render={
             <Text color={disabled && !onDisabledChange ? 'text.faint' : 'text.dim'} tagName='label' variant='label' />

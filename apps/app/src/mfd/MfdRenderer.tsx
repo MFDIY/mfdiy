@@ -1,6 +1,14 @@
 import type { Area, MfdDocument, ProfileThemes, WidgetInstance } from '@mfdiy/schema';
 
-import { applyTokens, LayoutArea, LayoutGrid, MarqueeProvider, mfdRoot, shownTheme } from '@mfdiy/instruments';
+import {
+  applyTokens,
+  LayoutArea,
+  LayoutGrid,
+  MarqueeProvider,
+  mfdRoot,
+  shownTheme,
+  useThemeOptions
+} from '@mfdiy/instruments';
 import { selectLayout, subgridArea } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
 import { useMatchesMediaQuery } from '@mfdiy/ui/hooks';
@@ -28,6 +36,7 @@ type MfdRendererProps = {
 export function MfdRenderer({ document, pageId, onPageChange, themes }: MfdRendererProps) {
   const page = document.pages.find(candidate => candidate.id === pageId) ?? document.pages[0];
   const portrait = useMatchesMediaQuery('(orientation: portrait)');
+  const options = useThemeOptions();
 
   if (!page) {
     return null;
@@ -40,7 +49,7 @@ export function MfdRenderer({ document, pageId, onPageChange, themes }: MfdRende
       <MarqueeProvider>
         <Box
           className={[mfdRoot, styles.screen]}
-          cssVariables={applyTokens({ ...shownTheme(themes, page.id).theme.tokens, ...document.tokens })}
+          cssVariables={applyTokens({ ...shownTheme(themes, page.id, options).theme.tokens, ...document.tokens })}
           display='grid'
           height='full'
         >

@@ -17,7 +17,7 @@ export type ThemePreviewProps = {
 /**
  * A theme at a glance, as the theme picker shows it (0027), drawn from the theme's own tokens:
  * a widget's box on its surface holding its name (scrolling once if cut, as a label does), its
- * fonts for words and numbers and a bar; two lights, on and off, beside the box on its background;
+ * fonts for words and numbers and a bar; three lights, critical (Fire), on and off, beside the box on its background;
  * and its accent, warning and critical scales. Stylised rather than real widgets, so it reads at
  * the size of a card. Fills the width it's given, at 16:10.
  */
@@ -39,6 +39,9 @@ export function ThemePreview({ theme = builtInThemes[0] }: ThemePreviewProps) {
             </Box>
           </Box>
           <Box className={styles.lights} display='grid' minHeight='none'>
+            <Box alignItems='center' className={styles.light} data-critical display='flex' justifyContent='center'>
+              Fire
+            </Box>
             <Box alignItems='center' className={styles.light} data-lit display='flex' justifyContent='center'>
               On
             </Box>

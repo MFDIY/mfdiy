@@ -5,7 +5,9 @@ import type {
   DocumentStatus,
   DocumentSummary,
   ServerMessage,
-  StoredDocument
+  StoredDocument,
+  StoredTheme,
+  ThemeRequest
 } from '@mfdiy/schema';
 
 /** The connection to the bridge, as far as documents are concerned. */
@@ -21,7 +23,8 @@ export type WatchedDocument =
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
-export type DocumentRequestInput = DistributiveOmit<DocumentRequest, 'requestId'>;
+/** A request to the library, about a document or one of the player's themes. */
+export type DocumentRequestInput = DistributiveOmit<DocumentRequest | ThemeRequest, 'requestId'>;
 
 export type DocumentOutcome =
   | { status: 'ok'; id: string; revision: number }
@@ -33,8 +36,8 @@ const LOADING: WatchedDocument = { status: 'loading' };
 const MISSING: WatchedDocument = { status: 'missing' };
 
 /**
- * The library on the bridge, and the documents being looked at right now. Keeps the last known
- * state while disconnected, so a display survives a bridge restart.
+ * The library on the bridge, the player's own themes (0028), and the documents being looked at
+ * right now. Keeps the last known state while disconnected, so a display survives a bridge restart.
  */
 export class DocumentStore {
   #link: BridgeLink;
@@ -42,6 +45,9 @@ export class DocumentStore {
 
   #library: readonly DocumentSummary[] | undefined;
   #libraryListeners = new Set<() => void>();
+
+  #themes: readonly StoredTheme[] | undefined;
+  #themesListeners = new Set<() => void>();
 
   #watched = new Map<string, { state: WatchedDocument; listeners: Set<() => void> }>();
 
@@ -64,6 +70,17 @@ export class DocumentStore {
     this.#libraryListeners.add(listener);
 
     return () => this.#libraryListeners.delete(listener);
+  };
+
+  /* ---------------- Themes ---------------- */
+
+  /** The player's own themes; undefined until the bridge has sent them. */
+  getThemes = (): readonly StoredTheme[] | undefined => this.#themes;
+
+  subscribeThemes = (listener: () => void): (() => void) => {
+    this.#themesListeners.add(listener);
+
+    return () => this.#themesListeners.delete(listener);
   };
 
   /* ---------------- Watching ---------------- */
@@ -143,6 +160,15 @@ export class DocumentStore {
         this.#library = message.documents;
 
         for (const listener of this.#libraryListeners) {
+          listener();
+        }
+
+        break;
+
+      case 'themes':
+        this.#themes = message.themes;
+
+        for (const listener of this.#themesListeners) {
           listener();
         }
 

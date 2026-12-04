@@ -11,7 +11,7 @@ import {
   type CanvasView,
   type PageEditorClipboard
 } from '@mfdiy/builder';
-import { pageToken, shownTheme } from '@mfdiy/instruments';
+import { pageToken, shownTheme, useThemeOptions } from '@mfdiy/instruments';
 import {
   addPage,
   duplicatePage,
@@ -32,6 +32,7 @@ import { copyName, failureText } from '../documents/documentText.js';
 import { change, changedPageId, changeThemes, isDirty, redo, saved, startEdit, undo } from '../documents/edit.js';
 import { MfdWidget } from '../mfd/MfdWidget.js';
 import { PageNavigationProvider } from '../mfd/PageNavigation.js';
+import { profilePath } from '../paths.js';
 import { useConnection } from '../telemetry/TelemetryProvider.js';
 
 /** Says why saving failed, until it's dismissed or saving works. */
@@ -60,6 +61,7 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
   const toast = useToast();
 
   const { hello } = useConnection();
+  const options = useThemeOptions();
 
   const [lastEdit, setEdit] = useState<Edit | null>(null);
   const [saving, setSaving] = useState(false);
@@ -119,7 +121,10 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
   // Shared subgrids don't nest (0026).
   const pastable = copied !== null && (copied.kind === 'widget' || !entered);
   /** The page in the theme it wears (0027), under the document's own overrides. */
-  const documentTokens: TokenValues = { ...(page && shownTheme(themes, page.id).theme.tokens), ...document.tokens };
+  const documentTokens: TokenValues = {
+    ...(page && shownTheme(themes, page.id, options).theme.tokens),
+    ...document.tokens
+  };
   const overlapping = pagesWithSubgridOverlap(document);
   const unreachable = unreachablePages(document);
 
@@ -427,7 +432,7 @@ export function Editor({ id, initialPageId, onLeave }: EditorProps) {
           onClose={() => setDialog(null)}
           onDone={newId => {
             leavingRef.current = true;
-            void navigate(`/${newId}?page=${encodeURIComponent(page?.id ?? '')}`, {
+            void navigate(profilePath(newId, page?.id ?? ''), {
               state: { edit: true } satisfies ProfileState
             });
           }}

@@ -18,6 +18,8 @@ export { Columns, order as columnsOrder, tagNames as columnsTagNames, type Colum
 
 export { Dialog, type DialogProps } from './Dialog/Dialog.js';
 
+export { DialogPresentationContext } from './Dialog/DialogPresentation.js';
+
 export { Divider, type DividerProps } from './Divider/Divider.js';
 
 export { Field, type FieldProps } from './Field/Field.js';
@@ -89,6 +91,8 @@ export { Switch, type SwitchProps } from './Switch/Switch.js';
 export { Tabs, type TabsItem, type TabsProps } from './Tabs/Tabs.js';
 
 export { Text, tagNames as textTagNames, variants as textVariants, type TextProps } from './Text/Text.js';
+
+export { Tiles, tagNames as tilesTagNames, type TilesProps } from './Tiles/Tiles.js';
 
 export {
   SegmentedControl,

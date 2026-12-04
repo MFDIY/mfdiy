@@ -186,15 +186,27 @@ export const builtInThemes: Theme[] = themeOptions.map(option => option.theme);
 /** The theme every MFD wears unless the player chooses another (0027). */
 export const defaultThemeOption = themeOptions[0]!;
 
-/** The theme with this id, or `undefined` if the player has none such, which counts as not chosen (0027). */
-export function findThemeOption(id: string | undefined): ThemeOption | undefined {
-  return themeOptions.find(option => option.id === id);
+/**
+ * The theme with this id among `options` (the player's, from `useThemeOptions`; the built-in ones
+ * by default), or `undefined` if there's none such, which counts as not chosen (0027).
+ */
+export function findThemeOption(
+  id: string | undefined,
+  options: readonly ThemeOption[] = themeOptions
+): ThemeOption | undefined {
+  return options.find(option => option.id === id);
 }
 
 /**
  * The theme a page wears (0027): its own, else its profile's, else the default, Phosphor. A theme
  * that no longer exists is skipped, so the next layer shows.
  */
-export function shownTheme(themes: ProfileThemes | undefined, pageId: string): ThemeOption {
-  return findThemeOption(themes?.pages?.[pageId]) ?? findThemeOption(themes?.profile) ?? defaultThemeOption;
+export function shownTheme(
+  themes: ProfileThemes | undefined,
+  pageId: string,
+  options: readonly ThemeOption[] = themeOptions
+): ThemeOption {
+  return (
+    findThemeOption(themes?.pages?.[pageId], options) ?? findThemeOption(themes?.profile, options) ?? defaultThemeOption
+  );
 }

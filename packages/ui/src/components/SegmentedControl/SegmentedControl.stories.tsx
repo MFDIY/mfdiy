@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { useState, type ComponentProps } from 'react';
-import { expect, screen, userEvent } from 'storybook/test';
+import { expect, screen, userEvent, within } from 'storybook/test';
 
 import { SegmentedControl } from './SegmentedControl.js';
 
@@ -46,6 +46,7 @@ const meta = {
     description: undefined,
     disabled: false,
     error: undefined,
+    hideLabel: false,
     items: colours,
     label: 'Label',
     onChange: () => undefined,
@@ -69,6 +70,14 @@ type Story = StoryObj<typeof meta>;
 export const Default = {} satisfies Story;
 
 export const Chosen = { args: { label: 'Colour when lit', value: 'warning' } } satisfies Story;
+
+/** The label kept for assistive technology only, where a heading or what's around it already names the choice. */
+export const HiddenLabel = {
+  args: { hideLabel: true, label: 'Colour when lit', value: 'warning' },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('radiogroup', { name: 'Colour when lit' })).toBeVisible();
+  }
+} satisfies Story;
 
 export const WithError = {
   args: { error: 'Choose a colour the theme has.', label: 'Colour when lit', value: 'critical' }

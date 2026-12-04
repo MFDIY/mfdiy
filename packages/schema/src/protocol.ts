@@ -6,7 +6,8 @@ import {
   DocumentSummarySchema,
   ProfileThemesSchema,
   RevisionSchema,
-  StoredDocumentSchema
+  StoredDocumentSchema,
+  StoredThemeSchema
 } from './library.js';
 import { MFD_SIGNAL_PREFIX } from './pageSignals.js';
 import {
@@ -16,12 +17,13 @@ import {
   SignalDefinitionSchema,
   SignalValuesSchema
 } from './signals.js';
+import { ThemeSchema } from './tokens.js';
 
 /**
  * WebSocket protocol between the bridge and browsers. Bump `PROTOCOL_VERSION` on any breaking
  * change; the app refuses to talk to a bridge with a different version.
  */
-export const PROTOCOL_VERSION = 2;
+export const PROTOCOL_VERSION = 3;
 
 export const bridgeSources = ['game', 'simulator'] as const;
 
@@ -34,7 +36,7 @@ export type ActionStatus = (typeof actionStatuses)[number];
 /**
  * - `stale`: the document has changed since the revision the request was based on.
  * - `invalid`: the request doesn't match the schema.
- * - `full`: the library can't hold more documents.
+ * - `full`: the library can't hold more documents, or more themes.
  */
 export const documentStatuses = ['ok', 'stale', 'not-found', 'invalid', 'full', 'failed'] as const;
 
@@ -101,7 +103,19 @@ export const DocumentMissingMessageSchema = v.object({
   id: DocumentIdSchema
 });
 
-/** The outcome of a document request. `id` and `revision` are only present when it succeeded. */
+/**
+ * Every theme of the player's own, in full, as every device needs them to show the profiles that
+ * wear them (0027, 0028). Sent on connect and whenever any of them changes.
+ */
+export const ThemesMessageSchema = v.object({
+  type: v.literal('themes'),
+  themes: v.array(StoredThemeSchema)
+});
+
+/**
+ * The outcome of a request to the library, for a document or a theme. `id` and `revision` are
+ * only present when it succeeded.
+ */
 export const DocumentResultMessageSchema = v.object({
   type: v.literal('document-result'),
   requestId: RequestIdSchema,
@@ -117,7 +131,8 @@ export const ServerMessageSchema = v.variant('type', [
   LibraryMessageSchema,
   DocumentMessageSchema,
   DocumentMissingMessageSchema,
-  DocumentResultMessageSchema
+  DocumentResultMessageSchema,
+  ThemesMessageSchema
 ]);
 
 export type HelloMessage = v.InferOutput<typeof HelloMessageSchema>;
@@ -193,12 +208,45 @@ export const DocumentRequestSchema = v.variant('type', [
   DeleteDocumentMessageSchema
 ]);
 
+export const CreateThemeMessageSchema = v.object({
+  type: v.literal('theme-create'),
+  requestId: RequestIdSchema,
+  theme: ThemeSchema
+});
+
+/** Replaces the theme, its name too, so renaming is a save. */
+export const SaveThemeMessageSchema = v.object({
+  type: v.literal('theme-save'),
+  requestId: RequestIdSchema,
+  id: DocumentIdSchema,
+  /** The revision the changes were made to. */
+  revision: RevisionSchema,
+  theme: ThemeSchema
+});
+
+export const DeleteThemeMessageSchema = v.object({
+  type: v.literal('theme-delete'),
+  requestId: RequestIdSchema,
+  id: DocumentIdSchema,
+  /** The revision the player chose to delete, so newer work is never deleted unseen. */
+  revision: RevisionSchema
+});
+
+/** Requests about the player's own themes (0028). Duplicating one is creating a copy. */
+export const ThemeRequestSchema = v.variant('type', [
+  CreateThemeMessageSchema,
+  SaveThemeMessageSchema,
+  DeleteThemeMessageSchema
+]);
+
 export const ClientMessageSchema = v.variant('type', [
   ActionMessageSchema,
   WatchMessageSchema,
-  ...DocumentRequestSchema.options
+  ...DocumentRequestSchema.options,
+  ...ThemeRequestSchema.options
 ]);
 
 export type ActionMessage = v.InferOutput<typeof ActionMessageSchema>;
 export type DocumentRequest = v.InferOutput<typeof DocumentRequestSchema>;
+export type ThemeRequest = v.InferOutput<typeof ThemeRequestSchema>;
 export type ClientMessage = v.InferOutput<typeof ClientMessageSchema>;

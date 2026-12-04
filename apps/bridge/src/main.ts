@@ -18,6 +18,7 @@ import { createHub } from './hub.js';
 import { defaultDataDirectory, openLibrary } from './library.js';
 import { isAllowedOrigin } from './origin.js';
 import { createSource, DEFAULT_SOURCE } from './sources.js';
+import { openThemeLibrary } from './themeLibrary.js';
 
 /** Port 0 is any free port: 8420 can fall in a range Windows reserves (Hyper-V, WSL). */
 const DEFAULT_PORTS = [80, 8420, 0];
@@ -53,7 +54,8 @@ const { source } = created;
 const dataDirectory = args.data ? resolve(args.data) : defaultDataDirectory();
 const library = await openLibrary(dataDirectory, source.adapter.starterDocuments);
 let port = 0;
-const hub = createHub(source, library, () => lanAddresses(networkInterfaces(), port));
+const themes = await openThemeLibrary(dataDirectory);
+const hub = createHub(source, library, themes, () => lanAddresses(networkInterfaces(), port));
 
 const serveApp =
   !args['no-static'] && existsSync(args.static) ? sirv(args.static, { single: true, etag: true }) : undefined;
