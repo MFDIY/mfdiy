@@ -2,7 +2,7 @@ import { createVar, fallbackVar, globalStyle, style, styleVariants } from '@vani
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { zeros, zerosColor } from './Digits.css.js';
+import { fraction, zeros, zerosColor } from './Digits.css.js';
 import { pressable } from './Pressable.css.js';
 import { advance, blinkFade, blinkOn, cell, devicePixel, labelFontSize, outline, radius } from './shared.css.js';
 import { BAR_GAP, BAR_ROW_GAP, CUT, END_SCALE, LABEL, LANE, MIN_SEGMENT, THIN_LANE } from './sizes.js';
@@ -221,7 +221,8 @@ export const overlay = style({
   transition: `${inkAhead} ${TRANSITION} ease, ${inkBehind} ${TRANSITION} ease`
 });
 
-globalStyle(`${bar} ${overlay} *`, { fontSize: 'inherit' });
+/** The label, value and unit share the line's size; decimals and their dashes stay smaller (0018). */
+globalStyle(`${bar} ${overlay} *:not(${fraction})`, { fontSize: 'inherit' });
 
 export const offFill = style({
   maskImage: `linear-gradient(to right, #000 calc(${inkBehind} * 100%), transparent 0, transparent calc(${inkAhead} * 100%), #000 0)`
