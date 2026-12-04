@@ -24,7 +24,7 @@ export const LAUNCHES: readonly (readonly [number, number])[] = [
   [36, 1]
 ];
 
-/** Enemy missiles hitting us, mostly in the rear. The lock warns of each this long before. */
+/** Enemy missiles hitting us, mostly in the rear, each incoming (locked on) this long before. */
 export const HITS = [9, 16.5, 24, 31, 37, 42.5];
 export const LOCK_SECONDS = 2.5;
 
@@ -45,7 +45,9 @@ const REAR_SHARE = 0.75;
 const RAKE_DAMAGE = 2.5;
 const SHIELD_REGEN = 1;
 const REGEN_DELAY = 4;
-const AMMO_PER_SECOND = 3.6;
+/** Ballistic rounds: a full load, and how fast a burst spends them. */
+const ROUNDS = 1850;
+const ROUNDS_PER_SECOND = 55;
 const MISSILES = 8;
 const COOL = 30;
 
@@ -62,7 +64,7 @@ type State = {
 };
 
 const start: State = {
-  ammo: 100,
+  ammo: ROUNDS,
   cooler1: COOL,
   cooler2: COOL,
   front: 100,
@@ -97,7 +99,7 @@ function fight(): State[] {
 
     if (t < FIGHT_ENDS) {
       if (firing) {
-        state.ammo = Math.max(0, state.ammo - AMMO_PER_SECOND * STEP);
+        state.ammo = Math.max(0, state.ammo - ROUNDS_PER_SECOND * STEP);
       }
 
       state.cooler1 += ((firing ? 6 : 0) - 0.09 * (state.cooler1 - COOL)) * STEP;
@@ -164,13 +166,13 @@ export function combatAt(seconds: number): SignalValues {
   const firing = within(BURSTS, t) && t < FIGHT_ENDS;
 
   return {
-    'combat.missile-lock': HITS.some(at => t >= at - LOCK_SECONDS && t < at),
+    'combat.incoming-missiles': HITS.filter(at => t >= at - LOCK_SECONDS && t < at).length,
     'coolers.1.temperature': Math.min(100, state.cooler1 + jitter(t, firing ? 0.6 : 0.2)),
     'coolers.2.temperature': Math.min(100, state.cooler2 + jitter(t * 1.1 + 3, firing ? 0.6 : 0.2)),
     hull: state.hull,
     'shields.front': state.front,
     'shields.rear': state.rear,
-    'weapons.ammo': state.ammo,
+    'weapons.ammo': Math.round(state.ammo),
     'weapons.missiles': state.missiles
   };
 }

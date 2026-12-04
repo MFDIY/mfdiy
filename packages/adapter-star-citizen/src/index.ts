@@ -97,7 +97,15 @@ const signals: SignalDefinition[] = [
   flag('ifcs.esp', 'ESP', 'Flight assist'),
   flag('ifcs.g-safe', 'G-safe', 'Flight assist'),
   flag('ifcs.cruise', 'Cruise control', 'Flight assist'),
-  percent('weapons.ammo', 'Ammo', 'Weapons', runningLow),
+  {
+    id: 'weapons.ammo',
+    label: 'Ammo',
+    group: 'Weapons',
+    kind: 'number',
+    min: 0,
+    max: 10_000,
+    unbounded: true
+  },
   {
     id: 'weapons.missiles',
     label: 'Missiles',
@@ -109,7 +117,16 @@ const signals: SignalDefinition[] = [
   },
   percent('coolers.1.temperature', 'Cooler 1 temperature', 'Coolers', overheating),
   percent('coolers.2.temperature', 'Cooler 2 temperature', 'Coolers', overheating),
-  flag('combat.missile-lock', 'Missile lock', 'Combat'),
+  {
+    id: 'combat.incoming-missiles',
+    label: 'Incoming missiles',
+    group: 'Combat',
+    kind: 'number',
+    min: 0,
+    max: 8,
+    counts: true,
+    thresholds: { high: { critical: 1 } }
+  },
   flag('vehicle.gear-down', 'Landing gear down', 'Vehicle'),
   flag('vehicle.lights', 'Lights', 'Vehicle'),
   flag('vehicle.doors-open', 'Doors open', 'Vehicle'),

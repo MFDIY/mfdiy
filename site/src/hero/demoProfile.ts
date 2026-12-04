@@ -12,7 +12,7 @@ function steady(signal: string, steadyUpTo: number, rest: Omit<Binding, 'signal'
 
 /**
  * The keys that show each page, as a shared subgrid would draw them (0026): the same widgets in
- * the same place on every page, each lit while its page is shown.
+ * the same place on every page, a row across the bottom, each lit while its page is shown.
  */
 const pageKeys: WidgetInstance[] = ['flight', 'combat'].map(page => ({
   id: `show-${page}`,
@@ -23,8 +23,8 @@ const pageKeys: WidgetInstance[] = ['flight', 'combat'].map(page => ({
 
 const pageKeyAreas = {
   landscape: {
-    'show-flight': { column: 1, row: 5, columnSpan: 2, rowSpan: 1 },
-    'show-combat': { column: 3, row: 5, columnSpan: 2, rowSpan: 1 }
+    'show-flight': { column: 1, row: 6, columnSpan: 5, rowSpan: 1 },
+    'show-combat': { column: 6, row: 6, columnSpan: 5, rowSpan: 1 }
   },
   portrait: {
     'show-flight': { column: 1, row: 8, columnSpan: 2, rowSpan: 1 },
@@ -32,10 +32,13 @@ const pageKeyAreas = {
   }
 } satisfies Record<string, Record<string, Area>>;
 
+const landscape = { orientation: 'landscape', grid: { columns: 10, rows: 6 } } as const;
+const portrait = { orientation: 'portrait', grid: { columns: 4, rows: 8 } } as const;
+
 /**
  * The hero's profile, as a player would build it: a calm Flight page to start on, and a Combat
- * page full of alerts, behind keys in the same place on both. Each page has a landscape layout on
- * square cells (8 × 5 at 16:10) and a portrait one (4 × 8).
+ * page full of alerts, behind a row of keys across the bottom of both. Each page has a landscape
+ * layout on near-square cells (10 × 6 at 16:10) and a portrait one (4 × 8).
  */
 export const demoProfile: MfdDocument = withDefaultThresholds(
   {
@@ -50,26 +53,24 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
         name: 'Flight',
         layouts: [
           {
-            orientation: 'landscape',
-            grid: { columns: 8, rows: 5 },
+            ...landscape,
             areas: {
-              speed: { column: 1, row: 1, columnSpan: 3, rowSpan: 2 },
-              'g-force': { column: 4, row: 1, columnSpan: 3, rowSpan: 2 },
-              boost: { column: 7, row: 1, columnSpan: 2, rowSpan: 4 },
-              hydrogen: { column: 1, row: 3, columnSpan: 6, rowSpan: 2 },
-              ...pageKeyAreas.landscape,
-              gear: { column: 5, row: 5, columnSpan: 2, rowSpan: 1 },
-              decoupled: { column: 7, row: 5, columnSpan: 2, rowSpan: 1 }
+              speed: { column: 1, row: 1, columnSpan: 5, rowSpan: 3 },
+              boost: { column: 1, row: 4, columnSpan: 5, rowSpan: 2 },
+              'g-force': { column: 6, row: 1, columnSpan: 1, rowSpan: 5 },
+              hydrogen: { column: 7, row: 1, columnSpan: 4, rowSpan: 3 },
+              gear: { column: 7, row: 4, columnSpan: 2, rowSpan: 2 },
+              decoupled: { column: 9, row: 4, columnSpan: 2, rowSpan: 2 },
+              ...pageKeyAreas.landscape
             }
           },
           {
-            orientation: 'portrait',
-            grid: { columns: 4, rows: 8 },
+            ...portrait,
             areas: {
-              speed: { column: 1, row: 1, columnSpan: 4, rowSpan: 2 },
-              'g-force': { column: 1, row: 3, columnSpan: 3, rowSpan: 2 },
-              boost: { column: 4, row: 3, columnSpan: 1, rowSpan: 4 },
-              hydrogen: { column: 1, row: 5, columnSpan: 3, rowSpan: 2 },
+              speed: { column: 1, row: 1, columnSpan: 3, rowSpan: 2 },
+              boost: { column: 1, row: 3, columnSpan: 3, rowSpan: 2 },
+              'g-force': { column: 4, row: 1, columnSpan: 1, rowSpan: 4 },
+              hydrogen: { column: 1, row: 5, columnSpan: 4, rowSpan: 2 },
               gear: { column: 1, row: 7, columnSpan: 2, rowSpan: 1 },
               decoupled: { column: 3, row: 7, columnSpan: 2, rowSpan: 1 },
               ...pageKeyAreas.portrait
@@ -84,9 +85,17 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
             bindings: { value: steady('flight.speed', 2, { history: { seconds: 10, fill: true } }) }
           },
           {
+            id: 'boost',
+            type: 'bar',
+            options: { digits: 3 },
+            bindings: {
+              value: steady('flight.boost', 0.5, { thresholds: { low: { critical: { on: true, value: 20 } } } })
+            }
+          },
+          {
             id: 'g-force',
-            type: 'readout',
-            options: { decimals: 1 },
+            type: 'bar',
+            options: { decimals: 1, orientation: 'vertical' },
             bindings: {
               value: steady('flight.g-force', 0.1, {
                 thresholds: {
@@ -97,23 +106,11 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
             }
           },
           {
-            id: 'boost',
-            type: 'bar',
-            options: { digits: 3, orientation: 'vertical' },
-            bindings: {
-              value: steady('flight.boost', 0.5, {
-                history: recent,
-                thresholds: { low: { critical: { on: true, value: 20 } } }
-              })
-            }
-          },
-          {
             id: 'hydrogen',
             type: 'bar',
             options: { highEnd: 'Full', lowEnd: 'Empty' },
             bindings: { value: steady('fuel.hydrogen', 0.5) }
           },
-          ...pageKeys,
           {
             id: 'gear',
             type: 'light',
@@ -125,7 +122,8 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
             type: 'light',
             options: { label: 'DCPL' },
             bindings: { value: { signal: 'ifcs.decoupled' } }
-          }
+          },
+          ...pageKeys
         ]
       },
       {
@@ -133,32 +131,30 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
         name: 'Combat',
         layouts: [
           {
-            orientation: 'landscape',
-            grid: { columns: 8, rows: 5 },
+            ...landscape,
             areas: {
-              front: { column: 1, row: 1, columnSpan: 3, rowSpan: 2 },
-              rear: { column: 4, row: 1, columnSpan: 3, rowSpan: 2 },
-              hull: { column: 7, row: 1, columnSpan: 2, rowSpan: 5 },
-              'cooler-1': { column: 1, row: 3, columnSpan: 3, rowSpan: 1 },
-              'cooler-2': { column: 1, row: 4, columnSpan: 3, rowSpan: 1 },
-              ammo: { column: 4, row: 3, columnSpan: 3, rowSpan: 1 },
-              missiles: { column: 4, row: 4, columnSpan: 3, rowSpan: 1 },
-              ...pageKeyAreas.landscape,
-              lock: { column: 5, row: 5, columnSpan: 2, rowSpan: 1 }
+              front: { column: 1, row: 1, columnSpan: 2, rowSpan: 5 },
+              rear: { column: 3, row: 1, columnSpan: 2, rowSpan: 5 },
+              'cooler-1': { column: 5, row: 1, columnSpan: 3, rowSpan: 2 },
+              'cooler-2': { column: 5, row: 3, columnSpan: 3, rowSpan: 2 },
+              ammo: { column: 8, row: 1, columnSpan: 3, rowSpan: 2 },
+              missiles: { column: 8, row: 3, columnSpan: 3, rowSpan: 1 },
+              lock: { column: 8, row: 4, columnSpan: 3, rowSpan: 1 },
+              hull: { column: 5, row: 5, columnSpan: 6, rowSpan: 1 },
+              ...pageKeyAreas.landscape
             }
           },
           {
-            orientation: 'portrait',
-            grid: { columns: 4, rows: 8 },
+            ...portrait,
             areas: {
-              front: { column: 1, row: 1, columnSpan: 3, rowSpan: 2 },
-              rear: { column: 1, row: 3, columnSpan: 3, rowSpan: 2 },
-              hull: { column: 4, row: 1, columnSpan: 1, rowSpan: 5 },
-              'cooler-1': { column: 1, row: 5, columnSpan: 3, rowSpan: 1 },
-              'cooler-2': { column: 1, row: 6, columnSpan: 3, rowSpan: 1 },
-              lock: { column: 4, row: 6, columnSpan: 1, rowSpan: 1 },
-              ammo: { column: 1, row: 7, columnSpan: 2, rowSpan: 1 },
-              missiles: { column: 3, row: 7, columnSpan: 2, rowSpan: 1 },
+              front: { column: 1, row: 1, columnSpan: 1, rowSpan: 4 },
+              rear: { column: 2, row: 1, columnSpan: 1, rowSpan: 4 },
+              'cooler-1': { column: 3, row: 1, columnSpan: 2, rowSpan: 2 },
+              'cooler-2': { column: 3, row: 3, columnSpan: 2, rowSpan: 2 },
+              ammo: { column: 1, row: 5, columnSpan: 2, rowSpan: 2 },
+              missiles: { column: 3, row: 5, columnSpan: 2, rowSpan: 1 },
+              lock: { column: 3, row: 6, columnSpan: 2, rowSpan: 1 },
+              hull: { column: 1, row: 7, columnSpan: 4, rowSpan: 1 },
               ...pageKeyAreas.portrait
             }
           }
@@ -167,47 +163,47 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
           {
             id: 'front',
             type: 'bar',
-            options: { label: 'Shield F' },
+            options: { label: 'Shield F', orientation: 'vertical' },
             bindings: { value: steady('shields.front', 0.5, { history: recent }) }
           },
           {
             id: 'rear',
             type: 'bar',
-            options: { label: 'Shield R' },
+            options: { label: 'Shield R', orientation: 'vertical' },
             bindings: { value: steady('shields.rear', 0.5, { history: recent }) }
           },
           {
-            id: 'hull',
-            type: 'bar',
-            options: { orientation: 'vertical' },
-            bindings: { value: steady('hull', 0.5, { history: recent }) }
-          },
-          {
             id: 'cooler-1',
-            type: 'readout',
+            type: 'bar',
             options: { label: 'Cooler 1' },
-            bindings: { value: steady('coolers.1.temperature', 0.5, { history: { seconds: 30, fill: true } }) }
+            bindings: { value: steady('coolers.1.temperature', 0.5, { history: recent }) }
           },
           {
             id: 'cooler-2',
-            type: 'readout',
+            type: 'bar',
             options: { label: 'Cooler 2' },
-            bindings: { value: steady('coolers.2.temperature', 0.5, { history: { seconds: 30, fill: true } }) }
+            bindings: { value: steady('coolers.2.temperature', 0.5, { history: recent }) }
           },
-          { id: 'ammo', type: 'bar', options: { ends: false }, bindings: { value: steady('weapons.ammo', 0.5) } },
+          {
+            id: 'ammo',
+            type: 'readout',
+            options: { digits: 5 },
+            bindings: { value: steady('weapons.ammo', 1) }
+          },
           {
             id: 'missiles',
             type: 'bar',
             options: { ends: false },
             bindings: { value: steady('weapons.missiles', 0.5) }
           },
-          ...pageKeys,
           {
             id: 'lock',
             type: 'light',
             options: { label: 'Lock' },
-            bindings: { value: { signal: 'combat.missile-lock' } }
-          }
+            bindings: { value: { signal: 'combat.incoming-missiles' } }
+          },
+          { id: 'hull', type: 'bar', bindings: { value: steady('hull', 0.5) } },
+          ...pageKeys
         ]
       }
     ]

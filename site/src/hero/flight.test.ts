@@ -101,11 +101,20 @@ describe('the Combat page', () => {
     expect(Math.min(...fight.map(({ values }) => Number(values['hull'])))).toBeLessThan(25);
   });
 
-  it('warns of each missile’s lock before it hits', () => {
+  it('warns of each missile as it comes, before it hits', () => {
     for (const hit of HITS) {
-      expect(combatAt(hit - LOCK_SECONDS + 0.1)['combat.missile-lock'], `${hit} s`).toBe(true);
-      expect(combatAt(hit + 0.1)['combat.missile-lock'], `${hit} s`).toBe(false);
+      expect(combatAt(hit - LOCK_SECONDS + 0.1)['combat.incoming-missiles'], `${hit} s`).toBe(1);
+      expect(combatAt(hit + 0.1)['combat.incoming-missiles'], `${hit} s`).toBe(0);
     }
+  });
+
+  it('spends rounds in bursts, from four digits to three, never running out', () => {
+    const rounds = fight.map(({ values }) => Number(values['weapons.ammo']));
+
+    expect(rounds.every(Number.isInteger)).toBe(true);
+    expect(rounds[0]).toBeGreaterThan(999);
+    expect(Math.min(...rounds)).toBeLessThan(1000);
+    expect(Math.min(...rounds)).toBeGreaterThan(100);
   });
 
   it('fires its missiles one by one, never gaining any', () => {
@@ -121,7 +130,7 @@ describe('the Combat page', () => {
     ['hull', ['normal', 'warning']],
     ['cooler-1', ['normal', 'warning']],
     ['cooler-2', ['critical', 'normal', 'warning']],
-    ['ammo', ['normal', 'warning']]
+    ['lock', ['critical', 'normal']]
   ] as const)('takes %s through its alerts', (widgetId, states) => {
     expect(statesOf(widgetId, combatAt, COMBAT_SECONDS)).toEqual(states);
   });
