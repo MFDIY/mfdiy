@@ -229,7 +229,12 @@ export const onFill = style({
   }
 });
 
-globalStyle(`${bar}[data-state] ${onFill} *`, { color: 'inherit' });
+/**
+ * Everything over the fill takes the overlay's ink, in every state: stronger than the label's, unit's
+ * and value's own colours at warning and critical (`warned`, `critical`), which would otherwise
+ * colour it as the fill and hide it.
+ */
+globalStyle(`${bar}:is([data-state], ${warned}, ${critical}) ${overlay}${onFill} *`, { color: 'inherit' });
 
 /** Under warning and critical, leading zeros take the value's colour, dimmed, as on a Readout (0022). */
 globalStyle(`${bar}:is([data-state="warning"], [data-state="critical"]) ${zeros}`, {

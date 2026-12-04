@@ -62,6 +62,10 @@ const pairs: [front: TokenName, back: TokenName, least: number][] = [
   ['light.warning', 'background', 3],
   ['light.critical', 'background', 3],
   ['bar.fill', 'bar.track', 2],
+  ['surface', 'bar.fill', 4.5],
+  ['surface', 'bar.fill.warning', 4.5],
+  ['surface', 'bar.critical', 4.5],
+  ['bar.critical', 'status.critical.text', 4.5],
   ['press.cue', 'background', 3]
 ];
 
