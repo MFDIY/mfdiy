@@ -21,6 +21,15 @@ export const BAR_ROW_GAP = 0.16;
 /** A Bar's lane for its band or recent range; the track keeps at least two. */
 export const LANE = 0.12;
 
+/**
+ * A cut through a Bar's track, between segments and at zero, never thinner than a device pixel
+ * (`devicePixel`, 0018).
+ */
+export const CUT = 0.04;
+
+/** The shortest a Bar's segment can be for segments to show; shorter, they'd only make it look striped. */
+export const MIN_SEGMENT = 0.16;
+
 /** A lane on a Bar too short for `LANE` (0018). */
 export const THIN_LANE = 0.06;
 

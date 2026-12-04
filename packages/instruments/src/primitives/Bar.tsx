@@ -13,7 +13,7 @@ import { Dashes, Digits, numberWidth, type ReadoutNumber } from './Digits.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
 import { BarScaleContext } from './RecentRange.js';
-import { fitHorizontalBar, type BarFit } from './barFit.js';
+import { fitHorizontalBar, fitVerticalBar, type BarFit } from './barFit.js';
 import { barScale, barSpan, barZones, type BarZone } from './barScale.js';
 import { pageCell } from './shared.css.js';
 import { useBlink } from './useBlink.js';
@@ -220,54 +220,60 @@ function Overlay({
 const cellName = pageCell.replace(/^var\((--[^,)]+).*$/, '$1');
 const paddingName = vars.padding.replace(/^var\((--[^,)]+).*$/, '$1');
 
-/** The bar's room inside its outline, in the page's cells, along one axis. */
-function cellsOf(element: HTMLElement, cell: number, axis: 'columns' | 'rows'): number {
-  const own = axis === 'rows' ? element.offsetHeight : element.offsetWidth;
-  const frame = getComputedStyle(element);
-  const border = parseFloat(axis === 'rows' ? frame.borderTopWidth : frame.borderLeftWidth) || 0;
+/** How a bar fits: the step it takes, and whether it's a vertical bar turned a quarter (0018). */
+type Fit = { step: BarFit; turned: boolean };
 
-  return (own - 2 * border) / cell;
-}
+const roomiest: Fit = { step: 'below', turned: false };
 
 /**
- * How a horizontal bar fits its height (`fitHorizontalBar`, 0018), worked out in the page's cells
- * whenever the bar changes size. Every length scales with the screen (0022), so the step is the
- * same at any size. Outside a page, as if it were 4 cells square. A vertical bar always fits as
- * `below`.
+ * How a bar fits its room (`fitHorizontalBar`, `fitVerticalBar`, 0018), worked out in the page's
+ * cells whenever its cell changes size. The cell, not the frame, is measured, so a turned frame
+ * measures as it would upright. Every length scales with the screen (0022), so the step is the same
+ * at any size. Outside a page, as if it were 4 cells square.
  */
 function useBarFit(
   frame: RefObject<HTMLDivElement | null>,
-  { band, ends, horizontal, rail }: { band: boolean; ends: boolean; horizontal: boolean; rail: boolean }
-): BarFit {
-  const [fit, setFit] = useState<BarFit>('below');
+  { band, ends, orientation, rail }: { band: boolean; ends: boolean; orientation: BarOrientation; rail: boolean }
+): Fit {
+  const [fit, setFit] = useState<Fit>(roomiest);
 
   useLayoutEffect(() => {
     const element = frame.current;
+    const box = element?.parentElement;
 
-    if (!horizontal || !element) {
+    if (!element || !box) {
       return;
     }
 
     function measure() {
-      if (!element) {
+      if (!element || !box) {
         return;
       }
 
-      const height = element.offsetHeight;
-      const width = element.offsetWidth;
-      const cell = parseFloat(getComputedStyle(element).getPropertyValue(cellName)) || Math.min(width, height) / 4;
+      const height = box.offsetHeight;
+      const width = box.offsetWidth;
+      const frameStyle = getComputedStyle(element);
+      const cell = parseFloat(frameStyle.getPropertyValue(cellName)) || Math.min(width, height) / 4;
+      const border = parseFloat(frameStyle.borderTopWidth) || 0;
 
       if (height > 0 && width > 0 && cell > 0) {
-        setFit(
-          fitHorizontalBar({
-            band,
-            columns: cellsOf(element, cell, 'columns'),
-            ends,
-            padding: paddingOf(element),
-            rail,
-            rows: cellsOf(element, cell, 'rows')
-          })
-        );
+        const room = {
+          band,
+          columns: (width - 2 * border) / cell,
+          ends,
+          padding: paddingOf(element),
+          rail,
+          rows: (height - 2 * border) / cell
+        };
+        const vertical = orientation === 'vertical' ? fitVerticalBar(room) : undefined;
+        const next: Fit =
+          vertical === undefined
+            ? { step: fitHorizontalBar(room), turned: false }
+            : vertical === 'upright'
+              ? roomiest
+              : { step: vertical, turned: true };
+
+        setFit(current => (current.step === next.step && current.turned === next.turned ? current : next));
       }
     }
 
@@ -275,12 +281,12 @@ function useBarFit(
 
     const observer = new ResizeObserver(measure);
 
-    observer.observe(element);
+    observer.observe(box);
 
     return () => observer.disconnect();
-  }, [band, ends, frame, horizontal, rail]);
+  }, [band, ends, frame, orientation, rail]);
 
-  return horizontal ? fit : 'below';
+  return fit;
 }
 
 /** The theme's `padding` where the bar is, in cells; Phosphor's where no theme sets it. */
@@ -303,7 +309,9 @@ function lengthOf(number: ReadoutNumber | null): number {
  * at the ends they name. Without end labels, a recent range or thresholds, the track grows into
  * their room. A horizontal bar too short for all of it gives way in steps (`barFit`): the value
  * moves onto the top line, then the end labels go, then the lanes thin, and last the top line is
- * drawn over the track, without the lanes. Warning turns the fill, label, unit, end labels and box
+ * drawn over the track, without the lanes. A vertical bar too narrow for its layout turns a quarter
+ * anticlockwise and is drawn as a horizontal bar, its text reading up along its length, giving way
+ * in the same steps. Warning turns the fill, label, unit, end labels and box
  * amber and tints the empty track; critical fills the whole widget red, as on a Readout. A reversed
  * bar runs the other way; segments are cut out of the track while each is at least a sixth of a
  * cell long.
@@ -325,6 +333,19 @@ export function Bar({
   unit,
   value
 }: BarProps) {
+  const frame = useRef<HTMLDivElement>(null);
+  useBlink(frame, state === 'critical');
+  const banded = useMemo(
+    () => barZones(thresholds, barScale(min, max, false), min, max).length > 0,
+    [thresholds, min, max]
+  );
+  const { step: fit, turned } = useBarFit(frame, {
+    band: banded,
+    ends: ends !== undefined,
+    orientation,
+    rail: recent !== undefined && recent !== null
+  });
+  const laidOut: BarOrientation = turned ? 'horizontal' : orientation;
   const at = barScale(min, max, reversed);
   const origin = at(Math.min(max, Math.max(min, 0)));
   const level = value === null ? origin : at(value);
@@ -335,17 +356,9 @@ export function Bar({
     [thresholds, min, max, reversed]
   );
   const scale = useMemo(
-    () => ({ max, min, orientation, reversed, thresholds }),
-    [max, min, orientation, reversed, thresholds]
+    () => ({ max, min, orientation: laidOut, reversed, thresholds }),
+    [max, min, laidOut, reversed, thresholds]
   );
-  const frame = useRef<HTMLDivElement>(null);
-  useBlink(frame, state === 'critical');
-  const fit = useBarFit(frame, {
-    band: zones.length > 0,
-    ends: ends !== undefined,
-    horizontal: orientation === 'horizontal',
-    rail: recent !== undefined && recent !== null
-  });
   const single = fit === 'single';
   const onLine = fit !== 'below';
   const shownEnds = fit === 'below' || fit === 'line' ? ends : undefined;
@@ -354,7 +367,7 @@ export function Bar({
     <Frame
       className={[
         styles.bar,
-        styles.minimum[orientation],
+        styles.minimum[laidOut],
         shownEnds ? undefined : styles.without.ends,
         recent && !single ? undefined : styles.without.rail,
         zones.length > 0 && !single ? undefined : styles.without.band,
@@ -365,6 +378,7 @@ export function Bar({
       data-state={state}
       display='grid'
       ref={frame}
+      turned={turned}
     >
       {single ? null : (
         <>
@@ -379,7 +393,7 @@ export function Bar({
         </>
       )}
       <Box
-        className={[styles.plot[orientation], onLine && !single ? styles.acrossLine : undefined]}
+        className={[styles.plot[laidOut], onLine && !single ? styles.acrossLine : undefined]}
         display='grid'
         minHeight='none'
         minWidth='none'
@@ -388,11 +402,11 @@ export function Bar({
           <Ends
             high={reversed ? shownEnds[0] : shownEnds[1]}
             low={reversed ? shownEnds[1] : shownEnds[0]}
-            orientation={orientation}
+            orientation={laidOut}
           />
         ) : null}
         {recent && !single ? (
-          <Box className={[styles.track, styles.rail[orientation]]} overflow='hidden' position='relative'>
+          <Box className={[styles.track, styles.rail[laidOut]]} overflow='hidden' position='relative'>
             <BarScaleContext value={scale}>{recent}</BarScaleContext>
           </Box>
         ) : null}
@@ -401,7 +415,7 @@ export function Bar({
           aria-valuemax={max}
           aria-valuemin={min}
           aria-valuenow={value ?? undefined}
-          className={[styles.main, cut ? styles.cut[orientation] : undefined]}
+          className={[styles.main, cut ? styles.cut[laidOut] : undefined]}
           containerType='size'
           cssVariables={assignInlineVars({
             [styles.ahead]: String(Math.max(origin, level)),
@@ -415,7 +429,7 @@ export function Bar({
           role='meter'
         >
           <Box
-            className={[styles.track, segments && segments > 1 ? styles.segmented[orientation] : undefined]}
+            className={[styles.track, segments && segments > 1 ? styles.segmented[laidOut] : undefined]}
             cssVariables={
               segments && segments > 1 ? assignInlineVars({ [styles.segments]: String(segments) }) : undefined
             }
@@ -423,8 +437,8 @@ export function Bar({
             overflow='hidden'
             position='absolute'
           >
-            <FillSide orientation={orientation} side='behind' />
-            <FillSide orientation={orientation} side='ahead' />
+            <FillSide orientation={laidOut} side='behind' />
+            <FillSide orientation={laidOut} side='ahead' />
           </Box>
           {single ? (
             <>
@@ -433,7 +447,7 @@ export function Bar({
             </>
           ) : null}
         </Box>
-        {zones.length > 0 && !single ? <Band orientation={orientation} zones={zones} /> : null}
+        {zones.length > 0 && !single ? <Band orientation={laidOut} zones={zones} /> : null}
       </Box>
     </Frame>
   );

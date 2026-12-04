@@ -15,7 +15,7 @@ import { useHeldStates } from '../widgets/useHeldStates.js';
 import { useSteadyNumber } from '../widgets/useSteadyNumber.js';
 
 import { Bar, barOrientations, barStates, type BarOrientation, type BarProps } from './Bar.js';
-import { Comparison } from './Comparison.js';
+import { Comparison, STORY_CELL } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
 import { RecentRange } from './RecentRange.js';
 import { mfdFrame } from './mfdFrame.js';
@@ -480,6 +480,144 @@ export const Collapsing: Story = {
                   </CornerBox>
                 </div>
               ))}
+            </div>
+          ))}
+        </div>
+      </Box>
+    );
+  }
+};
+
+/** Widths, in cells, at which a vertical bar (6 cells tall) takes each step as it gets narrower. */
+const narrowWidths = [3, 2.4, 2, 1.7, 1.4, 1] as const;
+
+/** Vertical bars getting narrower, a row per state. */
+function NarrowingBars({
+  states = collapseStates,
+  themeName
+}: {
+  states?: readonly (typeof collapseStates)[number][];
+  themeName: string;
+}) {
+  const theme = findStorybookTheme(themeName);
+
+  return (
+    <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+      <div
+        style={{
+          ...assignInlineVars({ [cell]: `${STORY_CELL}px`, [pageCell]: `${STORY_CELL}px` }),
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '24px 40px'
+        }}
+      >
+        {states.map(row => (
+          <div
+            key={row.name}
+            style={{ alignItems: 'start', display: 'flex', flexWrap: 'wrap', gap: '12px', width: '520px' }}
+          >
+            <div style={{ font: '12px monospace', opacity: 0.7, width: '100%' }}>{row.name}</div>
+            {narrowWidths.map(columns => (
+              <div key={columns} style={{ height: `${6 * STORY_CELL}px`, width: `${columns * STORY_CELL}px` }}>
+                <CornerBox>
+                  <Bar
+                    characters={3}
+                    ends={row.withAll ? ['0', '100'] : undefined}
+                    label='Shield front'
+                    max={100}
+                    min={0}
+                    number={formatNumber(row.value, { locale: 'en' })}
+                    orientation='vertical'
+                    recent={
+                      row.withAll ? <RecentRange high={row.value + 6} low={Math.max(0, row.value - 8)} /> : undefined
+                    }
+                    state={row.state}
+                    thresholds={row.withAll ? signals.fuel.thresholds : undefined}
+                    unit='%'
+                    value={row.value}
+                  />
+                </CornerBox>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </Box>
+  );
+}
+
+/**
+ * A vertical bar 6 cells tall (a cell of 40 px), getting narrower (0018): upright
+ * while a horizontal bar as tall as it is wide would show everything; narrower, it turns a quarter
+ * anticlockwise, its text reading up along its length, and gives way as a horizontal bar does: the value onto the top line,
+ * then no end labels, then thin lanes, then the top line over the track. "Track only" has no end
+ * labels, band or recent range, so it stays upright longer.
+ */
+export const Narrowing: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => <NarrowingBars themeName={String(context.globals['theme'] ?? '')} />
+};
+
+const oneLineStates = [
+  { name: 'Normal', state: 'normal', values: [30, 72] },
+  { name: 'Warning', state: 'warning', values: [18, 60] },
+  { name: 'Critical', state: 'critical', values: [6, 60] }
+] as const;
+
+/**
+ * One-line bars in every state, horizontal (5 × 1 cells) and turned (1 × 6), with end labels, a band
+ * and a recent range they have no room for, the fill short of the
+ * label and past it: the top line is inked over the fill in the widget's own colour (red when
+ * critical), so it reads wherever the fill passes.
+ */
+export const OneLine: Story = {
+  tags: ['!autodocs'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => {
+    const theme = findStorybookTheme(context.globals['theme']);
+
+    return (
+      <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+        <div
+          style={{
+            ...assignInlineVars({ [cell]: `${STORY_CELL}px`, [pageCell]: `${STORY_CELL}px` }),
+            display: 'grid',
+            gap: '24px'
+          }}
+        >
+          {oneLineStates.map(row => (
+            <div key={row.name} style={{ alignItems: 'start', display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+              <div style={{ font: '12px monospace', opacity: 0.7, width: '100%' }}>{row.name}</div>
+              {row.values.flatMap(value =>
+                barOrientations.map(orientation => (
+                  <div
+                    key={`${value}-${orientation}`}
+                    style={
+                      orientation === 'horizontal'
+                        ? { height: `${STORY_CELL}px`, width: `${5 * STORY_CELL}px` }
+                        : { height: `${6 * STORY_CELL}px`, width: `${STORY_CELL}px` }
+                    }
+                  >
+                    <CornerBox>
+                      <Bar
+                        characters={3}
+                        ends={['0', '100']}
+                        label='Shield front'
+                        max={100}
+                        min={0}
+                        number={formatNumber(value, { locale: 'en' })}
+                        orientation={orientation}
+                        recent={<RecentRange high={value + 6} low={Math.max(0, value - 8)} />}
+                        state={row.state}
+                        thresholds={signals.fuel.thresholds}
+                        unit='%'
+                        value={value}
+                      />
+                    </CornerBox>
+                  </div>
+                ))
+              )}
             </div>
           ))}
         </div>
