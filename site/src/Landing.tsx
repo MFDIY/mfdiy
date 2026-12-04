@@ -1,5 +1,7 @@
 import { findThemeOption, pageToken } from '@mfdiy/instruments';
+import { uiVars } from '@mfdiy/ui';
 import { Box, ButtonLink, Divider, Logomark, Text, TextLink, Tiles } from '@mfdiy/ui/components';
+import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { useState, type ReactNode } from 'react';
 
 import * as styles from './Landing.css.js';
@@ -34,16 +36,24 @@ const widgets = [
 
 /**
  * mfdiy.app: what MFDIY is, shown on a live MFD, in the brand's Panel white (0022). The logomark
- * takes the accent of the theme the MFD wears, as it does in the app.
+ * takes the accent of the theme the MFD wears, as it does in the app, and so does the page's one
+ * call to action: the brand's accent, which the primary button is drawn in, becomes the theme's
+ * there, with its brighter and dimmer steps for hover and press.
  */
 export function Landing() {
   const [shown, setShown] = useState(showcase[0]!.id);
   const theme = (findThemeOption(shown, showcase) ?? showcase[0]!).theme;
+  const accent = pageToken('accent', theme.tokens, undefined);
+  const themedAction = assignInlineVars({
+    [uiVars['accent']]: accent,
+    [uiVars['accent.hover']]: pageToken('accent.9', theme.tokens, undefined),
+    [uiVars['accent.pressed']]: pageToken('accent.7', theme.tokens, undefined)
+  });
 
   return (
     <Box display='flex' flexDirection='column' minHeight='viewport'>
       <Box alignItems='center' display='flex' height='control' paddingRight='3x' tagName='header'>
-        <Logomark color={pageToken('accent', theme.tokens, undefined)} />
+        <Logomark color={accent} />
         <Box flexGrow='1' />
         <TextLink to={REPOSITORY}>GitHub</TextLink>
       </Box>
@@ -79,7 +89,7 @@ export function Landing() {
               for your ship, driven by live game telemetry. No code, no account.
             </Text>
             <Box display='flex' flexWrap='wrap' gap='3x'>
-              <ButtonLink to={REPOSITORY} variant='primary'>
+              <ButtonLink cssVariables={themedAction} to={REPOSITORY} variant='primary'>
                 Follow on GitHub
               </ButtonLink>
             </Box>
