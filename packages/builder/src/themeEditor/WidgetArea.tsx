@@ -1,12 +1,12 @@
 import type { TokenValues } from '@mfdiy/schema';
 import type { ReactNode } from 'react';
 
-import { applyTokens, mfdRoot } from '@mfdiy/instruments';
+import { applyTokens, lengthPixels, mfdRoot, REFERENCE_CELL, referenceVariables } from '@mfdiy/instruments';
 import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 
 import * as styles from './WidgetArea.css.js';
-import { lengthPixels, REFERENCE_CELL, referenceVariables, withReferenceGap } from './reference.js';
+import { withReferenceGap } from './reference.js';
 
 type Size = { columns: number; rows: number };
 

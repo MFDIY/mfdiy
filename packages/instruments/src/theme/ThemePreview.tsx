@@ -2,6 +2,7 @@ import type { Theme } from '@mfdiy/schema';
 
 import { Box } from '@mfdiy/ui/components';
 
+import { lengthsByCell } from '../layout/referenceScreen.js';
 import { Marquee } from '../primitives/Marquee.js';
 
 import * as styles from './ThemePreview.css.js';
@@ -19,11 +20,18 @@ export type ThemePreviewProps = {
  * a widget's box on its surface holding its name (scrolling once if cut, as a label does), its
  * fonts for words and numbers and a bar; three lights, critical (Fire), on and off, beside the box on its background;
  * and its accent, warning and critical scales. Stylised rather than real widgets, so it reads at
- * the size of a card. Fills the width it's given, at 16:10.
+ * the size of a card. Fills the width it's given, at 16:10, as a screen three cells tall: the
+ * theme's lengths (outlines, rims, radii, glows) are as on the reference screen, in proportion to
+ * that cell (`PREVIEW_CELL`), so they keep their size beside the widgets drawn.
  */
 export function ThemePreview({ theme = builtInThemes[0] }: ThemePreviewProps) {
   return (
-    <Box aria-hidden className={[root, styles.preview]} cssVariables={applyTokens(theme?.tokens)} width='full'>
+    <Box
+      aria-hidden
+      className={[root, styles.preview]}
+      cssVariables={{ ...applyTokens(theme?.tokens), ...lengthsByCell(theme?.tokens ?? {}, styles.PREVIEW_CELL) }}
+      width='full'
+    >
       <Box className={styles.sheet} display='grid' height='full'>
         <Box className={styles.top} display='grid' minHeight='none'>
           <Box className={styles.box} display='grid' minHeight='none' minWidth='none' overflow='hidden'>

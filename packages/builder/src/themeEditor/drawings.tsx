@@ -1,10 +1,12 @@
 import type { TokenName, TokenValues } from '@mfdiy/schema';
 import type { ReactNode } from 'react';
 
+import { lengthPixels, REFERENCE_CELL } from '@mfdiy/instruments';
+
 import { DRAWING_SCALE, Drawing } from './Drawing.js';
 import { resolvedValue } from './TokenField.js';
 import { WidgetArea } from './WidgetArea.js';
-import { lengthPixels, REFERENCE_CELL, withReferenceGap } from './reference.js';
+import { withReferenceGap } from './reference.js';
 import { specimens } from './specimens.js';
 
 /*

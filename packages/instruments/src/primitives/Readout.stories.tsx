@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { Box } from '@mfdiy/ui/components';
 import { Fragment, useEffect, useState } from 'react';
 
-import { applyTokens } from '../theme/applyTokens.js';
+import { referenceTheme } from '../layout/referenceScreen.js';
 import { root } from '../theme/root.css.js';
 import { findStorybookTheme } from '../theme/storybookThemes.js';
 import { formatNumber } from '../widgets/format.js';
@@ -103,7 +103,7 @@ function Shapes({ readout, themeName }: { readout: ReadoutProps; themeName: stri
   const theme = findStorybookTheme(themeName);
 
   return (
-    <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+    <Box className={root} cssVariables={referenceTheme(theme?.tokens)} padding='4x'>
       <div style={{ alignItems: 'start', display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
         {shapes.map(shape => (
           <div key={shape.name} style={{ display: 'grid', gap: '4px' }}>
@@ -249,7 +249,7 @@ function DecimalsExamples({ themeName, values }: { themeName: string; values: De
   const theme = findStorybookTheme(themeName);
 
   return (
-    <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+    <Box className={root} cssVariables={referenceTheme(theme?.tokens)} padding='4x'>
       <div style={{ alignItems: 'start', display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
         {decimalCases(values).map(entry => (
           <div key={entry.name} style={{ display: 'grid', gap: '4px' }}>

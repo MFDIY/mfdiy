@@ -4,7 +4,7 @@ import { historyWindows, thresholdState, type HistoryWindow, type Thresholds } f
 import { Box } from '@mfdiy/ui/components';
 import { useEffect, useRef, useState } from 'react';
 
-import { applyTokens } from '../theme/applyTokens.js';
+import { referenceTheme } from '../layout/referenceScreen.js';
 import { root } from '../theme/root.css.js';
 import { findStorybookTheme } from '../theme/storybookThemes.js';
 import { HistoryTrace } from '../widgets/HistoryTrace.js';
@@ -258,7 +258,7 @@ export const CellShapes: Story = {
     const theme = findStorybookTheme(context.globals['theme']);
 
     return (
-      <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+      <Box className={root} cssVariables={referenceTheme(theme?.tokens)} padding='4x'>
         <div style={{ alignItems: 'start', display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
           {shapes.map(shape => (
             <div key={shape.name} style={{ display: 'grid', gap: '4px' }}>
@@ -407,7 +407,7 @@ function ManyReadouts({ themeName, traceless }: { themeName: unknown; traceless:
   const theme = findStorybookTheme(themeName);
 
   return (
-    <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+    <Box className={root} cssVariables={referenceTheme(theme?.tokens)} padding='4x'>
       <div style={{ font: '12px monospace', marginBottom: '8px', opacity: 0.7 }}>{rate} frames a second</div>
       <div
         style={{
