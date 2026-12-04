@@ -21,7 +21,18 @@ import { starterDocuments } from './starterDocuments.js';
 /** Drafts until real frames show what players need, as are the steady numbers' limits; users change them per widget (0023). */
 const runningLow: Thresholds = { low: { warning: 25, critical: 10 } };
 
-const overheating: Thresholds = { high: { warning: 75, critical: 90 } };
+const overheating: Thresholds = { high: { warning: 80, critical: 95 } };
+
+const temperature = (id: string, label: string, group: string): SignalDefinition => ({
+  id,
+  label,
+  group,
+  kind: 'number',
+  min: 0,
+  max: 120,
+  unit: '°C',
+  thresholds: overheating
+});
 
 const percent = (id: string, label: string, group: string, thresholds?: Thresholds): SignalDefinition => ({
   id,
@@ -115,8 +126,8 @@ const signals: SignalDefinition[] = [
     max: 8,
     counts: true
   },
-  percent('coolers.1.temperature', 'Cooler 1 temperature', 'Coolers', overheating),
-  percent('coolers.2.temperature', 'Cooler 2 temperature', 'Coolers', overheating),
+  temperature('coolers.1.temperature', 'Cooler 1 temperature', 'Coolers'),
+  temperature('coolers.2.temperature', 'Cooler 2 temperature', 'Coolers'),
   {
     id: 'combat.incoming-missiles',
     label: 'Incoming missiles',

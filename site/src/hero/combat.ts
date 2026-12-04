@@ -102,8 +102,8 @@ function fight(): State[] {
         state.ammo = Math.max(0, state.ammo - ROUNDS_PER_SECOND * STEP);
       }
 
-      state.cooler1 += ((firing ? 6 : 0) - 0.09 * (state.cooler1 - COOL)) * STEP;
-      state.cooler2 += ((firing ? 8.2 : 0) - 0.08 * (state.cooler2 - COOL)) * STEP;
+      state.cooler1 += ((firing ? 6.9 : 0) - 0.09 * (state.cooler1 - COOL)) * STEP;
+      state.cooler2 += ((firing ? 9.4 : 0) - 0.08 * (state.cooler2 - COOL)) * STEP;
 
       for (const [at, count] of LAUNCHES) {
         if (t >= at && t - STEP < at) {
@@ -167,8 +167,8 @@ export function combatAt(seconds: number): SignalValues {
 
   return {
     'combat.incoming-missiles': HITS.filter(at => t >= at - LOCK_SECONDS && t < at).length,
-    'coolers.1.temperature': Math.min(100, state.cooler1 + jitter(t, firing ? 0.6 : 0.2)),
-    'coolers.2.temperature': Math.min(100, state.cooler2 + jitter(t * 1.1 + 3, firing ? 0.6 : 0.2)),
+    'coolers.1.temperature': Math.min(120, state.cooler1 + jitter(t, firing ? 0.6 : 0.2)),
+    'coolers.2.temperature': Math.min(120, state.cooler2 + jitter(t * 1.1 + 3, firing ? 0.6 : 0.2)),
     hull: state.hull,
     'shields.front': state.front,
     'shields.rear': state.rear,

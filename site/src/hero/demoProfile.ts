@@ -95,7 +95,7 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
           {
             id: 'g-force',
             type: 'bar',
-            options: { decimals: 1, orientation: 'vertical' },
+            options: { decimals: 1, orientation: 'vertical', reversed: true },
             bindings: {
               value: steady('flight.g-force', 0.1, {
                 thresholds: {
@@ -163,13 +163,13 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
           {
             id: 'front',
             type: 'bar',
-            options: { label: 'Shield F', orientation: 'vertical' },
+            options: { orientation: 'vertical' },
             bindings: { value: steady('shields.front', 0.5, { history: recent }) }
           },
           {
             id: 'rear',
             type: 'bar',
-            options: { label: 'Shield R', orientation: 'vertical' },
+            options: { orientation: 'vertical' },
             bindings: { value: steady('shields.rear', 0.5, { history: recent }) }
           },
           {
