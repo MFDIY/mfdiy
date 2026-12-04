@@ -626,6 +626,61 @@ export const OneLine: Story = {
   }
 };
 
+/**
+ * A G-force bar on one line, across and turned, its decimals smaller than its whole digits, as on
+ * every other step, and so are their dashes before there's a value (0018).
+ */
+export const OneLineDecimals: Story = {
+  tags: ['!autodocs', '!dev'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => {
+    const theme = findStorybookTheme(context.globals['theme']);
+
+    return (
+      <Box className={root} cssVariables={referenceTheme(theme?.tokens)} padding='4x'>
+        <div
+          style={{
+            ...assignInlineVars({ [cell]: `${STORY_CELL}px`, [pageCell]: `${STORY_CELL}px` }),
+            alignItems: 'start',
+            display: 'flex',
+            gap: '12px',
+            zoom: 2
+          }}
+        >
+          {[2.4, null].flatMap(value =>
+            barOrientations.map(orientation => (
+              <div
+                key={`${value}-${orientation}`}
+                style={
+                  orientation === 'horizontal'
+                    ? { height: `${STORY_CELL}px`, width: `${5 * STORY_CELL}px` }
+                    : { height: `${6 * STORY_CELL}px`, width: `${STORY_CELL}px` }
+                }
+              >
+                <CornerBox>
+                  <Bar
+                    characters={5}
+                    decimals={1}
+                    ends={['-10', '15']}
+                    label='G-force'
+                    max={15}
+                    min={-10}
+                    number={value === null ? null : formatNumber(value, { decimals: 1, locale: 'en' })}
+                    orientation={orientation}
+                    thresholds={{ high: { critical: 9, warning: 7 }, low: { critical: -5, warning: -3 } }}
+                    unit='g'
+                    value={value}
+                  />
+                </CornerBox>
+              </div>
+            ))
+          )}
+        </div>
+      </Box>
+    );
+  }
+};
+
 const windows = [
   { name: 'No history', seconds: 0 },
   { name: 'History, 10 s', seconds: 10 },
