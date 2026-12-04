@@ -1,10 +1,10 @@
-import { createVar, fallbackVar, style, styleVariants } from '@vanilla-extract/css';
+import { createVar, fallbackVar, globalStyle, style, styleVariants } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
 import { drumBlurMask } from './drumBlur.js';
 import { drumBlur } from './shared.css.js';
-import { TRANSITION } from './styleHelpers.js';
+import { transition, TRANSITION } from './styleHelpers.js';
 
 /** The colour of leading zeros, set by the widget showing the digits (`readout.zeros`, `bar.zeros`). */
 export const zerosColor = createVar();
@@ -12,6 +12,35 @@ export const zerosColor = createVar();
 /** Leading zeros, dimmer than the digits that count (0022). */
 export const zeros = style({
   color: fallbackVar(zerosColor, token('zeros'))
+});
+
+/**
+ * What the digits are drawn on, so inverted decimals can take it as their ink: the surface unless
+ * the widget showing them sets it, e.g. its critical red or, over a bar's track, the track's colour.
+ */
+export const behindColor = createVar();
+
+/**
+ * A number's decimals, set apart from its whole digits in place of a decimal separator (0018). Their
+ * look is on trial (`DecimalsLook`): inverted, in the digits' colour with the digits in what's
+ * behind them, as an odometer's tenths wheel; underlined; or smaller and raised.
+ */
+export const fraction = style({
+  transition: transition('background-color', 'box-shadow'),
+
+  selectors: {
+    '&[data-look="inverted"]': { backgroundColor: 'currentColor' },
+    '&[data-look="underlined"]': { boxShadow: 'inset 0 -0.08em currentColor' },
+    '&[data-look="smaller"]': { alignSelf: 'flex-start', fontSize: '0.6em' }
+  }
+});
+
+/** Each drum of inverted decimals, inked in what's behind the number. */
+export const invertedDecimal = `${fraction}[data-look="inverted"] > *`;
+
+globalStyle(invertedDecimal, {
+  color: fallbackVar(behindColor, token('surface')),
+  transition: transition('color')
 });
 
 /**

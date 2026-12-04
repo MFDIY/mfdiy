@@ -47,7 +47,7 @@ export { ThemePreview, type ThemePreviewProps } from './theme/ThemePreview.js';
 export { ThemeOptionsContext, useThemeOptions } from './theme/ThemeOptionsContext.js';
 export { token } from './theme/token.js';
 
-export { formatNumber, formatValue, longestValue, type NumberFormat } from './widgets/format.js';
+export { formatNumber, formatNumberText, formatValue, longestValue, type NumberFormat } from './widgets/format.js';
 export { acceptsSignal, resolveInput } from './widgets/manifest.js';
 export { HISTORY_COLUMNS, HISTORY_SECONDS, SignalHistory } from './widgets/history.js';
 export { HistoryRange, type HistoryRangeProps } from './widgets/HistoryRange.js';

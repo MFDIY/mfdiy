@@ -290,7 +290,7 @@ function paddingOf(element: HTMLElement): number {
 }
 
 function lengthOf(number: ReadoutNumber | null): number {
-  return number ? (number.sign + number.zeros + number.digits).length : 0;
+  return number ? (number.sign + number.zeros + number.digits + number.fraction).length : 0;
 }
 
 /**

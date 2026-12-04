@@ -1,18 +1,32 @@
 import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
-import { memo, useRef, useState, type TransitionEvent } from 'react';
+import { createContext, memo, useContext, useRef, useState, type TransitionEvent } from 'react';
 
 import * as styles from './Digits.css.js';
 import { drumLines, drumReach, type BlurLevel } from './Digits.css.js';
 import { TRANSITION_MS } from './styleHelpers.js';
 
-/** A number split for display: its sign, the leading zeros drawn dim, then the digits that count (0022). */
+/**
+ * A number split for display: its sign, the leading zeros drawn dim, then the whole digits that
+ * count (0022), and its decimals, without the separator, as `Digits` sets them apart (0018).
+ */
 export type ReadoutNumber = {
   digits: string;
+  fraction: string;
   sign: string;
   value: number;
   zeros: string;
 };
+
+export const decimalsLooks = ['inverted', 'underlined', 'smaller'] as const;
+
+export type DecimalsLook = (typeof decimalsLooks)[number];
+
+/**
+ * Temporary, while the decimals' look is on trial: which one `Digits` draws, for a story that
+ * compares them side by side. Removed once the maintainer picks one.
+ */
+export const DecimalsLookContext = createContext<DecimalsLook>('inverted');
 
 const DRUM_TEXT = Array.from({ length: drumLines }, (_, index) => (10 - (index % 10)) % 10).join(' ');
 /** How long a roll takes, in seconds: the same on every MFD (`TRANSITION_MS`, 0022). */
@@ -137,32 +151,42 @@ const Drum = memo(function Drum({ count, dim }: { count: number; dim: boolean })
 
 /**
  * A number's digits on drums, its leading zeros dim (0022), as the Readout and the Bar show them
- * (0018). Inherits its size and colour.
+ * (0018). Its decimals follow its whole digits without a separator, set apart by their look
+ * instead (`fraction`). Inherits its size and colour; inverted decimals take what's behind them
+ * from `behindColor`.
  */
 export function Digits({ number }: { number: ReadoutNumber }) {
-  const characters = [...(number.zeros + number.digits)];
-  const digits = characters.filter(character => /\d/.test(character)).join('');
+  const look = useContext(DecimalsLookContext);
+  const whole = [...(number.zeros + number.digits)];
+  const digits = [...whole, ...number.fraction].filter(character => /\d/.test(character)).join('');
+  const places = whole.length + number.fraction.length;
   let digitsSeen = 0;
+
+  function drum(character: string, index: number, dim: boolean) {
+    const place = places - index;
+
+    if (!/\d/.test(character)) {
+      return (
+        <Box className={dim ? styles.zeros : undefined} key={`mark-${place}`} tagName='span'>
+          {character}
+        </Box>
+      );
+    }
+
+    digitsSeen += 1;
+
+    return <Drum count={Number(digits.slice(0, digitsSeen))} dim={dim} key={`digit-${place}`} />;
+  }
 
   return (
     <>
       {number.sign}
-      {characters.map((character, index) => {
-        const dim = index < number.zeros.length;
-        const place = characters.length - index;
-
-        if (!/\d/.test(character)) {
-          return (
-            <Box className={dim ? styles.zeros : undefined} key={`mark-${place}`} tagName='span'>
-              {character}
-            </Box>
-          );
-        }
-
-        digitsSeen += 1;
-
-        return <Drum count={Number(digits.slice(0, digitsSeen))} dim={dim} key={`digit-${place}`} />;
-      })}
+      {whole.map((character, index) => drum(character, index, index < number.zeros.length))}
+      {number.fraction ? (
+        <Box className={styles.fraction} data-look={look} display='inline-flex' tagName='span'>
+          {[...number.fraction].map((character, index) => drum(character, whole.length + index, false))}
+        </Box>
+      ) : null}
     </>
   );
 }

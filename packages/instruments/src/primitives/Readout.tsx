@@ -42,7 +42,7 @@ function lengthOf(value: ReadoutNumber | string | null): number {
     return 1;
   }
 
-  return typeof value === 'string' ? value.length : (value.sign + value.zeros + value.digits).length;
+  return typeof value === 'string' ? value.length : (value.sign + value.zeros + value.digits + value.fraction).length;
 }
 
 /**

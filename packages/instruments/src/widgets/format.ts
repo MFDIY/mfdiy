@@ -9,16 +9,24 @@ export type NumberFormat = {
   locale?: string | undefined;
 };
 
-/** Formats a number in the viewer's locale, without grouping its digits, padded with leading zeros if asked (0022). */
-export function formatNumber(value: number, { decimals = 0, digits = 0, locale }: NumberFormat = {}): ReadoutNumber {
-  const parts = new Intl.NumberFormat(locale, {
+function numberFormat({ decimals = 0, digits = 0, locale }: NumberFormat): Intl.NumberFormat {
+  return new Intl.NumberFormat(locale, {
     maximumFractionDigits: decimals,
     minimumFractionDigits: decimals,
     minimumIntegerDigits: Math.min(21, Math.max(1, digits)),
     useGrouping: false
-  }).formatToParts(value);
+  });
+}
+
+/**
+ * Formats a number in the viewer's locale for drums, without grouping its digits, padded with
+ * leading zeros if asked (0022): its decimals apart from its whole digits and without the decimal
+ * separator, as `Digits` sets them apart instead (0018).
+ */
+export function formatNumber(value: number, format: NumberFormat = {}): ReadoutNumber {
+  const parts = numberFormat(format).formatToParts(value);
   const lastInteger = parts.findLastIndex(part => part.type === 'integer');
-  const result: ReadoutNumber = { digits: '', sign: '', value, zeros: '' };
+  const result: ReadoutNumber = { digits: '', fraction: '', sign: '', value, zeros: '' };
   let leading = true;
 
   parts.forEach((part, index) => {
@@ -35,7 +43,9 @@ export function formatNumber(value: number, { decimals = 0, digits = 0, locale }
         leading = false;
         result.digits += part.value.slice(dim);
       }
-    } else {
+    } else if (part.type === 'fraction') {
+      result.fraction += part.value;
+    } else if (part.type !== 'decimal') {
       leading = false;
       result.digits += part.value;
     }
@@ -44,9 +54,15 @@ export function formatNumber(value: number, { decimals = 0, digits = 0, locale }
   return result;
 }
 
+/** Formats a number as text in the viewer's locale, without grouping its digits, with its decimal separator (0022). */
+export function formatNumberText(value: number, format: NumberFormat = {}): string {
+  return numberFormat(format).format(value);
+}
+
 /**
  * How many characters a signal's values can take, so a widget can size for the longest rather than
- * the one it shows: a number's range as formatted, the longest option, or nothing for free text.
+ * the one it shows: a number's range as formatted for drums (without a decimal separator), the
+ * longest option, or nothing for free text.
  */
 export function longestValue(signal: SignalDefinition, format: NumberFormat = {}): number | undefined {
   switch (signal.kind) {
@@ -55,7 +71,7 @@ export function longestValue(signal: SignalDefinition, format: NumberFormat = {}
         ...[signal.min, signal.max].map(bound => {
           const parts = formatNumber(bound, format);
 
-          return (parts.sign + parts.zeros + parts.digits).length;
+          return (parts.sign + parts.zeros + parts.digits + parts.fraction).length;
         })
       );
     case 'boolean':
@@ -76,9 +92,7 @@ export function formatValue(input: ResolvedInput | undefined, decimals = 0): str
   const { signal, value } = input;
 
   if (typeof value === 'number') {
-    const parts = formatNumber(value, { decimals });
-
-    return parts.sign + parts.zeros + parts.digits;
+    return formatNumberText(value, { decimals });
   }
 
   if (typeof value === 'boolean') {

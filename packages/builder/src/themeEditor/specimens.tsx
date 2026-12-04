@@ -14,10 +14,10 @@ const wave = {
   x: Array.from({ length: 48 }, (_, index) => index / 47)
 };
 
-const speed = { digits: '420', sign: '', value: 420, zeros: '0' };
+const speed = { digits: '420', fraction: '', sign: '', value: 420, zeros: '0' };
 
 /** Digits with a leading zero, for the fonts to be judged by. */
-const sampleDigits = { digits: '6789', sign: '', value: 6789, zeros: '0' };
+const sampleDigits = { digits: '6789', fraction: '', sign: '', value: 6789, zeros: '0' };
 
 export const specimens = {
   barCritical: (
@@ -27,7 +27,7 @@ export const specimens = {
         label='Hull'
         max={100}
         min={0}
-        number={{ digits: '8', sign: '', value: 8, zeros: '0' }}
+        number={{ digits: '8', fraction: '', sign: '', value: 8, zeros: '0' }}
         orientation='horizontal'
         state='critical'
         thresholds={{ low: { critical: 10, warning: 25 } }}
@@ -43,7 +43,7 @@ export const specimens = {
         label='Shield front'
         max={100}
         min={0}
-        number={{ digits: '67', sign: '', value: 67, zeros: '0' }}
+        number={{ digits: '67', fraction: '', sign: '', value: 67, zeros: '0' }}
         orientation='horizontal'
         recent={<RecentRange high={78} low={54} />}
         thresholds={{ low: { critical: 10, warning: 25 } }}
@@ -59,7 +59,7 @@ export const specimens = {
         label='Quantum fuel'
         max={100}
         min={0}
-        number={{ digits: '18', sign: '', value: 18, zeros: '0' }}
+        number={{ digits: '18', fraction: '', sign: '', value: 18, zeros: '0' }}
         orientation='horizontal'
         state='warning'
         thresholds={{ low: { critical: 10, warning: 25 } }}
@@ -178,7 +178,7 @@ export const specimens = {
         label='Shield'
         state='critical'
         unit='%'
-        value={{ digits: '5', sign: '', value: 5, zeros: '00' }}
+        value={{ digits: '5', fraction: '', sign: '', value: 5, zeros: '00' }}
       />
     </CornerBox>
   ),
@@ -189,7 +189,7 @@ export const specimens = {
         label='Hull temp'
         state='warning'
         unit='°C'
-        value={{ digits: '812', sign: '', value: 812, zeros: '0' }}
+        value={{ digits: '812', fraction: '', sign: '', value: 812, zeros: '0' }}
       />
     </CornerBox>
   ),
@@ -200,7 +200,7 @@ export const specimens = {
         label='Shield'
         state='warning'
         unit='%'
-        value={{ digits: '13', sign: '', value: 13, zeros: '0' }}
+        value={{ digits: '13', fraction: '', sign: '', value: 13, zeros: '0' }}
       />
     </CornerBox>
   )

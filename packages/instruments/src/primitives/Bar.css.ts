@@ -2,7 +2,7 @@ import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/c
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { zeros, zerosColor } from './Digits.css.js';
+import { behindColor, invertedDecimal, zeros, zerosColor } from './Digits.css.js';
 import { pressable } from './Pressable.css.js';
 import { advance, blinkFade, blinkOn, labelFontSize, outline, radius } from './shared.css.js';
 import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LANE, THIN_LANE } from './sizes.js';
@@ -62,11 +62,17 @@ const alarm = createVar();
 /** The colour at warning of the label, unit, end labels, outline and tracks' tint: `bar.warning`, or `bar.critical` while it winks (0018). */
 const alert = createVar();
 
+/** The empty track's colour and the fill's in the bar's state, also what the value's top line is drawn on over each. */
+const trackColor = createVar();
+const fillColor = createVar();
+
 export const bar = style({
   vars: {
     [outline]: token('bar.line.width'),
     [alarm]: token('bar.fill.warning'),
     [alert]: token('bar.warning'),
+    [trackColor]: token('bar.track'),
+    [fillColor]: token('bar.fill'),
     [blinkOn]: token('bar.blink.on'),
     [blinkFade]: token('bar.blink.fade'),
     [zerosColor]: token('bar.zeros'),
@@ -89,9 +95,20 @@ export const bar = style({
   transition: transition('background-color', 'border-color', 'box-shadow'),
 
   selectors: {
-    [`&${warned}`]: { borderColor: alert },
+    [`&${warned}`]: {
+      vars: {
+        [trackColor]: `color-mix(in srgb, ${alert} ${token('bar.track.tint')}, ${token('surface')})`,
+        [fillColor]: alarm
+      },
+      borderColor: alert
+    },
     '&[data-state="critical"]': { vars: { [alarm]: token('bar.critical'), [alert]: token('bar.critical') } },
     [`&${critical}`]: {
+      vars: {
+        [behindColor]: token('bar.critical'),
+        [trackColor]: `color-mix(in srgb, ${token('status.critical.text')} 25%, ${token('bar.critical')})`,
+        [fillColor]: token('status.critical.text')
+      },
       backgroundColor: token('bar.critical'),
       borderColor: token('bar.critical'),
       boxShadow: glow(token('bar.critical'), token('bar.critical.glow'))
@@ -216,10 +233,12 @@ export const overlay = style({
 globalStyle(`${bar} ${overlay} *`, { fontSize: 'inherit' });
 
 export const offFill = style({
+  vars: { [behindColor]: trackColor },
   maskImage: `linear-gradient(to right, #000 calc(${inkBehind} * 100%), transparent 0, transparent calc(${inkAhead} * 100%), #000 0)`
 });
 
 export const onFill = style({
+  vars: { [behindColor]: fillColor },
   clipPath: `inset(0 calc((1 - ${inkAhead}) * 100%) 0 calc(${inkBehind} * 100%))`,
   color: token('surface'),
   transition: transition('color'),
@@ -230,6 +249,9 @@ export const onFill = style({
 });
 
 globalStyle(`${bar}[data-state] ${onFill} *`, { color: 'inherit' });
+
+/** Over the fill, inverted decimals are inked in the fill's colour, in the surface's. */
+globalStyle(`${bar}[data-state] ${onFill} ${invertedDecimal}`, { color: behindColor });
 
 /** Under warning and critical, leading zeros take the value's colour, dimmed, as on a Readout (0022). */
 globalStyle(`${bar}:is([data-state="warning"], [data-state="critical"]) ${zeros}`, {
@@ -276,21 +298,10 @@ export const low = styleVariants({
  * and critical can't mix into the same shade (0018, 0022). On a critical bar's red, the fill takes the text colour and the track a quarter of it.
  */
 export const track = style({
-  backgroundColor: token('bar.track'),
+  backgroundColor: trackColor,
   borderRadius: trackRadius,
-  color: token('bar.fill'),
-  transition: transition('color', 'background-color'),
-
-  selectors: {
-    [`${bar}${warned} &`]: {
-      backgroundColor: `color-mix(in srgb, ${alert} ${token('bar.track.tint')}, ${token('surface')})`,
-      color: alarm
-    },
-    [`${bar}${critical} &`]: {
-      backgroundColor: `color-mix(in srgb, ${token('status.critical.text')} 25%, ${token('bar.critical')})`,
-      color: token('status.critical.text')
-    }
-  }
+  color: fillColor,
+  transition: transition('color', 'background-color')
 });
 
 export const main = style({

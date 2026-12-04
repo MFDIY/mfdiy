@@ -2,7 +2,7 @@ import { createVar, globalStyle, style } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
-import { zeros, zerosColor } from './Digits.css.js';
+import { behindColor, zeros, zerosColor } from './Digits.css.js';
 import { pressable } from './Pressable.css.js';
 import { fill as traceFill } from './Trace.css.js';
 import { advance, blinkFade, blinkOn, labelFontSize, outline } from './shared.css.js';
@@ -45,9 +45,14 @@ export const readout = style({
 
   selectors: {
     [`&${warned}:not([data-boxed="false"])`]: { borderColor: alarm },
-    '&[data-boxed="false"]': { backgroundColor: 'transparent', borderColor: 'transparent' },
+    '&[data-boxed="false"]': {
+      vars: { [behindColor]: token('background') },
+      backgroundColor: 'transparent',
+      borderColor: 'transparent'
+    },
     '&[data-state="critical"]': { vars: { [alarm]: token('readout.critical') } },
     [`&${critical}`]: {
+      vars: { [behindColor]: token('readout.critical') },
       backgroundColor: token('readout.critical'),
       borderColor: token('readout.critical'),
       boxShadow: glow(token('readout.critical'), token('readout.glow'))
