@@ -22,6 +22,11 @@ export const barOrientations = ['horizontal', 'vertical'] as const;
 
 export type BarOrientation = (typeof barOrientations)[number];
 
+/** How wide the gap between segments is, to compare (temporary, 0018). */
+export const segmentGapLooks = ['outline', 'thin', 'wide'] as const;
+
+export type SegmentGapLook = (typeof segmentGapLooks)[number];
+
 export const barStates = ['normal', 'warning', 'critical'] as const;
 
 export type BarState = (typeof barStates)[number];
@@ -45,6 +50,8 @@ export type BarProps = {
   recent?: ReactNode | undefined;
   /** Fills from the top or the right, such as a value counting down; the scale runs the other way. */
   reversed?: boolean | undefined;
+  /** How wide the gap between segments is (temporary, to compare, 0018). */
+  segmentGap?: SegmentGapLook | undefined;
   /**
    * How many segments the bar shows, one per thing a counting signal counts, such as missiles (0018);
    * they only show while each is long enough to see at the bar's size.
@@ -327,6 +334,7 @@ export function Bar({
   orientation = 'horizontal',
   recent,
   reversed = false,
+  segmentGap = 'outline',
   segments,
   state = 'normal',
   thresholds,
@@ -367,6 +375,7 @@ export function Bar({
     <Frame
       className={[
         styles.bar,
+        styles.segmentGaps[segmentGap],
         styles.minimum[laidOut],
         shownEnds ? undefined : styles.without.ends,
         recent && !single ? undefined : styles.without.rail,

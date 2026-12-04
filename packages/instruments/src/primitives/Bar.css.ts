@@ -400,7 +400,19 @@ export const segments = createVar();
 
 /** The shortest a segment can be for segments to show; shorter, they'd only make the bar look striped. */
 const MIN_SEGMENT = cells(0.16);
-const segmentGap = `calc(2 * ${hairline})`;
+
+/** The gap between segments, at most. */
+const segmentGap = createVar();
+
+/**
+ * How wide the gap between segments is, to compare (temporary, 0018): twice the outline, as now, or
+ * a share of the page's cell, as the bar's lanes and gaps are.
+ */
+export const segmentGaps = styleVariants({
+  outline: { vars: { [segmentGap]: `calc(2 * ${hairline})` } },
+  thin: { vars: { [segmentGap]: cells(0.04) } },
+  wide: { vars: { [segmentGap]: cells(0.06) } }
+});
 
 /** A gap between segments: none while a segment along `length` would be shorter than `MIN_SEGMENT`. */
 const gapAlong = (length: string) => `clamp(0px, (${length} / ${segments} - ${MIN_SEGMENT}) * 1000, ${segmentGap})`;
