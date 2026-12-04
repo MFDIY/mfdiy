@@ -45,8 +45,12 @@ or write a story for it, never a script that clicks through the app.
   them. Read both. Unintended: fix the code. Intended: accept with
   `npm run test:stories -w <workspace> -- <path> --update`, then read the new baseline, and list
   in the commit message which stories changed and why.
-- **New stories** get a baseline on their first run. Always read a new baseline before
-  committing it: it's what every future run is held to.
+- **New stories fail their first run**, by design: with no baseline, the comparison writes one to
+  `__screenshots__/` and fails with "No existing reference screenshot found; a new one was
+  created". Expect one such failure per new visual story (and per story renamed, since the file is
+  named after the story), so don't treat them as breakage or rerun the suite hoping they pass. Read
+  each new baseline, then run those stories again: they pass against what was written. Always read
+  a new baseline before committing it: it's what every future run is held to.
 - **Looking at something yourself**: write or pick the story, run it, and read its baseline or
   `actual` image. The maintainer checks the look in Storybook (`npm run dev -w <workspace>`), so
   name the story to open.
@@ -63,12 +67,20 @@ or write a story for it, never a script that clicks through the app.
   `document.elementFromPoint(x, y)`. See Switch's Toggling story.
 - **Keyboard in lists.** Base UI highlights items a moment after opening; wait for
   `data-highlighted` on the expected item before the next key, or the test flakes under load.
+- **Positions right after rendering.** A `play` function starts before the first frame, while
+  anything sized by a ResizeObserver (the canvas fitting its page, `PanelLayout`'s sidebars) may
+  still change in that frame. Measure for clicks and drags only once the element holds still
+  across frames, reading from the first frame on: a frame's ResizeObserver runs after its
+  `requestAnimationFrame` callbacks. See `gridOf` in `PageEditor.stories.tsx`.
+- **A failure that only shows in a full run** often needs a cold Vite cache: delete
+  `node_modules/.vite` in the package (and the root's) before each run to reproduce it, and log
+  with `--silent=false` to see a passing story's console.
 - **Motion.** Story tests run with reduced motion, so components must honour
   `prefers-reduced-motion` for their screenshots to be stable.
 - **Paths before `--update`.** Vitest's `--update` takes an optional value (`new`, `all`), so in
   `--update <path>` the path is read as that value: the whole package runs and every differing
   baseline is overwritten. Put the paths first (`-- src/components/Tabs src/components/Menu
-  --update`), and check `git status` for the baselines you expected.
+--update`), and check `git status` for the baselines you expected.
 - **Stale styles.** Vitest's on-disk module cache is off in the shared projects
   (`packages/config/vitest.ts`), because a `.css.ts` is evaluated with what it imports. Leave it
   off; if styles ever look stale in Node tests, delete `node_modules/.vitest-cache`.
