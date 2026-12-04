@@ -69,7 +69,7 @@ export const specimens = {
     </CornerBox>
   ),
   boxModel: (
-    <Pressable onPress={noop}>
+    <Pressable label='Velocity' onPress={noop}>
       <Readout boxed label='Velocity' surface={<Trace max={480} min={320} points={wave} />} unit='m/s' value={speed} />
     </Pressable>
   ),
@@ -120,7 +120,7 @@ export const specimens = {
     </CornerBox>
   ),
   pressableReadout: (
-    <Pressable onPress={noop}>
+    <Pressable label='Velocity' onPress={noop}>
       <Readout boxed label='Velocity' surface={<Trace max={480} min={320} points={wave} />} unit='m/s' value={speed} />
     </Pressable>
   ),

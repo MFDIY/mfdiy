@@ -1,8 +1,9 @@
-import { findThemeOption, pageToken, themeOptions } from '@mfdiy/instruments';
+import { findThemeOption, pageToken } from '@mfdiy/instruments';
 import { Box, ButtonLink, Divider, Logomark, Text, TextLink, Tiles } from '@mfdiy/ui/components';
 import { useState, type ReactNode } from 'react';
 
-import { Hero } from './hero/Hero.js';
+import * as styles from './Landing.css.js';
+import { Hero, showcase } from './hero/Hero.js';
 
 const REPOSITORY = 'https://github.com/MFDIY/mfdiy';
 
@@ -36,8 +37,8 @@ const widgets = [
  * takes the accent of the theme the MFD wears, as it does in the app.
  */
 export function Landing() {
-  const [shown, setShown] = useState(themeOptions[0]!.id);
-  const theme = (findThemeOption(shown) ?? themeOptions[0]!).theme;
+  const [shown, setShown] = useState(showcase[0]!.id);
+  const theme = (findThemeOption(shown, showcase) ?? showcase[0]!).theme;
 
   return (
     <Box display='flex' flexDirection='column' minHeight='viewport'>
@@ -83,11 +84,8 @@ export function Landing() {
               </ButtonLink>
             </Box>
           </Box>
-          <Box display='flex' flexBasis='fluid' flexDirection='column' flexGrow='1' gap='4x' minWidth='none'>
+          <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
             <Hero onShownChange={setShown} shown={shown} />
-            <Text color='text.faint' tagName='p' variant='body'>
-              A live page on a simulated flight, in {theme.name}. Press a theme to wear it, or Lights and Doors.
-            </Text>
           </Box>
         </Box>
         <Section title='How it works'>
@@ -123,7 +121,7 @@ export function Landing() {
 function Section({ children, title }: { children: ReactNode; title: string }) {
   return (
     <Box display='flex' flexDirection='column' gap='5x' maxWidth='page' tagName='section' width='full'>
-      <Text color='text.dim' tagName='h2' variant='label'>
+      <Text className={styles.sectionHeading} tagName='h2'>
         {title}
       </Text>
       {children}

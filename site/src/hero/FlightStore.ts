@@ -13,7 +13,7 @@ const START_SECONDS = 9;
 /**
  * The hero's telemetry: the scripted flight played at the game's rate, with each number's history
  * recorded as the app's `TelemetryStore` does, and the history before the start filled in, so the
- * widgets' history is there from the first frame. Holding freezes it.
+ * widgets' history is there from the first frame.
  */
 export class FlightStore {
   #elapsed = START_SECONDS;
@@ -39,7 +39,7 @@ export class FlightStore {
     return this.#histories.get(signal);
   }
 
-  /** Plays the flight on; holding again resumes where it was. */
+  /** Plays the flight on, from where it stopped. */
   play() {
     if (this.#timer === undefined) {
       this.#last = performance.now();
@@ -47,8 +47,8 @@ export class FlightStore {
     }
   }
 
-  /** Freezes the flight. */
-  hold() {
+  /** Stops the flight, as the hero goes. */
+  stop() {
     clearInterval(this.#timer);
     this.#timer = undefined;
   }

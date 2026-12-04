@@ -7,7 +7,7 @@
  */
 export default {
   '**/*': ['eslint --cache --cache-location ./node_modules/.cache/eslint . --fix'],
-  '*(*.md|(apps|packages)/**/*.{js,jsx,ts,tsx,json,md})': ['prettier --write'],
+  '*(*.md|(apps|packages|site)/**/*.{js,jsx,ts,tsx,json,md,html})': ['prettier --write'],
   '(apps/app|packages/{schema,instruments,builder,ui})/src/**/*.{ts,tsx}': () =>
     'npm run test:tokens -w @mfdiy/instruments'
 };
