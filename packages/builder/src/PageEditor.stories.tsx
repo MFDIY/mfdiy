@@ -184,15 +184,42 @@ export const Default: Story = {};
 /** Before the bridge has sent anything, widgets can still be added; their properties say there's nothing to connect them to. */
 export const NothingToChooseFrom: Story = { args: { catalogue: { signals: [], actions: [] } } };
 
-/** The canvas's grid, to press or drop on. */
-function gridOf(canvasElement: HTMLElement) {
+const nextFrame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+
+/**
+ * The canvas's grid, to press or drop on, once it holds still. The canvas measures itself before
+ * the sidebars around it are in place, and fits the page again only when its ResizeObserver reports,
+ * in the next frame; a story starts before that. Readings are taken a frame apart, from the first
+ * frame on, since a frame's ResizeObserver runs after its animation frame callbacks.
+ */
+async function gridOf(canvasElement: HTMLElement) {
   const grid = within(canvasElement).getByRole('group', { name: /^Page / }).firstElementChild;
 
   if (!(grid instanceof HTMLElement)) {
     throw new Error('No grid to press');
   }
 
-  const { left, top, width, height } = grid.getBoundingClientRect();
+  await nextFrame();
+
+  let rect = grid.getBoundingClientRect();
+
+  for (let frame = 0; ; frame += 1) {
+    if (frame === 60) {
+      throw new Error('The grid kept moving');
+    }
+
+    await nextFrame();
+
+    const next = grid.getBoundingClientRect();
+
+    if (next.left === rect.left && next.top === rect.top && next.width === rect.width && next.height === rect.height) {
+      break;
+    }
+
+    rect = next;
+  }
+
+  const { left, top, width, height } = rect;
 
   return { grid, at: (x: number, y: number) => ({ clientX: left + width * x, clientY: top + height * y }) };
 }
@@ -204,7 +231,7 @@ function gridOf(canvasElement: HTMLElement) {
 export const MarkedCellWithBarHighlighted: Story = {
   tags: ['!dev'],
   play: async ({ canvasElement, userEvent }) => {
-    const { grid, at } = gridOf(canvasElement);
+    const { grid, at } = await gridOf(canvasElement);
 
     await userEvent.pointer({ keys: '[MouseLeft]', target: grid, coords: at(0.3, 0.4) });
     await userEvent.hover(await screen.findByRole('option', { name: /^Bar/ }));
@@ -217,7 +244,7 @@ export const MarkedCellWithBarHighlighted: Story = {
 export const AddByMarkingACell: Story = {
   tags: ['!dev', '!visual'],
   play: async ({ canvasElement, userEvent }) => {
-    const { grid, at } = gridOf(canvasElement);
+    const { grid, at } = await gridOf(canvasElement);
 
     await userEvent.pointer({ keys: '[MouseLeft]', target: grid, coords: at(0.3, 0.4) });
     await userEvent.click(screen.getByRole('option', { name: /^Light/ }));
@@ -237,7 +264,7 @@ export const AddByMarkingACell: Story = {
 export const AddByDragging: Story = {
   tags: ['!dev', '!visual'],
   play: async ({ canvasElement, userEvent }) => {
-    const { grid, at } = gridOf(canvasElement);
+    const { grid, at } = await gridOf(canvasElement);
     const bar = screen.getByRole('option', { name: /^Bar/ });
 
     await userEvent.pointer([
@@ -440,7 +467,7 @@ export const AddingASharedSubgrid: Story = {
   tags: ['!dev', '!visual'],
   args: { page: pageWithBar },
   play: async ({ canvasElement, userEvent }) => {
-    const { grid, at } = gridOf(canvasElement);
+    const { grid, at } = await gridOf(canvasElement);
 
     await userEvent.pointer({ keys: '[MouseLeft]', target: grid, coords: at(0.8, 0.2) });
     await userEvent.click(screen.getByRole('option', { name: /^Shared subgrid/ }));
