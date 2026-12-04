@@ -216,8 +216,8 @@ const inkBehind = createVar({ syntax: '<number>', inherits: true, initialValue: 
  */
 export const overlay = style({
   vars: { [inkAhead]: ahead, [inkBehind]: behind },
-  fontSize: `min(${cells(LABEL)}, 70cqh)`,
-  paddingInline: gap,
+  fontSize: `min(${LABEL} * ${widgetCell}, 70cqh)`,
+  paddingInline: `calc(${BAR_GAP} * ${widgetCell})`,
   transition: `${inkAhead} ${TRANSITION} ease, ${inkBehind} ${TRANSITION} ease`
 });
 
