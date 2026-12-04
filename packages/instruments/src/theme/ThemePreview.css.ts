@@ -13,6 +13,9 @@ type Swatch = `${(typeof previewScales)[number]}.${(typeof previewSteps)[number]
 
 const unit = (units: number) => `${units}cqmin`;
 
+/** The cell of the screen a preview stands for: a third of its height, so its name is a label's size. */
+export const PREVIEW_CELL = unit(100 / 3);
+
 /** Sized by whatever holds it, at the proportions of a card; everything inside scales with it. */
 export const preview = style({
   aspectRatio: '16 / 10',

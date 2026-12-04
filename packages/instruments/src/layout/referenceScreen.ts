@@ -10,8 +10,10 @@ import { cellVariables } from './cellVariables.js';
 /*
  * The screen widgets are shown on outside a page, in the theme editor (0028) and in the stories
  * (0021): the same everywhere, so a widget looks the same while a theme is made on a phone or a PC,
- * and in Storybook as in the theme editor. A 16:10 screen of 1024 × 640 px with the default 24 × 16
- * grid gives a cell of about 40 px; a unit, a thousandth of its shorter side (0022), is 0.64 px.
+ * and in Storybook as in the theme editor. 40 px is about what a cell comes out as on average when a
+ * new profile is seeded with roughly square cells, whatever the screen (0006): a 16:10 screen of
+ * 1024 × 640 px with the default 24 × 16 grid; a unit, a thousandth of its shorter side (0022), is
+ * 0.64 px.
  */
 
 /** A cell of the reference screen's page, in pixels. */
@@ -39,6 +41,19 @@ export function referenceVariables(values: TokenValues, scale = 1): Record<`--${
       Object.fromEntries(lengthTokens.map(name => [vars[name], `${lengthPixels(name, values, scale)}px`]))
     ) as Record<`--${string}`, string>)
   };
+}
+
+/**
+ * Every length of the theme as on the reference screen, in proportion to a cell of `cell` (any CSS
+ * length, such as `33cqmin`): for a picture of widgets that scales with what holds it, such as
+ * `ThemePreview`. Pass the result to `Box`'s `cssVariables`.
+ */
+export function lengthsByCell(values: TokenValues, cell: string): Record<`--${string}`, string> {
+  return assignInlineVars(
+    Object.fromEntries(
+      lengthTokens.map(name => [vars[name], `calc(${lengthPixels(name, values) / REFERENCE_CELL} * ${cell})`])
+    )
+  ) as Record<`--${string}`, string>;
 }
 
 /**
