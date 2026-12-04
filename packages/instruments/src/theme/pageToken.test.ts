@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { pageToken } from './pageToken.js';
-import { amberCrt, ice } from './themes.js';
+import { amberCrt, cherenkov } from './themes.js';
 
 describe('pageToken', () => {
   it("is the defaults' value without any tokens", () => {
-    expect(pageToken('accent', undefined, undefined)).toBe(ice['accent.8']);
+    expect(pageToken('accent', undefined, undefined)).toBe(cherenkov['accent.8']);
   });
 
   it("takes the document's theme", () => {

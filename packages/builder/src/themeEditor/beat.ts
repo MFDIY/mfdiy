@@ -1,7 +1,8 @@
-import { ice } from '@mfdiy/instruments';
+import { cherenkov } from '@mfdiy/instruments';
 import { BLINK_STEPS, resolveToken, tokenNames, tokens, type TokenName, type TokenValues } from '@mfdiy/schema';
 
-const steps = (name: TokenName, values: TokenValues) => Number(resolveToken(name, { ...ice, ...values }) ?? 0) || 0;
+const steps = (name: TokenName, values: TokenValues) =>
+  Number(resolveToken(name, { ...cherenkov, ...values }) ?? 0) || 0;
 
 /** The fades that share the beat with steps on (`sharesBeatWith`), primitives first, so widgets' follow theirs. */
 const fades = tokenNames.flatMap(name => {

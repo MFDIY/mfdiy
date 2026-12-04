@@ -57,7 +57,7 @@ export type ReferenceWidgetProps = {
 
 /**
  * A widget as it looks on the reference screen (0028), on a patch of page with the gap around it.
- * Ice's gap, so the theme's moves nothing here. Inert: it shows the theme and can't be pressed.
+ * Cherenkov's gap, so the theme's moves nothing here. Inert: it shows the theme and can't be pressed.
  */
 export function ReferenceWidget({ children, size, values }: ReferenceWidgetProps) {
   return (
@@ -80,7 +80,7 @@ export type ReferencePageProps = {
 
 /**
  * Widgets as they look on the reference screen (0028), side by side on a patch of page, `columns`
- * to a row, with the gap around them. Ice's gap, so the theme's moves nothing here. Inert: it
+ * to a row, with the gap around them. Cherenkov's gap, so the theme's moves nothing here. Inert: it
  * shows the theme and can't be pressed.
  */
 export function ReferencePage({ children, columns, size, values }: ReferencePageProps) {
@@ -161,7 +161,7 @@ export function ReferenceGrid({ children, size, values }: ReferenceGridProps) {
   );
 }
 
-/** A patch of page one widget of `size` in size with Ice's gap around it, in pixels, whatever the theme's gap. */
+/** A patch of page one widget of `size` in size with Cherenkov's gap around it, in pixels, whatever the theme's gap. */
 function patchSize(size: Size, values: TokenValues) {
   const gap = lengthPixels('gap', withReferenceGap(values));
 

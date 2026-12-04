@@ -21,7 +21,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Ice, the theme an MFD wears unless another is chosen. */
+/** Cherenkov, the theme an MFD wears unless another is chosen. */
 export const Default = {} satisfies Story;
 
 /** Every built-in theme, at the size of a card in the theme picker. */

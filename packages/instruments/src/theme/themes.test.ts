@@ -13,14 +13,14 @@ import { mfdiy } from '@mfdiy/ui';
 import { describe, expect, it } from 'vitest';
 
 import { contrast, distance } from './scales.js';
-import { amberCrt, ice, paper, phosphorCrt, shownTheme, themeOptions } from './themes.js';
+import { amberCrt, cherenkov, paper, phosphorCrt, shownTheme, themeOptions } from './themes.js';
 
 /** Neighbouring steps closer than this read as the same colour, and the scale stops being useful (0022). */
 const MINIMUM_STEP_GAP = 0.04;
 
 const themes = {
   mfdiy,
-  Ice: ice,
+  Cherenkov: cherenkov,
   'Phosphor CRT': phosphorCrt.tokens,
   'Amber CRT': amberCrt.tokens,
   Paper: paper.tokens
@@ -120,8 +120,8 @@ describe('shownTheme', () => {
     expect(shownTheme({ pages: { 'page-1': 'paper' }, profile: 'amber-crt' }, 'page-2').id).toBe('amber-crt');
   });
 
-  it('falls back to Ice', () => {
-    expect(shownTheme(undefined, 'page-1').theme.name).toBe('Ice');
+  it('falls back to Cherenkov', () => {
+    expect(shownTheme(undefined, 'page-1').theme.name).toBe('Cherenkov');
   });
 
   it("skips a theme that doesn't exist", () => {

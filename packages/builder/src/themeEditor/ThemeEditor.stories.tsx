@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { ice } from '@mfdiy/instruments';
+import { cherenkov } from '@mfdiy/instruments';
 import { Box } from '@mfdiy/ui/components';
 import { useState, type ComponentProps } from 'react';
 import { expect, screen, userEvent } from 'storybook/test';
@@ -33,7 +33,7 @@ const meta = {
   },
   args: {
     onChange: () => undefined,
-    values: ice
+    values: cherenkov
   },
   render: args => <EditableThemeEditor {...args} />
 } satisfies Meta<typeof ThemeEditor>;
@@ -41,7 +41,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Seeded from Ice. */
+/** Seeded from Cherenkov. */
 export const Default = {} satisfies Story;
 
 /** On the narrowest phone the theme editor works on, 320 px across (Storybook's `mobile1`). */
@@ -83,7 +83,7 @@ export const PaletteTooltip = {
 /** The Typography section on a tablet, in bundled fonts other than Martian Mono: Jost for labels, Oxanium for numbers. */
 export const Typography = {
   tags: ['!dev'],
-  args: { values: { ...ice, 'font.numeric': 'Oxanium', 'font.text': 'Jost' } },
+  args: { values: { ...cherenkov, 'font.numeric': 'Oxanium', 'font.text': 'Jost' } },
   globals: { viewport: { value: 'tablet', isRotated: false } },
   play: async () => {
     document.getElementById('theme-section-text')?.scrollIntoView();

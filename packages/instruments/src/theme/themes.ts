@@ -9,11 +9,12 @@ export type PrimitiveTokenValues = Record<PrimitiveTokenName, string>;
  */
 
 /**
- * Ice, the flagship theme (0020) and the one every MFD falls back to (0027): a pale ice cyan on
+ * Cherenkov, the flagship theme (0020) and the one every MFD falls back to (0027), named after the blue
+ * glow around a reactor's core: a pale ice cyan on
  * slate, in Saira, with gold for warning and a true red for critical, which stay apart from the
  * cyan and from each other. A modern look at home beside the game, not a CRT (0022).
  */
-export const ice: PrimitiveTokenValues = {
+export const cherenkov: PrimitiveTokenValues = {
   'neutral.1': '#050c11',
   'neutral.2': '#0e1920',
   'neutral.3': '#1a2832',
@@ -277,9 +278,9 @@ export const paper: Theme = {
 /** A theme a player can choose, by the id their choice is saved under (0027). */
 export type ThemeOption = { id: string; theme: Theme };
 
-/** The themes a player can choose from: the built-in ones, Ice first (0020). */
+/** The themes a player can choose from: the built-in ones, Cherenkov first (0020). */
 export const themeOptions: readonly ThemeOption[] = [
-  { id: 'ice', theme: { schema: THEME_SCHEMA_VERSION, name: 'Ice', tokens: ice } },
+  { id: 'cherenkov', theme: { schema: THEME_SCHEMA_VERSION, name: 'Cherenkov', tokens: cherenkov } },
   { id: 'phosphor-crt', theme: phosphorCrt },
   { id: 'amber-crt', theme: amberCrt },
   { id: 'paper', theme: paper }
@@ -302,7 +303,7 @@ export function findThemeOption(
 }
 
 /**
- * The theme a page wears (0027): its own, else its profile's, else the default, Ice. A theme
+ * The theme a page wears (0027): its own, else its profile's, else the default, Cherenkov. A theme
  * that no longer exists is skipped, so the next layer shows.
  */
 export function shownTheme(

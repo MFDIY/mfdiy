@@ -24,7 +24,7 @@ function ChoosableChoiceCards({ onChange, value: initialValue, ...restProps }: C
   );
 }
 
-const themes = ['Ice', 'Amber CRT', 'Paper'].map(label => ({
+const themes = ['Cherenkov', 'Amber CRT', 'Paper'].map(label => ({
   label,
   preview: <Box style={{ aspectRatio: '16 / 10', backgroundColor: '#9993' }} />,
   value: label.toLowerCase().replace(' ', '-')
@@ -85,16 +85,16 @@ export const Implied = {
 
 /** Wide enough, the cards share a row. */
 export const Wide = {
-  args: { label: 'Theme', value: 'ice' },
+  args: { label: 'Theme', value: 'cherenkov' },
   parameters: { width: 400 }
 } satisfies Story;
 
 export const ClickChooses = {
   tags: ['!dev', '!visual'],
-  args: { label: 'Theme', value: 'ice' },
+  args: { label: 'Theme', value: 'cherenkov' },
   play: async () => {
     await userEvent.click(screen.getByRole('radio', { name: 'Paper' }));
     await expect(screen.getByRole('radio', { name: 'Paper' })).toBeChecked();
-    await expect(screen.getByRole('radio', { name: 'Ice' })).not.toBeChecked();
+    await expect(screen.getByRole('radio', { name: 'Cherenkov' })).not.toBeChecked();
   }
 } satisfies Story;

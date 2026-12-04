@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { ice } from '@mfdiy/instruments';
+import { cherenkov } from '@mfdiy/instruments';
 import { Box, ScrollContainer } from '@mfdiy/ui/components';
 import { fn } from 'storybook/test';
 
@@ -14,7 +14,7 @@ const meta = {
   },
   args: {
     onPick: fn(),
-    values: ice
+    values: cherenkov
   },
   decorators: [
     Story => (

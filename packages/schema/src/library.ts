@@ -15,7 +15,7 @@ export const DocumentIdSchema = v.pipe(v.string(), v.regex(/^[a-z0-9]{8,32}$/));
 /** Goes up by one with every change, so a save based on an older version can be refused. */
 export const RevisionSchema = v.pipe(v.number(), v.safeInteger(), v.minValue(1));
 
-/** Names a theme the player has, such as a built-in one (`ice`). */
+/** Names a theme the player has, such as a built-in one (`cherenkov`). */
 export const ThemeIdSchema = IdSchema;
 
 /**

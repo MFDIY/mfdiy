@@ -7,7 +7,7 @@ import { Box } from '@mfdiy/ui/components';
 import { applyTokens } from './theme/applyTokens.js';
 import { root } from './theme/root.css.js';
 import { findStorybookTheme } from './theme/storybookThemes.js';
-import { ice } from './theme/themes.js';
+import { cherenkov } from './theme/themes.js';
 
 type Values = Partial<Record<TokenName, string>>;
 
@@ -160,7 +160,7 @@ function TokenSheets({ themeName }: { themeName: string }) {
       }}
     >
       <Sheet title='mfdiy (the brand)' values={mfdiy} />
-      <Sheet className={root} title={`${theme?.name ?? ''} (MFD theme)`} values={{ ...ice, ...theme?.tokens }} />
+      <Sheet className={root} title={`${theme?.name ?? ''} (MFD theme)`} values={{ ...cherenkov, ...theme?.tokens }} />
     </Box>
   );
 }

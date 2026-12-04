@@ -1,7 +1,7 @@
 import { isScaleTokenName, type TokenValues } from '@mfdiy/schema';
 
 import { colourScale, hexToOklch, neutralScale, oklchToHex, scaleTokens } from './scales.js';
-import { ice } from './themes.js';
+import { cherenkov } from './themes.js';
 
 /** What a new theme starts from (0028): its core colours, one per scale, and whether it's dark or light. */
 export type ThemeSeed = {
@@ -19,14 +19,14 @@ export type ThemeSeed = {
 
 /**
  * The warning and critical colours a seed takes when it leaves them out, for a dark and a light
- * theme: Ice's gold and red on a dark one, as in the flagship theme (0020).
+ * theme: Cherenkov's gold and red on a dark one, as in the flagship theme (0020).
  */
 export const seedDefaults = {
-  dark: { critical: ice['critical.8'], warning: ice['warning.8'] },
+  dark: { critical: cherenkov['critical.8'], warning: cherenkov['warning.8'] },
   light: { critical: '#b3241b', warning: '#8c5a00' }
 } as const;
 
-const shapeTokens = Object.fromEntries(Object.entries(ice).filter(([name]) => !isScaleTokenName(name)));
+const shapeTokens = Object.fromEntries(Object.entries(cherenkov).filter(([name]) => !isScaleTokenName(name)));
 
 const MAX_NEUTRAL_CHROMA = 0.05;
 const DEFAULT_NEUTRAL_CHROMA = 0.015;
@@ -48,7 +48,7 @@ export function defaultNeutral(accent: string | undefined, light = false): strin
  * OKLCH so neighbouring steps stay distinct. The accent, warning and critical are pinned at step
  * 8; the neutral runs from background to text in the neutral's hue, at its strength up to a
  * strongly tinted grey. Every colour in the theme follows the palette. The other primitives are
- * copied from Ice's, so a new theme is whole and never changes when Ice does (0028).
+ * copied from Cherenkov's, so a new theme is whole and never changes when Cherenkov does (0028).
  */
 export function seedTokens(seed: ThemeSeed): TokenValues {
   const light = seed.light === true;

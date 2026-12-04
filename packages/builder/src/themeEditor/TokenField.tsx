@@ -1,4 +1,4 @@
-import { ice } from '@mfdiy/instruments';
+import { cherenkov } from '@mfdiy/instruments';
 import {
   BLINK_STEPS,
   isScaleTokenName,
@@ -27,9 +27,9 @@ import { fadeIsIdle, fadeRoom, withBeatKept } from './beat.js';
 
 type Spec = { description: string; fallback?: string; type: string; values?: readonly string[] };
 
-/** A token's value in the theme: its own, or the first set along its fallback chain, Ice's last. */
+/** A token's value in the theme: its own, or the first set along its fallback chain, Cherenkov's last. */
 export function resolvedValue(name: TokenName, values: TokenValues): string {
-  return resolveToken(name, { ...ice, ...values }) ?? '';
+  return resolveToken(name, { ...cherenkov, ...values }) ?? '';
 }
 
 /** The theme's palette as it stands, a group per scale, for a colour to be picked from (0028). */

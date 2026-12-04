@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { paper, ice } from '@mfdiy/instruments';
+import { paper, cherenkov } from '@mfdiy/instruments';
 import { Box } from '@mfdiy/ui/components';
 
 import { Drawing } from './Drawing.js';
@@ -22,18 +22,18 @@ const meta = {
 export default meta;
 type Story = StoryObj;
 
-/** The box model, in Ice, as wide as the theme editor's column. */
-export const BoxModel: Story = { render: () => <>{drawings['box']?.(ice)}</> };
+/** The box model, in Cherenkov, as wide as the theme editor's column. */
+export const BoxModel: Story = { render: () => <>{drawings['box']?.(cherenkov)}</> };
 
 /** Paper, which differs in its lengths too. */
 export const BoxModelInPaper: Story = { render: () => <>{drawings['box']?.(paper.tokens)}</> };
 
-/** Lengths far from Ice's: the drawing keeps its proportions. */
+/** Lengths far from Cherenkov's: the drawing keeps its proportions. */
 export const BoxModelStretched: Story = {
   render: () => (
     <>
       {drawings['box']?.({
-        ...ice,
+        ...cherenkov,
         'border.width': '0.4cqmin',
         'corner.gap': '0.2cqmin',
         'corner.width': '0.6cqmin',

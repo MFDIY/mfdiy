@@ -14,7 +14,7 @@ const smallPhone = { viewport: { value: 'mobile1', isRotated: false } };
 
 /** Accents of the built-in themes, as the logomark would take them from the page shown. */
 const accents = {
-  Ice: pageToken('accent', undefined, undefined),
+  Cherenkov: pageToken('accent', undefined, undefined),
   'Amber CRT': pageToken('accent', amberCrt.tokens, undefined)
 };
 
@@ -100,9 +100,9 @@ export const Saving = {
   args: { canUndo: true, dirty: true, pageId: 'flight', pages: twoPages, saving: true }
 } satisfies Story;
 
-/** The logomark takes the accent of the page shown, here Ice's. */
+/** The logomark takes the accent of the page shown, here Cherenkov's. */
 export const PageAccent = {
-  args: { accent: accents.Ice, pageId: 'flight', pages: twoPages }
+  args: { accent: accents.Cherenkov, pageId: 'flight', pages: twoPages }
 } satisfies Story;
 
 export const PageAccentAmber = {

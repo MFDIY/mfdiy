@@ -3,7 +3,7 @@ import { assignInlineVars } from '@vanilla-extract/dynamic';
 
 import { applyTokens } from '../theme/applyTokens.js';
 import { vars } from '../theme/contract.css.js';
-import { ice } from '../theme/themes.js';
+import { cherenkov } from '../theme/themes.js';
 
 import { cellVariables } from './cellVariables.js';
 
@@ -24,9 +24,9 @@ export const REFERENCE_UNIT = 0.64;
 
 const lengthTokens = tokenNames.filter(name => tokens[name].type === 'length');
 
-/** A length token of the theme in pixels on the reference screen, magnified by `scale`; Ice's where the theme sets none. */
+/** A length token of the theme in pixels on the reference screen, magnified by `scale`; Cherenkov's where the theme sets none. */
 export function lengthPixels(name: TokenName, values: TokenValues, scale = 1): number {
-  return (lengthToUnits(resolveToken(name, { ...ice, ...values }) ?? '') ?? 0) * REFERENCE_UNIT * scale;
+  return (lengthToUnits(resolveToken(name, { ...cherenkov, ...values }) ?? '') ?? 0) * REFERENCE_UNIT * scale;
 }
 
 /**

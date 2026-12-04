@@ -1,12 +1,14 @@
 import { style } from '@vanilla-extract/css';
 
 import { vars } from './contract.css.js';
-import { ice } from './themes.js';
+import { cherenkov } from './themes.js';
 import { fontFamily, token } from './token.js';
 
 /** Applied to the element that hosts an MFD. Sets base defaults; everything else cascades from here. */
 export const root = style({
-  vars: Object.fromEntries(Object.entries(ice).map(([name, value]) => [vars[name as keyof typeof ice], value])),
+  vars: Object.fromEntries(
+    Object.entries(cherenkov).map(([name, value]) => [vars[name as keyof typeof cherenkov], value])
+  ),
   backgroundColor: token('background'),
   color: token('text'),
   fontFamily: fontFamily('font.text'),

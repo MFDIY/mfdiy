@@ -36,7 +36,7 @@ export {
   builtInThemes,
   defaultThemeOption,
   findThemeOption,
-  ice,
+  cherenkov,
   paper,
   phosphorCrt,
   shownTheme,
