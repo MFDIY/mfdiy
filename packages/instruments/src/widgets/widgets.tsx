@@ -195,6 +195,7 @@ export const lightManifest: WidgetManifest = {
     'light.on',
     'light.on.text',
     'light.off.surface',
+    'light.line',
     'light.off.text',
     'light.off.tint',
     'light.fill',
@@ -266,6 +267,7 @@ export const barManifest: WidgetManifest = {
   defaultSize,
   minSize: { columns: 1, rows: 1 },
   tokens: [
+    'bar.line',
     'bar.fill',
     'bar.warning',
     'bar.fill.warning',
@@ -303,6 +305,7 @@ export const readoutManifest: WidgetManifest = {
   defaultSize,
   minSize: { columns: 1, rows: 1 },
   tokens: [
+    'readout.line',
     'readout.label',
     'readout.value',
     'readout.unit',

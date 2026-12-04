@@ -79,7 +79,7 @@ export const bar = style({
     [thresholdRadius]: token('bar.threshold.radius')
   },
   backgroundColor: token('surface'),
-  border: `${token('border.width')} solid ${token('line')}`,
+  border: `${token('border.width')} solid ${token('bar.line')}`,
   borderRadius: radius,
   gap: rowGap,
   gridTemplateRows: `auto auto minmax(${plotMinimum}, 1fr)`,

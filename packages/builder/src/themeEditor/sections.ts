@@ -100,6 +100,7 @@ export const themeSections: readonly ThemeSection[] = [
     page: { columns: 1, specimens: ['readout', 'readoutWarning', 'readoutCritical'] },
     specimen: 'readout',
     tokens: [
+      'readout.line',
       'readout.label',
       'readout.value',
       'readout.unit',
@@ -119,6 +120,7 @@ export const themeSections: readonly ThemeSection[] = [
     page: { columns: 1, specimens: ['bar', 'barWarning', 'barCritical'] },
     specimen: 'bar',
     tokens: [
+      'bar.line',
       'bar.track',
       'bar.history',
       'bar.fill',
@@ -148,6 +150,7 @@ export const themeSections: readonly ThemeSection[] = [
     specimen: 'lightOn',
     tokens: [
       'light.off.surface',
+      'light.line',
       'light.off.text',
       'light.off.tint',
       'light.on',

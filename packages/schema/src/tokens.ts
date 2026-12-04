@@ -307,6 +307,12 @@ export const tokens = {
     fallback: 'light.on',
     description: 'Light: legend when on, if not the colour of its rim.'
   },
+  'light.line': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'line',
+    description: 'Light: its outline while unlit.'
+  },
   'light.off.surface': {
     tier: 'component',
     type: 'color',
@@ -369,6 +375,7 @@ export const tokens = {
     fallback: 'status.critical.text',
     description: 'Light: label when critical.'
   },
+  'bar.line': { tier: 'component', type: 'color', fallback: 'line', description: 'Bar: its outline.' },
   'bar.fill': { tier: 'component', type: 'color', fallback: 'status.on', description: 'Bar: fill.' },
   'bar.warning': {
     tier: 'component',
@@ -434,6 +441,12 @@ export const tokens = {
     type: 'length',
     fallback: 'critical.glow',
     description: 'Bar: blur radius of the glow around it when critical. 0 turns it off.'
+  },
+  'readout.line': {
+    tier: 'component',
+    type: 'color',
+    fallback: 'line',
+    description: 'Readout: its outline, when it is boxed.'
   },
   'readout.value': { tier: 'component', type: 'color', fallback: 'text', description: 'Readout: value.' },
   'readout.unit': { tier: 'component', type: 'color', fallback: 'text.dim', description: 'Readout: unit.' },

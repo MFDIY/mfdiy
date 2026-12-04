@@ -29,7 +29,7 @@ const rimSpread = `max(0px, calc(${token('light.rim.width')} - ${token('border.w
  */
 export const light = style({
   backgroundColor: token('light.off.surface'),
-  border: `${token('border.width')} solid ${token('line')}`,
+  border: `${token('border.width')} solid ${token('light.line')}`,
   borderRadius: token('radius'),
   color: `color-mix(in oklch, ${tint} ${token('light.off.tint')}, ${token('light.off.text')})`,
   padding: legendFramePadding,

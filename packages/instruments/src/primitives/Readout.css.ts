@@ -34,7 +34,7 @@ export const readout = style({
     [zerosColor]: token('readout.zeros')
   },
   backgroundColor: token('surface'),
-  border: `${token('border.width')} solid ${token('line')}`,
+  border: `${token('border.width')} solid ${token('readout.line')}`,
   borderRadius: token('radius'),
   flexDirection: 'column',
   gap,
