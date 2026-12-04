@@ -105,32 +105,33 @@ export const amberCrt: Theme = {
 };
 
 /**
- * A built-in light theme, inspired by e-ink (0020): black ink on warm paper, with colour only for
+ * A standard light theme, inspired by e-ink (0020): black ink on warm paper, with colour only for
  * warning and critical, so they're the only colour on screen. E-ink reflects light rather than
  * giving it off, so nothing glows; a lit Light has a heavy ink rim instead (`light.rim.width`).
- * Its scales run dark from the paper (0022).
+ * Its scales run dark from the paper (0022). Like every standard theme, it takes every colour from
+ * its palette: leading zeros and history follow steps of their own, fainter than their defaults.
  */
 export const paper: Theme = {
   schema: THEME_SCHEMA_VERSION,
   name: 'Paper',
   tokens: {
-    'neutral.1': '#f8f7f4',
-    'neutral.2': '#ebe9e6',
-    'neutral.3': '#dddad6',
-    'neutral.4': '#cac7c1',
-    'neutral.5': '#b1aea7',
-    'neutral.6': '#8f8c85',
-    'neutral.7': '#6f6b64',
-    'neutral.8': '#403d36',
-    'neutral.9': '#1d1a15',
+    'neutral.1': '#e7e4dc',
+    'neutral.2': '#d3cfc5',
+    'neutral.3': '#bdb9ae',
+    'neutral.4': '#a9a59b',
+    'neutral.5': '#938f85',
+    'neutral.6': '#7d796f',
+    'neutral.7': '#5c5850',
+    'neutral.8': '#3b3933',
+    'neutral.9': '#1d1c19',
 
-    'accent.1': '#f5f5f4',
-    'accent.2': '#e2e2e0',
-    'accent.3': '#cfcfcd',
-    'accent.4': '#bdbcba',
-    'accent.5': '#abaaa7',
-    'accent.6': '#999894',
-    'accent.7': '#878682',
+    'accent.1': '#f7f5f1',
+    'accent.2': '#e4e2db',
+    'accent.3': '#d3cfc5',
+    'accent.4': '#c0bcb2',
+    'accent.5': '#aeaaa0',
+    'accent.6': '#9c988e',
+    'accent.7': '#8a867c',
     'accent.8': '#1d1c19',
     'accent.9': '#000000',
 
@@ -160,14 +161,8 @@ export const paper: Theme = {
     glow: '0',
     radius: '0',
 
-    background: '#e7e4dc',
-    line: '#a9a59b',
-    text: '#1d1c19',
-    'text.dim': '#5c5850',
-
-    'bar.track': '#d3cfc5',
-    history: '#7d796f',
-    zeros: '#bdb9ae'
+    history: 'neutral.6',
+    zeros: 'neutral.3'
   }
 };
 
