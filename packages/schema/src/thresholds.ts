@@ -84,7 +84,7 @@ export function withDefaultThresholds(document: MfdDocument, signals: readonly S
                 Object.entries(widget.bindings).map(([input, binding]) => {
                   const signal = signals.find(candidate => candidate.id === binding.signal);
 
-                  return [input, binding.thresholds || !signal ? binding : bindingFor(signal)];
+                  return [input, binding.thresholds || !signal ? binding : { ...binding, ...bindingFor(signal) }];
                 })
               )
             }
