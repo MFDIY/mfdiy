@@ -101,6 +101,7 @@ export const themeSections: readonly ThemeSection[] = [
     specimen: 'readout',
     tokens: [
       'readout.line',
+      'readout.line.width',
       'readout.label',
       'readout.value',
       'readout.unit',
@@ -121,6 +122,7 @@ export const themeSections: readonly ThemeSection[] = [
     specimen: 'bar',
     tokens: [
       'bar.line',
+      'bar.line.width',
       'bar.track',
       'bar.history',
       'bar.fill',
@@ -151,6 +153,7 @@ export const themeSections: readonly ThemeSection[] = [
     tokens: [
       'light.off.surface',
       'light.line',
+      'light.line.width',
       'light.off.text',
       'light.off.tint',
       'light.on',
@@ -174,7 +177,7 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Label',
     page: { columns: 1, specimens: ['label', 'key'] },
     specimen: 'label',
-    tokens: ['label.text', 'label.key.surface', 'label.key.line', 'label.key.text'],
+    tokens: ['label.text', 'label.key.surface', 'label.key.line', 'label.key.line.width', 'label.key.text'],
     widget: true
   }
 ];

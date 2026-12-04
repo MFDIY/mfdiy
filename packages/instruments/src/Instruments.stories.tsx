@@ -1,7 +1,9 @@
+import type { TokenValues } from '@mfdiy/schema';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Box } from '@mfdiy/ui/components';
 
+import { measuresLengths } from './layout/Layout.css.js';
 import { Bar } from './primitives/Bar.js';
 import { Label } from './primitives/Label.js';
 import { Light } from './primitives/Light.js';
@@ -11,15 +13,15 @@ import { applyTokens } from './theme/applyTokens.js';
 import { root } from './theme/root.css.js';
 import { findStorybookTheme } from './theme/storybookThemes.js';
 
-function Showcase({ themeName }: { themeName: string }) {
+function Showcase({ themeName, tokens }: { themeName: string; tokens?: TokenValues | undefined }) {
   const theme = findStorybookTheme(themeName);
 
   return (
     <Box
-      className={root}
+      className={tokens ? [root, measuresLengths] : root}
       display='grid'
       style={{
-        ...applyTokens(theme?.tokens),
+        ...applyTokens({ ...theme?.tokens, ...tokens }),
         gap: '12px',
         gridAutoRows: '96px',
         gridTemplateColumns: 'repeat(4, 1fr)',
@@ -58,9 +60,14 @@ function Showcase({ themeName }: { themeName: string }) {
         />
       </Box>
       <Box style={{ gridColumn: 'span 2' }}>
-        <Readout label='SCM speed' unit='m/s' value={{ digits: '212', sign: '', value: 212, zeros: '0' }} />
+        <Readout
+          boxed={tokens !== undefined}
+          label='SCM speed'
+          unit='m/s'
+          value={{ digits: '212', sign: '', value: 212, zeros: '0' }}
+        />
       </Box>
-      <Pressable onPress={() => {}}>
+      <Pressable onPress={() => {}} ripple={tokens ? { x: 0.1, y: 0.5 } : undefined}>
         <Label text='Lights' />
       </Pressable>
       <Pressable onPress={() => {}} status='failed'>
@@ -81,3 +88,23 @@ export const AllPrimitives: StoryObj = {};
 
 /** Every primitive in Paper, the light theme (0020). */
 export const OnPaper: StoryObj = { globals: { theme: 'Paper' } };
+
+/** Each widget's outline in a width and colour of its own (0018), measured against the screen as on a page, a ripple held inside the Label's. */
+export const Outlines: StoryObj = {
+  tags: ['!dev'],
+  render: (_args, context) => (
+    <Showcase
+      themeName={String(context.globals['theme'] ?? '')}
+      tokens={{
+        'bar.line': 'accent.8',
+        'bar.line.width': '0.4cqmin',
+        'label.key.line': 'critical.8',
+        'label.key.line.width': '1.2cqmin',
+        'light.line': 'neutral.9',
+        'light.line.width': '0.8cqmin',
+        'readout.line': 'warning.8',
+        'readout.line.width': '0.6cqmin'
+      }}
+    />
+  )
+};

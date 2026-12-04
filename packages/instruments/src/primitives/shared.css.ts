@@ -12,6 +12,13 @@ import { LABEL, LABEL_IN_SMALL } from './sizes.js';
 export const radius = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
 
 /**
+ * The width of a widget's outline in pixels, set where a widget sets its own (`readout.line.width`,
+ * 0018) and inherited by its parts, which leave room for it. A widget also sets it on the corner
+ * box around it, so a press's ripple stays inside the outline.
+ */
+export const outline = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
+
+/**
  * How wide the numeric font's digits are, as a share of its size, for values sized to fill a width.
  * Each font has its own, set with the theme's numbers font (`applyTokens`); unless set, Martian
  * Mono's at the MFD's width (87.5 %).

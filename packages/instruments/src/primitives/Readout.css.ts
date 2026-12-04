@@ -3,8 +3,9 @@ import { createVar, globalStyle, style } from '@vanilla-extract/css';
 import { fontFamily, token } from '../theme/token.js';
 
 import { zeros, zerosColor } from './Digits.css.js';
+import { pressable } from './Pressable.css.js';
 import { fill as traceFill } from './Trace.css.js';
-import { advance, blinkFade, blinkOn, labelFontSize } from './shared.css.js';
+import { advance, blinkFade, blinkOn, labelFontSize, outline } from './shared.css.js';
 import { cells, critical, glow, transition, warned } from './styleHelpers.js';
 
 /** How many characters the value is sized for, so it fills the width without changing size as it changes. */
@@ -16,8 +17,8 @@ const alarm = createVar();
 const WIDE = '(min-aspect-ratio: 3 / 1)';
 const padding = cells(token('padding'));
 const gap = cells(0.16);
-const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${token('border.width')})`;
-const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${token('border.width')})`;
+const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${outline})`;
+const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${outline})`;
 const labelShare = '40cqi';
 /** How high the top line is: the label's size at the line height it's set in. */
 const headerHeight = `1.2 * ${labelFontSize}`;
@@ -31,10 +32,11 @@ export const readout = style({
     [alarm]: token('readout.warning'),
     [blinkOn]: token('readout.blink.on'),
     [blinkFade]: token('readout.blink.fade'),
+    [outline]: token('readout.line.width'),
     [zerosColor]: token('readout.zeros')
   },
   backgroundColor: token('surface'),
-  border: `${token('border.width')} solid ${token('readout.line')}`,
+  border: `${outline} solid ${token('readout.line')}`,
   borderRadius: token('radius'),
   flexDirection: 'column',
   gap,
@@ -56,6 +58,8 @@ export const readout = style({
     [WIDE]: { alignItems: 'center', flexDirection: 'row' }
   }
 });
+
+globalStyle(`${pressable}:has(${readout})`, { vars: { [outline]: token('readout.line.width') } });
 
 export const header = style({
   alignItems: 'center',

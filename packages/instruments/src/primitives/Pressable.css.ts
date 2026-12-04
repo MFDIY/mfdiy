@@ -2,7 +2,7 @@ import { createVar, keyframes, style } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
-import { radius } from './shared.css.js';
+import { outline, radius } from './shared.css.js';
 import { cells, glow, transition, TRANSITION } from './styleHelpers.js';
 
 const thickness = token('corner.width');
@@ -43,7 +43,7 @@ const fadeOut = keyframes({ from: { opacity: 1 }, to: { opacity: 0 } });
  * a pressable one draws its corners, with air between them and the widget (0018).
  */
 export const cornerBox = style({
-  vars: { [radius]: token('radius') },
+  vars: { [outline]: token('border.width'), [radius]: token('radius') },
   padding: room
 });
 
@@ -172,8 +172,8 @@ export const refused = style([
 
 /** The tap feedback's layer: the widget's content box, which clips it (0022). */
 export const tapLayer = style({
-  borderRadius: `max(0px, ${radius} - ${token('border.width')})`,
-  inset: `calc(${room} + ${token('border.width')})`,
+  borderRadius: `max(0px, ${radius} - ${outline})`,
+  inset: `calc(${room} + ${outline})`,
   overflow: 'hidden'
 });
 

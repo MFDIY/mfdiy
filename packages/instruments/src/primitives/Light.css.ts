@@ -1,9 +1,10 @@
-import { createVar, fallbackVar, style } from '@vanilla-extract/css';
+import { createVar, fallbackVar, globalStyle, style } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
 import { legendFramePadding } from './Legend.css.js';
-import { blinkFade, blinkOn } from './shared.css.js';
+import { pressable } from './Pressable.css.js';
+import { blinkFade, blinkOn, outline } from './shared.css.js';
 import { critical, glow, transition } from './styleHelpers.js';
 
 const lit = createVar();
@@ -18,7 +19,7 @@ const fillShare = createVar();
 
 const filled = `calc(${fillShare} * 100%)`;
 
-const rimSpread = `max(0px, calc(${token('light.rim.width')} - ${token('border.width')}))`;
+const rimSpread = `max(0px, calc(${token('light.rim.width')} - ${outline}))`;
 
 /**
  * Lit, the legend and the rim (`light.rim.width`) glow in the light's colour over a dark lens, or,
@@ -29,7 +30,7 @@ const rimSpread = `max(0px, calc(${token('light.rim.width')} - ${token('border.w
  */
 export const light = style({
   backgroundColor: token('light.off.surface'),
-  border: `${token('border.width')} solid ${token('light.line')}`,
+  border: `${outline} solid ${token('light.line')}`,
   borderRadius: token('radius'),
   color: `color-mix(in oklch, ${tint} ${token('light.off.tint')}, ${token('light.off.text')})`,
   padding: legendFramePadding,
@@ -39,6 +40,7 @@ export const light = style({
     [blinkFade]: token('light.blink.fade'),
     [blinkOn]: token('light.blink.on'),
     [fillShare]: fallbackVar(lightFill, '0'),
+    [outline]: token('light.line.width'),
     [tint]: token('light.on')
   },
 
@@ -65,3 +67,5 @@ export const light = style({
     }
   }
 });
+
+globalStyle(`${pressable}:has(${light})`, { vars: { [outline]: token('light.line.width') } });
