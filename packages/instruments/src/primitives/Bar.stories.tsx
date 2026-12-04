@@ -6,7 +6,6 @@ import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { useEffect, useRef, useState } from 'react';
 
 import { applyTokens } from '../theme/applyTokens.js';
-import { vars } from '../theme/contract.css.js';
 import { root } from '../theme/root.css.js';
 import { findStorybookTheme } from '../theme/storybookThemes.js';
 import { HistoryRange } from '../widgets/HistoryRange.js';
@@ -15,15 +14,7 @@ import { HISTORY_SECONDS, SignalHistory } from '../widgets/history.js';
 import { useHeldStates } from '../widgets/useHeldStates.js';
 import { useSteadyNumber } from '../widgets/useSteadyNumber.js';
 
-import {
-  Bar,
-  barOrientations,
-  barStates,
-  segmentGapLooks,
-  type BarOrientation,
-  type BarProps,
-  type SegmentGapLook
-} from './Bar.js';
+import { Bar, barOrientations, barStates, type BarOrientation, type BarProps } from './Bar.js';
 import { Comparison, STORY_CELL } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
 import { RecentRange } from './RecentRange.js';
@@ -422,85 +413,6 @@ export const Segments: Story = {
                       value={counter.value}
                     />
                   </CornerBox>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      </Box>
-    );
-  }
-};
-
-/** Screens to compare segment gaps on: a page's cell, and a unit (a thousandth of the shorter side). */
-const gapScreens = [
-  { cell: 40, name: 'Phone', unit: 0.39 },
-  { cell: 53, name: 'Tablet', unit: 0.82 }
-] as const;
-
-const gapLookNames: Record<SegmentGapLook, string> = {
-  outline: 'Twice the outline (now)',
-  thin: '0.04 of a cell',
-  wide: '0.06 of a cell'
-};
-
-const gapBars: { columns: number; counter: Counter; orientation: BarOrientation; rows: number }[] = [
-  { columns: 1.5, counter: counters[0]!, orientation: 'vertical', rows: 4 },
-  { columns: 1.5, counter: counters[1]!, orientation: 'vertical', rows: 4 },
-  { columns: 5, counter: counters[1]!, orientation: 'horizontal', rows: 1.5 }
-];
-
-/**
- * The gap between segments, to compare (temporary, 0018), on a phone's page (left) and a tablet's
- * (right), their theme's lengths in pixels as a page measures them: twice the outline (1.3 units),
- * as now, about a pixel on a phone; or a share of the page's cell, as the bar's lanes and gaps are.
- */
-export const CompareSegmentGaps: Story = {
-  tags: ['!autodocs'],
-  parameters: { mfdFrame: false },
-  render: (_args, context) => {
-    const theme = findStorybookTheme(context.globals['theme']);
-
-    return (
-      <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
-        <div style={{ display: 'grid', gap: '16px' }}>
-          {segmentGapLooks.map(look => (
-            <div key={look} style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 40px' }}>
-              <div style={{ font: '12px monospace', opacity: 0.7, width: '100%' }}>{gapLookNames[look]}</div>
-              {gapScreens.map(screen => (
-                <div
-                  key={screen.name}
-                  style={{
-                    ...assignInlineVars({
-                      [cell]: `${screen.cell}px`,
-                      [pageCell]: `${screen.cell}px`,
-                      [vars['border.width']]: `${1.3 * screen.unit}px`
-                    }),
-                    alignItems: 'start',
-                    display: 'flex',
-                    gap: '8px'
-                  }}
-                >
-                  {gapBars.map(({ columns, counter, orientation, rows }) => (
-                    <div
-                      key={`${counter.label}-${orientation}`}
-                      style={{ height: `${rows * screen.cell}px`, width: `${columns * screen.cell}px` }}
-                    >
-                      <CornerBox>
-                        <Bar
-                          characters={2}
-                          label={counter.label}
-                          max={counter.max}
-                          min={0}
-                          number={formatNumber(counter.value, { locale: 'en' })}
-                          orientation={orientation}
-                          segmentGap={look}
-                          segments={counter.max}
-                          value={counter.value}
-                        />
-                      </CornerBox>
-                    </div>
-                  ))}
                 </div>
               ))}
             </div>

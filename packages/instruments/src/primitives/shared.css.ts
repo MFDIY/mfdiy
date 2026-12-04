@@ -1,4 +1,4 @@
-import { createVar, fallbackVar, style } from '@vanilla-extract/css';
+import { createVar, fallbackVar, globalStyle, style } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
@@ -33,6 +33,30 @@ export const drumBlur = createVar();
 
 /** `digitAdvance`, or Martian Mono's. */
 export const advance = fallbackVar(digitAdvance, '0.65');
+
+const devicePixelVar = createVar();
+
+/**
+ * One device pixel in CSS pixels, rounded up to the screen's resolution step (1×, 1.25×, 1.5×, 2×,
+ * 2.5×, 3×, 4×), so a length at least this long is never too thin to draw (0018).
+ */
+export const devicePixel = fallbackVar(devicePixelVar, '1px');
+
+const resolutions = [
+  [1.25, '0.8px'],
+  [1.5, '0.667px'],
+  [2, '0.5px'],
+  [2.5, '0.4px'],
+  [3, '0.334px'],
+  [4, '0.25px']
+] as const;
+
+globalStyle(':root', {
+  vars: { [devicePixelVar]: '1px' },
+  '@media': Object.fromEntries(
+    resolutions.map(([dppx, length]) => [`(min-resolution: ${dppx}dppx)`, { vars: { [devicePixelVar]: length } }])
+  )
+});
 
 /**
  * How far the numeric font's baseline sits above the bottom of a line set solid, as a share of its

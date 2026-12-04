@@ -1,11 +1,11 @@
-import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/css';
+import { createVar, fallbackVar, globalStyle, style, styleVariants } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
 import { zeros, zerosColor } from './Digits.css.js';
 import { pressable } from './Pressable.css.js';
-import { advance, blinkFade, blinkOn, labelFontSize, outline, radius } from './shared.css.js';
-import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LANE, THIN_LANE } from './sizes.js';
+import { advance, blinkFade, blinkOn, cell, devicePixel, labelFontSize, outline, radius } from './shared.css.js';
+import { BAR_GAP, BAR_ROW_GAP, CUT, END_SCALE, LABEL, LANE, MIN_SEGMENT, THIN_LANE } from './sizes.js';
 import { cells, critical, glow, transition, TRANSITION, valueTransition, warned } from './styleHelpers.js';
 
 /** Where a part starts along the scale, from 0 (low end) to 1 (high end). */
@@ -38,7 +38,13 @@ const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${outline})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${outline})`;
 /** How thick a lane is: `LANE`, or `THIN_LANE` on a bar too short for it (0018). */
 const laneThickness = createVar();
-const hairline = token('border.width');
+/**
+ * The page's cell, worked out on the widget like `radius`, so what's drawn inside the track (a size
+ * container) measures the widget's cell outside a page, not the track's.
+ */
+const widgetCell = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
+/** A cut through the track, between segments and at zero: `CUT` of the cell, at least a device pixel. */
+const cutWidth = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
 /** The room beside the track for the recent range's rail or the thresholds' band. */
 const lane = `calc(${laneThickness} + ${gap})`;
 /** The room each lane takes: a lane while it shows, none while it doesn't, so the track grows into it. */
@@ -71,6 +77,8 @@ export const bar = style({
     [blinkFade]: token('bar.blink.fade'),
     [zerosColor]: token('bar.zeros'),
     [radius]: token('radius'),
+    [widgetCell]: fallbackVar(cell, '25cqmin'),
+    [cutWidth]: `max(${CUT} * ${widgetCell}, ${devicePixel})`,
     [laneThickness]: cells(LANE),
     [railLane]: lane,
     [bandLane]: lane,
@@ -398,24 +406,9 @@ export const mark = styleVariants({
 /** How many segments the track is cut into. */
 export const segments = createVar();
 
-/** The shortest a segment can be for segments to show; shorter, they'd only make the bar look striped. */
-const MIN_SEGMENT = cells(0.16);
-
-/** The gap between segments, at most. */
-const segmentGap = createVar();
-
-/**
- * How wide the gap between segments is, to compare (temporary, 0018): twice the outline, as now, or
- * a share of the page's cell, as the bar's lanes and gaps are.
- */
-export const segmentGaps = styleVariants({
-  outline: { vars: { [segmentGap]: `calc(2 * ${hairline})` } },
-  thin: { vars: { [segmentGap]: cells(0.04) } },
-  wide: { vars: { [segmentGap]: cells(0.06) } }
-});
-
 /** A gap between segments: none while a segment along `length` would be shorter than `MIN_SEGMENT`. */
-const gapAlong = (length: string) => `clamp(0px, (${length} / ${segments} - ${MIN_SEGMENT}) * 1000, ${segmentGap})`;
+const gapAlong = (length: string) =>
+  `clamp(0px, (${length} / ${segments} - ${MIN_SEGMENT} * ${widgetCell}) * 1000, ${cutWidth})`;
 
 const segmentMask = (direction: string, length: string) => {
   const step = `calc(${length} / ${segments})`;
@@ -433,12 +426,12 @@ export const segmented = styleVariants({
   horizontal: { maskImage: segmentMask('to right', '100cqw') }
 });
 
-/** Zero cut out of the track as a hairline, where a scale that runs below zero fills either way from. */
+/** Zero cut out of the track, as wide as a segment's gap, where a scale that runs below zero fills either way from. */
 export const cut = styleVariants({
   vertical: {
-    maskImage: `linear-gradient(to top, #000 calc(${zero} * 100% - ${hairline} / 2), transparent 0, transparent calc(${zero} * 100% + ${hairline} / 2), #000 0)`
+    maskImage: `linear-gradient(to top, #000 calc(${zero} * 100% - ${cutWidth} / 2), transparent 0, transparent calc(${zero} * 100% + ${cutWidth} / 2), #000 0)`
   },
   horizontal: {
-    maskImage: `linear-gradient(to right, #000 calc(${zero} * 100% - ${hairline} / 2), transparent 0, transparent calc(${zero} * 100% + ${hairline} / 2), #000 0)`
+    maskImage: `linear-gradient(to right, #000 calc(${zero} * 100% - ${cutWidth} / 2), transparent 0, transparent calc(${zero} * 100% + ${cutWidth} / 2), #000 0)`
   }
 });
