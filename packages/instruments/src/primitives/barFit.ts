@@ -54,3 +54,21 @@ export function fitHorizontalBar({ band, columns, ends, padding, rail, rows }: B
 
   return 'single';
 }
+
+/**
+ * How a vertical Bar fits its width (0018): `upright`, its own layout; or narrower, a horizontal bar
+ * turned a quarter, its text along its length, taking the step a horizontal bar as tall as this one
+ * is wide would take.
+ */
+export type VerticalBarFit = 'upright' | Exclude<BarFit, 'below'>;
+
+/**
+ * The roomiest way a vertical Bar fits its width (0018). It stays upright while a horizontal bar as
+ * tall as it is wide would show everything; narrower, it turns a quarter and gives way as that bar
+ * does (`fitHorizontalBar`).
+ */
+export function fitVerticalBar({ columns, rows, ...room }: BarRoom): VerticalBarFit {
+  const fit = fitHorizontalBar({ ...room, columns: rows, rows: columns });
+
+  return fit === 'below' ? 'upright' : fit;
+}

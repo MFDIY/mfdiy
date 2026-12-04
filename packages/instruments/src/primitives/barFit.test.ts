@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { barFits, fitHorizontalBar, type BarRoom } from './barFit.js';
+import { barFits, fitHorizontalBar, fitVerticalBar, type BarRoom } from './barFit.js';
 
 /** A bar 5 cells wide and `rows` cells tall, with everything shown, padded as in Phosphor. */
 const room = (rows: number, shown: Partial<BarRoom> = {}): BarRoom => ({
@@ -34,5 +34,34 @@ describe('fitHorizontalBar', () => {
 
   it('keeps more on a bar without lanes or end labels', () => {
     expect(fitHorizontalBar(room(2, { band: false, ends: false, rail: false }))).toBe('below');
+  });
+});
+
+/** A bar 6 cells tall and `columns` cells wide, with everything shown, padded as in Phosphor. */
+const upright = (columns: number, shown: Partial<BarRoom> = {}): BarRoom => ({
+  ...room(6, shown),
+  columns,
+  rows: 6
+});
+
+describe('fitVerticalBar', () => {
+  it('stays upright while it is wide enough', () => {
+    expect(fitVerticalBar(upright(3))).toBe('upright');
+  });
+
+  it('turns and gives way as a horizontal bar as tall as it is wide', () => {
+    for (const columns of [2.5, 2, 1.8, 1.4, 1, 0.6]) {
+      const fit = fitHorizontalBar({ ...room(columns), columns: 6 });
+
+      expect(fitVerticalBar(upright(columns))).toBe(fit === 'below' ? 'upright' : fit);
+    }
+  });
+
+  it('turns on a narrow bar of 2 cells, its value on the top line', () => {
+    expect(fitVerticalBar(upright(2))).toBe('line');
+  });
+
+  it('ends as one line on a bar a cell wide', () => {
+    expect(fitVerticalBar(upright(1))).toBe('single');
   });
 });

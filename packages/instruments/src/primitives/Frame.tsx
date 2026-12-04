@@ -1,6 +1,20 @@
 import { Box, type BoxProps } from '@mfdiy/ui/components';
 
-type FrameProps<T extends 'button' | 'div'> = BoxProps<T> & { tagName?: T | undefined };
+import * as styles from './Frame.css.js';
+
+export const frameTurns = ['left', 'right'] as const;
+
+export type FrameTurn = (typeof frameTurns)[number];
+
+type FrameProps<T extends 'button' | 'div'> = BoxProps<T> & {
+  tagName?: T | undefined;
+  /**
+   * Lays the frame out a quarter turn round, as tall as its cell is wide, and turns it back to cover
+   * the cell, anticlockwise (`left`) or clockwise (`right`): a narrow vertical Bar drawn as a
+   * horizontal one (0018).
+   */
+  turn?: FrameTurn | undefined;
+};
 
 /**
  * The visible element of every primitive, inside a cell that fills its grid area. The cell is a size
@@ -9,10 +23,26 @@ type FrameProps<T extends 'button' | 'div'> = BoxProps<T> & { tagName?: T | unde
  * borders) must live on the frame, never on the cell. A frame clips its content at its border, so
  * nothing sticks out of a widget.
  */
-export function Frame<T extends 'button' | 'div' = 'div'>(props: FrameProps<T>) {
+export function Frame<T extends 'button' | 'div' = 'div'>({ turn, ...props }: FrameProps<T>) {
   return (
-    <Box containerType='size' height='full' minHeight='none' minWidth='none' width='full'>
-      <Box overflow='hidden' {...(props as BoxProps<T>)} height='full' position='relative' width='full' />
+    <Box
+      containerType='size'
+      height='full'
+      minHeight='none'
+      minWidth='none'
+      position={turn ? 'relative' : undefined}
+      width='full'
+    >
+      {turn ? (
+        <Box
+          overflow='hidden'
+          {...(props as BoxProps<T>)}
+          className={[props.className, styles.turned[turn]]}
+          position='absolute'
+        />
+      ) : (
+        <Box overflow='hidden' {...(props as BoxProps<T>)} height='full' position='relative' width='full' />
+      )}
     </Box>
   );
 }
