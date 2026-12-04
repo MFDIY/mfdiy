@@ -15,7 +15,7 @@ A profile never holds or points at a theme (0019), so the theme an MFD wears has
   2. The player's theme for **this profile**.
   3. The player's **on-foot** or **in-vehicle** theme, by where they are in the game.
   4. The player's **default theme**, Phosphor unless they change it.
-- A choice may be any theme the player has, built in or their own (kept on the bridge, 0028; every Theme field offers the built-in ones first, then the player's by name). A theme that no longer exists counts as not set, so the next layer shows.
+- A choice may be any theme the player has, standard or their own (kept on the bridge, 0028; every Theme field offers the standard ones first, then the player's by name). A theme that no longer exists counts as not set, so the next layer shows.
 - **Where it's chosen:** the defaults (default, on foot, in a vehicle) on the home page; a profile's and a page's theme in the builder, for that profile and page. Not per display device: every device showing a profile wears the same theme.
 - **Later, a rules engine** chooses profiles and themes automatically from the game's context, such as the vehicle's manufacturer (0012). How its rules meet the layers above is to be worked out with the maintainer.
 

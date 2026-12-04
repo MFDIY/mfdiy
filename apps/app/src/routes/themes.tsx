@@ -29,18 +29,18 @@ import { NEW_THEME_NAME, themeFailureText } from '../themes/themeText.js';
 
 const themeFilters = [
   { label: 'All', value: 'all' },
-  { label: 'Official', value: 'official' },
+  { label: 'Standard', value: 'standard' },
   { label: 'Custom', value: 'custom' }
 ] as const;
 
 type ThemeFilter = (typeof themeFilters)[number]['value'];
 
 /**
- * The home page's Themes tab, at `/themes` (0028): the built-in themes, which can't be changed, so
+ * The home page's Themes tab, at `/themes` (0028): the standard themes, which can't be changed, so
  * choosing one offers to duplicate it or start a new theme, then the player's own, kept on the
  * bridge, each opening in the theme editor, with Rename, Duplicate, Export and Delete behind "…".
  * New starts a theme from a seed; Import makes one from a file. A filter under the heading shows all
- * of them, only the built-in themes (Official) or only the player's own (Custom).
+ * of them, only the standard themes (Standard) or only the player's own (Custom).
  */
 export default function Themes() {
   const { status } = useConnection();
@@ -125,7 +125,7 @@ export default function Themes() {
         </Box>
         {filter === 'custom' && own?.length === 0 ? (
           <Text color='text.dim' variant='body'>
-            No custom themes yet. Start a new one, or duplicate an official one.
+            No custom themes yet. Start a new one, or duplicate a standard one.
           </Text>
         ) : null}
         <Tiles spacing='4x' tagName='ul'>
@@ -138,7 +138,7 @@ export default function Themes() {
               )}
             </ThemeCard>
           ))}
-          {(filter === 'official' ? [] : (own ?? [])).map(({ id, theme }) => (
+          {(filter === 'standard' ? [] : (own ?? [])).map(({ id, theme }) => (
             <ThemeCard key={id} onMore={() => setMoreId(id)} theme={theme}>
               {card => (
                 <Link {...cardFrame} to={themePath(id)}>
