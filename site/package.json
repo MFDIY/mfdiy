@@ -1,0 +1,34 @@
+{
+  "name": "@mfdiy/site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The landing page at https://mfdiy.app, with a live MFD on a scripted flight.",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mfdiy/adapter-star-citizen": "0.0.0",
+    "@mfdiy/instruments": "0.0.0",
+    "@mfdiy/schema": "0.0.0",
+    "@mfdiy/ui": "0.0.0",
+    "@vanilla-extract/css": "^1.18.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router": "^7.10.0"
+  },
+  "devDependencies": {
+    "@mfdiy/config": "0.0.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vanilla-extract/vite-plugin": "^5.1.4",
+    "@vitejs/plugin-react": "^5.1.4",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^5.1.2"
+  }
+}

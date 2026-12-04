@@ -1,0 +1,102 @@
+import type { SignalValue, SignalValues } from '@mfdiy/schema';
+
+import { HISTORY_SECONDS, SignalHistory } from '@mfdiy/instruments';
+
+import { flightAt } from './flight.js';
+
+/** As often as the game sends a frame: about 20 times a second. */
+const TICK_MS = 50;
+
+/** Where the flight starts, in seconds: already climbing, so the hero moves from the first frame. */
+const START_SECONDS = 9;
+
+/**
+ * The hero's telemetry: the scripted flight played at the game's rate, with each number's history
+ * recorded as the app's `TelemetryStore` does, and the history before the start filled in, so the
+ * widgets' history is there from the first frame. Holding freezes it.
+ */
+export class FlightStore {
+  #elapsed = START_SECONDS;
+  #histories = new Map<string, SignalHistory>();
+  #last = 0;
+  #listeners = new Set<() => void>();
+  #timer: ReturnType<typeof setInterval> | undefined;
+  #values: SignalValues;
+  #version = 0;
+
+  constructor(now = performance.now()) {
+    const steps = Math.floor((HISTORY_SECONDS * 1000) / TICK_MS);
+
+    for (let step = steps; step > 0; step--) {
+      this.#record(START_SECONDS - (step * TICK_MS) / 1000, now - step * TICK_MS);
+    }
+
+    this.#values = this.#record(START_SECONDS, now);
+  }
+
+  /** The number's recorded history, for widgets that show one (0018). */
+  history(signal: string): SignalHistory | undefined {
+    return this.#histories.get(signal);
+  }
+
+  /** Plays the flight on; holding again resumes where it was. */
+  play() {
+    if (this.#timer === undefined) {
+      this.#last = performance.now();
+      this.#timer = setInterval(() => this.#tick(), TICK_MS);
+    }
+  }
+
+  /** Freezes the flight. */
+  hold() {
+    clearInterval(this.#timer);
+    this.#timer = undefined;
+  }
+
+  subscribe = (listener: () => void) => {
+    this.#listeners.add(listener);
+
+    return () => {
+      this.#listeners.delete(listener);
+    };
+  };
+
+  /** Changes on every frame, for `useSyncExternalStore`. */
+  version = () => this.#version;
+
+  value(signal: string): SignalValue {
+    return this.#values[signal] ?? null;
+  }
+
+  #record(seconds: number, time: number): SignalValues {
+    const values = flightAt(seconds);
+
+    for (const [signal, value] of Object.entries(values)) {
+      if (typeof value === 'number') {
+        let history = this.#histories.get(signal);
+
+        if (!history) {
+          history = new SignalHistory();
+          this.#histories.set(signal, history);
+        }
+
+        history.push(time, value);
+      }
+    }
+
+    return values;
+  }
+
+  #tick() {
+    const now = performance.now();
+
+    this.#elapsed += (now - this.#last) / 1000;
+    this.#last = now;
+    this.#values = this.#record(this.#elapsed, now);
+    this.#version++;
+
+    for (const listener of this.#listeners) {
+      listener();
+    }
+  }
+}

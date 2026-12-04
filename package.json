@@ -15,7 +15,8 @@
   "type": "module",
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "site"
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",

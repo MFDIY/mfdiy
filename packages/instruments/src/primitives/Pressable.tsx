@@ -22,6 +22,8 @@ export type PressableProps = {
    * specimen shows each state as it first appears (the theme editor, 0028).
    */
   frozen?: boolean | undefined;
+  /** Names it for assistive technology, where its content doesn't, such as a Light's legend (its `role="status"` hides it). */
+  label?: string | undefined;
   onPress: () => void;
   /**
    * A tap's ripple held still, partway spread, from this point: shares of the widget's width and
@@ -46,6 +48,7 @@ export function Pressable({
   current = false,
   disabled = false,
   frozen = false,
+  label,
   onPress,
   ripple: heldRipple,
   status = 'idle'
@@ -81,6 +84,7 @@ export function Pressable({
       {...handlers}
       aria-current={current ? 'page' : undefined}
       aria-disabled={disabled ? true : undefined}
+      aria-label={label}
       className={[styles.cornerBox, styles.pressable]}
       data-frozen={frozen ? '' : undefined}
       data-rim={rim}

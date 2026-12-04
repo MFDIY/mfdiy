@@ -1,7 +1,7 @@
 # 0003: Tech stack and styling architecture
 
 - **Status:** Accepted
-- **Date:** 2026-11-24 (updated 2026-11-28, when the Windows download was built: a zip first)
+- **Date:** 2026-11-24 (updated 2026-11-28, when the Windows download was built: a zip first; 2026-12-04: the site is built from the app's packages)
 
 ## Decision
 
@@ -71,7 +71,7 @@ Players on Windows get the bridge as **one zip, with Node in it**, so nothing ne
 
 ## Consequences
 
-- **The bridge serves the app on the LAN.** A page served over HTTPS (such as GitHub Pages) can't open an unencrypted `ws://` connection to a LAN IP; browsers block it as mixed content. So the builder and display are served by the bridge over HTTP on the LAN, the same origin as the WebSocket. The public site carries marketing material and a demo running on simulated data.
+- **The bridge serves the app on the LAN.** A page served over HTTPS (such as GitHub Pages) can't open an unencrypted `ws://` connection to a LAN IP; browsers block it as mixed content. So the builder and display are served by the bridge over HTTP on the LAN, the same origin as the WebSocket. The public site carries marketing material and a demo running on simulated data. **The site is built from the same packages as the app** (2026-12-04): a workspace, `site/`, built with Vite by the Pages workflow, so its MFD is the real widgets, in the real themes, on a scripted flight, never a drawing of them that drifts from the product.
 - Shared themes are **untrusted input**. Every token value is validated against its type (colour, length, number, font family, ...). Free-form values such as `url()` are rejected outside the asset mechanism, so a shared theme can't load remote content or track its users.
 - Token names and theme JSON form a versioned public format. Renaming a token requires a schema version bump and a migration.
 - Storybook is used for `packages/ui`, `packages/instruments` and `packages/builder`, and components are developed there first, in isolation. For instruments it doubles as the theme playground.

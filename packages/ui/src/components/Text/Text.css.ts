@@ -5,7 +5,7 @@ import { designSystem } from '../../styles/design-system.js';
 export const root = style({});
 
 /**
- * Four variants, and more only when a screen needs them (0022). They set typography only: colour
+ * Five variants (the fifth only for the landing page), and more only when a screen needs them (0022). They set typography only: colour
  * is the `color` prop, so a label inside a button takes the button's colour.
  */
 export const variants = styleVariants({
@@ -28,6 +28,11 @@ export const variants = styleVariants({
   heading: [
     root,
     designSystem({ fontSize: 'heading', fontWeight: 'bold', letterSpacing: 'none', lineHeight: 'heading' })
+  ],
+  /** The landing page's headline. */
+  display: [
+    root,
+    designSystem({ fontSize: 'display', fontWeight: 'bold', letterSpacing: 'none', lineHeight: 'heading' })
   ]
 });
 
