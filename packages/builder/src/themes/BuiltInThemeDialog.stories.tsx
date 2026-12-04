@@ -9,7 +9,7 @@ const meta = {
   title: 'Builder / BuiltInThemeDialog',
   component: BuiltInThemeDialog,
   args: {
-    name: 'Phosphor',
+    name: 'Ice',
     onClose: fn(),
     onDuplicate: fn(),
     onNew: fn()
@@ -26,7 +26,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Choosing Phosphor on the Themes tab. */
+/** Choosing Ice on the Themes tab. */
 export const Default = {} satisfies Story;
 
 /** On a phone. */

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { phosphor } from '@mfdiy/instruments';
+import { ice } from '@mfdiy/instruments';
 import { Box, ScrollContainer } from '@mfdiy/ui/components';
 import { fn } from 'storybook/test';
 
@@ -14,7 +14,7 @@ const meta = {
   },
   args: {
     onPick: fn(),
-    values: phosphor
+    values: ice
   },
   decorators: [
     Story => (

@@ -11,7 +11,7 @@ import { root } from './root.css.js';
 import { builtInThemes } from './themes.js';
 
 export type ThemePreviewProps = {
-  /** Defaults to the first built-in theme, Phosphor. */
+  /** Defaults to the first built-in theme, Ice. */
   theme?: Theme | undefined;
 };
 

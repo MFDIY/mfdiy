@@ -13,28 +13,17 @@ import { mfdiy } from '@mfdiy/ui';
 import { describe, expect, it } from 'vitest';
 
 import { contrast, distance } from './scales.js';
-import {
-  amberCrt,
-  iceCandidate,
-  paper,
-  phosphor,
-  shownTheme,
-  skyCandidate,
-  tealCandidate,
-  themeOptions
-} from './themes.js';
+import { amberCrt, ice, paper, phosphorCrt, shownTheme, themeOptions } from './themes.js';
 
 /** Neighbouring steps closer than this read as the same colour, and the scale stops being useful (0022). */
 const MINIMUM_STEP_GAP = 0.04;
 
 const themes = {
   mfdiy,
-  Phosphor: phosphor,
+  Ice: ice,
+  'Phosphor CRT': phosphorCrt.tokens,
   'Amber CRT': amberCrt.tokens,
-  Paper: paper.tokens,
-  Ice: iceCandidate.tokens,
-  Teal: tealCandidate.tokens,
-  Sky: skyCandidate.tokens
+  Paper: paper.tokens
 } as Record<string, Partial<Record<TokenName, string>>>;
 
 describe.each(Object.entries(themes))('%s', (_, values) => {
@@ -131,8 +120,8 @@ describe('shownTheme', () => {
     expect(shownTheme({ pages: { 'page-1': 'paper' }, profile: 'amber-crt' }, 'page-2').id).toBe('amber-crt');
   });
 
-  it('falls back to Phosphor', () => {
-    expect(shownTheme(undefined, 'page-1').theme.name).toBe('Phosphor');
+  it('falls back to Ice', () => {
+    expect(shownTheme(undefined, 'page-1').theme.name).toBe('Ice');
   });
 
   it("skips a theme that doesn't exist", () => {
