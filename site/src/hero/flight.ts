@@ -22,7 +22,7 @@ export const GEAR_UP = 7;
 
 /*
  * An SCM hop, in keys: lift off and creep up to speed, boost through a turn (all of it in 10 s, past
- * 7 g) to 670 m/s, reached after 8 s, drift back down to SCM's 420 m/s, approach decoupled with the gear down, land and refuel.
+ * 7 g) to 670 m/s, reached after 8 s, drift back down to SCM's 420 m/s, pushing over twice (below 0 g), approach decoupled with the gear down, land and refuel.
  */
 const speed: Key[] = [
   [0, 0],
@@ -68,6 +68,20 @@ const boostPull: Key[] = [
   [BOOST_START + BOOST_SECONDS + 0.3, 0]
 ];
 
+/** When the pilot pushes the nose over, hard enough to warn, and again more gently. */
+export const MANOEUVRE = 32;
+
+/** Pushing over: sudden dips in G-force, below zero, on top of what speeding up or slowing down takes. */
+const pushOver: Key[] = [
+  [MANOEUVRE - 0.5, 0],
+  [MANOEUVRE, -5.4],
+  [MANOEUVRE + 0.6, -5.2],
+  [MANOEUVRE + 1.2, 0],
+  [MANOEUVRE + 5, 0],
+  [MANOEUVRE + 5.4, -3.1],
+  [MANOEUVRE + 5.9, 0]
+];
+
 /** Boost: full until it's used, empty 10 s later, then recharging after a pause, full again by the loop's end. */
 function boostAt(t: number): number {
   const used = t - BOOST_START;
@@ -94,7 +108,7 @@ function gForceAt(t: number): number {
   const step = 0.05;
   const acceleration = (speedAt(t + step) - speedAt(t - step)) / (2 * step);
 
-  return Math.max(Math.hypot(1, acceleration / 9.81), along(boostPull, t));
+  return Math.max(Math.hypot(1, acceleration / 9.81), along(boostPull, t)) + along(pushOver, t);
 }
 
 /** The Flight page's signals, `seconds` into its flight; it loops every `FLIGHT_SECONDS`. */
@@ -104,7 +118,7 @@ export function flightAt(seconds: number): SignalValues {
 
   return {
     'flight.boost': boostAt(t),
-    'flight.g-force': Math.max(0, gForceAt(t) + (flying ? jitter(t, 0.04) : 0)),
+    'flight.g-force': gForceAt(t) + (flying ? jitter(t, 0.04) : 0),
     'flight.speed': Math.max(0, speedAt(t) + (flying ? jitter(t * 1.3, 1.6) : 0)),
     'fuel.hydrogen': Math.min(100, along(hydrogen, t)),
     'ifcs.decoupled': t >= APPROACH && t < TOUCHDOWN,

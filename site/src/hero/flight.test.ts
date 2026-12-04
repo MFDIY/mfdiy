@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { COMBAT_SECONDS, combatAt, FIGHT_ENDS, HITS, LOCK_SECONDS } from './combat.js';
 import { demoProfile } from './demoProfile.js';
-import { BOOST_SECONDS, BOOST_START, FLIGHT_SECONDS, flightAt } from './flight.js';
+import { BOOST_SECONDS, BOOST_START, FLIGHT_SECONDS, flightAt, MANOEUVRE } from './flight.js';
 
 const frames = (seconds: number) => Array.from({ length: seconds * 20 }, (_, frame) => frame / 20);
 
@@ -74,6 +74,15 @@ describe('the Flight page', () => {
         expect(g, `${t} s`).toBeLessThan(7);
       }
     }
+  });
+
+  it('pushes over below −3 g suddenly, and only for a moment', () => {
+    const negative = frames(FLIGHT_SECONDS).filter(t => Number(flightAt(t)['flight.g-force']) <= -3);
+
+    expect(negative.length).toBeGreaterThan(0);
+    expect(Math.min(...negative)).toBeGreaterThanOrEqual(MANOEUVRE - 0.5);
+    expect(Math.max(...negative)).toBeLessThanOrEqual(MANOEUVRE + 1.2);
+    expect(Number(flightAt(MANOEUVRE - 0.6)['flight.g-force'])).toBeGreaterThan(1);
   });
 
   it.each([
