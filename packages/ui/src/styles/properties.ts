@@ -137,6 +137,7 @@ export const fontSize = {
   body: v['font.size.body'],
   value: v['font.size.value'],
   heading: v['font.size.heading'],
+  display: v['font.size.display'],
   inherit: 'inherit'
 } as const;
 
@@ -334,6 +335,7 @@ export const width = {
   control: v['size.control'],
   column: v['size.column'],
   columns: v['size.columns'],
+  page: v['size.page'],
   panel: v['size.panel'],
   tab: v['size.tab'],
   'canvas.handle': v['size.canvas.handle'],

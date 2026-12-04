@@ -73,6 +73,8 @@ export const chromeTokens = {
   'font.size.body': '12px',
   'font.size.value': '13px',
   'font.size.heading': '15px',
+  /** The landing page's headline, the one size larger than a heading (`site/`). */
+  'font.size.display': '34px',
   'font.weight.regular': '400',
   'font.weight.bold': '600',
   'tracking.label': mfdiy['label.tracking'],
@@ -98,6 +100,8 @@ export const chromeTokens = {
   'size.column': '320px',
   /** Two such columns side by side, where they fit (0028). */
   'size.columns': '640px',
+  /** The widest the landing page's content gets (`site/`). */
+  'size.page': '1120px',
   /** The widest a tab gets; a longer name is cut short with an ellipsis. */
   'size.tab': '110px',
   'border.hairline': '1px',

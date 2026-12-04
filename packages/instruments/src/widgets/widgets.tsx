@@ -22,12 +22,21 @@ function inputLabel(props: WidgetProps, input: string, fallback: string): string
   return readOption(props, 'label', '') || props.inputs[input]?.signal.label || fallback;
 }
 
-/** Any widget with an action can be pressed; every widget keeps the room for its corners (0018). */
-function pressable(props: WidgetProps, content: ReactElement): ReactElement {
+/**
+ * Any widget with an action can be pressed; every widget keeps the room for its corners (0018).
+ * Pressable, it's named by the label it shows, which a Light's legend can't do by itself.
+ */
+function pressable(props: WidgetProps, label: string, content: ReactElement): ReactElement {
   const { action } = props;
 
   return action ? (
-    <Pressable current={action.current} disabled={!action.available} onPress={action.trigger} status={action.status}>
+    <Pressable
+      current={action.current}
+      disabled={!action.available}
+      label={label}
+      onPress={action.trigger}
+      status={action.status}
+    >
       {content}
     </Pressable>
   ) : (
@@ -58,13 +67,12 @@ function lightTint(input: ResolvedInput | undefined): LightTint {
 }
 
 function LightWidget(props: WidgetProps) {
+  const label = inputLabel(props, 'value', props.action?.label ?? 'Light');
+
   return pressable(
     props,
-    <Light
-      label={inputLabel(props, 'value', props.action?.label ?? 'Light')}
-      state={lightState(props.inputs['value'])}
-      tint={lightTint(props.inputs['value'])}
-    />
+    label,
+    <Light label={label} state={lightState(props.inputs['value'])} tint={lightTint(props.inputs['value'])} />
   );
 }
 
@@ -89,14 +97,16 @@ function BarWidget(props: WidgetProps) {
         readOption(props, 'highEnd', '') || endOf(max, format.decimals)
       ] as const)
     : undefined;
+  const label = inputLabel(props, 'value', 'Bar');
 
   return pressable(
     props,
+    label,
     <Bar
       characters={signal ? longestValue(signal, format) : undefined}
       decimals={format.decimals}
       ends={ends}
-      label={inputLabel(props, 'value', 'Bar')}
+      label={label}
       max={max}
       min={min}
       number={number}
@@ -136,14 +146,16 @@ function ReadoutWidget(props: WidgetProps) {
   const format = { decimals: readOption(props, 'decimals', 0), digits: readOption(props, 'digits', 0) };
   const shown = useShownNumber(input, format);
   const characters = input ? longestValue(input.signal, format) : undefined;
+  const label = inputLabel(props, 'value', 'Readout');
 
   return pressable(
     props,
+    label,
     <Readout
       boxed={readOption(props, 'boxed', true)}
       characters={characters}
       decimals={format.decimals}
-      label={inputLabel(props, 'value', 'Readout')}
+      label={label}
       state={input?.state ?? 'normal'}
       surface={historyOf(input)}
       unit={unit}
@@ -154,13 +166,12 @@ function ReadoutWidget(props: WidgetProps) {
 
 function LabelWidget(props: WidgetProps) {
   const align = readOption<string>(props, 'align', 'center');
+  const text = readOption(props, 'label', '') || props.action?.label || 'Label';
 
   return pressable(
     props,
-    <Label
-      align={props.action ? 'center' : align === 'start' || align === 'end' ? align : 'center'}
-      text={readOption(props, 'label', '') || props.action?.label || 'Label'}
-    />
+    text,
+    <Label align={props.action ? 'center' : align === 'start' || align === 'end' ? align : 'center'} text={text} />
   );
 }
 

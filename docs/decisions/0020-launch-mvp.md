@@ -24,7 +24,7 @@ Several telemetry tools for the game appeared within days of its telemetry becom
 ### If time allows, in this order
 
 1. Export and import of profiles.
-2. The simulated-data demo on the public site (0003).
+2. The simulated-data demo on the public site (0003). A first part is built (2026-12-04): the landing page's hero is a live page of real widgets on a scripted flight, in a few handpicked standard themes; editing it there is not.
 3. Vertical bar.
 4. Dial.
 

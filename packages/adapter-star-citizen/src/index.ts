@@ -21,6 +21,19 @@ import { starterDocuments } from './starterDocuments.js';
 /** Drafts until real frames show what players need, as are the steady numbers' limits; users change them per widget (0023). */
 const runningLow: Thresholds = { low: { warning: 25, critical: 10 } };
 
+const overheating: Thresholds = { high: { warning: 80, critical: 95 } };
+
+const temperature = (id: string, label: string, group: string): SignalDefinition => ({
+  id,
+  label,
+  group,
+  kind: 'number',
+  min: 0,
+  max: 120,
+  unit: '°C',
+  thresholds: overheating
+});
+
 const percent = (id: string, label: string, group: string, thresholds?: Thresholds): SignalDefinition => ({
   id,
   label,
@@ -95,6 +108,36 @@ const signals: SignalDefinition[] = [
   flag('ifcs.esp', 'ESP', 'Flight assist'),
   flag('ifcs.g-safe', 'G-safe', 'Flight assist'),
   flag('ifcs.cruise', 'Cruise control', 'Flight assist'),
+  {
+    id: 'weapons.ammo',
+    label: 'Ammo',
+    group: 'Weapons',
+    kind: 'number',
+    min: 0,
+    max: 10_000,
+    unbounded: true
+  },
+  {
+    id: 'weapons.missiles',
+    label: 'Missiles',
+    group: 'Weapons',
+    kind: 'number',
+    min: 0,
+    max: 8,
+    counts: true
+  },
+  temperature('coolers.1.temperature', 'Cooler 1 temperature', 'Coolers'),
+  temperature('coolers.2.temperature', 'Cooler 2 temperature', 'Coolers'),
+  {
+    id: 'combat.incoming-missiles',
+    label: 'Incoming missiles',
+    group: 'Combat',
+    kind: 'number',
+    min: 0,
+    max: 8,
+    counts: true,
+    thresholds: { high: { critical: 1 } }
+  },
   flag('vehicle.gear-down', 'Landing gear down', 'Vehicle'),
   flag('vehicle.lights', 'Lights', 'Vehicle'),
   flag('vehicle.doors-open', 'Doors open', 'Vehicle'),
