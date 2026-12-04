@@ -4,8 +4,7 @@ import { Box } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { useRef } from 'react';
 
-import { zeros } from './Digits.css.js';
-import { Digits, type ReadoutNumber } from './Digits.js';
+import { Dashes, Digits, numberWidth, type ReadoutNumber } from './Digits.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
 import * as styles from './Readout.css.js';
@@ -25,6 +24,8 @@ export type ReadoutProps = {
    * width without shrinking or growing as the value changes. A longer value still fits; it shrinks.
    */
   characters?: number | undefined;
+  /** How many of a number's places are decimals, so with no value yet those dashes are smaller too. */
+  decimals?: number | undefined;
   label: string;
   state?: ReadoutState | undefined;
   /** Drawn as the readout's surface, under its label and value, e.g. the value's history (`Trace`). */
@@ -42,7 +43,7 @@ function lengthOf(value: ReadoutNumber | string | null): number {
     return 1;
   }
 
-  return typeof value === 'string' ? value.length : (value.sign + value.zeros + value.digits).length;
+  return typeof value === 'string' ? value.length : numberWidth(value);
 }
 
 /**
@@ -50,7 +51,16 @@ function lengthOf(value: ReadoutNumber | string | null): number {
  * gets the whole width, and the value sits at the bottom, so a row of readouts lines up; in a wide,
  * low cell the label moves to its left. Digits roll into place on drums; critical blinks (0018).
  */
-export function Readout({ boxed = false, characters, label, state = 'normal', surface, unit, value }: ReadoutProps) {
+export function Readout({
+  boxed = false,
+  characters,
+  decimals,
+  label,
+  state = 'normal',
+  surface,
+  unit,
+  value
+}: ReadoutProps) {
   const size = Math.max(characters ?? 0, lengthOf(value), 1);
   const kind = value === null || typeof value === 'object' ? 'number' : 'text';
   const frame = useRef<HTMLDivElement>(null);
@@ -88,9 +98,7 @@ export function Readout({ boxed = false, characters, label, state = 'normal', su
         whiteSpace='nowrap'
       >
         {value === null ? (
-          <Box className={zeros} tagName='span'>
-            {'-'.repeat(characters ?? 1)}
-          </Box>
+          <Dashes decimals={decimals} width={characters ?? 1} />
         ) : typeof value === 'string' ? (
           <Box minWidth='none' overflow='hidden' tagName='span' textOverflow='ellipsis'>
             {value}

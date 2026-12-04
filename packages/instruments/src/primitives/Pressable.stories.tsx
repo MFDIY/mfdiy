@@ -48,7 +48,7 @@ export const LitButton = {
   args: { children: <Light label='Gear' state='on' /> }
 } satisfies Story;
 
-const speed = { digits: '212', sign: '', value: 212, zeros: '0' };
+const speed = { digits: '212', fraction: '', sign: '', value: 212, zeros: '0' };
 
 /**
  * Every widget keeps a corner box, so one with an action lines up with one without (0018): the
@@ -69,7 +69,7 @@ export const AllWidgets: Story = {
         label='Shield front'
         max={100}
         min={0}
-        number={{ digits: '62', sign: '', value: 62, zeros: '' }}
+        number={{ digits: '62', fraction: '', sign: '', value: 62, zeros: '' }}
         orientation='horizontal'
         unit='%'
         value={62}

@@ -2,15 +2,17 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 
 import { Box } from '@mfdiy/ui/components';
-import { Fragment } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 
 import { applyTokens } from '../theme/applyTokens.js';
 import { root } from '../theme/root.css.js';
 import { findStorybookTheme } from '../theme/storybookThemes.js';
 import { formatNumber } from '../widgets/format.js';
 
-import { Comparison } from './Comparison.js';
+import { Bar } from './Bar.js';
+import { Comparison, STORY_CELL } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
+import { numberWidth } from './Digits.js';
 import { Pressable } from './Pressable.js';
 import { Readout, readoutStates, type ReadoutProps } from './Readout.js';
 import { mfdFrame } from './mfdFrame.js';
@@ -22,6 +24,7 @@ const meta = {
   argTypes: {
     boxed: { control: { type: 'boolean' } },
     characters: { control: { type: 'number', min: 0, max: 16 } },
+    decimals: { control: { type: 'number', min: 0, max: 3 } },
     label: { control: { type: 'text' } },
     state: { control: 'select', options: readoutStates },
     unit: { control: { type: 'text' } },
@@ -30,6 +33,7 @@ const meta = {
   args: {
     boxed: false,
     characters: undefined,
+    decimals: undefined,
     label: 'Readout',
     state: undefined,
     unit: undefined,
@@ -163,5 +167,124 @@ export const States: Story = {
       size={{ columns: 4, rows: 2 }}
       themeName={String(context.globals['theme'] ?? '')}
     />
+  )
+};
+
+type DecimalValues = { gForce: number; hull: number; shield: number; track: number };
+
+const stillValues: DecimalValues = { gForce: -2.45, hull: 6.5, shield: 72.5, track: 52.5 };
+
+/** The values at a moment: each drifts around its still value at its own pace, the g-force jittering too. */
+function valuesAt(seconds: number): DecimalValues {
+  return {
+    gForce: stillValues.gForce + 1.2 * Math.sin(seconds * 0.9) + 0.04 * Math.sin(seconds * 23),
+    hull: stillValues.hull + 2 * Math.sin(seconds * 0.7),
+    shield: stillValues.shield + 8 * Math.sin(seconds * 0.5),
+    track: stillValues.track + 20 * Math.sin(seconds * 0.3)
+  };
+}
+
+const TICK_MS = 100;
+
+/** Stories only: the values, changing 10 times a second, as telemetry does. */
+function useDriftingValues(): DecimalValues {
+  const [values, setValues] = useState(stillValues);
+
+  useEffect(() => {
+    const start = performance.now();
+    const timer = setInterval(() => setValues(valuesAt((performance.now() - start) / 1000)), TICK_MS);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  return values;
+}
+
+function decimalCases(values: DecimalValues): { content: ReactNode; name: string; rows: number }[] {
+  const gForce = {
+    characters: numberWidth(en(-5, { decimals: 2 })),
+    label: 'G-force',
+    unit: 'g',
+    value: en(values.gForce, { decimals: 2 })
+  };
+  const shield = {
+    characters: numberWidth(en(100, { decimals: 1 })),
+    label: 'Shield front',
+    max: 100,
+    min: 0,
+    unit: '%'
+  };
+  const tenths = (value: number) => en(value, { decimals: 1 });
+
+  return [
+    { name: 'Readout', rows: 3, content: <Readout {...gForce} boxed /> },
+    { name: 'Warning', rows: 3, content: <Readout {...gForce} boxed state='warning' /> },
+    { name: 'Critical', rows: 3, content: <Readout {...gForce} boxed state='critical' /> },
+    { name: 'Bare', rows: 3, content: <Readout {...gForce} /> },
+    { name: 'No value', rows: 3, content: <Readout {...gForce} boxed decimals={2} value={null} /> },
+    {
+      name: 'Bar',
+      rows: 3,
+      content: <Bar {...shield} ends={['0', '100']} number={tenths(values.shield)} value={values.shield} />
+    },
+    {
+      name: 'Bar, critical',
+      rows: 3,
+      content: <Bar {...shield} ends={['0', '100']} number={tenths(values.hull)} state='critical' value={values.hull} />
+    },
+    {
+      name: 'Bar, over its track',
+      rows: 1,
+      content: <Bar {...shield} number={tenths(values.track)} value={values.track} />
+    },
+    {
+      name: 'Bar, no value',
+      rows: 3,
+      content: <Bar {...shield} decimals={1} ends={['0', '100']} number={null} value={null} />
+    }
+  ];
+}
+
+function DecimalsExamples({ themeName, values }: { themeName: string; values: DecimalValues }) {
+  const theme = findStorybookTheme(themeName);
+
+  return (
+    <Box className={root} cssVariables={applyTokens(theme?.tokens)} padding='4x'>
+      <div style={{ alignItems: 'start', display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+        {decimalCases(values).map(entry => (
+          <div key={entry.name} style={{ display: 'grid', gap: '4px' }}>
+            <div style={{ font: '12px monospace', opacity: 0.7 }}>{entry.name}</div>
+            <div style={{ height: `${entry.rows * STORY_CELL}px`, width: `${5 * STORY_CELL}px` }}>
+              <CornerBox>{entry.content}</CornerBox>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Box>
+  );
+}
+
+function LiveDecimals({ themeName }: { themeName: string }) {
+  return <DecimalsExamples themeName={themeName} values={useDriftingValues()} />;
+}
+
+/**
+ * Decimals without a decimal separator (0018): smaller, on the whole digits' baseline, and counted
+ * smaller when a widget sizes its digits, on a Readout in every state and on Bars, including one too
+ * short for anything but its track; with no value yet, their dashes are smaller too. The values
+ * change 10 times a second, so the decimals' drums roll.
+ */
+export const Decimals: Story = {
+  tags: ['!autodocs', '!visual'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => <LiveDecimals themeName={String(context.globals['theme'] ?? '')} />
+};
+
+/** `Decimals` held still, for its screenshot. */
+export const DecimalsStill: Story = {
+  tags: ['!autodocs', '!dev'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => (
+    <DecimalsExamples themeName={String(context.globals['theme'] ?? '')} values={stillValues} />
   )
 };

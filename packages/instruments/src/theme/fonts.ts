@@ -13,6 +13,11 @@ import '@fontsource/space-mono';
 export type BundledFontFace = {
   /** How wide its digits are, as a share of its size (tabular figures), so values fill their width. */
   advance: number;
+  /**
+   * How far its digits' baseline sits above the bottom of a line set solid, as a share of its size,
+   * so smaller decimals sit on the whole digits' baseline (0018); measured in Chromium.
+   */
+  baseline: number;
   /** The family its files register, as CSS takes it. */
   family: string;
 };
@@ -24,14 +29,14 @@ export type BundledFontFace = {
  * the scripts it shows are fetched.
  */
 export const bundledFontFaces: Record<BundledFont, BundledFontFace> = {
-  'Martian Mono': { advance: 0.65, family: "'Martian Mono'" },
-  'Azeret Mono': { advance: 0.65, family: "'Azeret Mono Variable'" },
-  'Barlow Condensed': { advance: 0.434, family: "'Barlow Condensed'" },
-  'IBM Plex Mono': { advance: 0.6, family: "'IBM Plex Mono'" },
-  'JetBrains Mono': { advance: 0.6, family: "'JetBrains Mono Variable'" },
-  Jost: { advance: 0.58, family: "'Jost Variable'" },
-  Oxanium: { advance: 0.578, family: "'Oxanium Variable'" },
-  Saira: { advance: 0.62, family: "'Saira Variable'" },
-  'Space Grotesk': { advance: 0.62, family: "'Space Grotesk Variable'" },
-  'Space Mono': { advance: 0.612, family: "'Space Mono'" }
+  'Martian Mono': { advance: 0.65, baseline: 0.1, family: "'Martian Mono'" },
+  'Azeret Mono': { advance: 0.65, baseline: 0.147, family: "'Azeret Mono Variable'" },
+  'Barlow Condensed': { advance: 0.434, baseline: 0.1, family: "'Barlow Condensed'" },
+  'IBM Plex Mono': { advance: 0.6, baseline: 0.125, family: "'IBM Plex Mono'" },
+  'JetBrains Mono': { advance: 0.6, baseline: 0.14, family: "'JetBrains Mono Variable'" },
+  Jost: { advance: 0.58, baseline: 0.153, family: "'Jost Variable'" },
+  Oxanium: { advance: 0.578, baseline: 0.21, family: "'Oxanium Variable'" },
+  Saira: { advance: 0.62, baseline: 0.152, family: "'Saira Variable'" },
+  'Space Grotesk': { advance: 0.62, baseline: 0.154, family: "'Space Grotesk Variable'" },
+  'Space Mono': { advance: 0.612, baseline: 0.121, family: "'Space Mono'" }
 };

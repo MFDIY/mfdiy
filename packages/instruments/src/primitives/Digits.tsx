@@ -4,15 +4,28 @@ import { memo, useRef, useState, type TransitionEvent } from 'react';
 
 import * as styles from './Digits.css.js';
 import { drumLines, drumReach, type BlurLevel } from './Digits.css.js';
+import { FRACTION_SCALE } from './sizes.js';
 import { TRANSITION_MS } from './styleHelpers.js';
 
-/** A number split for display: its sign, the leading zeros drawn dim, then the digits that count (0022). */
+/**
+ * A number split for display: its sign, the leading zeros drawn dim, then the whole digits that
+ * count (0022), and its decimals, without the separator, as `Digits` sets them apart (0018).
+ */
 export type ReadoutNumber = {
   digits: string;
+  fraction: string;
   sign: string;
   value: number;
   zeros: string;
 };
+
+/**
+ * How many characters wide a number is drawn, its decimals counting `FRACTION_SCALE` each, so a
+ * widget sizes its digits to fill the width it has (0018).
+ */
+export function numberWidth(number: ReadoutNumber): number {
+  return (number.sign + number.zeros + number.digits).length + number.fraction.length * FRACTION_SCALE;
+}
 
 const DRUM_TEXT = Array.from({ length: drumLines }, (_, index) => (10 - (index % 10)) % 10).join(' ');
 /** How long a roll takes, in seconds: the same on every MFD (`TRANSITION_MS`, 0022). */
@@ -137,32 +150,65 @@ const Drum = memo(function Drum({ count, dim }: { count: number; dim: boolean })
 
 /**
  * A number's digits on drums, its leading zeros dim (0022), as the Readout and the Bar show them
- * (0018). Inherits its size and colour.
+ * (0018). Its decimals follow its whole digits without a separator, smaller (`fraction`), so they
+ * read as the least of the number. Inherits its size and colour; it's as wide as `numberWidth`
+ * characters.
  */
 export function Digits({ number }: { number: ReadoutNumber }) {
-  const characters = [...(number.zeros + number.digits)];
-  const digits = characters.filter(character => /\d/.test(character)).join('');
+  const whole = [...(number.zeros + number.digits)];
+  const digits = [...whole, ...number.fraction].filter(character => /\d/.test(character)).join('');
+  const places = whole.length + number.fraction.length;
   let digitsSeen = 0;
+
+  function drum(character: string, index: number, dim: boolean) {
+    const place = places - index;
+
+    if (!/\d/.test(character)) {
+      return (
+        <Box className={dim ? styles.zeros : undefined} key={`mark-${place}`} tagName='span'>
+          {character}
+        </Box>
+      );
+    }
+
+    digitsSeen += 1;
+
+    return <Drum count={Number(digits.slice(0, digitsSeen))} dim={dim} key={`digit-${place}`} />;
+  }
 
   return (
     <>
       {number.sign}
-      {characters.map((character, index) => {
-        const dim = index < number.zeros.length;
-        const place = characters.length - index;
+      {whole.map((character, index) => drum(character, index, index < number.zeros.length))}
+      {number.fraction ? (
+        <Box className={styles.fraction} display='inline-flex' tagName='span'>
+          {[...number.fraction].map((character, index) => drum(character, whole.length + index, false))}
+        </Box>
+      ) : null}
+    </>
+  );
+}
 
-        if (!/\d/.test(character)) {
-          return (
-            <Box className={dim ? styles.zeros : undefined} key={`mark-${place}`} tagName='span'>
-              {character}
-            </Box>
-          );
-        }
+/**
+ * A number with no value yet: a dim dash in each place, smaller in its decimals' places as `Digits`
+ * draws them, so nothing jumps when a value arrives (0018). `width` is the number's, in characters
+ * (`numberWidth`).
+ */
+export function Dashes({ decimals = 0, width }: { decimals?: number | undefined; width: number }) {
+  const whole = Math.max(decimals > 0 ? 0 : 1, Math.round(width - decimals * FRACTION_SCALE));
 
-        digitsSeen += 1;
-
-        return <Drum count={Number(digits.slice(0, digitsSeen))} dim={dim} key={`digit-${place}`} />;
-      })}
+  return (
+    <>
+      {whole > 0 ? (
+        <Box className={styles.zeros} tagName='span'>
+          {'-'.repeat(whole)}
+        </Box>
+      ) : null}
+      {decimals > 0 ? (
+        <Box className={[styles.zeros, styles.fraction]} tagName='span'>
+          {'-'.repeat(decimals)}
+        </Box>
+      ) : null}
     </>
   );
 }

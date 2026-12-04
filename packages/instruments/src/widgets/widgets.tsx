@@ -9,7 +9,7 @@ import { Readout } from '../primitives/Readout.js';
 
 import { HistoryRange } from './HistoryRange.js';
 import { HistoryTrace } from './HistoryTrace.js';
-import { formatNumber, formatValue, longestValue } from './format.js';
+import { formatNumberText, formatValue, longestValue } from './format.js';
 import { readOption, type ResolvedInput, type WidgetManifest, type WidgetProps } from './manifest.js';
 import { useShownNumber } from './useShownNumber.js';
 
@@ -70,9 +70,7 @@ function LightWidget(props: WidgetProps) {
 
 /** An end of a bar's scale as a number: whole when it is, otherwise with the value's decimals. */
 function endOf(bound: number, decimals: number): string {
-  const { digits, sign } = formatNumber(bound, { decimals: Number.isInteger(bound) ? 0 : decimals });
-
-  return `${sign}${digits}`;
+  return formatNumberText(bound, { decimals: Number.isInteger(bound) ? 0 : decimals });
 }
 
 function BarWidget(props: WidgetProps) {
@@ -96,6 +94,7 @@ function BarWidget(props: WidgetProps) {
     props,
     <Bar
       characters={signal ? longestValue(signal, format) : undefined}
+      decimals={format.decimals}
       ends={ends}
       label={inputLabel(props, 'value', 'Bar')}
       max={max}
@@ -143,6 +142,7 @@ function ReadoutWidget(props: WidgetProps) {
     <Readout
       boxed={readOption(props, 'boxed', true)}
       characters={characters}
+      decimals={format.decimals}
       label={inputLabel(props, 'value', 'Readout')}
       state={input?.state ?? 'normal'}
       surface={historyOf(input)}

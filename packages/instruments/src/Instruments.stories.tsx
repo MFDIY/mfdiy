@@ -39,7 +39,7 @@ function Showcase({ themeName, tokens }: { themeName: string; tokens?: TokenValu
           label='Shield front'
           max={100}
           min={0}
-          number={{ digits: '92', sign: '', value: 92, zeros: '' }}
+          number={{ digits: '92', fraction: '', sign: '', value: 92, zeros: '' }}
           orientation='horizontal'
           unit='%'
           value={92}
@@ -51,7 +51,7 @@ function Showcase({ themeName, tokens }: { themeName: string; tokens?: TokenValu
           label='Quantum fuel'
           max={100}
           min={0}
-          number={{ digits: '18', sign: '', value: 18, zeros: '' }}
+          number={{ digits: '18', fraction: '', sign: '', value: 18, zeros: '' }}
           orientation='horizontal'
           state='warning'
           thresholds={{ low: { critical: 10, warning: 25 } }}
@@ -64,7 +64,7 @@ function Showcase({ themeName, tokens }: { themeName: string; tokens?: TokenValu
           boxed={tokens !== undefined}
           label='SCM speed'
           unit='m/s'
-          value={{ digits: '212', sign: '', value: 212, zeros: '0' }}
+          value={{ digits: '212', fraction: '', sign: '', value: 212, zeros: '0' }}
         />
       </Box>
       <Pressable onPress={() => {}} ripple={tokens ? { x: 0.1, y: 0.5 } : undefined}>
