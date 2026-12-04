@@ -5,6 +5,7 @@ import {
   resolveToken,
   scaleNames,
   scaleSteps,
+  tokenNames,
   tokens,
   type TokenName
 } from '@mfdiy/schema';
@@ -20,9 +21,8 @@ const MINIMUM_STEP_GAP = 0.04;
 const themes = {
   mfdiy,
   Phosphor: phosphor,
-  // A partial theme: whatever it leaves out comes from the defaults.
-  'Amber CRT': { ...phosphor, ...amberCrt.tokens },
-  Paper: { ...phosphor, ...paper.tokens }
+  'Amber CRT': amberCrt.tokens,
+  Paper: paper.tokens
 } as Record<string, Partial<Record<TokenName, string>>>;
 
 describe.each(Object.entries(themes))('%s', (_, values) => {
@@ -90,6 +90,13 @@ describe.each(Object.entries(checkedThemes))('%s on an MFD', (_, values) => {
 
 describe.each(themeOptions.map(option => [option.theme.name, option.theme] as const))('%s', (_, theme) => {
   // A standard theme is one the theme editor could make: a colour that isn't a step follows one (0028).
+  // Whole, so it never changes when another theme does, and a copy of it is whole too (0028).
+  it('sets every primitive', () => {
+    for (const name of tokenNames.filter(name => tokens[name].tier === 'primitive')) {
+      expect(theme.tokens[name], name).toBeDefined();
+    }
+  });
+
   it('takes every colour from its palette', () => {
     for (const [name, value] of Object.entries(theme.tokens)) {
       if (tokens[name as TokenName].type === 'color' && !isScaleTokenName(name)) {

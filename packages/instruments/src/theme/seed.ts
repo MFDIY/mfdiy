@@ -1,6 +1,7 @@
-import type { TokenValues } from '@mfdiy/schema';
+import { isScaleTokenName, type TokenValues } from '@mfdiy/schema';
 
 import { colourScale, hexToOklch, neutralScale, oklchToHex, scaleTokens } from './scales.js';
+import { phosphor } from './themes.js';
 
 /** What a new theme starts from (0028): its core colours, one per scale, and whether it's dark or light. */
 export type ThemeSeed = {
@@ -22,6 +23,8 @@ export const seedDefaults = {
   light: { critical: '#b3241b', warning: '#8c5a00' }
 } as const;
 
+const shapeTokens = Object.fromEntries(Object.entries(phosphor).filter(([name]) => !isScaleTokenName(name)));
+
 const MAX_NEUTRAL_CHROMA = 0.05;
 const DEFAULT_NEUTRAL_CHROMA = 0.015;
 
@@ -41,7 +44,8 @@ export function defaultNeutral(accent: string | undefined, light = false): strin
  * A theme's palette from its seed (0028): the nine steps of each of the four scales, built in
  * OKLCH so neighbouring steps stay distinct. The accent, warning and critical are pinned at step
  * 8; the neutral runs from background to text in the neutral's hue, at its strength up to a
- * strongly tinted grey. Everything else in the theme follows the palette.
+ * strongly tinted grey. Every colour in the theme follows the palette. The other primitives are
+ * copied from Phosphor's, so a new theme is whole and never changes when Phosphor does (0028).
  */
 export function seedTokens(seed: ThemeSeed): TokenValues {
   const light = seed.light === true;
@@ -49,6 +53,7 @@ export function seedTokens(seed: ThemeSeed): TokenValues {
   const neutral = hexToOklch(seed.neutral ?? defaultNeutral(seed.accent, light));
 
   return {
+    ...shapeTokens,
     ...scaleTokens('neutral', neutralScale(neutral.h, Math.min(neutral.c, MAX_NEUTRAL_CHROMA), { light })),
     ...scaleTokens('accent', colourScale(seed.accent, { light })),
     ...scaleTokens('warning', colourScale(seed.warning ?? defaults.warning, { light })),

@@ -67,7 +67,7 @@ export const phosphor: PrimitiveTokenValues = {
   'blink.fade': '0'
 };
 
-/** A built-in theme: recolours three scales and leaves everything else to the defaults. */
+/** A standard theme: amber on a dark screen, Phosphor's shapes and red (0020). */
 export const amberCrt: Theme = {
   schema: THEME_SCHEMA_VERSION,
   name: 'Amber CRT',
@@ -100,7 +100,34 @@ export const amberCrt: Theme = {
     'warning.6': '#716329',
     'warning.7': '#9c883b',
     'warning.8': '#ffe066',
-    'warning.9': '#fff6d6'
+    'warning.9': '#fff6d6',
+
+    'critical.1': '#130301',
+    'critical.2': '#240704',
+    'critical.3': '#380e09',
+    'critical.4': '#511811',
+    'critical.5': '#75271d',
+    'critical.6': '#a53b2d',
+    'critical.7': '#e15340',
+    'critical.8': '#ff5f4a',
+    'critical.9': '#ffe4df',
+
+    'font.text': 'Martian Mono',
+    'font.numeric': 'Martian Mono',
+    'label.case': 'uppercase',
+    'label.tracking': '0.12em',
+    'bar.track.tint': '25%',
+    'light.off.tint': '40%',
+    'light.fill': 'off',
+    gap: '1.5cqmin',
+    padding: '0.12',
+    radius: '0.1cqmin',
+    'border.width': '0.13cqmin',
+    'corner.width': '0.26cqmin',
+    'corner.gap': '0.39cqmin',
+    glow: '0.3cqmin',
+    'blink.on': '10',
+    'blink.fade': '0'
   }
 };
 
@@ -155,11 +182,23 @@ export const paper: Theme = {
     'critical.8': '#b3241b',
     'critical.9': '#5d0101',
 
+    'font.text': 'Martian Mono',
+    'font.numeric': 'Martian Mono',
+    'label.case': 'uppercase',
     'label.tracking': '0.08em',
+    'bar.track.tint': '25%',
     'light.off.tint': '30%',
+    'light.fill': 'off',
+    gap: '1.5cqmin',
+    padding: '0.12',
+    radius: '0',
+    'border.width': '0.13cqmin',
+    'corner.width': '0.26cqmin',
+    'corner.gap': '0.39cqmin',
     'light.rim.width': '0.39cqmin',
     glow: '0',
-    radius: '0',
+    'blink.on': '10',
+    'blink.fade': '0',
 
     history: 'neutral.6',
     zeros: 'neutral.3'

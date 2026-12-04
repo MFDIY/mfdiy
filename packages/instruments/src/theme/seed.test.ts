@@ -1,4 +1,4 @@
-import { scaleNames, scaleSteps } from '@mfdiy/schema';
+import { scaleNames, scaleSteps, tokenNames, tokens } from '@mfdiy/schema';
 import { describe, expect, it } from 'vitest';
 
 import { hexToOklch } from './scales.js';
@@ -14,6 +14,14 @@ describe('seedTokens', () => {
       for (const step of scaleSteps) {
         expect(tokens[`${scale}.${step}`]).toMatch(/^#[0-9a-f]{6}$/);
       }
+    }
+  });
+
+  it('gives every primitive, so a new theme is whole', () => {
+    const seeded = seedTokens({ accent });
+
+    for (const name of tokenNames.filter(name => tokens[name].tier === 'primitive')) {
+      expect(seeded[name], name).toBeDefined();
     }
   });
 
