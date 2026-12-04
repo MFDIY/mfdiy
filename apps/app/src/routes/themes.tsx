@@ -28,7 +28,7 @@ import { pickThemeFile, unreadableThemeText } from '../themes/themeFiles.js';
 import { NEW_THEME_NAME, themeFailureText } from '../themes/themeText.js';
 
 const themeFilters = [
-  { label: 'All themes', value: 'all' },
+  { label: 'All', value: 'all' },
   { label: 'Official', value: 'official' },
   { label: 'Custom', value: 'custom' }
 ] as const;
