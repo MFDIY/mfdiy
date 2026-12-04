@@ -53,10 +53,10 @@ export const name = style({
 
 export const lights = style({
   gap: unit(3),
-  gridTemplateRows: 'repeat(2, minmax(0, 1fr))'
+  gridTemplateRows: 'repeat(3, minmax(0, 1fr))'
 });
 
-/** A Light's lens: off, its legend tinted in; lit, a rim and legend in `light.on` (0018). */
+/** A Light's lens: off, its legend tinted in; lit, a rim and legend in `light.on`; critical, filled red (0018). */
 export const light = style({
   backgroundColor: token('light.off.surface'),
   border: `${token('border.width')} solid ${token('line')}`,
@@ -73,6 +73,12 @@ export const light = style({
       boxShadow: `${glow(token('light.on'), token('light.glow'))}, inset ${glow(token('light.on'), token('light.glow'))}, inset 0 0 0 max(0px, calc(${token('light.rim.width')} - ${token('border.width')})) ${token('light.on')}`,
       color: token('light.on.text'),
       textShadow: `0 0 ${token('light.glow')} ${token('light.on')}`
+    },
+    '&[data-critical]': {
+      backgroundColor: token('light.critical'),
+      borderColor: token('light.critical'),
+      boxShadow: glow(token('light.critical'), token('light.critical.glow')),
+      color: token('light.critical.text')
     }
   }
 });
