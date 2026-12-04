@@ -1,3 +1,5 @@
+import type { Binding } from './document.js';
+
 import { describe, expect, it } from 'vitest';
 
 import { createBlankDocument } from './blankDocument.js';
@@ -75,6 +77,19 @@ describe('default thresholds', () => {
 
     expect(filled.pages[0]?.widgets[0]?.bindings?.['value']?.thresholds).toEqual(thresholdSettings(fuel.thresholds));
     expect(filled.pages[0]?.widgets[1]?.bindings?.['value']?.thresholds).toBe(own);
+  });
+
+  it('keeps the rest of a binding it fills in', () => {
+    const document = createBlankDocument('Test', 'game');
+    const page = document.pages[0];
+    const binding: Binding = { signal: 'fuel', history: { seconds: 10 }, steadyUpTo: 1, updatesPerSecond: 4 };
+    const widgets = [{ id: 'a', type: 'bar', bindings: { value: binding } }];
+    const filled = withDefaultThresholds({ ...document, pages: page ? [{ ...page, widgets }] : [] }, [fuel]);
+
+    expect(filled.pages[0]?.widgets[0]?.bindings?.['value']).toEqual({
+      ...binding,
+      thresholds: thresholdSettings(fuel.thresholds)
+    });
   });
 });
 
