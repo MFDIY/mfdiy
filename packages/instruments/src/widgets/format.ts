@@ -1,6 +1,7 @@
 import type { ResolvedInput } from './manifest.js';
-import type { ReadoutNumber } from '../primitives/Readout.js';
 import type { SignalDefinition } from '@mfdiy/schema';
+
+import { numberWidth, type ReadoutNumber } from '../primitives/Digits.js';
 
 export type NumberFormat = {
   decimals?: number | undefined;
@@ -61,19 +62,13 @@ export function formatNumberText(value: number, format: NumberFormat = {}): stri
 
 /**
  * How many characters a signal's values can take, so a widget can size for the longest rather than
- * the one it shows: a number's range as formatted for drums (without a decimal separator), the
- * longest option, or nothing for free text.
+ * the one it shows: a number's range as drawn on drums (`numberWidth`: no decimal separator, the
+ * decimals smaller), the longest option, or nothing for free text.
  */
 export function longestValue(signal: SignalDefinition, format: NumberFormat = {}): number | undefined {
   switch (signal.kind) {
     case 'number':
-      return Math.max(
-        ...[signal.min, signal.max].map(bound => {
-          const parts = formatNumber(bound, format);
-
-          return (parts.sign + parts.zeros + parts.digits + parts.fraction).length;
-        })
-      );
+      return Math.max(...[signal.min, signal.max].map(bound => numberWidth(formatNumber(bound, format))));
     case 'boolean':
       return Math.max('ON'.length, 'OFF'.length);
     case 'enum':

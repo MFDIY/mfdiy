@@ -4,6 +4,7 @@ import { createContext, memo, useContext, useRef, useState, type TransitionEvent
 
 import * as styles from './Digits.css.js';
 import { drumLines, drumReach, type BlurLevel } from './Digits.css.js';
+import { FRACTION_SCALE } from './sizes.js';
 import { TRANSITION_MS } from './styleHelpers.js';
 
 /**
@@ -18,7 +19,7 @@ export type ReadoutNumber = {
   zeros: string;
 };
 
-export const decimalsLooks = ['inverted', 'underlined', 'smaller'] as const;
+export const decimalsLooks = ['raised', 'baseline', 'window'] as const;
 
 export type DecimalsLook = (typeof decimalsLooks)[number];
 
@@ -26,7 +27,15 @@ export type DecimalsLook = (typeof decimalsLooks)[number];
  * Temporary, while the decimals' look is on trial: which one `Digits` draws, for a story that
  * compares them side by side. Removed once the maintainer picks one.
  */
-export const DecimalsLookContext = createContext<DecimalsLook>('inverted');
+export const DecimalsLookContext = createContext<DecimalsLook>('raised');
+
+/**
+ * How many characters wide a number is drawn, its decimals counting `FRACTION_SCALE` each, so a
+ * widget sizes its digits to fill the width it has (0018).
+ */
+export function numberWidth(number: ReadoutNumber): number {
+  return (number.sign + number.zeros + number.digits).length + number.fraction.length * FRACTION_SCALE;
+}
 
 const DRUM_TEXT = Array.from({ length: drumLines }, (_, index) => (10 - (index % 10)) % 10).join(' ');
 /** How long a roll takes, in seconds: the same on every MFD (`TRANSITION_MS`, 0022). */
@@ -151,9 +160,9 @@ const Drum = memo(function Drum({ count, dim }: { count: number; dim: boolean })
 
 /**
  * A number's digits on drums, its leading zeros dim (0022), as the Readout and the Bar show them
- * (0018). Its decimals follow its whole digits without a separator, set apart by their look
- * instead (`fraction`). Inherits its size and colour; inverted decimals take what's behind them
- * from `behindColor`.
+ * (0018). Its decimals follow its whole digits without a separator, smaller (`fraction`), so they
+ * read as the least of the number. Inherits its size and colour; it's as wide as `numberWidth`
+ * characters.
  */
 export function Digits({ number }: { number: ReadoutNumber }) {
   const look = useContext(DecimalsLookContext);

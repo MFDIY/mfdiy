@@ -54,7 +54,9 @@ describe('longestValue', () => {
   it("takes the longer end of a number's range, as formatted", () => {
     expect(longestValue(speed, { locale: 'en' })).toBe('1400'.length);
     expect(longestValue({ ...speed, max: 15, min: -10 }, { locale: 'en' })).toBe('-10'.length);
-    expect(longestValue({ ...speed, max: 15, min: -10 }, { decimals: 1, locale: 'en' })).toBe('-100'.length);
+    expect(longestValue({ ...speed, max: 15, min: -10 }, { decimals: 1, locale: 'en' })).toBeCloseTo(
+      '-10'.length + 0.6
+    );
   });
 
   it('counts the zeros a number is padded with', () => {

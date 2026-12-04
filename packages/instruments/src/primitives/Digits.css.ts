@@ -4,7 +4,8 @@ import { token } from '../theme/token.js';
 
 import { drumBlurMask } from './drumBlur.js';
 import { drumBlur } from './shared.css.js';
-import { transition, TRANSITION } from './styleHelpers.js';
+import { FRACTION_SCALE } from './sizes.js';
+import { TRANSITION } from './styleHelpers.js';
 
 /** The colour of leading zeros, set by the widget showing the digits (`readout.zeros`, `bar.zeros`). */
 export const zerosColor = createVar();
@@ -12,35 +13,6 @@ export const zerosColor = createVar();
 /** Leading zeros, dimmer than the digits that count (0022). */
 export const zeros = style({
   color: fallbackVar(zerosColor, token('zeros'))
-});
-
-/**
- * What the digits are drawn on, so inverted decimals can take it as their ink: the surface unless
- * the widget showing them sets it, e.g. its critical red or, over a bar's track, the track's colour.
- */
-export const behindColor = createVar();
-
-/**
- * A number's decimals, set apart from its whole digits in place of a decimal separator (0018). Their
- * look is on trial (`DecimalsLook`): inverted, in the digits' colour with the digits in what's
- * behind them, as an odometer's tenths wheel; underlined; or smaller and raised.
- */
-export const fraction = style({
-  transition: transition('background-color', 'box-shadow'),
-
-  selectors: {
-    '&[data-look="inverted"]': { backgroundColor: 'currentColor' },
-    '&[data-look="underlined"]': { boxShadow: 'inset 0 -0.08em currentColor' },
-    '&[data-look="smaller"]': { alignSelf: 'flex-start', fontSize: '0.6em' }
-  }
-});
-
-/** Each drum of inverted decimals, inked in what's behind the number. */
-export const invertedDecimal = `${fraction}[data-look="inverted"] > *`;
-
-globalStyle(invertedDecimal, {
-  color: fallbackVar(behindColor, token('surface')),
-  transition: transition('color')
 });
 
 /**
@@ -109,3 +81,44 @@ const blurOpacity = (opacities: Record<0 | BlurLevel, number>) =>
   }));
 
 export const blurredOpacity = blurOpacity({ 0: 0, 1: 0.5, 2: 0.8, 3: 1 });
+
+/**
+ * How far a digit's baseline sits above the bottom of its line, in ems: Martian Mono's, measured.
+ * Other fonts differ a little; if the baseline look is chosen, it becomes the font's own, as its
+ * digit width is (`digitAdvance`).
+ */
+const BASELINE_DEPTH = 0.2;
+
+/** The whole digits' line, in the decimals' ems, rounded to whole pixels as a drum's step is. */
+const wholeLine = `round(calc(1em / ${FRACTION_SCALE}), 1px)`;
+
+/** In the window look, how much of the line above and below a decimal its neighbours show in. */
+const peek = `calc((${wholeLine} - ${step}) / 2)`;
+
+/**
+ * A number's decimals, set apart from its whole digits in place of a decimal separator (0018):
+ * smaller, by `FRACTION_SCALE`. Where they sit is on trial (`DecimalsLook`): raised to the whole
+ * digits' top; on their baseline; or in a window as tall as the whole digits, centred, the digits
+ * above and below peeking in and fading out, as on an altimeter's drum.
+ */
+export const fraction = style({
+  fontSize: `${FRACTION_SCALE}em`,
+
+  selectors: {
+    '&[data-look="raised"]': { alignSelf: 'flex-start' },
+    '&[data-look="baseline"]': {
+      alignSelf: 'flex-end',
+      transform: `translateY(calc(-1 * (1 / ${FRACTION_SCALE} - 1) * ${BASELINE_DEPTH}em))`
+    },
+    '&[data-look="window"]': { alignSelf: 'flex-end' }
+  }
+});
+
+globalStyle(`${fraction}[data-look="window"] > ${cell}`, {
+  height: wholeLine,
+  maskImage: `linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.45) ${peek}, #000 ${peek}, #000 calc(100% - ${peek}), rgb(0 0 0 / 0.45) calc(100% - ${peek}), transparent)`
+});
+
+globalStyle(`${fraction}[data-look="window"] > ${cell} > ${strip}`, {
+  top: peek
+});

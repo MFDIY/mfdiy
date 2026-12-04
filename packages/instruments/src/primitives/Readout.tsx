@@ -5,7 +5,7 @@ import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { useRef } from 'react';
 
 import { zeros } from './Digits.css.js';
-import { Digits, type ReadoutNumber } from './Digits.js';
+import { Digits, numberWidth, type ReadoutNumber } from './Digits.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
 import * as styles from './Readout.css.js';
@@ -42,7 +42,7 @@ function lengthOf(value: ReadoutNumber | string | null): number {
     return 1;
   }
 
-  return typeof value === 'string' ? value.length : (value.sign + value.zeros + value.digits + value.fraction).length;
+  return typeof value === 'string' ? value.length : numberWidth(value);
 }
 
 /**

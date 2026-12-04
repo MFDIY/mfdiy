@@ -10,7 +10,7 @@ import { phosphor } from '../theme/themes.js';
 
 import * as styles from './Bar.css.js';
 import { zeros } from './Digits.css.js';
-import { Digits, type ReadoutNumber } from './Digits.js';
+import { Digits, numberWidth, type ReadoutNumber } from './Digits.js';
 import { Frame } from './Frame.js';
 import { Name } from './Name.js';
 import { BarScaleContext } from './RecentRange.js';
@@ -171,7 +171,9 @@ function Value({
       whiteSpace='nowrap'
     >
       {number ? (
-        <Digits number={number} />
+        <Box alignItems='flex-end' display='flex' tagName='span'>
+          <Digits number={number} />
+        </Box>
       ) : (
         <Box className={zeros} tagName='span'>
           {'-'.repeat(size)}
@@ -290,7 +292,7 @@ function paddingOf(element: HTMLElement): number {
 }
 
 function lengthOf(number: ReadoutNumber | null): number {
-  return number ? (number.sign + number.zeros + number.digits + number.fraction).length : 0;
+  return number ? numberWidth(number) : 0;
 }
 
 /**

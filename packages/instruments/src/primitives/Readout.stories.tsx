@@ -12,7 +12,7 @@ import { formatNumber } from '../widgets/format.js';
 import { Bar } from './Bar.js';
 import { Comparison, STORY_CELL } from './Comparison.js';
 import { CornerBox } from './CornerBox.js';
-import { DecimalsLookContext, decimalsLooks } from './Digits.js';
+import { DecimalsLookContext, decimalsLooks, numberWidth } from './Digits.js';
 import { Pressable } from './Pressable.js';
 import { Readout, readoutStates, type ReadoutProps } from './Readout.js';
 import { mfdFrame } from './mfdFrame.js';
@@ -199,8 +199,19 @@ function useDriftingValues(): DecimalValues {
 }
 
 function decimalCases(values: DecimalValues): { content: ReactNode; name: string; rows: number }[] {
-  const gForce = { characters: 4, label: 'G-force', unit: 'g', value: en(values.gForce, { decimals: 2 }) };
-  const shield = { characters: 4, label: 'Shield front', max: 100, min: 0, unit: '%' };
+  const gForce = {
+    characters: numberWidth(en(-5, { decimals: 2 })),
+    label: 'G-force',
+    unit: 'g',
+    value: en(values.gForce, { decimals: 2 })
+  };
+  const shield = {
+    characters: numberWidth(en(100, { decimals: 1 })),
+    label: 'Shield front',
+    max: 100,
+    min: 0,
+    unit: '%'
+  };
   const tenths = (value: number) => en(value, { decimals: 1 });
 
   return [
@@ -258,10 +269,10 @@ function LiveDecimals({ themeName }: { themeName: string }) {
 }
 
 /**
- * Temporary, while the decimals' look is on trial (0018): the decimal separator is gone, and the
- * decimals are set apart instead, one look per row, on a Readout and a Bar in every state that
- * changes what's behind them, including a bar too short for anything but its track, whose top line
- * crosses the fill. The values change 10 times a second, so the decimals' drums roll.
+ * Temporary, while the decimals' look is on trial (0018): no decimal separator, the decimals
+ * smaller, and where they sit one look per row: raised, on the baseline, or in a window with their
+ * neighbours peeking in. On a Readout in every state and on Bars, including one too short for
+ * anything but its track. The values change 10 times a second, so the decimals' drums roll.
  */
 export const Decimals: Story = {
   tags: ['!autodocs', '!visual'],

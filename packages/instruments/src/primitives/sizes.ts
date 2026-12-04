@@ -26,3 +26,6 @@ export const THIN_LANE = 0.06;
 
 /** A Bar's end labels, as a multiple of a label's size. */
 export const END_SCALE = 0.85;
+
+/** A number's decimals, as a multiple of its whole digits' size, and so of their width (0018). */
+export const FRACTION_SCALE = 0.6;
