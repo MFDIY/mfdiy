@@ -1,9 +1,18 @@
-import { isValidTokenValue, oklchLightness, resolveToken, scaleNames, scaleSteps, type TokenName } from '@mfdiy/schema';
+import {
+  isScaleTokenName,
+  isValidTokenValue,
+  oklchLightness,
+  resolveToken,
+  scaleNames,
+  scaleSteps,
+  tokens,
+  type TokenName
+} from '@mfdiy/schema';
 import { mfdiy } from '@mfdiy/ui';
 import { describe, expect, it } from 'vitest';
 
 import { contrast, distance } from './scales.js';
-import { amberCrt, paper, phosphor, shownTheme } from './themes.js';
+import { amberCrt, paper, phosphor, shownTheme, themeOptions } from './themes.js';
 
 /** Neighbouring steps closer than this read as the same colour, and the scale stops being useful (0022). */
 const MINIMUM_STEP_GAP = 0.04;
@@ -76,6 +85,17 @@ describe.each(Object.entries(checkedThemes))('%s on an MFD', (_, values) => {
 
   it.each(apart)('%s and %s are clearly different', (first, second) => {
     expect(distance(value(first), value(second))).toBeGreaterThanOrEqual(0.12);
+  });
+});
+
+describe.each(themeOptions.map(option => [option.theme.name, option.theme] as const))('%s', (_, theme) => {
+  // A standard theme is one the theme editor could make: a colour that isn't a step follows one (0028).
+  it('takes every colour from its palette', () => {
+    for (const [name, value] of Object.entries(theme.tokens)) {
+      if (tokens[name as TokenName].type === 'color' && !isScaleTokenName(name)) {
+        expect(isScaleTokenName(value ?? ''), `${name}: ${value}`).toBe(true);
+      }
+    }
   });
 });
 
