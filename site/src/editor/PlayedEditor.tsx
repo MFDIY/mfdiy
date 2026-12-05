@@ -23,11 +23,32 @@ const landscape = flight.layouts.find(layout => layout.orientation === 'landscap
 /** A new page, empty, in the hero's landscape grid. */
 const emptyPage: Page = { id: 'flight', name: 'Flight', widgets: [], layouts: [{ ...landscape, areas: {} }] };
 
-/** Where the script ends: shown as it is with reduced motion, and under Tap to try. */
+/**
+ * Where the script ends, the hero's Flight page in three widgets: shown as it is with reduced
+ * motion, and where the editor would open sheets.
+ */
 const finishedPage: Page = {
   ...emptyPage,
-  widgets: [{ id: 'speed', type: 'readout', bindings: { value: { signal: 'flight.speed' } } }],
-  layouts: [{ ...landscape, areas: { speed: { column: 1, row: 1, columnSpan: 5, rowSpan: 3 } } }]
+  widgets: [
+    { id: 'speed', type: 'readout', bindings: { value: { signal: 'flight.speed' } } },
+    { id: 'boost', type: 'bar', bindings: { value: { signal: 'flight.boost', history: { seconds: 10 } } } },
+    {
+      id: 'g-force',
+      type: 'bar',
+      options: { orientation: 'vertical' },
+      bindings: { value: { signal: 'flight.g-force', history: { seconds: 10 } } }
+    }
+  ],
+  layouts: [
+    {
+      ...landscape,
+      areas: {
+        speed: { column: 1, row: 1, columnSpan: 5, rowSpan: 3 },
+        boost: { column: 1, row: 4, columnSpan: 5, rowSpan: 2 },
+        'g-force': { column: 6, row: 1, columnSpan: 1, rowSpan: 5 }
+      }
+    }
+  ]
 };
 
 const profile = { fit: demoProfile.fit, name: 'My profile', shape: demoProfile.shape };
@@ -41,7 +62,8 @@ const IN_VIEW = 0.6;
 /**
  * The profile editor on the landing page. Where the editor would dock its panels as sidebars, it
  * plays its script; where it would open sheets (phones, tablets without a mouse, narrow windows),
- * the page is shown on its canvas alone, under Tap to try, which opens the editor at `/try/`.
+ * the finished page is shown on its canvas alone. Either way, Try it yourself opens the editor at
+ * `/try/`.
  */
 export default function EditorShowcase() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -74,7 +96,7 @@ export default function EditorShowcase() {
   return (
     <Box className={styles.stage} overflow='hidden' position='relative' ref={stageRef} width='full'>
       {form === 'sidebars' ? <PlayedEditor stageRef={stageRef} store={store} /> : null}
-      {form === 'sheets' ? <TapToTry hasFinePointer={hasFinePointer} store={store} /> : null}
+      {form === 'sheets' ? <FinishedCanvas store={store} /> : null}
     </Box>
   );
 }
@@ -87,13 +109,15 @@ type PlayedEditorProps = {
 /**
  * The real profile editor playing its script once, from when it's mostly in view: it never takes
  * the visitor's input (`inert`, `still`), so the page scrolls past it. A pretend pointer sends the
- * editor the events a mouse would, and the widgets show the hero's scripted flight.
+ * editor the events a mouse would, and the widgets show the hero's scripted flight. When it's done,
+ * it invites the visitor to try it.
  */
 function PlayedEditor({ stageRef, store }: PlayedEditorProps) {
   const reducedMotion = useMatchesMediaQuery('(prefers-reduced-motion: reduce)');
   const [page, setPage] = useState<Page>(reducedMotion ? finishedPage : emptyPage);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pointerShown, setPointerShown] = useState(false);
+  const [finished, setFinished] = useState(reducedMotion);
   const pointerRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
@@ -118,11 +142,18 @@ function PlayedEditor({ stageRef, store }: PlayedEditorProps) {
         if (entries.some(entry => entry.intersectionRatio >= IN_VIEW)) {
           observer.disconnect();
           setPointerShown(true);
-          playScript({ pointer, signal, stage }).catch((error: unknown) => {
-            if (!signal.aborted) {
-              console.warn(error);
-            }
-          });
+          playScript({ pointer, signal, stage })
+            .catch((error: unknown) => {
+              if (!signal.aborted) {
+                console.warn(error);
+              }
+            })
+            .finally(() => {
+              if (!signal.aborted) {
+                setPointerShown(false);
+                setFinished(true);
+              }
+            });
         }
       },
       { threshold: IN_VIEW }
@@ -176,18 +207,13 @@ function PlayedEditor({ stageRef, store }: PlayedEditorProps) {
           />
         </Box>
       ) : null}
+      {finished ? <TryItYourself /> : null}
     </>
   );
 }
 
-type TapToTryProps = {
-  /** Says Click to try with a mouse or pen, else Tap to try. */
-  hasFinePointer: boolean;
-  store: FlightStore;
-};
-
-/** The finished page on the editor's canvas, without its panels, all of it a link to `/try/`. */
-function TapToTry({ hasFinePointer, store }: TapToTryProps) {
+/** The finished page on the editor's canvas, without its panels, under Try it yourself. */
+function FinishedCanvas({ store }: { store: FlightStore }) {
   return (
     <>
       <Box height='full' inert width='full'>
@@ -201,23 +227,30 @@ function TapToTry({ hasFinePointer, store }: TapToTryProps) {
           renderWidget={widget => (
             <DemoWidget onShowPage={() => undefined} pageId={finishedPage.id} store={store} widget={widget} />
           )}
-          selectedId='speed'
+          selectedId={null}
           still
         />
       </Box>
-      <Link
-        alignItems='center'
-        display='flex'
-        inset='none'
-        justifyContent='center'
-        position='absolute'
-        reloadDocument
-        to='/try/'
-      >
-        <Box backgroundColor='accent' color='accent.text' paddingBlock='3x' paddingInline='5x'>
-          <Text variant='label'>{hasFinePointer ? 'Click to try' : 'Tap to try'}</Text>
-        </Box>
-      </Link>
+      <TryItYourself />
     </>
+  );
+}
+
+/** Covers the stage with a link to `/try/`, the editor full screen. */
+function TryItYourself() {
+  return (
+    <Link
+      alignItems='center'
+      display='flex'
+      inset='none'
+      justifyContent='center'
+      position='absolute'
+      reloadDocument
+      to='/try/'
+    >
+      <Box backgroundColor='accent' color='accent.text' paddingBlock='3x' paddingInline='5x'>
+        <Text variant='label'>Try it yourself</Text>
+      </Box>
+    </Link>
   );
 }
