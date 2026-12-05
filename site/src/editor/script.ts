@@ -7,7 +7,13 @@ export type ScriptContext = {
 };
 
 /** How fast the script plays: every glide and pause is this share of its written length. */
-export const TEMPO = 0.7;
+export const TEMPO = 1.1;
+
+/** How long the pointer rests on a control before pressing it, so the eye can follow it there. */
+const DWELL = 450;
+
+/** How long a change in the properties is left to be seen before the next. */
+const SETTLE = 1000;
 
 /** The page's grid size, to aim at its cells. */
 const COLUMNS = 10;
@@ -53,9 +59,10 @@ function control(stage: HTMLElement, label: string, selector: string, within?: s
 async function press({ pointer, signal }: ScriptContext, find: () => HTMLElement | null | undefined) {
   const element = await waitFor(find, signal);
 
-  await pointer.moveToElement(element, 600, signal);
+  await pointer.moveToElement(element, 800, signal);
+  await pause(DWELL, signal);
   await pointer.click(element, signal);
-  await pause(350, signal);
+  await pause(SETTLE, signal);
 }
 
 /** Drags a widget type out of the library onto a cell, as a mouse would. */
@@ -97,10 +104,11 @@ async function connect(context: ScriptContext, search: string, label: string) {
 
   const field = await waitFor(() => stage.querySelector<HTMLInputElement>('input[placeholder="Search"]'), signal);
 
-  await pointer.moveToElement(field, 600, signal);
+  await pointer.moveToElement(field, 800, signal);
+  await pause(DWELL, signal);
   await pointer.click(field, signal);
   await pointer.type(field, search, signal);
-  await pause(300, signal);
+  await pause(SETTLE, signal);
   await press(
     context,
     () =>
@@ -114,14 +122,15 @@ async function connect(context: ScriptContext, search: string, label: string) {
 async function increase(context: ScriptContext, label: string, times: number) {
   const button = await waitFor(() => control(context.stage, label, 'button[aria-label="Increase"]'), context.signal);
 
-  await context.pointer.moveToElement(button, 600, context.signal);
+  await context.pointer.moveToElement(button, 800, context.signal);
+  await pause(DWELL, context.signal);
 
   for (let count = 0; count < times; count++) {
     await context.pointer.click(button, context.signal);
-    await pause(180, context.signal);
+    await pause(450, context.signal);
   }
 
-  await pause(250, context.signal);
+  await pause(SETTLE, context.signal);
 }
 
 /** Flips a switch: a field's own, e.g. Reversed, or one in a field's label row, e.g. an alert level's. */
@@ -143,11 +152,12 @@ async function typeNumber(context: ScriptContext, label: string, value: string, 
   const { pointer, signal, stage } = context;
   const input = await waitFor(() => control(stage, label, 'input', within) as HTMLInputElement | null, signal);
 
-  await pointer.moveToElement(input, 600, signal);
+  await pointer.moveToElement(input, 800, signal);
+  await pause(DWELL, signal);
   await pointer.click(input, signal);
   await pointer.type(input, value, signal);
   input.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
-  await pause(400, signal);
+  await pause(SETTLE, signal);
 }
 
 /** Picks an option of a select, e.g. History; its list opens outside the stage, at the page's end. */

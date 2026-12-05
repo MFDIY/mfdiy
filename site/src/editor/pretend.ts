@@ -203,7 +203,7 @@ export class PretendPointer {
     for (let length = 1; length <= text.length; length++) {
       setValue.call(input, text.slice(0, length));
       input.dispatchEvent(new Event('input', { bubbles: true }));
-      await wait(110 * this.#tempo, signal);
+      await wait(170 * this.#tempo, signal);
     }
   }
 }
