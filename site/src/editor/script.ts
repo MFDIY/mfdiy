@@ -2,8 +2,6 @@ import { byText, wait, waitFor, type PretendPointer } from './pretend.js';
 
 export type ScriptContext = {
   pointer: PretendPointer;
-  /** Empties the page again, for the next turn. */
-  reset: () => void;
   signal: AbortSignal;
   stage: HTMLElement;
 };
@@ -82,19 +80,16 @@ async function connect({ pointer, signal, stage }: ScriptContext, slot: string, 
 }
 
 /**
- * One turn of the editor on the landing page: a Readout dragged onto an empty page and connected
- * to Speed, which comes alive, then held for a while. Rough first pass, to be designed with the
- * maintainer.
+ * The editor on the landing page, played once: a Readout dragged onto an empty page, made bigger
+ * and connected to Speed, which comes alive and stays (the maintainer, 2026-12-05).
  */
 export async function playScript(context: ScriptContext) {
-  const { pointer, reset, signal, stage } = context;
+  const { pointer, signal, stage } = context;
 
-  reset();
   pointer.place(cellCentre(stage, 6, 4));
-  await wait(1200, signal);
+  await wait(800, signal);
   await dragIn(context, 'Readout', 1, 1);
   await resizeTo(context, 5, 3);
   await connect(context, 'Value', 'speed', 'Speed');
   await pointer.moveTo(cellCentre(stage, 8, 5), 800, signal);
-  await wait(5000, signal);
 }

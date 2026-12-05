@@ -29,6 +29,15 @@ export type Panel = {
 /** The room the panels need to dock beside the main content, in pixels: both, and a usable canvas. */
 const SIDEBARS_MIN_WIDTH = 1100;
 
+/**
+ * Whether panels dock as sidebars or open as sheets, in a layout this wide: sidebars only with
+ * room for both and a mouse or pen to use them (0008). For a page that has to know before it
+ * shows a `PanelLayout`.
+ */
+export function panelFormFor(width: number, hasFinePointer: boolean): PanelForm {
+  return hasFinePointer && width >= SIDEBARS_MIN_WIDTH ? 'sidebars' : 'sheets';
+}
+
 const PanelFormContext = createContext<PanelForm>('sidebars');
 
 /** Whether the panels around this are sidebars or sheets, e.g. to only allow dragging out of a sidebar. */
@@ -93,7 +102,7 @@ export function PanelLayout({ children, end, onSheetClose, onSheetOpen, openShee
     return () => observer.disconnect();
   }, []);
 
-  const form: PanelForm = hasFinePointer && width !== null && width >= SIDEBARS_MIN_WIDTH ? 'sidebars' : 'sheets';
+  const form: PanelForm = width === null ? 'sheets' : panelFormFor(width, hasFinePointer);
   const panels = (
     [
       ['start', start],

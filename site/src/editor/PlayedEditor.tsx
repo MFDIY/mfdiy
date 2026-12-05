@@ -1,17 +1,18 @@
-import type { Page, TokenValues } from '@mfdiy/schema';
+import type { Page } from '@mfdiy/schema';
 
 import { starCitizen } from '@mfdiy/adapter-star-citizen';
-import { PageEditor } from '@mfdiy/builder';
-import { Box, ToastProvider } from '@mfdiy/ui/components';
+import { Canvas, PageEditor } from '@mfdiy/builder';
+import { findThemeOption, themeOptions } from '@mfdiy/instruments';
+import { Box, Link, panelFormFor, Text, ToastProvider } from '@mfdiy/ui/components';
 import { useMatchesMediaQuery } from '@mfdiy/ui/hooks';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 
 import { FlightStore } from '../hero/FlightStore.js';
 import { DemoWidget } from '../hero/LiveMfd.js';
 import { demoProfile } from '../hero/demoProfile.js';
 
 import * as styles from './PlayedEditor.css.js';
-import { PretendPointer, wait, type Point } from './pretend.js';
+import { PretendPointer, type Point } from './pretend.js';
 import { playScript } from './script.js';
 
 const catalogue = { actions: starCitizen.actions, signals: starCitizen.signals };
@@ -22,41 +23,78 @@ const landscape = flight.layouts.find(layout => layout.orientation === 'landscap
 /** A new page, empty, in the hero's landscape grid. */
 const emptyPage: Page = { id: 'flight', name: 'Flight', widgets: [], layouts: [{ ...landscape, areas: {} }] };
 
-/** Where the script ends, shown still with reduced motion. */
+/** Where the script ends: shown as it is with reduced motion, and under Tap to try. */
 const finishedPage: Page = {
   ...emptyPage,
-  widgets: [
-    { id: 'speed', type: 'readout', bindings: { value: { signal: 'flight.speed', history: { seconds: 10 } } } }
-  ],
+  widgets: [{ id: 'speed', type: 'readout', bindings: { value: { signal: 'flight.speed' } } }],
   layouts: [{ ...landscape, areas: { speed: { column: 1, row: 1, columnSpan: 5, rowSpan: 3 } } }]
 };
 
 const profile = { fit: demoProfile.fit, name: 'My profile', shape: demoProfile.shape };
 
-export type PlayedEditorProps = {
-  /** The theme the hero wears, so the page on the canvas wears it too. */
-  tokens: TokenValues;
-};
+/** The editor always wears the flagship theme, whichever the hero shows (the maintainer, 2026-12-05). */
+const tokens = (findThemeOption('cherenkov', themeOptions) ?? themeOptions[0]!).theme.tokens;
+
+/** How much of the stage must be in view before the script starts, so the visitor sees it from the start. */
+const IN_VIEW = 0.6;
 
 /**
- * The real profile editor, playing a script on the landing page: it never takes the visitor's
- * input (`inert`, `still`), so the page scrolls past it on any device. A pretend pointer sends the
- * editor the events a mouse would, and the widgets show the hero's scripted flight.
+ * The profile editor on the landing page. Where the editor would dock its panels as sidebars, it
+ * plays its script; where it would open sheets (phones, tablets without a mouse, narrow windows),
+ * the page is shown on its canvas alone, under Tap to try, which opens the editor at `/try/`.
  */
-export default function PlayedEditor({ tokens }: PlayedEditorProps) {
-  const reducedMotion = useMatchesMediaQuery('(prefers-reduced-motion: reduce)');
-  const [store] = useState(() => new FlightStore());
-  const [page, setPage] = useState<Page>(reducedMotion ? finishedPage : emptyPage);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+export default function EditorShowcase() {
   const stageRef = useRef<HTMLDivElement>(null);
-  const pointerRef = useRef<SVGSVGElement>(null);
-  const layout = page.layouts[0]!;
+  const [width, setWidth] = useState<number | null>(null);
+  const hasFinePointer = useMatchesMediaQuery('(any-pointer: fine)');
+  const [store] = useState(() => new FlightStore());
 
   useEffect(() => {
     store.play();
 
     return () => store.stop();
   }, [store]);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+
+    if (!stage) {
+      return undefined;
+    }
+
+    const observer = new ResizeObserver(([entry]) => setWidth(entry?.contentRect.width ?? null));
+
+    observer.observe(stage);
+
+    return () => observer.disconnect();
+  }, []);
+
+  const form = width === null ? null : panelFormFor(width, hasFinePointer);
+
+  return (
+    <Box className={styles.stage} overflow='hidden' position='relative' ref={stageRef} width='full'>
+      {form === 'sidebars' ? <PlayedEditor stageRef={stageRef} store={store} /> : null}
+      {form === 'sheets' ? <TapToTry hasFinePointer={hasFinePointer} store={store} /> : null}
+    </Box>
+  );
+}
+
+type PlayedEditorProps = {
+  stageRef: RefObject<HTMLDivElement | null>;
+  store: FlightStore;
+};
+
+/**
+ * The real profile editor playing its script once, from when it's mostly in view: it never takes
+ * the visitor's input (`inert`, `still`), so the page scrolls past it. A pretend pointer sends the
+ * editor the events a mouse would, and the widgets show the hero's scripted flight.
+ */
+function PlayedEditor({ stageRef, store }: PlayedEditorProps) {
+  const reducedMotion = useMatchesMediaQuery('(prefers-reduced-motion: reduce)');
+  const [page, setPage] = useState<Page>(reducedMotion ? finishedPage : emptyPage);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [pointerShown, setPointerShown] = useState(false);
+  const pointerRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -75,41 +113,38 @@ export default function PlayedEditor({ tokens }: PlayedEditorProps) {
         element.toggleAttribute('data-pressed', pressed);
       }
     });
-
-    function reset() {
-      setPage(emptyPage);
-      setSelectedId(null);
-    }
-
-    async function loop() {
-      while (!signal.aborted) {
-        try {
-          await playScript({ pointer, reset, signal, stage: stage! });
-        } catch (error) {
-          if (signal.aborted) {
-            return;
-          }
-
-          console.warn(error);
-          await wait(1000, signal).catch(() => undefined);
+    const observer = new IntersectionObserver(
+      entries => {
+        if (entries.some(entry => entry.intersectionRatio >= IN_VIEW)) {
+          observer.disconnect();
+          setPointerShown(true);
+          playScript({ pointer, signal, stage }).catch((error: unknown) => {
+            if (!signal.aborted) {
+              console.warn(error);
+            }
+          });
         }
-      }
-    }
+      },
+      { threshold: IN_VIEW }
+    );
 
-    void loop();
+    observer.observe(stage);
 
-    return () => controller.abort();
-  }, [reducedMotion]);
+    return () => {
+      observer.disconnect();
+      controller.abort();
+    };
+  }, [reducedMotion, stageRef]);
 
   return (
-    <Box className={styles.stage} overflow='hidden' position='relative' ref={stageRef} width='full'>
+    <>
       <Box height='full' inert width='full'>
         <ToastProvider>
           <PageEditor
             aspectRatio={16 / 10}
             catalogue={catalogue}
             documentTokens={tokens}
-            layout={layout}
+            layout={page.layouts[0]!}
             onChange={setPage}
             onSelect={setSelectedId}
             page={page}
@@ -122,7 +157,7 @@ export default function PlayedEditor({ tokens }: PlayedEditorProps) {
           />
         </ToastProvider>
       </Box>
-      {reducedMotion ? null : (
+      {pointerShown ? (
         <Box
           aria-hidden
           className={styles.pointer}
@@ -140,7 +175,49 @@ export default function PlayedEditor({ tokens }: PlayedEditorProps) {
             strokeWidth='1.2'
           />
         </Box>
-      )}
-    </Box>
+      ) : null}
+    </>
+  );
+}
+
+type TapToTryProps = {
+  /** Says Click to try with a mouse or pen, else Tap to try. */
+  hasFinePointer: boolean;
+  store: FlightStore;
+};
+
+/** The finished page on the editor's canvas, without its panels, all of it a link to `/try/`. */
+function TapToTry({ hasFinePointer, store }: TapToTryProps) {
+  return (
+    <>
+      <Box height='full' inert width='full'>
+        <Canvas
+          aspectRatio={16 / 10}
+          documentTokens={tokens}
+          layout={finishedPage.layouts[0]!}
+          onChange={() => undefined}
+          onSelect={() => undefined}
+          page={finishedPage}
+          renderWidget={widget => (
+            <DemoWidget onShowPage={() => undefined} pageId={finishedPage.id} store={store} widget={widget} />
+          )}
+          selectedId='speed'
+          still
+        />
+      </Box>
+      <Link
+        alignItems='center'
+        display='flex'
+        inset='none'
+        justifyContent='center'
+        position='absolute'
+        reloadDocument
+        to='/try/'
+      >
+        <Box backgroundColor='accent' color='accent.text' paddingBlock='3x' paddingInline='5x'>
+          <Text variant='label'>{hasFinePointer ? 'Click to try' : 'Tap to try'}</Text>
+        </Box>
+      </Link>
+    </>
   );
 }

@@ -101,14 +101,14 @@ export function Landing() {
         </Box>
         <Section title='Build it without code'>
           <Text color='text.dim' tagName='p' variant='value'>
-            Drag widgets onto a page and connect them to your ship. This is the real profile editor, playing on its own.
+            Drag widgets onto a page and connect them to your ship. This is the real profile editor.
           </Text>
           <Box display='flex' flexWrap='wrap' gap='3x'>
             <ButtonLink reloadDocument to='/try/'>
               Try it
             </ButtonLink>
           </Box>
-          <EditorStage tokens={theme.tokens} />
+          <EditorStage />
         </Section>
         <Section title='How it works'>
           <Tiles spacing='4x' tagName='ul'>
