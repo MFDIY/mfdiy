@@ -80,7 +80,7 @@ type DemoWidgetProps = {
 };
 
 /** A widget on the scripted flight, as `MfdWidget` connects one to the game in the app. */
-function DemoWidget({ onShowPage, pageId, store, widget }: DemoWidgetProps) {
+export function DemoWidget({ onShowPage, pageId, store, widget }: DemoWidgetProps) {
   useSyncExternalStore(store.subscribe, store.version);
 
   const gameAction = useDemoAction(gameActionOf(widget));

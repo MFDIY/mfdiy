@@ -220,7 +220,8 @@ export function PageEditor({
     onChange: onPageChange,
     onSelect,
     renderWidget,
-    selectedId
+    selectedId,
+    still = false
   } = canvasProps;
   const pages = pagesProp ?? [page];
   const entered = subgrids.find(subgrid => subgrid.id === enteredSubgridId);
@@ -357,10 +358,14 @@ export function PageEditor({
   });
 
   useEffect(() => {
+    if (still) {
+      return undefined;
+    }
+
     window.addEventListener('keydown', handleKey);
 
     return () => window.removeEventListener('keydown', handleKey);
-  }, []);
+  }, [still]);
 
   useImperativeHandle(viewRef, () => ({
     fit: () => canvasRef.current?.fit(),
