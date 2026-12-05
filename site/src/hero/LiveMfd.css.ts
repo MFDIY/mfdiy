@@ -12,3 +12,8 @@ export const page = style({
   gap: token('gap'),
   padding: token('gap')
 });
+
+/** A shared subgrid's own grid: the theme's gap between its widgets, no padding, as in the app. */
+export const subgrid = style({
+  gap: token('gap')
+});

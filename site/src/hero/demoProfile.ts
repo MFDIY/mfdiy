@@ -1,4 +1,4 @@
-import type { Area, Binding, MfdDocument, WidgetInstance } from '@mfdiy/schema';
+import type { Binding, MfdDocument, SharedSubgrid } from '@mfdiy/schema';
 
 import { starCitizen } from '@mfdiy/adapter-star-citizen';
 import { DEFAULT_SHAPE, DOCUMENT_SCHEMA_VERSION, pageSignalId, withDefaultThresholds } from '@mfdiy/schema';
@@ -11,33 +11,32 @@ function steady(signal: string, steadyUpTo: number, rest: Omit<Binding, 'signal'
 }
 
 /**
- * The keys that show each page, as a shared subgrid would draw them (0026): the same widgets in
- * the same place on every page, a row across the bottom, each lit while its page is shown.
+ * The keys that show each page: a shared subgrid (0026), the same in the same place on every page,
+ * a row across the bottom, each lit while its page is shown. Placed on the portrait grid's last
+ * row, it covers the landscape grid's last row too.
  */
-const pageKeys: WidgetInstance[] = ['flight', 'combat'].map(page => ({
-  id: `show-${page}`,
-  type: 'light',
-  bindings: { value: { signal: pageSignalId(page) } },
-  action: { page }
-}));
-
-const pageKeyAreas = {
-  landscape: {
-    'show-flight': { column: 1, row: 6, columnSpan: 5, rowSpan: 1 },
-    'show-combat': { column: 6, row: 6, columnSpan: 5, rowSpan: 1 }
-  },
-  portrait: {
-    'show-flight': { column: 1, row: 8, columnSpan: 2, rowSpan: 1 },
-    'show-combat': { column: 3, row: 8, columnSpan: 2, rowSpan: 1 }
+const pageKeys: SharedSubgrid = {
+  id: 'page-keys',
+  grid: { columns: 2, rows: 1 },
+  place: { grid: { columns: 4, rows: 8 }, area: { column: 1, row: 8, columnSpan: 4, rowSpan: 1 } },
+  widgets: ['flight', 'combat'].map(page => ({
+    id: `show-${page}`,
+    type: 'light',
+    bindings: { value: { signal: pageSignalId(page) } },
+    action: { page }
+  })),
+  areas: {
+    'show-flight': { column: 1, row: 1, columnSpan: 1, rowSpan: 1 },
+    'show-combat': { column: 2, row: 1, columnSpan: 1, rowSpan: 1 }
   }
-} satisfies Record<string, Record<string, Area>>;
+};
 
 const landscape = { orientation: 'landscape', grid: { columns: 10, rows: 6 } } as const;
 const portrait = { orientation: 'portrait', grid: { columns: 4, rows: 8 } } as const;
 
 /**
  * The hero's profile, as a player would build it: a calm Flight page to start on, and a Combat
- * page full of alerts, behind a row of keys across the bottom of both. Each page has a landscape
+ * page full of alerts, with a shared subgrid of keys across the bottom of both. Each page has a landscape
  * layout on near-square cells (10 × 6 at 16:10) and a portrait one (4 × 8).
  */
 export const demoProfile: MfdDocument = withDefaultThresholds(
@@ -47,6 +46,7 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
     name: 'Hero',
     game: 'star-citizen',
     shape: DEFAULT_SHAPE,
+    subgrids: [pageKeys],
     pages: [
       {
         id: 'flight',
@@ -60,8 +60,7 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
               'g-force': { column: 6, row: 1, columnSpan: 1, rowSpan: 5 },
               hydrogen: { column: 7, row: 1, columnSpan: 4, rowSpan: 3 },
               gear: { column: 7, row: 4, columnSpan: 2, rowSpan: 2 },
-              decoupled: { column: 9, row: 4, columnSpan: 2, rowSpan: 2 },
-              ...pageKeyAreas.landscape
+              decoupled: { column: 9, row: 4, columnSpan: 2, rowSpan: 2 }
             }
           },
           {
@@ -72,8 +71,7 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
               'g-force': { column: 4, row: 1, columnSpan: 1, rowSpan: 4 },
               hydrogen: { column: 1, row: 5, columnSpan: 4, rowSpan: 2 },
               gear: { column: 1, row: 7, columnSpan: 2, rowSpan: 1 },
-              decoupled: { column: 3, row: 7, columnSpan: 2, rowSpan: 1 },
-              ...pageKeyAreas.portrait
+              decoupled: { column: 3, row: 7, columnSpan: 2, rowSpan: 1 }
             }
           }
         ],
@@ -122,8 +120,7 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
             type: 'light',
             options: { label: 'DCPL' },
             bindings: { value: { signal: 'ifcs.decoupled' } }
-          },
-          ...pageKeys
+          }
         ]
       },
       {
@@ -140,8 +137,7 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
               ammo: { column: 8, row: 1, columnSpan: 3, rowSpan: 2 },
               missiles: { column: 8, row: 3, columnSpan: 3, rowSpan: 1 },
               lock: { column: 8, row: 4, columnSpan: 3, rowSpan: 1 },
-              hull: { column: 5, row: 5, columnSpan: 6, rowSpan: 1 },
-              ...pageKeyAreas.landscape
+              hull: { column: 5, row: 5, columnSpan: 6, rowSpan: 1 }
             }
           },
           {
@@ -154,8 +150,7 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
               ammo: { column: 1, row: 5, columnSpan: 2, rowSpan: 2 },
               missiles: { column: 3, row: 5, columnSpan: 2, rowSpan: 1 },
               lock: { column: 3, row: 6, columnSpan: 2, rowSpan: 1 },
-              hull: { column: 1, row: 7, columnSpan: 4, rowSpan: 1 },
-              ...pageKeyAreas.portrait
+              hull: { column: 1, row: 7, columnSpan: 4, rowSpan: 1 }
             }
           }
         ],
@@ -202,8 +197,7 @@ export const demoProfile: MfdDocument = withDefaultThresholds(
             options: { label: 'Lock' },
             bindings: { value: { signal: 'combat.incoming-missiles' } }
           },
-          { id: 'hull', type: 'bar', bindings: { value: steady('hull', 0.5) } },
-          ...pageKeys
+          { id: 'hull', type: 'bar', bindings: { value: steady('hull', 0.5) } }
         ]
       }
     ]

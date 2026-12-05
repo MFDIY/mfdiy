@@ -15,7 +15,7 @@ import {
   type ResolvedInput,
   type WidgetAction
 } from '@mfdiy/instruments';
-import { gameActionOf, pageActionOf, pageOfSignal, pageSignals, selectLayout } from '@mfdiy/schema';
+import { gameActionOf, pageActionOf, pageOfSignal, pageSignals, selectLayout, subgridArea } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
 import { useState, useSyncExternalStore } from 'react';
 
@@ -37,12 +37,11 @@ export type LiveMfdProps = {
   tokens: TokenValues;
 };
 
-const shownPages = pageSignals(demoProfile.pages);
-
 /**
  * The hero's MFD: the demo profile, drawn by the same widgets as the app, on a 16:10 screen, or
- * upright in its portrait layout, that fills the width it's given. It starts on its first page;
- * its page keys show the others, and a pretend game accepts its other keys.
+ * upright in its portrait layout, that fills the width it's given, its shared subgrids above the
+ * page's widgets, as the app draws them (0026). It starts on its first page; its page keys show the
+ * others, and a pretend game accepts its other keys.
  */
 export function LiveMfd({ portrait, store, tokens }: LiveMfdProps) {
   const [pageId, setPageId] = useState(demoProfile.pages[0]!.id);
@@ -66,6 +65,26 @@ export function LiveMfd({ portrait, store, tokens }: LiveMfdProps) {
               </LayoutArea>
             ) : null;
           })}
+          {(demoProfile.subgrids ?? []).map(subgrid => (
+            <LayoutArea
+              area={subgridArea(subgrid.place, layout.grid)}
+              key={subgrid.id}
+              minHeight='none'
+              minWidth='none'
+            >
+              <LayoutGrid className={styles.subgrid} grid={subgrid.grid} height='full'>
+                {subgrid.widgets.map(widget => {
+                  const area = subgrid.areas[widget.id];
+
+                  return area ? (
+                    <LayoutArea area={area} key={widget.id} minHeight='none' minWidth='none'>
+                      <DemoWidget onShowPage={setPageId} pageId={page.id} store={store} widget={widget} />
+                    </LayoutArea>
+                  ) : null;
+                })}
+              </LayoutGrid>
+            </LayoutArea>
+          ))}
         </LayoutGrid>
       </Box>
     </MarqueeProvider>
@@ -75,17 +94,19 @@ export function LiveMfd({ portrait, store, tokens }: LiveMfdProps) {
 type DemoWidgetProps = {
   onShowPage: (pageId: string) => void;
   pageId: string;
+  /** The profile's pages, which page keys show and are lit by; the hero's unless given. */
+  pages?: readonly Page[] | undefined;
   store: FlightStore;
   widget: WidgetInstance;
 };
 
 /** A widget on the scripted flight, as `MfdWidget` connects one to the game in the app. */
-export function DemoWidget({ onShowPage, pageId, store, widget }: DemoWidgetProps) {
+export function DemoWidget({ onShowPage, pageId, pages = demoProfile.pages, store, widget }: DemoWidgetProps) {
   useSyncExternalStore(store.subscribe, store.version);
 
   const gameAction = useDemoAction(gameActionOf(widget));
   const target = pageActionOf(widget);
-  const targetPage: Page | undefined = demoProfile.pages.find(candidate => candidate.id === target);
+  const targetPage: Page | undefined = pages.find(candidate => candidate.id === target);
   const action: WidgetAction | undefined =
     target === undefined
       ? gameAction
@@ -102,7 +123,7 @@ export function DemoWidget({ onShowPage, pageId, store, widget }: DemoWidgetProp
 
   for (const [input, binding] of bindings) {
     const page = pageOfSignal(binding.signal);
-    const signal = (page === undefined ? starCitizen.signals : shownPages).find(
+    const signal = (page === undefined ? starCitizen.signals : pageSignals(pages)).find(
       candidate => candidate.id === binding.signal
     );
 

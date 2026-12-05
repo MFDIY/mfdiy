@@ -75,7 +75,7 @@ const meta = {
     onExit: () => undefined,
     onPageChange: () => undefined,
     onRedo: () => undefined,
-    onSave: () => undefined,
+    onSave: (() => undefined) as DemoProps['onSave'],
     onUndo: () => undefined,
     pageId: 'page-1',
     pages: [{ label: 'Page 1', value: 'page-1' }],
@@ -98,6 +98,11 @@ export const Unsaved = {
 
 export const Saving = {
   args: { canUndo: true, dirty: true, pageId: 'flight', pages: twoPages, saving: true }
+} satisfies Story;
+
+/** Where nothing is kept, such as mfdiy.app/try, there's no Save. */
+export const WithoutSave = {
+  args: { canUndo: true, onSave: undefined, pageId: 'flight', pages: twoPages }
 } satisfies Story;
 
 /** The logomark takes the accent of the page shown, here Cherenkov's. */
