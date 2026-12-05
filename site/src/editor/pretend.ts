@@ -74,10 +74,13 @@ export class PretendPointer {
   #draw: (at: Point, pressed: boolean) => void;
   #pressed = false;
   #stage: HTMLElement;
+  #tempo: number;
 
-  constructor(stage: HTMLElement, draw: (at: Point, pressed: boolean) => void) {
+  /** `tempo` scales how long it takes to glide, click and type: 0.5 is twice as fast. */
+  constructor(stage: HTMLElement, draw: (at: Point, pressed: boolean) => void, tempo = 1) {
     this.#stage = stage;
     this.#draw = draw;
+    this.#tempo = tempo;
   }
 
   #client(at: Point): Point {
@@ -121,9 +124,10 @@ export class PretendPointer {
     const from = this.#at;
     const to = this.#local(client);
     const started = performance.now();
+    const length = ms * this.#tempo;
 
     for (;;) {
-      const t = Math.min(1, (performance.now() - started) / ms);
+      const t = Math.min(1, (performance.now() - started) / length);
       const eased = ease(t);
 
       this.#at = { x: from.x + (to.x - from.x) * eased, y: from.y + (to.y - from.y) * eased };
@@ -187,7 +191,7 @@ export class PretendPointer {
   /** Clicks an element where the pointer is. */
   async click(element: HTMLElement, signal: AbortSignal) {
     this.#draw(this.#at, true);
-    await wait(90, signal);
+    await wait(90 * this.#tempo, signal);
     element.click();
     this.#draw(this.#at, false);
   }
@@ -199,7 +203,7 @@ export class PretendPointer {
     for (let length = 1; length <= text.length; length++) {
       setValue.call(input, text.slice(0, length));
       input.dispatchEvent(new Event('input', { bubbles: true }));
-      await wait(110, signal);
+      await wait(110 * this.#tempo, signal);
     }
   }
 }

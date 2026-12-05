@@ -6,9 +6,16 @@ export type ScriptContext = {
   stage: HTMLElement;
 };
 
+/** How fast the script plays: every glide and pause is this share of its written length. */
+export const TEMPO = 0.7;
+
 /** The page's grid size, to aim at its cells. */
 const COLUMNS = 10;
 const ROWS = 6;
+
+function pause(ms: number, signal: AbortSignal) {
+  return wait(ms * TEMPO, signal);
+}
 
 function cellCentre(stage: HTMLElement, column: number, row: number) {
   const grid = stage.querySelector('[data-canvas="grid"]')!.getBoundingClientRect();
@@ -19,17 +26,49 @@ function cellCentre(stage: HTMLElement, column: number, row: number) {
   };
 }
 
+/**
+ * The smallest part of the properties around a field's label that holds the control wanted, e.g.
+ * its Increase button or its switch. `within` narrows it to a group, such as "When low".
+ */
+function control(stage: HTMLElement, label: string, selector: string, within?: string): HTMLElement | null {
+  const scope = within
+    ? [...stage.querySelectorAll('fieldset')].find(
+        group => group.querySelector('legend')?.textContent?.trim() === within
+      )
+    : stage;
+  const named = [...(scope?.querySelectorAll('label') ?? [])].find(element => element.textContent?.trim() === label);
+
+  for (let around = named?.parentElement; around && around !== stage; around = around.parentElement) {
+    const found = around.querySelector<HTMLElement>(selector);
+
+    if (found) {
+      return found;
+    }
+  }
+
+  return null;
+}
+
+/** Moves to something and clicks it. */
+async function press({ pointer, signal }: ScriptContext, find: () => HTMLElement | null | undefined) {
+  const element = await waitFor(find, signal);
+
+  await pointer.moveToElement(element, 600, signal);
+  await pointer.click(element, signal);
+  await pause(350, signal);
+}
+
 /** Drags a widget type out of the library onto a cell, as a mouse would. */
 async function dragIn({ pointer, signal, stage }: ScriptContext, type: string, column: number, row: number) {
   const item = await waitFor(() => byText(stage, '[role="option"]', type), signal);
 
   await pointer.moveToElement(item, 900, signal);
-  await wait(200, signal);
+  await pause(200, signal);
   pointer.pressOn(item);
   await pointer.moveTo(cellCentre(stage, column, row), 1100, signal);
-  await wait(250, signal);
+  await pause(250, signal);
   pointer.release();
-  await wait(800, signal);
+  await pause(700, signal);
 }
 
 /** Drags the selected widget's bottom right corner to a cell. */
@@ -37,46 +76,84 @@ async function resizeTo({ pointer, signal, stage }: ScriptContext, column: numbe
   const handle = await waitFor(() => stage.querySelector('[data-column="1"][data-row="1"]'), signal);
 
   await pointer.moveToElement(handle, 600, signal);
-  await wait(150, signal);
+  await pause(150, signal);
   pointer.pressOn(handle);
   await pointer.moveTo(cellCentre(stage, column, row), 900, signal);
-  await wait(150, signal);
+  await pause(150, signal);
   pointer.release();
-  await wait(500, signal);
+  await pause(500, signal);
 }
 
-/** Opens a slot's tab, then picks its signal by searching for it. */
-async function connect({ pointer, signal, stage }: ScriptContext, slot: string, search: string, label: string) {
-  const tab = await waitFor(() => byText(stage, '[role="tab"]', slot), signal);
+/** Opens a tab of the selected widget's properties: Widget, or a slot's. */
+async function openTab(context: ScriptContext, name: string) {
+  await press(context, () => byText(context.stage, '[role="tab"]', name));
+}
 
-  await pointer.moveToElement(tab, 700, signal);
-  await pointer.click(tab, signal);
-  await wait(500, signal);
+/** Picks a signal for the open slot tab by searching for it. */
+async function connect(context: ScriptContext, search: string, label: string) {
+  const { pointer, signal, stage } = context;
 
-  const row = await waitFor(() => byText(stage, 'button', 'Not connected'), signal);
-
-  await pointer.moveToElement(row, 600, signal);
-  await pointer.click(row, signal);
-  await wait(500, signal);
+  await press(context, () => byText(stage, 'button', 'Not connected'));
 
   const field = await waitFor(() => stage.querySelector<HTMLInputElement>('input[placeholder="Search"]'), signal);
 
   await pointer.moveToElement(field, 600, signal);
   await pointer.click(field, signal);
   await pointer.type(field, search, signal);
-  await wait(300, signal);
-
-  const option = await waitFor(
+  await pause(300, signal);
+  await press(
+    context,
     () =>
       [...stage.querySelectorAll<HTMLElement>('[role="option"]')].find(
         element => element.querySelector('p, span')?.textContent?.trim() === label
-      ) ?? byText(stage, '[role="option"]', label),
-    signal
+      ) ?? byText(stage, '[role="option"]', label)
   );
+}
 
-  await pointer.moveToElement(option, 600, signal);
-  await pointer.click(option, signal);
-  await wait(600, signal);
+/** Presses a number field's + a few times, e.g. Pad to digits. */
+async function increase(context: ScriptContext, label: string, times: number) {
+  const button = await waitFor(() => control(context.stage, label, 'button[aria-label="Increase"]'), context.signal);
+
+  await context.pointer.moveToElement(button, 600, context.signal);
+
+  for (let count = 0; count < times; count++) {
+    await context.pointer.click(button, context.signal);
+    await pause(180, context.signal);
+  }
+
+  await pause(250, context.signal);
+}
+
+/** Flips a switch: a field's own, e.g. Reversed, or one in a field's label row, e.g. an alert level's. */
+async function toggle(context: ScriptContext, label: string, within?: string) {
+  await press(context, () => control(context.stage, label, '[role="switch"]', within));
+}
+
+/** Opens a section of a slot tab, e.g. Alerts, unless it's open already: the open one carries over. */
+async function openSection(context: ScriptContext, name: string) {
+  const trigger = await waitFor(() => byText(context.stage, 'button[aria-expanded]', name), context.signal);
+
+  if (trigger.getAttribute('aria-expanded') !== 'true') {
+    await press(context, () => trigger);
+  }
+}
+
+/** Types a number into a field and leaves it, as a player does. */
+async function typeNumber(context: ScriptContext, label: string, value: string, within?: string) {
+  const { pointer, signal, stage } = context;
+  const input = await waitFor(() => control(stage, label, 'input', within) as HTMLInputElement | null, signal);
+
+  await pointer.moveToElement(input, 600, signal);
+  await pointer.click(input, signal);
+  await pointer.type(input, value, signal);
+  input.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+  await pause(400, signal);
+}
+
+/** Picks an option of a select, e.g. History; its list opens outside the stage, at the page's end. */
+async function choose(context: ScriptContext, label: string, option: string) {
+  await press(context, () => control(context.stage, label, '[role="combobox"]'));
+  await press(context, () => byText(document, '[role="listbox"] [role="option"]', option));
 }
 
 /** The button that selects and moves a widget on the canvas, named by its type and signal, e.g. `Bar flight.boost`. */
@@ -91,66 +168,73 @@ async function moveBy({ pointer, signal, stage }: ScriptContext, name: string, c
   const from = centreOf(button);
 
   await pointer.moveTo(from, 800, signal);
-  await wait(150, signal);
+  await pause(150, signal);
   pointer.pressOn(button);
   await pointer.moveTo(
     { x: from.x + (columns * grid.width) / COLUMNS, y: from.y + (rows * grid.height) / ROWS },
     1100,
     signal
   );
-  await wait(150, signal);
+  await pause(150, signal);
   pointer.release();
-  await wait(500, signal);
+  await pause(600, signal);
 }
 
 /** Selects a widget on the canvas. */
-async function select({ pointer, signal, stage }: ScriptContext, name: string) {
-  const button = await waitFor(() => widgetButton(stage, name), signal);
-
-  await pointer.moveToElement(button, 700, signal);
-  await pointer.click(button, signal);
-  await wait(400, signal);
-}
-
-/** Picks one of a choice option's values on the Widget tab, e.g. a Bar's Orientation. */
-async function choose({ pointer, signal, stage }: ScriptContext, value: string) {
-  const tab = await waitFor(() => byText(stage, '[role="tab"]', 'Widget'), signal);
-
-  await pointer.moveToElement(tab, 700, signal);
-  await pointer.click(tab, signal);
-  await wait(400, signal);
-
-  const radio = await waitFor(() => byText(stage, '[role="radio"]', value), signal);
-
-  await pointer.moveToElement(radio, 700, signal);
-  await pointer.click(radio, signal);
-  await wait(600, signal);
+async function select(context: ScriptContext, name: string) {
+  await press(context, () => widgetButton(context.stage, name));
 }
 
 /**
  * The editor on the landing page, played once (the maintainer, 2026-12-05): the hero's Flight page
- * rebuilt, a little at a time, from three widgets. A horizontal G-force Bar where Speed will end
- * up, Boost under it, and Speed dropped bottom right; then G-force moves right and Speed to the top
- * left, and G-force turns upright and narrows into its column.
+ * rebuilt, a little at a time, from three widgets set up as the hero's are. A horizontal G-force
+ * Bar where Speed will end up, with a decimal and warnings only; Boost under it, padded, critical
+ * when low and without history; Speed dropped beside Boost, its bottom level with Boost's, padded
+ * and with filled history. Moving G-force right lands it on Speed, so the editor marks the overlap
+ * in red until Speed moves to the top left; then G-force turns upright, reversed, into its column.
  */
 export async function playScript(context: ScriptContext) {
   const { pointer, signal, stage } = context;
 
   pointer.place(cellCentre(stage, 6, 4));
-  await wait(800, signal);
+  await pause(800, signal);
+
   await dragIn(context, 'Bar', 1, 1);
   await resizeTo(context, 5, 3);
-  await connect(context, 'Value', 'g-force', 'G-force');
+  await increase(context, 'Decimals', 1);
+  await openTab(context, 'Value');
+  await connect(context, 'g-force', 'G-force');
+  await openSection(context, 'Alerts');
+  await toggle(context, 'Critical', 'When high');
+  await toggle(context, 'Critical', 'When low');
+
   await dragIn(context, 'Bar', 1, 4);
   await resizeTo(context, 5, 5);
-  await connect(context, 'Value', 'boost', 'Boost');
-  await dragIn(context, 'Readout', 6, 4);
-  await resizeTo(context, 10, 6);
-  await connect(context, 'Value', 'speed', 'Speed');
+  await increase(context, 'Pad to digits', 3);
+  await openTab(context, 'Value');
+  await connect(context, 'boost', 'Boost');
+  await openSection(context, 'Alerts');
+  await toggle(context, 'Critical', 'When low');
+  await typeNumber(context, 'Critical', '20', 'When low');
+  await openSection(context, 'History');
+  await choose(context, 'History', 'Off');
+
+  await dragIn(context, 'Readout', 6, 3);
+  await resizeTo(context, 10, 5);
+  await increase(context, 'Pad to digits', 4);
+  await openTab(context, 'Value');
+  await connect(context, 'speed', 'Speed');
+  await openSection(context, 'History');
+  await choose(context, 'History', '10 s');
+  await toggle(context, 'Fill');
+
   await moveBy(context, 'Bar flight.g-force', 5, 0);
-  await moveBy(context, 'Readout flight.speed', -5, -3);
+  await pause(900, signal);
+  await moveBy(context, 'Readout flight.speed', -5, -2);
   await select(context, 'Bar flight.g-force');
-  await choose(context, 'Vertical');
+  await openTab(context, 'Widget');
+  await press(context, () => byText(stage, '[role="radio"]', 'Vertical'));
+  await toggle(context, 'Reversed');
   await resizeTo(context, 6, 5);
   await pointer.moveTo(cellCentre(stage, 8, 5), 800, signal);
 }

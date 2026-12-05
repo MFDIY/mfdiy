@@ -2,9 +2,11 @@ import type { Page } from '@mfdiy/schema';
 
 import { starCitizen } from '@mfdiy/adapter-star-citizen';
 import { Canvas, PageEditor } from '@mfdiy/builder';
-import { findThemeOption, themeOptions } from '@mfdiy/instruments';
-import { Box, Link, panelFormFor, Text, ToastProvider } from '@mfdiy/ui/components';
+import { findThemeOption, pageToken, themeOptions } from '@mfdiy/instruments';
+import { uiVars } from '@mfdiy/ui';
+import { Box, ButtonLink, panelFormFor, ToastProvider } from '@mfdiy/ui/components';
 import { useMatchesMediaQuery } from '@mfdiy/ui/hooks';
+import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 
 import { FlightStore } from '../hero/FlightStore.js';
@@ -13,7 +15,7 @@ import { demoProfile } from '../hero/demoProfile.js';
 
 import * as styles from './PlayedEditor.css.js';
 import { PretendPointer, type Point } from './pretend.js';
-import { playScript } from './script.js';
+import { playScript, TEMPO } from './script.js';
 
 const catalogue = { actions: starCitizen.actions, signals: starCitizen.signals };
 
@@ -30,13 +32,32 @@ const emptyPage: Page = { id: 'flight', name: 'Flight', widgets: [], layouts: [{
 const finishedPage: Page = {
   ...emptyPage,
   widgets: [
-    { id: 'speed', type: 'readout', bindings: { value: { signal: 'flight.speed' } } },
-    { id: 'boost', type: 'bar', bindings: { value: { signal: 'flight.boost', history: { seconds: 10 } } } },
+    {
+      id: 'speed',
+      type: 'readout',
+      options: { digits: 4 },
+      bindings: { value: { signal: 'flight.speed', history: { seconds: 10, fill: true } } }
+    },
+    {
+      id: 'boost',
+      type: 'bar',
+      options: { digits: 3 },
+      bindings: { value: { signal: 'flight.boost', thresholds: { low: { critical: { on: true, value: 20 } } } } }
+    },
     {
       id: 'g-force',
       type: 'bar',
-      options: { orientation: 'vertical' },
-      bindings: { value: { signal: 'flight.g-force', history: { seconds: 10 } } }
+      options: { decimals: 1, orientation: 'vertical', reversed: true },
+      bindings: {
+        value: {
+          signal: 'flight.g-force',
+          history: { seconds: 10 },
+          thresholds: {
+            high: { critical: { on: false, value: 9 }, warning: { on: true, value: 7 } },
+            low: { critical: { on: false, value: -5 }, warning: { on: true, value: -3 } }
+          }
+        }
+      }
     }
   ],
   layouts: [
@@ -129,14 +150,18 @@ function PlayedEditor({ stageRef, store }: PlayedEditorProps) {
 
     const controller = new AbortController();
     const { signal } = controller;
-    const pointer = new PretendPointer(stage, (at: Point, pressed: boolean) => {
-      const element = pointerRef.current;
+    const pointer = new PretendPointer(
+      stage,
+      (at: Point, pressed: boolean) => {
+        const element = pointerRef.current;
 
-      if (element) {
-        element.style.translate = `${at.x}px ${at.y}px`;
-        element.toggleAttribute('data-pressed', pressed);
-      }
-    });
+        if (element) {
+          element.style.translate = `${at.x}px ${at.y}px`;
+          element.toggleAttribute('data-pressed', pressed);
+        }
+      },
+      TEMPO
+    );
     const observer = new IntersectionObserver(
       entries => {
         if (entries.some(entry => entry.intersectionRatio >= IN_VIEW)) {
@@ -236,21 +261,28 @@ function FinishedCanvas({ store }: { store: FlightStore }) {
   );
 }
 
-/** Covers the stage with a link to `/try/`, the editor full screen. */
+/** The flagship theme's accent on the brand's primary button, as the landing page's own call to action. */
+const themedAction = assignInlineVars({
+  [uiVars['accent']]: pageToken('accent', tokens, undefined),
+  [uiVars['accent.hover']]: pageToken('accent.9', tokens, undefined),
+  [uiVars['accent.pressed']]: pageToken('accent.7', tokens, undefined)
+});
+
+/** Blurs the editor behind a button to `/try/`, the editor full screen: the one thing to press. */
 function TryItYourself() {
   return (
-    <Link
+    <Box
       alignItems='center'
+      className={styles.backdrop}
       display='flex'
       inset='none'
       justifyContent='center'
       position='absolute'
-      reloadDocument
-      to='/try/'
+      zIndex='3'
     >
-      <Box backgroundColor='accent' color='accent.text' paddingBlock='3x' paddingInline='5x'>
-        <Text variant='label'>Try it yourself</Text>
-      </Box>
-    </Link>
+      <ButtonLink cssVariables={themedAction} reloadDocument to='/try/' variant='primary'>
+        Try it yourself
+      </ButtonLink>
+    </Box>
   );
 }

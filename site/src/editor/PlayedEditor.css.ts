@@ -1,5 +1,5 @@
 import { uiVars } from '@mfdiy/ui';
-import { style } from '@vanilla-extract/css';
+import { keyframes, style } from '@vanilla-extract/css';
 
 /** The editor's stage: as wide as the page, a desktop window's proportions, never taller than the view. */
 export const stage = style({
@@ -17,5 +17,16 @@ export const pointer = style({
   width: '22px',
   selectors: {
     '&[data-pressed]': { scale: '0.85' }
+  }
+});
+
+const fadeIn = keyframes({ from: { opacity: 0 } });
+
+/** Blurs the editor behind Try it yourself, fading in as the script ends; at once with reduced motion. */
+export const backdrop = style({
+  backdropFilter: 'blur(6px)',
+  WebkitBackdropFilter: 'blur(6px)',
+  '@media': {
+    '(prefers-reduced-motion: no-preference)': { animation: `${fadeIn} 400ms ease-out` }
   }
 });
