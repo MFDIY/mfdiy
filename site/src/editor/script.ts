@@ -7,10 +7,10 @@ export type ScriptContext = {
 };
 
 /** How fast the script plays: every glide and pause is this share of its written length. */
-export const TEMPO = 1.1;
+export const TEMPO = 1.0;
 
 /** How long the pointer rests on a control before pressing it, so the eye can follow it there. */
-const DWELL = 450;
+const DWELL = 225;
 
 /** How long a change in the properties is left to be seen before the next. */
 const SETTLE = 1000;
