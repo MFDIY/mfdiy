@@ -1,8 +1,8 @@
-import type { Page } from '@mfdiy/schema';
+import type { Page, ProfileThemes, TokenValues } from '@mfdiy/schema';
 
 import { starCitizen } from '@mfdiy/adapter-star-citizen';
 import { Canvas, PageEditor } from '@mfdiy/builder';
-import { findThemeOption, pageToken, themeOptions } from '@mfdiy/instruments';
+import { pageToken, shownTheme, themeOptions } from '@mfdiy/instruments';
 import { uiVars } from '@mfdiy/ui';
 import { Box, ButtonLink, panelFormFor, ToastProvider } from '@mfdiy/ui/components';
 import { useMatchesMediaQuery } from '@mfdiy/ui/hooks';
@@ -72,10 +72,19 @@ const finishedPage: Page = {
   ]
 };
 
-const profile = { fit: demoProfile.fit, name: 'My profile', shape: demoProfile.shape };
+const startProfile = { fit: demoProfile.fit, name: 'My profile', shape: demoProfile.shape };
 
-/** The editor always wears the flagship theme, whichever the hero shows (the maintainer, 2026-12-05). */
-const tokens = (findThemeOption('cherenkov', themeOptions) ?? themeOptions[0]!).theme.tokens;
+/**
+ * The editor starts in the flagship theme, whichever the hero shows, and the script ends by choosing
+ * Phosphor CRT for the profile (the maintainer, 2026-12-05).
+ */
+const startThemes: ProfileThemes | undefined = undefined;
+const finishedThemes: ProfileThemes = { profile: 'phosphor-crt' };
+
+/** The tokens of the theme a page wears for these choices (0027). */
+function tokensOf(themes: ProfileThemes | undefined, pageId: string): TokenValues {
+  return shownTheme(themes, pageId, themeOptions).theme.tokens;
+}
 
 /** How much of the stage must be in view before the script starts, so the visitor sees it from the start. */
 const IN_VIEW = 0.6;
@@ -136,6 +145,9 @@ type PlayedEditorProps = {
 function PlayedEditor({ stageRef, store }: PlayedEditorProps) {
   const reducedMotion = useMatchesMediaQuery('(prefers-reduced-motion: reduce)');
   const [page, setPage] = useState<Page>(reducedMotion ? finishedPage : emptyPage);
+  const [themes, setThemes] = useState<ProfileThemes | undefined>(reducedMotion ? finishedThemes : startThemes);
+  const [profile, setProfile] = useState(startProfile);
+  const tokens = tokensOf(themes, page.id);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pointerShown, setPointerShown] = useState(false);
   const [finished, setFinished] = useState(reducedMotion);
@@ -202,7 +214,9 @@ function PlayedEditor({ stageRef, store }: PlayedEditorProps) {
             documentTokens={tokens}
             layout={page.layouts[0]!}
             onChange={setPage}
+            onProfileChange={setProfile}
             onSelect={setSelectedId}
+            onThemesChange={setThemes}
             page={page}
             profile={profile}
             renderWidget={widget => (
@@ -210,6 +224,7 @@ function PlayedEditor({ stageRef, store }: PlayedEditorProps) {
             )}
             selectedId={selectedId}
             still
+            themes={themes}
           />
         </ToastProvider>
       </Box>
@@ -231,13 +246,15 @@ function PlayedEditor({ stageRef, store }: PlayedEditorProps) {
           />
         </Box>
       ) : null}
-      {finished ? <TryItYourself /> : null}
+      {finished ? <TryItYourself tokens={tokens} /> : null}
     </>
   );
 }
 
 /** The finished page on the editor's canvas, without its panels, under Try it yourself. */
 function FinishedCanvas({ store }: { store: FlightStore }) {
+  const tokens = tokensOf(finishedThemes, finishedPage.id);
+
   return (
     <>
       <Box height='full' inert width='full'>
@@ -255,20 +272,22 @@ function FinishedCanvas({ store }: { store: FlightStore }) {
           still
         />
       </Box>
-      <TryItYourself />
+      <TryItYourself tokens={tokens} />
     </>
   );
 }
 
-/** The flagship theme's accent on the brand's primary button, as the landing page's own call to action. */
-const themedAction = assignInlineVars({
-  [uiVars['accent']]: pageToken('accent', tokens, undefined),
-  [uiVars['accent.hover']]: pageToken('accent.9', tokens, undefined),
-  [uiVars['accent.pressed']]: pageToken('accent.7', tokens, undefined)
-});
+/**
+ * Blurs the editor behind a button to `/try/`, the editor full screen: the one thing to press. The
+ * button takes the accent of the theme the page wears, as the landing page's own call to action does.
+ */
+function TryItYourself({ tokens }: { tokens: TokenValues }) {
+  const themedAction = assignInlineVars({
+    [uiVars['accent']]: pageToken('accent', tokens, undefined),
+    [uiVars['accent.hover']]: pageToken('accent.9', tokens, undefined),
+    [uiVars['accent.pressed']]: pageToken('accent.7', tokens, undefined)
+  });
 
-/** Blurs the editor behind a button to `/try/`, the editor full screen: the one thing to press. */
-function TryItYourself() {
   return (
     <Box
       alignItems='center'

@@ -190,6 +190,47 @@ async function moveBy({ pointer, signal, stage }: ScriptContext, name: string, c
   await pause(600, signal);
 }
 
+/**
+ * Scrolls the properties until something is in view, as a player scrolls them, without moving the
+ * page around the editor.
+ */
+async function reveal({ signal, stage }: ScriptContext, element: HTMLElement) {
+  for (let box = element.parentElement; box && box !== stage; box = box.parentElement) {
+    const { overflowY } = getComputedStyle(box);
+
+    if ((overflowY === 'auto' || overflowY === 'scroll') && box.scrollHeight > box.clientHeight) {
+      const offset = element.getBoundingClientRect().top - box.getBoundingClientRect().top;
+
+      box.scrollTo({ behavior: 'smooth', top: box.scrollTop + offset - box.clientHeight / 4 });
+      await pause(900, signal);
+
+      return;
+    }
+  }
+}
+
+/** A theme's card in a Theme field, named by its theme. */
+function themeCard(stage: HTMLElement, name: string) {
+  return [...stage.querySelectorAll<HTMLElement>('[role="radio"][aria-labelledby]')].find(
+    radio => document.getElementById(radio.getAttribute('aria-labelledby')!)?.textContent?.trim() === name
+  );
+}
+
+/** Opens the profile's properties from the label above the page, and picks a theme for every page. */
+async function chooseTheme(context: ScriptContext, name: string) {
+  const { stage, signal } = context;
+
+  await press(context, () =>
+    stage.querySelector<HTMLElement>('[data-canvas="label"] button, button[data-canvas="label"]')
+  );
+
+  const card = await waitFor(() => themeCard(stage, name), signal);
+
+  await reveal(context, card);
+  await press(context, () => card);
+  await pause(1200, signal);
+}
+
 /** Selects a widget on the canvas. */
 async function select(context: ScriptContext, name: string) {
   await press(context, () => widgetButton(context.stage, name));
@@ -202,6 +243,7 @@ async function select(context: ScriptContext, name: string) {
  * when low and without history; Speed dropped beside Boost, its bottom level with Boost's, padded
  * and with filled history. Moving G-force right lands it on Speed, so the editor marks the overlap
  * in red until Speed moves to the top left; then G-force turns upright, reversed, into its column.
+ * Last, the profile's theme changes to Phosphor CRT.
  */
 export async function playScript(context: ScriptContext) {
   const { pointer, signal, stage } = context;
@@ -246,5 +288,6 @@ export async function playScript(context: ScriptContext) {
   await press(context, () => byText(stage, '[role="radio"]', 'Vertical'));
   await toggle(context, 'Reversed');
   await resizeTo(context, 6, 5);
+  await chooseTheme(context, 'Phosphor CRT');
   await pointer.moveTo(cellCentre(stage, 8, 5), 800, signal);
 }
