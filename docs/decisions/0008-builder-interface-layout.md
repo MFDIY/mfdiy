@@ -48,6 +48,14 @@ Within a panel, Back sits in the search field it belongs to, as one control (`�
 
 The editor opens from a profile's Edit button, on the page being shown, and the **exit (×)** at the far right of the header, named after where it goes ("Back to Fighter"), leaves it for the profile again, on the page being edited (0009). That replaces a preview mode: the profile itself shows the MFD with live data, exactly as it renders.
 
+### One editor, wherever it's hosted
+
+Agreed 2026-12-05. The profile editor is **one component in `packages/builder`** (`ProfileEditor`), hosted by the app and by the landing page's trial at mfdiy.app/try. It holds everything between the header and the canvas: the header (page tabs, undo, redo, ☰, the exit), adding, duplicating and deleting pages, entering shared subgrids (0026), copy and paste (0006), the player's theme choices (0027) and the undo history. A host brings only what's its own: the document and where it goes (the app saves it on the bridge, with its conflicts and the question before leaving unsaved; the trial saves nothing, so it has no Save), what the widgets show (live telemetry, or the landing page's scripted flight), and where the exit leads.
+
+The header stays part of the editor. An editor without the app's chrome, which a host could frame as it likes, was considered: only the landing page would gain from it, and the page tabs live in the header, so it would complicate the app for no benefit.
+
+Until `ProfileEditor` is built, the trial is a copy of the app's editor (`site/src/editor/TryEditor.tsx`, with its own undo history), shipped knowingly so the work can move across sessions on `main`. The order: build `ProfileEditor` in Storybook first, move the app onto it without changing what it does, then move the trial onto it and delete the copy. The landing page's played demo stays on `PageEditor`: it shows one page and no header.
+
 ## Why
 
 - Keeps the canvas as large as possible on every device while giving properties a natural home: a panel where there is room, a sheet where there isn't.
@@ -61,5 +69,6 @@ The editor opens from a profile's Edit button, on the page being shown, and the 
 - The builder needs a bottom-sheet component in `packages/ui`, built on Base UI's Drawer (0003): non-modal so the canvas stays usable above it (modal, with a backdrop, for a side task stacked on it), with a half-open and a full-height stop, and a peeking stop for the properties sheet, working with touch, mouse and keyboard, and respecting 0007 (no page scrolling; the sheet's own content may scroll, as it's builder UI, not MFD content).
 - **The library and properties are each written once** and presented as a side panel or a sheet. The command palette is removed once the library replaces it; a keyboard shortcut focuses the library's search instead.
 - The canvas, properties and library must not depend on the surrounding builder page, so they can be developed and tested in Storybook (0021).
+- **The editor's behaviour is written once** (`ProfileEditor`, see above): a feature added to the app's editor reaches the landing page's trial too, and the trial can't drift from it.
 - **Page tabs are a Tabs component**: navigation that grows with the pages and holds the "+" to add one, not a segmented control. Tabs have no menu of their own: renaming, duplicating and deleting a page are in the page's properties (0023), next to its grid. "+" adds an empty page at the end, named "Page _n_" with a new page's grid (0006), and shows it.
 - **Save is a plain button**, with everything else in ☰. A split button (`[Save|▾]`, perhaps with more parts) was considered and postponed: when it comes, it's a group of quiet Buttons and IconButtons in one frame whose border and dividers react to hover, focus and press together, rather than a component of its own. A **segmented single-choice control** (e.g. a Light's colour when lit) is `SegmentedControl`: a few options in a fixed frame, the chosen one tinted (0022); it replaced Bonsai's.
