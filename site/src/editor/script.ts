@@ -13,7 +13,7 @@ export const TEMPO = 1.0;
 const DWELL = 225;
 
 /** How long a change in the properties is left to be seen before the next. */
-const SETTLE = 1000;
+const SETTLE = 800;
 
 /** The page's grid size, to aim at its cells. */
 const COLUMNS = 10;

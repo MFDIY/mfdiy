@@ -7,7 +7,11 @@ export const stage = style({
   maxHeight: '80dvh'
 });
 
-/** The pretend pointer, moved by the script; it shrinks a little while pressed. */
+/**
+ * The pretend pointer, moved by the script; it shrinks a little while pressed. It stays above the
+ * popups it opens, such as a select's list, which render at the end of the page at z-index 10
+ * (`positioner` in ui's `popupLayer.css.ts`); the style props' z-indexes stop at 3.
+ */
 export const pointer = style({
   color: uiVars['text'],
   filter: 'drop-shadow(0 1px 2px rgb(0 0 0 / 0.6))',
@@ -15,6 +19,7 @@ export const pointer = style({
   left: 0,
   top: 0,
   width: '22px',
+  zIndex: 11,
   selectors: {
     '&[data-pressed]': { scale: '0.85' }
   }

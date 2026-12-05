@@ -222,7 +222,6 @@ function PlayedEditor({ stageRef, store }: PlayedEditorProps) {
           ref={pointerRef}
           tagName='svg'
           viewBox='0 0 24 24'
-          zIndex='3'
         >
           <path
             d='M4 2 L4 19 L8.5 14.8 L11.4 21.4 L14.2 20.2 L11.3 13.7 L17.5 13.7 Z'
