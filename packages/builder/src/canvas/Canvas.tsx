@@ -138,6 +138,11 @@ export type CanvasProps = {
    */
   reveal?: Area | null | undefined;
   selectedId: string | null;
+  /**
+   * Shows the page without being moved: no wheel, pinch or keys, and the view stays fitted. For a
+   * page that only plays the editor, such as the landing page; give the editor `inert` too.
+   */
+  still?: boolean | undefined;
   /** The page around an entered shared subgrid, under a hatching (0026). */
   surround?: CanvasSurround | undefined;
 };
@@ -172,6 +177,7 @@ export function Canvas({
   reveal,
   handleRef,
   label,
+  still = false,
   surround
 }: CanvasProps) {
   const gridRef = useRef<HTMLDivElement>(null);
@@ -179,7 +185,7 @@ export function Canvas({
   const touchesRef = useRef(new Map<number, Point>());
   const backgroundPressRef = useRef<BackgroundPress | null>(null);
   const lastTapRef = useRef<{ at: number; target: string | null; x: number; y: number } | null>(null);
-  const view = useCanvasView({ aspectRatio, hasTouches: () => touchesRef.current.size > 0 });
+  const view = useCanvasView({ aspectRatio, hasTouches: () => touchesRef.current.size > 0, still });
   const cover = useSheetCover();
 
   useImperativeHandle(handleRef, () => ({

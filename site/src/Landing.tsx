@@ -5,6 +5,7 @@ import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { useState, type ReactNode } from 'react';
 
 import * as styles from './Landing.css.js';
+import { EditorStage } from './editor/EditorStage.js';
 import { Hero, showcase } from './hero/Hero.js';
 
 const REPOSITORY = 'https://github.com/MFDIY/mfdiy';
@@ -98,6 +99,17 @@ export function Landing() {
             <Hero onShownChange={setShown} shown={shown} />
           </Box>
         </Box>
+        <Section title='Build it without code'>
+          <Text color='text.dim' tagName='p' variant='value'>
+            Drag widgets onto a page and connect them to your ship. This is the real profile editor, playing on its own.
+          </Text>
+          <Box display='flex' flexWrap='wrap' gap='3x'>
+            <ButtonLink reloadDocument to='/try/'>
+              Try it
+            </ButtonLink>
+          </Box>
+          <EditorStage tokens={theme.tokens} />
+        </Section>
         <Section title='How it works'>
           <Tiles spacing='4x' tagName='ul'>
             {steps.map((step, index) => (
