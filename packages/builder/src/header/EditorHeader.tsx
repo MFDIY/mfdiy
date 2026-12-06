@@ -20,7 +20,7 @@ export type EditorHeaderProps = {
   canRedo: boolean;
   canUndo: boolean;
   /** There are changes to save: Save turns to the accent and can be pressed. */
-  dirty: boolean;
+  dirty?: boolean | undefined;
   /** Names the exit after where it goes, e.g. "Back to Fighter" (0008). */
   exitLabel?: string | undefined;
   /** Every profile action but Save, as `MenuItem`s (0008). */
@@ -30,12 +30,13 @@ export type EditorHeaderProps = {
   onExit: () => void;
   onPageChange: (id: string) => void;
   onRedo: () => void;
-  onSave: () => void;
+  /** Saves the profile; without it there's no Save, e.g. where nothing is kept, such as mfdiy.app/try. */
+  onSave?: (() => void) | undefined;
   onUndo: () => void;
   /** The page shown. */
   pageId: string;
   pages: readonly TabsItem[];
-  saving: boolean;
+  saving?: boolean | undefined;
 };
 
 /**
@@ -51,7 +52,7 @@ export function EditorHeader({
   accent,
   canRedo,
   canUndo,
-  dirty,
+  dirty = false,
   exitLabel = 'Back',
   menu,
   onAddPage,
@@ -62,7 +63,7 @@ export function EditorHeader({
   onUndo,
   pageId,
   pages,
-  saving
+  saving = false
 }: EditorHeaderProps) {
   return (
     <Box alignItems='center' display='flex' paddingRight={{ default: 'none', 900: '3x' }} tagName='header'>
@@ -83,11 +84,13 @@ export function EditorHeader({
         <IconButton disabled={!canUndo} icon='undo' label='Undo' onClick={onUndo} />
         <IconButton disabled={!canRedo} icon='redo' label='Redo' onClick={onRedo} />
       </Box>
-      <Box flexShrink='0'>
-        <Button disabled={!dirty || saving} onClick={onSave} variant={dirty ? 'primary' : 'quiet'}>
-          Save
-        </Button>
-      </Box>
+      {onSave ? (
+        <Box flexShrink='0'>
+          <Button disabled={!dirty || saving} onClick={onSave} variant={dirty ? 'primary' : 'quiet'}>
+            Save
+          </Button>
+        </Box>
+      ) : null}
       <Menu trigger={<IconButton icon='menu' label='Menu' />}>
         <PhoneOnly>
           <MenuItem disabled={!canUndo} icon='undo' onClick={onUndo}>

@@ -49,6 +49,7 @@ export {
 
 export {
   PanelLayout,
+  panelFormFor,
   panelForms,
   panelSides,
   usePanelForm,

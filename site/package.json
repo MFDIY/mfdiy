@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@mfdiy/adapter-star-citizen": "0.0.0",
+    "@mfdiy/builder": "0.0.0",
     "@mfdiy/instruments": "0.0.0",
     "@mfdiy/schema": "0.0.0",
     "@mfdiy/ui": "0.0.0",
@@ -29,6 +30,7 @@
     "@vanilla-extract/vite-plugin": "^5.1.4",
     "@vitejs/plugin-react": "^5.1.4",
     "typescript": "^5.9.3",
+    "valibot": "^1.6.0",
     "vite": "^7.3.1",
     "vitest": "^5.1.2"
   }

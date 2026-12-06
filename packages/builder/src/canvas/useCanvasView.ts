@@ -163,6 +163,8 @@ export type CanvasViewOptions = {
   aspectRatio?: number | undefined;
   /** Whether touch pointers are on the canvas: Safari reports their pinch twice, as a gesture too. */
   hasTouches: () => boolean;
+  /** Neither the wheel, a pinch nor keys move the view, so it stays fitted. */
+  still?: boolean | undefined;
 };
 
 /**
@@ -172,7 +174,7 @@ export type CanvasViewOptions = {
  * the view never renders. Fitting shows the page and its label; the view starts there, and again
  * when the shape changes.
  */
-export function useCanvasView({ aspectRatio, hasTouches }: CanvasViewOptions) {
+export function useCanvasView({ aspectRatio, hasTouches, still = false }: CanvasViewOptions) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
@@ -631,7 +633,7 @@ export function useCanvasView({ aspectRatio, hasTouches }: CanvasViewOptions) {
   useEffect(() => {
     const viewport = viewportRef.current;
 
-    if (!viewport) {
+    if (!viewport || still) {
       return;
     }
 
@@ -721,9 +723,13 @@ export function useCanvasView({ aspectRatio, hasTouches }: CanvasViewOptions) {
       viewport.removeEventListener('gesturechange', handleGestureChange);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [still]);
 
   useEffect(() => {
+    if (still) {
+      return;
+    }
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || isTyping(event.target)) {
         return;
@@ -746,7 +752,7 @@ export function useCanvasView({ aspectRatio, hasTouches }: CanvasViewOptions) {
 
     return () => window.removeEventListener('keydown', handleKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [still]);
 
   useEffect(() => stopAnimation, []);
 
