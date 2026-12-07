@@ -1,7 +1,9 @@
-import { findThemeOption, themeOptions } from '@mfdiy/instruments';
+import { findThemeOption, Still, themeOptions } from '@mfdiy/instruments';
 import { Box } from '@mfdiy/ui/components';
 import { useMatchesMediaQuery } from '@mfdiy/ui/hooks';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+import { useInView } from '../inView.js';
 
 import { FlightStore } from './FlightStore.js';
 import { LiveMfd } from './LiveMfd.js';
@@ -28,21 +30,28 @@ export type HeroProps = {
 /**
  * The landing page's MFD: a profile of real widgets on a scripted flight, under tabs for the themes
  * it shows. The themes take turns until the tabs are used (focusing them is enough, as pressing the
- * tab already shown changes nothing), and never with reduced motion.
+ * tab already shown changes nothing), and never with reduced motion. Out of view, it rests: the
+ * flight stops, the MFD is held still and the themes wait.
  */
 export function Hero({ onShownChange, shown }: HeroProps) {
   const narrow = !useMatchesMediaQuery(`(min-width: ${WIDE_PX}px)`);
   const reducedMotion = useMatchesMediaQuery('(prefers-reduced-motion: reduce)');
   const [store] = useState(() => new FlightStore());
   const [chosen, setChosen] = useState(false);
-  const turning = !chosen && !reducedMotion;
+  const placeRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(placeRef);
+  const turning = !chosen && !reducedMotion && inView;
   const option = findThemeOption(shown, showcase) ?? showcase[0]!;
 
   useEffect(() => {
+    if (!inView) {
+      return undefined;
+    }
+
     store.play();
 
     return () => store.stop();
-  }, [store]);
+  }, [inView, store]);
 
   useEffect(() => {
     if (!turning) {
@@ -59,11 +68,13 @@ export function Hero({ onShownChange, shown }: HeroProps) {
   }, [onShownChange, option.id, turning]);
 
   return (
-    <Box display='flex' flexDirection='column' gap='4x' width='full'>
+    <Box display='flex' flexDirection='column' gap='4x' ref={placeRef} width='full'>
       <Box onFocus={() => setChosen(true)}>
         <ThemeRack onShow={onShownChange} options={showcase} shown={option.id} />
       </Box>
-      <LiveMfd portrait={narrow} store={store} tokens={option.theme.tokens} />
+      <Still held={!inView}>
+        <LiveMfd portrait={narrow} store={store} tokens={option.theme.tokens} />
+      </Still>
     </Box>
   );
 }

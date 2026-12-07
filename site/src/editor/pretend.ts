@@ -1,3 +1,5 @@
+import { whenInView } from '../inView.js';
+
 /** The pretend pointer's id, apart from any real one, so a visitor's mouse never joins its drags. */
 const POINTER_ID = 4242;
 
@@ -65,7 +67,8 @@ function ease(t: number) {
 /**
  * A pointer that moves and presses on its own, sending the editor the events a mouse would, so the
  * editor does the work itself: its library drag, its drop, its fields. It keeps its place relative
- * to the stage, so scrolling the page while it plays doesn't throw it off.
+ * to the stage, so scrolling the page while it plays doesn't throw it off, and rests before heading
+ * for an element while the stage is out of view, so the script waits for the visitor.
  */
 export class PretendPointer {
   #at: Point = { x: 0, y: 0 };
@@ -146,6 +149,7 @@ export class PretendPointer {
   }
 
   async moveToElement(element: Element, ms: number, signal: AbortSignal) {
+    await whenInView(this.#stage, signal);
     await this.moveTo(centreOf(element), ms, signal);
   }
 
