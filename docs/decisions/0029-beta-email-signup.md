@@ -14,7 +14,7 @@ The beta waits for the game's telemetry to return (0020), so the landing page ha
 - **Confirmed opt-in:** an address joins the list only after its owner presses Confirm on the page a signed link in the confirmation email opens (a button, so mail scanners following links confirm nothing). Nothing is stored before that: the link carries the address, its expiry (7 to 8 days) and an HMAC signature.
 - **Cloudflare Turnstile** checks that a person sent the form. Its script loads only once someone starts typing an address, so visitors who don't sign up never load it.
 - The form promises one email to confirm, then only news of the beta, and unsubscribing any time (Resend's Broadcasts carry the link).
-- The form shows only when the site is built with the Worker's address and Turnstile's site key (repository variables), so the page works without them.
+- The site knows the Worker's address and Turnstile's site key as constants, both public (`subscribeConfig`), so the form is always there. A local build can override them to try the form against `wrangler dev`. Until the accounts existed, the form hid behind build variables, with Watch on GitHub in its place; that switch was removed once the signup was live (2026-12-07).
 
 ## Why
 

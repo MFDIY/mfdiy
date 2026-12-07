@@ -11,9 +11,9 @@ Cloudflare Worker at `subscribe.mfdiy.app`.
    opens. Resend adds the unsubscribe link to Broadcasts.
 
 Deploy with `npm run deploy -w @mfdiy/subscribe`. Its secrets (`RESEND_API_KEY`, `TURNSTILE_SECRET`,
-`SIGNING_SECRET`) are set in Cloudflare with `npx wrangler@4 secret put`; the landing page shows the
-form when its build has the GitHub variables `SUBSCRIBE_URL` and `TURNSTILE_SITE_KEY` (on the
-`github-pages` environment).
+`SIGNING_SECRET`) are set in Cloudflare with `npx wrangler@4 secret put`. The landing page knows the
+Worker's address and the Turnstile site key as constants (`subscribeConfig` in
+`site/src/subscribe/Subscribe.tsx`).
 
 ## Run it locally
 

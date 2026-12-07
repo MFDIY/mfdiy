@@ -8,11 +8,15 @@ import { useTurnstile } from './turnstile.js';
 /** Where the form signs up: the subscribe Worker and its Turnstile site key. */
 export type SubscribeConfig = { siteKey: string; url: string };
 
-const url = import.meta.env.VITE_SUBSCRIBE_URL;
-const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
-
-/** The page's signup, when the build was given the Worker's address and a site key; otherwise none. */
-export const subscribeConfig: SubscribeConfig | undefined = url && siteKey ? { siteKey, url } : undefined;
+/**
+ * The deployed Worker and its Turnstile site key (0029). Both are public. A local build can point the
+ * form elsewhere with `VITE_SUBSCRIBE_URL` and `VITE_TURNSTILE_SITE_KEY`, such as at `wrangler dev`
+ * with Cloudflare's testing site key (`apps/subscribe/README.md`).
+ */
+export const subscribeConfig: SubscribeConfig = {
+  siteKey: import.meta.env.VITE_TURNSTILE_SITE_KEY ?? '0x4AAAAAAGkJ7ATttAWPT8kZ',
+  url: import.meta.env.VITE_SUBSCRIBE_URL ?? 'https://subscribe.mfdiy.app'
+};
 
 type Status = 'failed' | 'idle' | 'sending' | 'sent';
 

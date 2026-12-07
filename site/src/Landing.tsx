@@ -134,14 +134,11 @@ export function Landing() {
               <ButtonLink cssVariables={themedAction} reloadDocument to='/try/' variant='primary'>
                 Try it in your browser
               </ButtonLink>
-              {subscribeConfig ? null : <ButtonLink to={REPOSITORY}>Watch on GitHub</ButtonLink>}
             </Box>
             <Text color='text.faint' tagName='p' variant='body'>
-              {subscribeConfig
-                ? 'In development. The beta opens when the game’s telemetry returns.'
-                : 'In development. The beta opens when the game’s telemetry returns; watch MFDIY on GitHub to hear first.'}
+              In development. The beta opens when the game’s telemetry returns.
             </Text>
-            {subscribeConfig ? <Subscribe config={subscribeConfig} /> : null}
+            <Subscribe config={subscribeConfig} />
           </Box>
           <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
             <Hero onShownChange={setShown} shown={shown} />
@@ -196,21 +193,17 @@ export function Landing() {
         </Section>
         <Section title='Try it now'>
           <Text color='text.dim' tagName='p' variant='value'>
-            {subscribeConfig
-              ? 'The profile editor runs in your browser today, with nothing to install. Leave your email to hear when the beta opens.'
-              : 'The profile editor runs in your browser today, with nothing to install. Watch MFDIY on GitHub to hear when the beta opens.'}
+            The profile editor runs in your browser today, with nothing to install. Leave your email to hear when the
+            beta opens.
           </Text>
           <Box display='flex' flexWrap='wrap' gap='3x'>
             <ButtonLink cssVariables={themedAction} reloadDocument to='/try/' variant='primary'>
               Try it in your browser
             </ButtonLink>
-            {subscribeConfig ? null : <ButtonLink to={REPOSITORY}>Watch on GitHub</ButtonLink>}
           </Box>
-          {subscribeConfig ? (
-            <Box width={{ default: 'auto', 900: 'column' }}>
-              <Subscribe config={subscribeConfig} />
-            </Box>
-          ) : null}
+          <Box width={{ default: 'auto', 900: 'column' }}>
+            <Subscribe config={subscribeConfig} />
+          </Box>
         </Section>
       </Box>
       <Divider />
