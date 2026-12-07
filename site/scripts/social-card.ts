@@ -8,23 +8,18 @@ import { createServer } from 'vite';
 /*
  * Photographs the social card (`social/index.html`) into the picture links to mfdiy.app show:
  * 1200 × 630, the card's 600 × 315 at twice the pixel density, with reduced motion, so no digit is
- * caught rolling. `--background` and `--theme` pick the card, `--out` where it goes. It prints the
- * size of the MFD's area, for choosing the showcase's grid (`SHOWCASE_GRID`).
+ * caught rolling. `--theme` picks the standard theme (Cherenkov unless given), `--out` where it
+ * goes. It prints the size of the MFD's area, for choosing the showcase's grid (`SHOWCASE_GRID`).
  */
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({
   options: {
-    background: { type: 'string' },
     out: { default: resolve(site, 'public/social.png'), type: 'string' },
     theme: { type: 'string' }
   }
 });
-const query = new URLSearchParams(
-  Object.entries({ background: values.background, theme: values.theme }).filter(
-    (entry): entry is [string, string] => entry[1] !== undefined
-  )
-);
+const query = new URLSearchParams(values.theme === undefined ? {} : { theme: values.theme });
 
 const server = await createServer({ configFile: resolve(site, 'vite.config.ts'), root: site, server: { port: 0 } });
 

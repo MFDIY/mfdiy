@@ -9,7 +9,8 @@
     "dev": "vite",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "social-card": "tsx scripts/social-card.ts"
   },
   "dependencies": {
     "@mfdiy/adapter-star-citizen": "0.0.0",
