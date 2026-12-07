@@ -1,0 +1,48 @@
+import { seedTokens } from '@mfdiy/instruments';
+import { Box, ColorField, SegmentedControl, Text } from '@mfdiy/ui/components';
+import { useMemo, useState } from 'react';
+
+import { ThemedMfd } from './ThemedMfd.js';
+
+const displayModes = [
+  { label: 'Dark', value: 'dark' },
+  { label: 'Light', value: 'light' }
+];
+
+/** The accent the page starts on: none of the standard themes', so it shows something new. */
+const FIRST_ACCENT = '#d58cff';
+
+/**
+ * Candidate B: the theme editor's seeding on the page (0028). A display mode and an accent, and
+ * beside them an MFD wearing the theme they seed, every step of its palette, its warning and its
+ * critical worked out as the theme editor works them out.
+ */
+export function SeedYourOwn() {
+  const [accent, setAccent] = useState(FIRST_ACCENT);
+  const [mode, setMode] = useState('dark');
+  const tokens = useMemo(() => seedTokens({ accent, light: mode === 'light' }), [accent, mode]);
+
+  return (
+    <Box
+      alignItems={{ default: 'stretch', 900: 'center' }}
+      display='flex'
+      flexDirection={{ default: 'column', 900: 'row' }}
+      gap='7x'
+    >
+      <Box display='flex' flexDirection='column' flexShrink='0' gap='5x' width={{ default: 'auto', 900: 'column' }}>
+        <Text color='text.dim' tagName='p' variant='value'>
+          Pick a colour. The theme editor makes a whole theme from it: a palette of nine steps, colours for warning and
+          critical that read on it, and every widget’s colours from those.
+        </Text>
+        <SegmentedControl items={displayModes} label='Display mode' onChange={setMode} value={mode} />
+        <ColorField label='Accent' onChange={next => setAccent(next || FIRST_ACCENT)} value={accent} />
+        <Text color='text.faint' tagName='p' variant='body'>
+          Then change any part of it, export it, and share it.
+        </Text>
+      </Box>
+      <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
+        <ThemedMfd tokens={tokens} />
+      </Box>
+    </Box>
+  );
+}
