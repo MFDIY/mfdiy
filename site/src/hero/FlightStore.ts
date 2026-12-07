@@ -17,7 +17,7 @@ const START_SECONDS = 5;
  * widgets' history is there from the first frame.
  */
 export class FlightStore {
-  #elapsed = START_SECONDS;
+  #elapsed: number;
   #histories = new Map<string, SignalHistory>();
   #last = 0;
   #listeners = new Set<() => void>();
@@ -25,14 +25,17 @@ export class FlightStore {
   #values: SignalValues;
   #version = 0;
 
-  constructor(now = performance.now()) {
+  /** Starts the flight at `start` seconds, just off the pad unless given. */
+  constructor(start = START_SECONDS, now = performance.now()) {
     const steps = Math.floor((HISTORY_SECONDS * 1000) / TICK_MS);
 
+    this.#elapsed = start;
+
     for (let step = steps; step > 0; step--) {
-      this.#record(START_SECONDS - (step * TICK_MS) / 1000, now - step * TICK_MS);
+      this.#record(start - (step * TICK_MS) / 1000, now - step * TICK_MS);
     }
 
-    this.#values = this.#record(START_SECONDS, now);
+    this.#values = this.#record(start, now);
   }
 
   /** The number's recorded history, for widgets that show one (0018). */
