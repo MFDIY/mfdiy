@@ -26,20 +26,31 @@ const steps = [
   }
 ];
 
-const widgets = [
+const features = [
   {
-    name: 'Readout',
-    text: 'Speed, altitude, rounds left. A number as large as its box allows, with rolling digits and its recent history behind it.'
+    title: 'Read at a glance',
+    text: 'Numbers as large as their space allows, on digits that roll, with steady numbers to stop them flickering while they hold.'
   },
   {
-    name: 'Bar',
-    text: 'Shields, fuel, heat. A level along a track, across or upright, with its alerts and its recent range beside it.'
+    title: 'Alerts that get your attention',
+    text: 'A number turns amber or red when it needs you, and critical blinks, so you notice it in the middle of a fight.'
   },
   {
-    name: 'Light',
-    text: 'Gear, decoupled, missile incoming. Lit while something is on, amber or red when a number needs you.'
+    title: 'Recent history',
+    text: 'See where a number has been, not just where it is: its last 10 seconds to 5 minutes, drawn with it.'
   },
-  { name: 'Label', text: 'A name on the page, or a key that switches pages or sends an action to the game.' }
+  {
+    title: 'Press to act',
+    text: 'Any widget can be a button: switch pages or send an action to the game, and see whether the game took it.'
+  },
+  {
+    title: 'A page for every job',
+    text: 'One page for flying, another for combat, with keys that stay in place on every page to switch between them.'
+  },
+  {
+    title: 'Fits your screen',
+    text: 'Build for one screen’s shape, and your MFD keeps it on any phone or tablet, or stretches to fill the screen.'
+  }
 ];
 
 const questions = [
@@ -66,9 +77,9 @@ const questions = [
 
 /**
  * mfdiy.app: what MFDIY is, shown on a live MFD, in the brand's Panel white (0022). The logomark
- * takes the accent of the theme the MFD wears, as it does in the app, and so does the page's one
- * call to action: the brand's accent, which the primary button is drawn in, becomes the theme's
- * there, with its brighter and dimmer steps for hover and press.
+ * takes the accent of the theme the MFD wears, as it does in the app, and so do the page's
+ * primary calls to action: the brand's accent, which the primary button is drawn in, becomes the
+ * theme's there, with its brighter and dimmer steps for hover and press.
  */
 export function Landing() {
   const [shown, setShown] = useState(showcase[0]!.id);
@@ -144,14 +155,6 @@ export function Landing() {
           </Box>
           <EditorStage />
         </Section>
-        <Section title='Make it yours'>
-          <Text color='text.dim' tagName='p' variant='value'>
-            Match your ship, your org or your stream. Pick a colour below and watch the MFD take it on: that’s how the
-            theme editor seeds a theme of your own. Four standard themes come with MFDIY, and you choose one for each
-            profile, or for each page.
-          </Text>
-          <SeedYourOwn />
-        </Section>
         <Section title='How it works'>
           <Tiles spacing='4x' tagName='ul'>
             {steps.map((step, index) => (
@@ -161,17 +164,22 @@ export function Landing() {
             ))}
           </Tiles>
         </Section>
-        <Section title='Widgets'>
-          <Text color='text.dim' tagName='p' variant='value'>
-            Every MFD is made of four widgets, and you can press any of them to send an action to the game.
-          </Text>
+        <Section title='Made for the cockpit'>
           <Tiles spacing='4x' tagName='ul'>
-            {widgets.map(widget => (
-              <Card key={widget.name} title={widget.name}>
-                {widget.text}
+            {features.map(feature => (
+              <Card key={feature.title} title={feature.title}>
+                {feature.text}
               </Card>
             ))}
           </Tiles>
+        </Section>
+        <Section title='Make it yours'>
+          <Text color='text.dim' tagName='p' variant='value'>
+            Match your ship, your org or your stream. Pick a colour below and watch the MFD take it on: that’s how the
+            theme editor seeds a theme of your own. Four standard themes come with MFDIY, and you choose one for each
+            profile, or for each page.
+          </Text>
+          <SeedYourOwn />
         </Section>
         <Section title='Questions'>
           <Tiles spacing='4x' tagName='ul'>
@@ -181,6 +189,18 @@ export function Landing() {
               </Card>
             ))}
           </Tiles>
+        </Section>
+        <Section title='Try it now'>
+          <Text color='text.dim' tagName='p' variant='value'>
+            The profile editor runs in your browser today, with nothing to install. Watch MFDIY on GitHub to hear when
+            the beta opens.
+          </Text>
+          <Box display='flex' flexWrap='wrap' gap='3x'>
+            <ButtonLink cssVariables={themedAction} reloadDocument to='/try/' variant='primary'>
+              Try it in your browser
+            </ButtonLink>
+            <ButtonLink to={REPOSITORY}>Watch on GitHub</ButtonLink>
+          </Box>
         </Section>
       </Box>
       <Divider />
