@@ -2,11 +2,22 @@ import { fallbackVar } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
-import { cell, stateDuration } from './shared.css.js';
+import { cell, stateDuration, textBloom } from './shared.css.js';
 
 /** A glow of a colour, as wide as the theme's `glow` unless a widget passes its own (`light.glow`). */
 export const glow = (color: string, radius = token('glow')) =>
   `0 0 ${radius} color-mix(in srgb, ${color} 60%, transparent)`;
+
+/**
+ * A glow around every letter and digit in its own colour, like a CRT's phosphor, as wide as the
+ * theme's `text.glow`, and none at all where it's 0 (0022); `share` of it, a number from 0 to 1,
+ * shrinks it on a fill.
+ */
+export const bloom = (share = '1') =>
+  fallbackVar(
+    textBloom,
+    `0 0 calc(${token('text.glow')} * ${share} / 3) currentColor, 0 0 calc(${token('text.glow')} * ${share}) currentColor`
+  );
 
 /**
  * How long a change of state or value takes to show, and a digit to roll to the next: the same on

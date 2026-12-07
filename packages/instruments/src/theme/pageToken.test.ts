@@ -9,7 +9,7 @@ describe('pageToken', () => {
   });
 
   it("takes the document's theme", () => {
-    expect(pageToken('accent', amberCrt.tokens, undefined)).toBe(amberCrt.tokens['accent.8']);
+    expect(pageToken('accent', amberCrt.tokens, undefined)).toBe(amberCrt.tokens['accent.9']);
   });
 
   it("takes the page's value over the document's", () => {

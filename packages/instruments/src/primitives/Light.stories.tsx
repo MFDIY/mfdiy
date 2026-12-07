@@ -97,6 +97,12 @@ const cells = [
 /** Every state in Paper, the light theme: nothing glows, so a lit Light has a heavy ink rim (`light.rim.width`). */
 export const StatesOnPaper: Story = { ...States, globals: { theme: 'Paper' } };
 
+/**
+ * Every state in Phosphor CRT, a monochrome theme: warning fills (`warning.fill`), as critical does,
+ * and critical is told from it by its blink; letters bloom (`text.glow`).
+ */
+export const StatesOnPhosphorCrt: Story = { ...States, globals: { theme: 'Phosphor CRT' } };
+
 /** Long legends go on two lines, then shrink until their widest word fits and they fit on two lines. */
 export const LongLegends: Story = {
   tags: ['!autodocs'],

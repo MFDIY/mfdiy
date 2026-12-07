@@ -87,6 +87,19 @@ export const blinkOn = createVar();
 export const blinkFade = createVar();
 
 /**
+ * 1 when a theme fills what warns (`warning.fill`), written by `applyTokens`; 0 otherwise. A widget
+ * mixes its fill by it at warning only, never while critical winks, so the wink stays unfilled and
+ * critical is told from a filled warning by its blink (0018, 0022).
+ */
+export const warningFill = createVar();
+
+/**
+ * `none` where a theme's letters and digits don't bloom (`text.glow` of 0, and by default), so they
+ * aren't drawn twice; `initial` where they do, which lets `bloom()` draw it. Written by `applyTokens`.
+ */
+export const textBloom = createVar();
+
+/**
  * How long a blinking widget's colours take to change, set by the blink's clock from the fade, so a
  * wink cuts or fades as the theme says; unset, a change takes `transition` (0018).
  */

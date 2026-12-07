@@ -78,6 +78,32 @@ Each manufacturer theme with a font for labels and one for numbers, in `Explorat
 | RSI                  | Martian Mono (87.5 % width) | Martian Mono (87.5 % width) |                              |
 | Tumbril Land Systems | Saira (125 % width)         | JetBrains Mono              | Share Tech Mono numbers      |
 
+## Pixel fonts for the CRT themes (2026-12-07)
+
+For the CRT themes, made monochrome on 2026-12-07 (0020), the maintainer wanted a pixel font. Every candidate is OFL-1.1 on Fontsource; measured in Chromium from its files, at `font-variant-numeric: tabular-nums`. Baseline as above: how far the digits' baseline sits above the bottom of a line set solid, as a share of the size.
+
+| Font                  | Advance | Tabular | Latin Extended | Baseline | Character                                          |
+| --------------------- | ------- | ------- | -------------- | -------- | -------------------------------------------------- |
+| **VT323**             | 0.40    | yes     | yes            | 0.20     | DEC VT320 terminal; narrow; **chosen**             |
+| Jersey 10             | 0.375   | yes     | yes            | 0.24     | condensed scoreboard pixels                        |
+| Jersey 15             | 0.407   | yes     | yes            | 0.22     | Jersey 10 on a finer grid; runner-up               |
+| Handjet               | 0.41    | yes     | yes            | 0.18     | separate elements, like a dot or LED matrix        |
+| Micro 5               | 0.364   | yes     | yes            | 0.28     | 5-pixel grid; very coarse at MFD sizes             |
+| Tiny5                 | 0.50    | yes     | yes            | 0.19     | 5-pixel grid, wider; friendly                      |
+| DotGothic16           | 0.50    | yes     | yes            | 0.07     | clean 16-pixel bitmap sans; runner-up              |
+| Doto                  | 0.60    | yes     | yes            | 0.15     | dot matrix (VFD or LED rather than CRT)            |
+| Bitcount Grid Double  | 0.60    | yes     | yes            | 0.26     | modern pixel type, variable                        |
+| Sixtyfour             | 1.00    | yes     | yes            | 0.13     | home-computer pixels; very wide, so labels are cut |
+| Press Start 2P        | 1.00    | yes     | yes            | 0.00     | arcade 8-bit; very wide, reads as a game           |
+| Silkscreen            | —       | **no**  | yes            |          | out: digits not tabular                            |
+| Pixelify Sans         | —       | **no**  | yes            |          | out: digits not tabular                            |
+| Geist Pixel           | —       | **no**  | yes            |          | out: digits not tabular                            |
+| Departure Mono        | 0.636   | yes     | **no**         |          | out: basic Latin only                              |
+| Workbench             | 0.50    | yes     | **no**         |          | out: basic Latin only (has a scanline axis)        |
+| Sixtyfour Convergence | 1.00    | yes     | yes            |          | out: colour fringes, not monochrome                |
+
+**VT323's letters are small for its size**: its capitals are 0.56 em tall, against 0.69 (Saira) to 0.80 (Martian Mono at 87.5 %) for the other bundled fonts, so labels in it came out much smaller. It's drawn at 125 % (`size-adjust`), capitals 0.70 em, and measured again at that size: **advance 0.50, baseline 0.13**. Fontsource's faces can't be resized, so VT323's files are bundled in instruments (`src/theme/fonts/`, with its licence) and declared in `theme/fonts.css.ts`; the drum blur generator draws it at the same size.
+
 ## Open questions
 
 - Which fonts to ship. The pairings use nine fonts beside Martian Mono; Saira, Jost, JetBrains Mono and Space Grotesk each carry several themes.

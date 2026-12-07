@@ -5,6 +5,7 @@ import { token } from '../theme/token.js';
 import { legendFramePadding } from './Legend.css.js';
 import { pressable } from './Pressable.css.js';
 import { outline } from './shared.css.js';
+import { bloom } from './styleHelpers.js';
 
 /** Bare; in a Light's box when it can be pressed, so it sits among Lights as one more key (0018). */
 export const label = style({
@@ -13,6 +14,7 @@ export const label = style({
   borderRadius: token('radius'),
   color: token('label.text'),
   padding: legendFramePadding,
+  textShadow: bloom(),
 
   selectors: {
     [`${pressable} &`]: {
