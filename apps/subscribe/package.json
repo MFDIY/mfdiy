@@ -1,0 +1,22 @@
+{
+  "name": "@mfdiy/subscribe",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A Cloudflare Worker that signs players up for news of the beta: Turnstile, a confirmation email and a Resend contact.",
+  "type": "module",
+  "scripts": {
+    "deploy": "npx --yes wrangler@4 deploy",
+    "dev": "npx --yes wrangler@4 dev --port 8787",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mfdiy/schema": "0.0.0",
+    "valibot": "^1.2.0"
+  },
+  "devDependencies": {
+    "@mfdiy/config": "0.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

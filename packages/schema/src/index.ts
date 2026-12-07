@@ -28,3 +28,5 @@ export * from './color.js';
 export * from './shape.js';
 
 export * from './subgrids.js';
+
+export * from './subscribe.js';
