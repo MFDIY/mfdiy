@@ -13,11 +13,11 @@ import {
   withPageTheme
 } from '@mfdiy/schema';
 import { Box, MenuItem, MenuSeparator, useToast } from '@mfdiy/ui/components';
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 
 import { PageEditor, type PageEditorClipboard } from '../PageEditor.js';
 import { EditorHeader } from '../header/EditorHeader.js';
-import { modifierShortcut } from '../keys.js';
+import { modifierShortcut, undoShortcut } from '../keys.js';
 import { subgridWidgetId } from '../subgrids/subgrids.js';
 
 import {
@@ -132,6 +132,30 @@ export function ProfileEditor<H extends ProfileHistory>({
     update(through);
     onPageChange(changedPageId(history, next) ?? pageId);
   }
+
+  /** Ctrl/⌘+Z undoes and Shift+Ctrl/⌘+Z redoes, as in the theme editor (0028), except in text fields, which undo typing. */
+  const handleKey = useEffectEvent((event: KeyboardEvent) => {
+    const shortcut = undoShortcut(event);
+    const target = event.target instanceof Element ? event.target : null;
+
+    if (!shortcut || event.defaultPrevented || target?.closest('input, textarea, select, [contenteditable]')) {
+      return;
+    }
+
+    event.preventDefault();
+
+    if (shortcut === 'undo' && history.past.length > 0) {
+      travel(undoProfile);
+    } else if (shortcut === 'redo' && history.future.length > 0) {
+      travel(redoProfile);
+    }
+  });
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleKey);
+
+    return () => window.removeEventListener('keydown', handleKey);
+  }, []);
 
   function handleChange(next: Page, merge?: string) {
     const pages = document.pages.map(candidate => (candidate.id === next.id ? next : candidate));

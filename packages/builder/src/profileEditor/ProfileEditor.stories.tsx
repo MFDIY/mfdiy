@@ -8,6 +8,8 @@ import { Box } from '@mfdiy/ui/components';
 import { useState } from 'react';
 import { expect, screen, waitFor, within } from 'storybook/test';
 
+import { usesCommandKey } from '../keys.js';
+
 import { ProfileEditor } from './ProfileEditor.js';
 import { startProfileHistory, type ProfileHistory } from './history.js';
 
@@ -172,5 +174,35 @@ export const DuplicatingAPage: Story = {
     await userEvent.click(await screen.findByRole('button', { name: 'Duplicate' }));
     await expect(editor.getByRole('tab', { name: /^Flight \(/ })).toHaveAttribute('aria-selected', 'true');
     await waitFor(() => expect(screen.getByRole('textbox', { name: 'Name' })).toHaveFocus());
+  }
+};
+
+/** Presses the platform's shortcut for a key, Ctrl or ⌘ with it, and Shift too if asked. */
+function shortcut(key: string, shift = false) {
+  const modifier = usesCommandKey ? 'Meta' : 'Control';
+
+  return shift ? `{${modifier}>}{Shift>}${key}{/Shift}{/${modifier}}` : `{${modifier}>}${key}{/${modifier}}`;
+}
+
+/**
+ * Ctrl/⌘+Z undoes and Shift+Ctrl/⌘+Z redoes, as in the theme editor (0028). In a text field they
+ * undo the typing instead, and the profile's history is left alone.
+ */
+export const UndoingWithTheKeyboard: Story = {
+  tags: ['!dev', '!visual'],
+  play: async ({ canvasElement, userEvent }) => {
+    const editor = within(canvasElement);
+
+    await userEvent.click(editor.getByRole('button', { name: 'Add a page' }));
+    await userEvent.keyboard(shortcut('z'));
+    await expect(editor.queryByRole('tab', { name: /^Page 3/ })).not.toBeInTheDocument();
+    await expect(editor.getByRole('tab', { name: 'Flight' })).toHaveAttribute('aria-selected', 'true');
+
+    await userEvent.keyboard(shortcut('z', true));
+    await expect(editor.getByRole('tab', { name: /^Page 3/ })).toHaveAttribute('aria-selected', 'true');
+
+    await userEvent.click(screen.getByRole('textbox', { name: 'Name' }));
+    await userEvent.keyboard(shortcut('z'));
+    await expect(editor.getAllByRole('tab')).toHaveLength(3);
   }
 };
