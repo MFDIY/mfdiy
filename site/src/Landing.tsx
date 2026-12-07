@@ -13,27 +13,55 @@ const REPOSITORY = 'https://github.com/MFDIY/mfdiy';
 
 const steps = [
   {
-    title: 'Run the bridge',
-    text: 'A small program on your gaming PC reads the game’s telemetry and shares it on your home network. Your devices need nothing but a browser.'
+    title: 'Start MFDIY on your PC',
+    text: 'The bridge, a small program on your gaming PC, reads your ship’s data from the game and shares it on your home network.'
   },
   {
-    title: 'Build a profile',
-    text: 'Drag widgets onto pages, connect them to your ship’s data and actions, and pick a theme or make your own. No code.'
+    title: 'Build your MFD',
+    text: 'Drag widgets onto pages, connect each one to your ship, and pick a theme. No code, no account.'
   },
   {
-    title: 'Fly with it',
-    text: 'Scan a QR code with a phone or tablet and your MFD opens. Every save shows on every device at once.'
+    title: 'Scan and fly',
+    text: 'Scan the QR code with a phone or tablet and your MFD opens in its browser. Every change you save shows on every device at once.'
   }
 ];
 
 const widgets = [
   {
     name: 'Readout',
-    text: 'A number as large as its box allows, with digits that roll and its recent history behind it.'
+    text: 'Speed, altitude, rounds left. A number as large as its box allows, with rolling digits and its recent history behind it.'
   },
-  { name: 'Bar', text: 'A level along a track, across or upright, with its alerts and its recent range beside it.' },
-  { name: 'Light', text: 'An annunciator: lit while something is on, amber or red when a number needs you.' },
-  { name: 'Label', text: 'A name on the page, or a key that sends an action to the game.' }
+  {
+    name: 'Bar',
+    text: 'Shields, fuel, heat. A level along a track, across or upright, with its alerts and its recent range beside it.'
+  },
+  {
+    name: 'Light',
+    text: 'Gear, decoupled, missile incoming. Lit while something is on, amber or red when a number needs you.'
+  },
+  { name: 'Label', text: 'A name on the page, or a key that switches pages or sends an action to the game.' }
+];
+
+const questions = [
+  {
+    question: 'When can I fly with it?',
+    answer:
+      'When the beta opens. The game’s telemetry, which MFDIY reads, was taken out in a recent patch, and the beta waits for it to return. Until then, try the profile editor in your browser.'
+  },
+  {
+    question: 'What do I need?',
+    answer:
+      'A Windows PC that runs the game, and a phone or tablet with a web browser on the same home network. Nothing to install on the phone or tablet.'
+  },
+  {
+    question: 'Do I need an account?',
+    answer:
+      'No. MFDIY runs on your PC and your home network, not in the cloud, and your profiles and themes are saved on your PC.'
+  },
+  {
+    question: 'Is it really free?',
+    answer: 'Yes. Everything a player uses is free and always will be, and MFDIY is open source under the MIT licence.'
+  }
 ];
 
 /**
@@ -81,20 +109,24 @@ export function Landing() {
         >
           <Box display='flex' flexDirection='column' flexShrink='0' gap='5x' width={{ default: 'auto', 900: 'column' }}>
             <Text color='text.dim' tagName='p' variant='label'>
-              Free · Open source · In development
+              For Star Citizen · Free · Open source
             </Text>
             <Text tagName='h1' variant='display'>
               Build your own MFD.
             </Text>
             <Text color='text.dim' tagName='p' variant='value'>
-              Don’t settle for someone else’s dashboard. MFDIY turns any phone or tablet into a multi-function display
-              for your ship, driven by live game telemetry. No code, no account.
+              Don’t settle for someone else’s dashboard. MFDIY turns a phone or tablet into a multi-function display for
+              your ship: speed, shields, fuel and ammo, live, laid out your way. No code, no account.
             </Text>
             <Box display='flex' flexWrap='wrap' gap='3x'>
-              <ButtonLink cssVariables={themedAction} to={REPOSITORY} variant='primary'>
-                Follow on GitHub
+              <ButtonLink cssVariables={themedAction} reloadDocument to='/try/' variant='primary'>
+                Try it in your browser
               </ButtonLink>
+              <ButtonLink to={REPOSITORY}>Watch on GitHub</ButtonLink>
             </Box>
+            <Text color='text.faint' tagName='p' variant='body'>
+              In development. The beta opens when the game’s telemetry returns; watch MFDIY on GitHub to hear first.
+            </Text>
           </Box>
           <Box flexBasis='fluid' flexGrow='1' minWidth='none'>
             <Hero onShownChange={setShown} shown={shown} />
@@ -102,19 +134,21 @@ export function Landing() {
         </Box>
         <Section title='Build it without code'>
           <Text color='text.dim' tagName='p' variant='value'>
-            Drag widgets onto a page and connect them to your ship. This is the real profile editor.
+            This is the real profile editor, not a mock-up. Drag widgets onto a page, connect each one to your ship, and
+            pick a theme. Try it in your browser: nothing to install, nothing to sign up for.
           </Text>
           <Box display='flex' flexWrap='wrap' gap='3x'>
             <ButtonLink reloadDocument to='/try/'>
-              Try it
+              Try the profile editor
             </ButtonLink>
           </Box>
           <EditorStage />
         </Section>
-        <Section title='Themes'>
+        <Section title='Make it yours'>
           <Text color='text.dim' tagName='p' variant='value'>
-            A theme is how your MFD looks: its colours, fonts and lines. Four standard themes come with MFDIY, or make
-            your own in the theme editor. The theme is yours to choose, for each profile and each page.
+            Match your ship, your org or your stream. Pick a colour below and watch the MFD take it on: that’s how the
+            theme editor seeds a theme of your own. Four standard themes come with MFDIY, and you choose one for each
+            profile, or for each page.
           </Text>
           <SeedYourOwn />
         </Section>
@@ -128,10 +162,22 @@ export function Landing() {
           </Tiles>
         </Section>
         <Section title='Widgets'>
+          <Text color='text.dim' tagName='p' variant='value'>
+            Every MFD is made of four widgets, and you can press any of them to send an action to the game.
+          </Text>
           <Tiles spacing='4x' tagName='ul'>
             {widgets.map(widget => (
               <Card key={widget.name} title={widget.name}>
                 {widget.text}
+              </Card>
+            ))}
+          </Tiles>
+        </Section>
+        <Section title='Questions'>
+          <Tiles spacing='4x' tagName='ul'>
+            {questions.map(({ answer, question }) => (
+              <Card key={question} title={question}>
+                {answer}
               </Card>
             ))}
           </Tiles>
@@ -141,7 +187,7 @@ export function Landing() {
       <Box paddingBlock='5x' paddingInline='5x' tagName='footer'>
         <Text color='text.faint' tagName='p' variant='body'>
           MFDIY is free and open source under the MIT licence. It’s an unofficial fan project, not affiliated with or
-          endorsed by any game developer or publisher.
+          endorsed by Cloud Imperium Games. Star Citizen® is a registered trademark of Cloud Imperium Rights LLC.
         </Text>
       </Box>
     </Box>
