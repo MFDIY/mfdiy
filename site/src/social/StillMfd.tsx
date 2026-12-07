@@ -11,13 +11,15 @@ import {
   mfdRoot,
   resolveInput,
   SignalHistory,
+  Still as HeldStill,
+  stillRoot,
   widgetManifests,
   type ResolvedInput,
   type WidgetAction
 } from '@mfdiy/instruments';
 import { gameActionOf, selectLayout } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import * as liveStyles from '../hero/LiveMfd.css.js';
 
@@ -34,29 +36,38 @@ export type StillMfdProps = {
 
 /**
  * A profile's first page, stopped, filling what it's given: each widget at a value of its own, with
- * the history it shows, as the app draws them.
+ * the history it shows, as the app draws them, held `Still` (instruments). A new theme repaints it without
+ * drawing the widgets again.
  */
 export function StillMfd({ document, stills, tokens }: StillMfdProps) {
   const page = document.pages[0]!;
-  const layout = selectLayout(page, 'landscape');
+  const widgets = useMemo(() => {
+    const layout = selectLayout(page, 'landscape');
+
+    return (
+      <LayoutGrid className={liveStyles.page} grid={layout.grid} measuresCell minHeight='none'>
+        {page.widgets.map(widget => {
+          const area = layout.areas[widget.id];
+          const still = stills[widget.id];
+
+          return area && still ? (
+            <LayoutArea area={area} key={widget.id} minHeight='none' minWidth='none'>
+              <StillWidget still={still} widget={widget} />
+            </LayoutArea>
+          ) : null;
+        })}
+      </LayoutGrid>
+    );
+  }, [page, stills]);
 
   return (
-    <MarqueeProvider>
-      <Box className={[mfdRoot, styles.screen]} cssVariables={applyTokens(tokens)} display='grid'>
-        <LayoutGrid className={liveStyles.page} grid={layout.grid} measuresCell minHeight='none'>
-          {page.widgets.map(widget => {
-            const area = layout.areas[widget.id];
-            const still = stills[widget.id];
-
-            return area && still ? (
-              <LayoutArea area={area} key={widget.id} minHeight='none' minWidth='none'>
-                <StillWidget still={still} widget={widget} />
-              </LayoutArea>
-            ) : null;
-          })}
-        </LayoutGrid>
-      </Box>
-    </MarqueeProvider>
+    <HeldStill>
+      <MarqueeProvider>
+        <Box className={[mfdRoot, styles.screen, stillRoot]} cssVariables={applyTokens(tokens)} display='grid'>
+          {widgets}
+        </Box>
+      </MarqueeProvider>
+    </HeldStill>
   );
 }
 

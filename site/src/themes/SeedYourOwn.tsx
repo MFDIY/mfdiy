@@ -13,7 +13,7 @@ const displayModes = [
 const FIRST_ACCENT = '#d58cff';
 
 /**
- * Candidate B: the theme editor's seeding on the page (0028). A display mode and an accent, and
+ * The landing page's Themes section: the theme editor's seeding on the page (0028). A display mode and an accent, and
  * beside them an MFD wearing the theme they seed, every step of its palette, its warning and its
  * critical worked out as the theme editor works them out.
  */

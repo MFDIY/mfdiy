@@ -2,6 +2,8 @@ import type { TracePoints } from '../primitives/Trace.js';
 
 import { useSyncExternalStore } from 'react';
 
+import { useStill } from '../primitives/Still.js';
+
 import { HISTORY_COLUMNS, type SignalHistory } from './history.js';
 
 /** How often traces redraw, at most: one clock for all of them, so they move together. */
@@ -39,13 +41,23 @@ function subscribe(listener: () => void): () => void {
 
 const getNow = () => now;
 
+const stay = () => () => undefined;
+
+/** Now on the clock every history shares, or the moment a `Still` MFD was stilled, which never moves. */
+function useHistoryTime(): number {
+  const at = useStill();
+  const time = useSyncExternalStore(at === undefined ? subscribe : stay, getNow, getNow);
+
+  return at ?? time;
+}
+
 /**
  * The last `seconds` of a signal's history as points for a `Trace`, ending a column behind now, as
  * the column past its right edge ends now. Moves on with one clock shared by every trace, at most 15
- * times a second, and only while the browser shows it (0018).
+ * times a second, and only while the browser shows it (0018); in a `Still` MFD, drawn once.
  */
 export function useTrace(history: SignalHistory | undefined, seconds: number): TracePoints | undefined {
-  const time = useSyncExternalStore(subscribe, getNow, getNow);
+  const time = useHistoryTime();
   const to = time - (seconds * 1000) / HISTORY_COLUMNS;
 
   return history?.points(to - seconds * 1000, to);
@@ -59,7 +71,7 @@ export function useRecentRange(
   history: SignalHistory | undefined,
   seconds: number
 ): { high: number; low: number } | undefined {
-  const time = useSyncExternalStore(subscribe, getNow, getNow);
+  const time = useHistoryTime();
 
   return history?.range(time - seconds * 1000, time);
 }
