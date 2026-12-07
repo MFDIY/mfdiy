@@ -8,7 +8,8 @@
     "**/*.css.ts"
   ],
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./profileHistory": "./src/profileEditor/history.ts"
   },
   "scripts": {
     "dev": "storybook dev -p 6008",

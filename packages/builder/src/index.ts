@@ -1,4 +1,5 @@
 export { PageEditor, type PageEditorClipboard, type PageEditorProps } from './PageEditor.js';
+export { ProfileEditor, type ProfileEditorProps } from './profileEditor/ProfileEditor.js';
 export { modifierShortcut, undoShortcut } from './keys.js';
 export { ConnectDevice, type ConnectDeviceProfile, type ConnectDeviceProps } from './connect/ConnectDevice.js';
 export { Canvas, type CanvasHandle, type CanvasProps, type CanvasView } from './canvas/Canvas.js';

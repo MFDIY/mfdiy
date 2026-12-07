@@ -54,7 +54,7 @@ Agreed 2026-12-05. The profile editor is **one component in `packages/builder`**
 
 The header stays part of the editor. An editor without the app's chrome, which a host could frame as it likes, was considered: only the landing page would gain from it, and the page tabs live in the header, so it would complicate the app for no benefit.
 
-Until `ProfileEditor` is built, the trial is a copy of the app's editor (`site/src/editor/TryEditor.tsx`, with its own undo history), shipped knowingly so the work can move across sessions on `main`. The order: build `ProfileEditor` in Storybook first, move the app onto it without changing what it does, then move the trial onto it and delete the copy. The landing page's played demo stays on `PageEditor`: it shows one page and no header.
+Built 2026-12-07 (`packages/builder/src/profileEditor`, Storybook: Builder/ProfileEditor). The host holds the undo history and the page shown, and `ProfileEditor` changes them through `onHistoryChange` and `onPageChange`, so the app can keep the saved version on the history beside the steps and the trial keeps nothing else. The history (`@mfdiy/builder/profileHistory`) is a subpath of its own, without styles, so a host's unit tests can use it. The app's `Editor` and the trial's `TryEditor` are hosts now, and the trial's copy is gone; with it, the trial gained what it lacked: a deleted page's Undo toast, a duplicate keeping its theme and focusing its name, and the theme fields, Cherenkov until the visitor picks another. The landing page's played demo stays on `PageEditor`: it shows one page and no header.
 
 ## Why
 
