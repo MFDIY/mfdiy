@@ -31,7 +31,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The beta signup (0029) shows only once both variables are set on the github-pages environment.
       - run: npm run build -w @mfdiy/site
+        env:
+          VITE_SUBSCRIBE_URL: ${{ vars.SUBSCRIBE_URL }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

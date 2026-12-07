@@ -1,3 +1,5 @@
+import type { Type } from '../TextInput/props/Type.js';
+
 import { Field as BaseField } from '@base-ui/react/field';
 import { useEffect, useRef } from 'react';
 
@@ -5,6 +7,8 @@ import { Field } from '../Field/Field.js';
 import { TextInput } from '../TextInput/TextInput.js';
 
 export type TextFieldProps = {
+  /** What the browser may fill the field with, such as `email`. */
+  autoComplete?: string | undefined;
   /** Shows a button that empties the field while it has text. */
   clearable?: boolean | undefined;
   /** Explains the field: a hint in a toggletip by the label (0022). */
@@ -20,11 +24,14 @@ export type TextFieldProps = {
   onChange: (value: string) => void;
   /** Shown while the field is empty. */
   placeholder?: string | undefined;
+  /** The `type` of the `input` element, such as `email`, for the right keyboard on a phone. */
+  type?: Type | undefined;
   value: string;
 };
 
 /** A labelled, single-line text field: a `TextInput` in a `Field`. Its border brightens while focused. */
 export function TextField({
+  autoComplete,
   clearable = false,
   description,
   disabled = false,
@@ -34,6 +41,7 @@ export function TextField({
   maxLength,
   onChange,
   placeholder,
+  type,
   value
 }: TextFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -53,7 +61,13 @@ export function TextField({
         placeholder={placeholder}
         ref={inputRef}
         render={
-          <TextInput disabled={disabled} error={Boolean(error)} onClear={clearable ? () => onChange('') : undefined} />
+          <TextInput
+            autoComplete={autoComplete}
+            disabled={disabled}
+            error={Boolean(error)}
+            onClear={clearable ? () => onChange('') : undefined}
+            type={type}
+          />
         }
         value={value}
       />

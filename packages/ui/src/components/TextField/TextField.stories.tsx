@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ComponentProps } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 
+import { types } from '../TextInput/props/Type.js';
+
 import { TextField } from './TextField.js';
 
 /** TextField is controlled; in a story, something has to hold what's typed, like a page would. */
@@ -25,6 +27,7 @@ const meta = {
   title: 'Components / TextField',
   component: TextField,
   argTypes: {
+    autoComplete: { control: { type: 'text' } },
     clearable: { control: { type: 'boolean' } },
     description: { control: { type: 'text' } },
     disabled: { control: { type: 'boolean' } },
@@ -32,9 +35,11 @@ const meta = {
     focus: { control: { type: 'boolean' } },
     label: { control: { type: 'text' } },
     placeholder: { control: { type: 'text' } },
+    type: { control: { type: 'select' }, options: types },
     value: { control: { type: 'text' } }
   },
   args: {
+    autoComplete: undefined,
     clearable: false,
     description: undefined,
     disabled: false,
@@ -44,6 +49,7 @@ const meta = {
     maxLength: undefined,
     onChange: () => undefined,
     placeholder: undefined,
+    type: undefined,
     value: ''
   },
   // Keyed on the control, so changing `value` in the controls panel starts the field over.

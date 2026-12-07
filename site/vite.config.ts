@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
 /**
- * The landing page and Try the profile editor (`/try/`), built into `dist/` and published to GitHub
+ * The landing page, Try the profile editor (`/try/`) and Privacy (`/privacy/`), built into `dist/` and published to GitHub
  * Pages (`.github/workflows/pages.yml`).
  */
 export default defineConfig({
@@ -13,6 +13,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL('index.html', import.meta.url)),
+        privacy: fileURLToPath(new URL('privacy/index.html', import.meta.url)),
         try: fileURLToPath(new URL('try/index.html', import.meta.url))
       }
     }

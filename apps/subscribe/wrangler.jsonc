@@ -1,0 +1,15 @@
+// Deployed with `npm run deploy -w @mfdiy/subscribe`. Secrets are set with
+// `wrangler secret put`, never here: RESEND_API_KEY, SIGNING_SECRET and TURNSTILE_SECRET.
+{
+  "name": "mfdiy-subscribe",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "subscribe.mfdiy.app", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://mfdiy.app",
+    "FROM": "MFDIY <beta@updates.mfdiy.app>",
+    "RESEND_SEGMENT_ID": "5a357ff3-c8b7-45a0-b445-e55b0e6513ad",
+    "SITE_URL": "https://mfdiy.app"
+  }
+}
