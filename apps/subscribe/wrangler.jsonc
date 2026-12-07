@@ -9,7 +9,7 @@
   "vars": {
     "ALLOWED_ORIGINS": "https://mfdiy.app",
     "FROM": "MFDIY <beta@updates.mfdiy.app>",
-    "RESEND_SEGMENT_ID": "",
+    "RESEND_SEGMENT_ID": "5a357ff3-c8b7-45a0-b445-e55b0e6513ad",
     "SITE_URL": "https://mfdiy.app"
   }
 }
