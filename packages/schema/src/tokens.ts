@@ -57,7 +57,8 @@ export const bundledFonts = [
   'Oxanium',
   'Saira',
   'Space Grotesk',
-  'Space Mono'
+  'Space Mono',
+  'VT323'
 ] as const;
 
 export type BundledFont = (typeof bundledFonts)[number];
@@ -155,6 +156,13 @@ export const tokens = {
     description:
       'Light: `on` fills a lit Light with its colour, as a critical one is, its legend in `light.fill.text`; `off` lights only its legend and rim.'
   },
+  'warning.fill': {
+    tier: 'primitive',
+    type: 'keyword',
+    values: ['off', 'on'],
+    description:
+      'Warning: `on` fills a Readout, a Bar or a Light at warning, as critical does, in its warning colour; critical is then told from it by its blink. `off` colours only what turns amber.'
+  },
   gap: {
     tier: 'primitive',
     type: 'length',
@@ -191,6 +199,12 @@ export const tokens = {
     tier: 'primitive',
     type: 'length',
     description: 'Blur radius of the glow around lit elements. 0 turns it off.'
+  },
+  'text.glow': {
+    tier: 'primitive',
+    type: 'length',
+    description:
+      "Blur radius of a glow around every letter and digit, in its own colour, like a CRT's phosphor. 0 turns it off."
   },
   'blink.on': {
     tier: 'primitive',
@@ -238,6 +252,12 @@ export const tokens = {
   'status.on': { tier: 'semantic', type: 'color', fallback: 'accent', description: 'On, nominal.' },
   'status.warning': { tier: 'semantic', type: 'color', fallback: 'warning.8', description: 'Warning.' },
   'status.critical': { tier: 'semantic', type: 'color', fallback: 'critical.8', description: 'Critical.' },
+  'status.warning.text': {
+    tier: 'semantic',
+    type: 'color',
+    fallback: 'neutral.1',
+    description: 'Text on warning, where a theme fills what warns (`warning.fill`).'
+  },
   'status.critical.text': {
     tier: 'semantic',
     type: 'color',

@@ -11,7 +11,7 @@ import { assignInlineVars } from '@vanilla-extract/dynamic';
 
 import { lightFill } from '../primitives/Light.css.js';
 import { drumBlurMasks } from '../primitives/drumBlurMasks.js';
-import { digitAdvance, digitBaseline, drumBlur } from '../primitives/shared.css.js';
+import { digitAdvance, digitBaseline, drumBlur, textBloom, warningFill } from '../primitives/shared.css.js';
 
 import { vars } from './contract.css.js';
 import { bundledFontFaces } from './fonts.js';
@@ -24,7 +24,8 @@ import { bundledFontFaces } from './fonts.js';
  * A colour that names a palette step (`neutral.5`) becomes that step's variable, so it follows it.
  * A font becomes the family its files register, and the numbers font sets its digits' width and the
  * mask a drum blurs with too (Martian Mono's by resetting it, as it's the default). `light.fill` sets
- * how much a lit Light fills, 1 or 0, which its styles can mix by.
+ * how much a lit Light fills, and `warning.fill` how much what warns fills, 1 or 0, which styles can
+ * mix by, and `text.glow` whether letters and digits bloom at all.
  */
 export function applyTokens(values: TokenValues | undefined): Record<`--${string}`, string> {
   if (!values) {
@@ -53,6 +54,18 @@ export function applyTokens(values: TokenValues | undefined): Record<`--${string
 
   if (fill !== undefined && isValidTokenValue('light.fill', fill)) {
     assignments[lightFill] = fill.trim() === 'on' ? '1' : '0';
+  }
+
+  const warning = values['warning.fill'];
+
+  if (warning !== undefined && isValidTokenValue('warning.fill', warning)) {
+    assignments[warningFill] = warning.trim() === 'on' ? '1' : '0';
+  }
+
+  const bloom = values['text.glow'];
+
+  if (bloom !== undefined && isValidTokenValue('text.glow', bloom)) {
+    assignments[textBloom] = parseFloat(bloom) === 0 ? 'none' : 'initial';
   }
 
   return assignInlineVars(assignments) as Record<`--${string}`, string>;

@@ -15,8 +15,10 @@ import oxanium from './drumBlur/oxanium.png';
 import saira from './drumBlur/saira.png';
 import spaceGrotesk from './drumBlur/space-grotesk.png';
 import spaceMono from './drumBlur/space-mono.png';
+import vt323 from './drumBlur/vt323.png';
 
 export const drumBlurMasks: Record<Exclude<BundledFont, 'Martian Mono'>, string> = {
+  VT323: vt323,
   'Azeret Mono': azeretMono,
   'JetBrains Mono': jetbrainsMono,
   Jost: jost,

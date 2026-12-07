@@ -1,18 +1,26 @@
-import { createVar, globalStyle, style } from '@vanilla-extract/css';
+import { createVar, fallbackVar, globalStyle, style } from '@vanilla-extract/css';
 
 import { fontFamily, token } from '../theme/token.js';
 
 import { zeros, zerosColor } from './Digits.css.js';
 import { pressable } from './Pressable.css.js';
-import { fill as traceFill } from './Trace.css.js';
-import { advance, blinkFade, blinkOn, labelFontSize, outline } from './shared.css.js';
-import { cells, critical, glow, transition, warned } from './styleHelpers.js';
+import { bandInk, bandInkShare, fill as traceFill } from './Trace.css.js';
+import { advance, blinkFade, blinkOn, labelFontSize, outline, warningFill } from './shared.css.js';
+import { bloom, cells, critical, glow, transition, warned } from './styleHelpers.js';
 
 /** How many characters the value is sized for, so it fills the width without changing size as it changes. */
 export const characters = createVar();
 
 /** The colour at warning of the value, zeros, label, unit and outline: `readout.warning`, or `readout.critical` while it winks (0018). */
 const alarm = createVar();
+
+/** How much the readout fills at warning: by `warning.fill`, and never while critical winks (0018). */
+const fillShare = createVar();
+
+const filled = `calc(${fillShare} * 100%)`;
+
+/** What turns amber at warning: the alarm's colour, or the text on it where warning fills. */
+const alarmText = `color-mix(in srgb, ${token('status.warning.text')} ${filled}, ${alarm})`;
 
 const WIDE = '(min-aspect-ratio: 3 / 1)';
 const padding = cells(token('padding'));
@@ -32,6 +40,7 @@ export const readout = style({
     [alarm]: token('readout.warning'),
     [blinkOn]: token('readout.blink.on'),
     [blinkFade]: token('readout.blink.fade'),
+    [fillShare]: '0',
     [outline]: token('readout.line.width'),
     [zerosColor]: token('readout.zeros')
   },
@@ -41,16 +50,27 @@ export const readout = style({
   flexDirection: 'column',
   gap,
   padding,
-  transition: transition('background-color', 'border-color', 'box-shadow'),
+  textShadow: bloom(`(1 - ${fillShare})`),
+  transition: transition('background-color', 'border-color', 'box-shadow', 'text-shadow'),
 
   selectors: {
     [`&${warned}:not([data-boxed="false"])`]: { borderColor: alarm },
     '&[data-boxed="false"]': { backgroundColor: 'transparent', borderColor: 'transparent' },
+    '&[data-state="warning"]': {
+      vars: { [fillShare]: fallbackVar(warningFill, '0') },
+      backgroundColor: `color-mix(in srgb, ${alarm} ${filled}, ${token('surface')})`,
+      boxShadow: glow(`color-mix(in srgb, ${alarm} ${filled}, transparent)`, token('readout.glow'))
+    },
+    '&[data-state="warning"][data-boxed="false"]': {
+      backgroundColor: `color-mix(in srgb, ${alarm} ${filled}, transparent)`,
+      borderColor: `color-mix(in srgb, ${alarm} ${filled}, transparent)`
+    },
     '&[data-state="critical"]': { vars: { [alarm]: token('readout.critical') } },
     [`&${critical}`]: {
       backgroundColor: token('readout.critical'),
       borderColor: token('readout.critical'),
-      boxShadow: glow(token('readout.critical'), token('readout.glow'))
+      boxShadow: glow(token('readout.critical'), token('readout.glow')),
+      textShadow: 'none'
     }
   },
 
@@ -94,8 +114,17 @@ export const surface = style({
   },
 
   selectors: {
+    [`${readout}[data-state="warning"] &`]: {
+      vars: { [bandInk]: token('status.warning.text'), [bandInkShare]: fillShare },
+      color: `color-mix(in srgb, ${token('status.warning.text')} ${filled}, ${token('readout.history')})`
+    },
     [`${readout}${critical} &`]: { color: token('status.critical.text') }
   }
+});
+
+/** Where warning fills, the history shows only its line there too, as on critical. */
+globalStyle(`${readout}[data-state="warning"] ${surface} .${traceFill}`, {
+  opacity: `calc(0.35 * (1 - ${fillShare}))`
 });
 
 /** On a critical readout's red, the whole surface takes the readout's text colour, as red on red can't be seen. */
@@ -109,7 +138,7 @@ export const label = style({
   transition: transition('color'),
 
   selectors: {
-    [`${readout}${warned} &`]: { color: alarm },
+    [`${readout}${warned} &`]: { color: alarmText },
     [`${readout}${critical} &`]: { color: token('status.critical.text') }
   }
 });
@@ -119,7 +148,7 @@ export const unit = style({
   transition: transition('color'),
 
   selectors: {
-    [`${readout}${warned} &`]: { color: alarm },
+    [`${readout}${warned} &`]: { color: alarmText },
     [`${readout}${critical} &`]: { color: token('status.critical.text') }
   }
 });
@@ -134,7 +163,7 @@ export const value = style({
   transition: transition('color'),
 
   selectors: {
-    [`${readout}${warned} &`]: { color: alarm },
+    [`${readout}${warned} &`]: { color: alarmText },
     [`${readout}${critical} &`]: { color: token('status.critical.text') }
   },
 

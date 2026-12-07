@@ -1,4 +1,4 @@
-import { style, styleVariants } from '@vanilla-extract/css';
+import { createVar, fallbackVar, style, styleVariants } from '@vanilla-extract/css';
 
 import { token } from '../theme/token.js';
 
@@ -24,7 +24,18 @@ export const fill = style({
   transition: transition('opacity')
 });
 
+/**
+ * A colour a widget can ink a history's threshold bands in, with how much of it (0 to 1), so they
+ * still show on a fill of their own colour: on a filled warning, the text on it (0018).
+ */
+export const bandInk = createVar();
+
+export const bandInkShare = createVar();
+
+const inked = (color: string) =>
+  `color-mix(in srgb, ${fallbackVar(bandInk, 'currentColor')} calc(${fallbackVar(bandInkShare, '0')} * 100%), ${color})`;
+
 export const stateColour = styleVariants({
-  critical: { color: token('status.critical'), transition: transition('color') },
-  warning: { color: token('status.warning'), transition: transition('color') }
+  critical: { color: inked(token('status.critical')), transition: transition('color') },
+  warning: { color: inked(token('status.warning')), transition: transition('color') }
 });

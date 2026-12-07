@@ -59,6 +59,7 @@ export const mfdiy: Record<PrimitiveTokenName, string> = {
   'bar.track.tint': '25%',
   'light.off.tint': '40%',
   'light.fill': 'off',
+  'warning.fill': 'off',
   // MFD lengths, in units (0022); the interface has its own sizes, in pixels.
   gap: '1.5cqmin',
   padding: '0.12',
@@ -67,6 +68,7 @@ export const mfdiy: Record<PrimitiveTokenName, string> = {
   'corner.width': '0.26cqmin',
   'corner.gap': '0.39cqmin',
   glow: '1cqmin',
+  'text.glow': '0',
   'blink.on': '10',
   'blink.fade': '0'
 };

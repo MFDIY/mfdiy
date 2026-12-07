@@ -40,11 +40,11 @@ const owners: Record<string, readonly string[]> = {
  * needs the far end of the scale to stay readable. Decided by the maintainer on 2026-12-02.
  */
 const sharedDefaults: Partial<Record<TokenName, readonly TokenName[]>> = {
-  'neutral.1': ['background', 'status.critical.text']
+  'neutral.1': ['background', 'status.critical.text', 'status.warning.text']
 };
 
 /** Read by `applyTokens` into variables of their own rather than through `token()`. */
-const readByApplyTokens: readonly TokenName[] = ['light.fill'];
+const readByApplyTokens: readonly TokenName[] = ['light.fill', 'warning.fill'];
 
 const knownViolations: string[] = [];
 

@@ -4,8 +4,8 @@ import { token } from '../theme/token.js';
 
 import { legendFramePadding } from './Legend.css.js';
 import { pressable } from './Pressable.css.js';
-import { blinkFade, blinkOn, outline } from './shared.css.js';
-import { critical, glow, transition } from './styleHelpers.js';
+import { blinkFade, blinkOn, outline, warningFill } from './shared.css.js';
+import { bloom, critical, glow, transition } from './styleHelpers.js';
 
 const lit = createVar();
 const litLegend = createVar();
@@ -14,7 +14,10 @@ const tint = createVar();
 /** 1 when a theme fills lit Lights (`light.fill`), written by `applyTokens`; 0 otherwise. */
 export const lightFill = createVar();
 
-/** How much a lit Light fills: by `light.fill`, but never while critical winks, or it would look critical. */
+/**
+ * How much a lit Light fills: by `light.fill`, or at warning by `warning.fill` too, but never while
+ * critical winks, so its blink shows in every theme.
+ */
 const fillShare = createVar();
 
 const filled = `calc(${fillShare} * 100%)`;
@@ -34,6 +37,7 @@ export const light = style({
   borderRadius: token('radius'),
   color: `color-mix(in oklch, ${tint} ${token('light.off.tint')}, ${token('light.off.text')})`,
   padding: legendFramePadding,
+  textShadow: bloom(),
   transition: transition('background-color', 'border-color', 'box-shadow', 'color', 'text-shadow'),
 
   vars: {
@@ -55,7 +59,13 @@ export const light = style({
       textShadow: `0 0 ${token('light.glow')} ${lit}`
     },
     '&[data-state="on"]': { vars: { [lit]: token('light.on'), [litLegend]: token('light.on.text') } },
-    '&[data-state="warning"]': { vars: { [lit]: token('light.warning'), [litLegend]: token('light.warning.text') } },
+    '&[data-state="warning"]': {
+      vars: {
+        [fillShare]: `max(${fallbackVar(lightFill, '0')}, ${fallbackVar(warningFill, '0')})`,
+        [lit]: token('light.warning'),
+        [litLegend]: token('light.warning.text')
+      }
+    },
     '&[data-state="critical"]': {
       vars: { [fillShare]: '0', [lit]: token('light.critical'), [litLegend]: token('light.critical') }
     },
@@ -63,7 +73,8 @@ export const light = style({
       backgroundColor: token('light.critical'),
       borderColor: token('light.critical'),
       boxShadow: glow(token('light.critical'), token('light.critical.glow')),
-      color: token('light.critical.text')
+      color: token('light.critical.text'),
+      textShadow: 'none'
     }
   }
 });

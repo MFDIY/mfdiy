@@ -230,6 +230,12 @@ export const Critical = {
   }
 } satisfies Story;
 
+/**
+ * Warning in Phosphor CRT, a monochrome theme: the whole bar fills (`warning.fill`), as at critical,
+ * and everything on it takes the text on warning.
+ */
+export const WarningOnPhosphorCrt = { ...Warning, globals: { theme: 'Phosphor CRT' } } satisfies Story;
+
 /** Centre-zero: the scale includes zero, so the fill runs from it, cut out of the track as a hairline. */
 export const CentreZero = {
   args: {

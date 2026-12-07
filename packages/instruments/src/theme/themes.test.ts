@@ -70,26 +70,49 @@ const pairs: [front: TokenName, back: TokenName, least: number][] = [
   ['press.cue', 'background', 3]
 ];
 
-/** Colours that must never be mistaken for each other. */
-const apart: [TokenName, TokenName][] = [
-  ['light.on', 'light.warning'],
-  ['light.on', 'light.critical'],
-  ['light.warning', 'light.critical'],
-  ['status.warning', 'status.critical']
+/** Read on a filled warning, in a theme that fills what warns (`warning.fill`). */
+const filledPairs: [front: TokenName, back: TokenName, least: number][] = [
+  ['status.warning.text', 'status.warning', 4.5],
+  ['light.fill.text', 'light.warning', 4.5]
 ];
 
-// Amber CRT isn't held to these yet: its dim text reaches 2.8, and its lit and warning ambers are close.
-const { 'Amber CRT': _amber, mfdiy: _brand, ...checkedThemes } = themes;
+/**
+ * What tells two states apart besides their colour (0022): a filled warning from what's lit, and
+ * critical's blink from warning, so a monochrome theme can give them one colour.
+ */
+type Apart = 'fill' | 'blink';
+
+/** Colours that must never be mistaken for each other, unless something else tells them apart. */
+const apart: [TokenName, TokenName, Apart][] = [
+  ['light.on', 'light.warning', 'fill'],
+  ['light.on', 'light.critical', 'blink'],
+  ['light.warning', 'light.critical', 'blink'],
+  ['status.warning', 'status.critical', 'blink']
+];
+
+const { mfdiy: _brand, ...checkedThemes } = themes;
 
 describe.each(Object.entries(checkedThemes))('%s on an MFD', (_, values) => {
   const value = (name: TokenName) => resolveToken(name, values) ?? '';
+  const told: Record<Apart, boolean> = {
+    blink: Number(value('blink.on')) < 12,
+    fill: value('warning.fill') === 'on'
+  };
 
   it.each(pairs)('%s on %s is readable', (front, back, least) => {
     expect(contrast(value(front), value(back))).toBeGreaterThanOrEqual(least);
   });
 
-  it.each(apart)('%s and %s are clearly different', (first, second) => {
-    expect(distance(value(first), value(second))).toBeGreaterThanOrEqual(0.12);
+  it.each(filledPairs)('where warning fills, %s on %s is readable', (front, back, least) => {
+    if (told.fill) {
+      expect(contrast(value(front), value(back))).toBeGreaterThanOrEqual(least);
+    }
+  });
+
+  it.each(apart)('%s and %s are clearly different, or told apart by their %s', (first, second, by) => {
+    if (!told[by]) {
+      expect(distance(value(first), value(second))).toBeGreaterThanOrEqual(0.12);
+    }
   });
 });
 

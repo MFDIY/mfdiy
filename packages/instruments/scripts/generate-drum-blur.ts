@@ -3,6 +3,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
+import { VT323_SIZE } from '../src/theme/fontSize.js';
+
 /**
  * Writes the digits of a drum, blurred only vertically, as alpha masks the Readout fills with the
  * digits' own colour while a drum rolls fast (0018), one per bundled font (0022): Martian Mono's, the
@@ -23,8 +25,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const modules = join(here, '../../../node_modules');
 
 /** Each bundled font: its name in a theme, the file its digits are drawn from, and the PNG's name. */
-const fonts = [
+const sources: { file: string; name?: string; sizeAdjust?: string; slug: string }[] = [
   { file: join(here, '../../ui/src/fonts/MartianMono.woff2'), name: 'Martian Mono', slug: 'martian-mono' },
+  { file: join(here, '../src/theme/fonts/VT323-latin.woff2'), name: 'VT323', sizeAdjust: VT323_SIZE, slug: 'vt323' },
   ...['azeret-mono', 'jetbrains-mono', 'jost', 'oxanium', 'saira', 'space-grotesk'].map(slug => ({
     file: join(modules, `@fontsource-variable/${slug}/files/${slug}-latin-wght-normal.woff2`),
     slug
@@ -33,22 +36,23 @@ const fonts = [
     file: join(modules, `@fontsource/${slug}/files/${slug}-latin-400-normal.woff2`),
     slug
   }))
-].map(font => ({
+];
+
+const fonts = sources.map(font => ({
   ...font,
   name:
-    'name' in font
-      ? font.name
-      : {
-          'azeret-mono': 'Azeret Mono',
-          'barlow-condensed': 'Barlow Condensed',
-          'ibm-plex-mono': 'IBM Plex Mono',
-          'jetbrains-mono': 'JetBrains Mono',
-          jost: 'Jost',
-          oxanium: 'Oxanium',
-          saira: 'Saira',
-          'space-grotesk': 'Space Grotesk',
-          'space-mono': 'Space Mono'
-        }[font.slug]!
+    font.name ??
+    {
+      'azeret-mono': 'Azeret Mono',
+      'barlow-condensed': 'Barlow Condensed',
+      'ibm-plex-mono': 'IBM Plex Mono',
+      'jetbrains-mono': 'JetBrains Mono',
+      jost: 'Jost',
+      oxanium: 'Oxanium',
+      saira: 'Saira',
+      'space-grotesk': 'Space Grotesk',
+      'space-mono': 'Space Mono'
+    }[font.slug]!
 }));
 
 const browser = await chromium.launch();
@@ -58,7 +62,7 @@ await page.setContent(
   `<style>${fonts
     .map(
       font =>
-        `@font-face { font-family: '${font.name}'; font-stretch: 75% 112.5%; font-weight: 100 800; src: url(data:font/woff2;base64,${readFileSync(font.file).toString('base64')}) format('woff2'); }`
+        `@font-face { font-family: '${font.name}'; font-stretch: 75% 112.5%; font-weight: 100 800;${font.sizeAdjust ? ` size-adjust: ${font.sizeAdjust};` : ''} src: url(data:font/woff2;base64,${readFileSync(font.file).toString('base64')}) format('woff2'); }`
     )
     .join('\n')}</style>`
 );

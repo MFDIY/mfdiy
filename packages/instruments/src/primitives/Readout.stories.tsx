@@ -274,6 +274,12 @@ function LiveDecimals({ themeName }: { themeName: string }) {
  * short for anything but its track; with no value yet, their dashes are smaller too. The values
  * change 10 times a second, so the decimals' drums roll.
  */
+/**
+ * Every state in Phosphor CRT, a monochrome theme: warning fills (`warning.fill`), as critical does,
+ * and critical is told from it by its blink; letters and digits bloom (`text.glow`).
+ */
+export const StatesOnPhosphorCrt: Story = { ...States, globals: { theme: 'Phosphor CRT' } };
+
 export const Decimals: Story = {
   tags: ['!autodocs', '!visual'],
   parameters: { mfdFrame: false },

@@ -9,6 +9,7 @@ import '@fontsource-variable/space-grotesk';
 import '@fontsource/barlow-condensed';
 import '@fontsource/ibm-plex-mono';
 import '@fontsource/space-mono';
+import './fonts.css.js';
 
 export type BundledFontFace = {
   /** How wide its digits are, as a share of its size (tabular figures), so values fill their width. */
@@ -24,7 +25,7 @@ export type BundledFontFace = {
 
 /**
  * How each font a theme can name is drawn (0022): its family, loaded here from Fontsource (SIL Open
- * Font License; Martian Mono in `@mfdiy/ui`), and its digits' width, measured in
+ * Font License; Martian Mono in `@mfdiy/ui`, VT323 in `fonts.css.ts`, drawn larger), and its digits' width, measured in
  * `docs/research/mfd-fonts.md`. Declaring a font costs nothing until a theme uses it, and then only
  * the scripts it shows are fetched.
  */
@@ -38,5 +39,6 @@ export const bundledFontFaces: Record<BundledFont, BundledFontFace> = {
   Oxanium: { advance: 0.578, baseline: 0.21, family: "'Oxanium Variable'" },
   Saira: { advance: 0.62, baseline: 0.152, family: "'Saira Variable'" },
   'Space Grotesk': { advance: 0.62, baseline: 0.154, family: "'Space Grotesk Variable'" },
-  'Space Mono': { advance: 0.612, baseline: 0.121, family: "'Space Mono'" }
+  'Space Mono': { advance: 0.612, baseline: 0.121, family: "'Space Mono'" },
+  VT323: { advance: 0.5, baseline: 0.13, family: "'VT323'" }
 };

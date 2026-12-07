@@ -54,7 +54,8 @@ export const themeSections: readonly ThemeSection[] = [
       'track',
       'accent',
       'status.on',
-      'glow'
+      'glow',
+      'text.glow'
     ]
   },
   {
@@ -62,7 +63,16 @@ export const themeSections: readonly ThemeSection[] = [
     title: 'Warning and critical',
     page: { columns: 1, specimens: ['shieldWarning', 'readoutCritical'] },
     specimen: 'readoutCritical',
-    tokens: ['status.warning', 'status.critical', 'status.critical.text', 'critical.glow', 'blink.on', 'blink.fade']
+    tokens: [
+      'status.warning',
+      'warning.fill',
+      'status.warning.text',
+      'status.critical',
+      'status.critical.text',
+      'critical.glow',
+      'blink.on',
+      'blink.fade'
+    ]
   },
   {
     id: 'text',
