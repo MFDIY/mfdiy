@@ -8,21 +8,20 @@ import { createServer } from 'vite';
 /*
  * Photographs the social card (`social/index.html`) into the picture links to mfdiy.app show:
  * 1200 × 630, the card's 600 × 315 at twice the pixel density, with reduced motion, so no digit is
- * caught rolling. `--layout`, `--page`, `--seconds` and `--theme` pick the card; `--out` where it goes.
+ * caught rolling. `--background` and `--theme` pick the card, `--out` where it goes. It prints the
+ * size of the MFD's area, for choosing the showcase's grid (`SHOWCASE_GRID`).
  */
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({
   options: {
-    layout: { type: 'string' },
+    background: { type: 'string' },
     out: { default: resolve(site, 'public/social.png'), type: 'string' },
-    page: { type: 'string' },
-    seconds: { type: 'string' },
     theme: { type: 'string' }
   }
 });
 const query = new URLSearchParams(
-  Object.entries({ layout: values.layout, page: values.page, seconds: values.seconds, theme: values.theme }).filter(
+  Object.entries({ background: values.background, theme: values.theme }).filter(
     (entry): entry is [string, string] => entry[1] !== undefined
   )
 );
@@ -44,6 +43,13 @@ try {
   await page.goto(`${address}social/?${query}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
+
+  const area = await page.locator('[data-mfd]').boundingBox();
+
+  if (area) {
+    console.log(`The MFD's area: ${area.width} × ${area.height} px, ${(area.width / area.height).toFixed(3)}:1`);
+  }
+
   mkdirSync(dirname(values.out), { recursive: true });
   await page.screenshot({ path: values.out });
   console.log(`Saved ${values.out}`);

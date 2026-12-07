@@ -29,8 +29,6 @@ const STATUS_RESET_MS = 1200;
 const ANSWER_MS = 250;
 
 export type LiveMfdProps = {
-  /** The id of the page shown first; the profile's first page unless given. */
-  firstPage?: string | undefined;
   /** Shows the page's portrait layout, on a screen held upright. */
   portrait: boolean;
   /** The scripted flight the widgets show. */
@@ -42,11 +40,11 @@ export type LiveMfdProps = {
 /**
  * The hero's MFD: the demo profile, drawn by the same widgets as the app, on a 16:10 screen, or
  * upright in its portrait layout, that fills the width it's given, its shared subgrids above the
- * page's widgets, as the app draws them (0026). It starts on its first page unless told otherwise; its page keys show the
+ * page's widgets, as the app draws them (0026). It starts on its first page; its page keys show the
  * others, and a pretend game accepts its other keys.
  */
-export function LiveMfd({ firstPage, portrait, store, tokens }: LiveMfdProps) {
-  const [pageId, setPageId] = useState(firstPage ?? demoProfile.pages[0]!.id);
+export function LiveMfd({ portrait, store, tokens }: LiveMfdProps) {
+  const [pageId, setPageId] = useState(demoProfile.pages[0]!.id);
   const page = demoProfile.pages.find(candidate => candidate.id === pageId) ?? demoProfile.pages[0]!;
   const layout = selectLayout(page, portrait ? 'portrait' : 'landscape');
 

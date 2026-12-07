@@ -9,17 +9,7 @@ export const card = style({
   width: '600px'
 });
 
-/** The MFD beside the words. */
-export const beside = style({
-  width: '290px'
-});
-
-/** The MFD alone, nearly as tall as the card. */
-export const alone = style({
-  width: '440px'
-});
-
-/** The wordmark's page, filling the card: a size container, so its `cqmin` resolves against it as on a device. */
+/** The MFD's screen: a size container, so its page's `cqmin` resolves against it as on a device. */
 export const screen = style({
   containerType: 'size'
 });

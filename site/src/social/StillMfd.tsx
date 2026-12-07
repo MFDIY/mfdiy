@@ -1,37 +1,43 @@
-import type { MfdDocument, SignalValue, TokenValues, WidgetInstance } from '@mfdiy/schema';
+import type { Still } from './showcase.js';
+import type { MfdDocument, TokenValues, WidgetInstance } from '@mfdiy/schema';
 
 import { starCitizen } from '@mfdiy/adapter-star-citizen';
 import {
   applyTokens,
+  HISTORY_SECONDS,
   LayoutArea,
   LayoutGrid,
   MarqueeProvider,
   mfdRoot,
   resolveInput,
+  SignalHistory,
   widgetManifests,
-  type ResolvedInput
+  type ResolvedInput,
+  type WidgetAction
 } from '@mfdiy/instruments';
-import { selectLayout } from '@mfdiy/schema';
+import { gameActionOf, selectLayout } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
+import { useState } from 'react';
 
 import * as liveStyles from '../hero/LiveMfd.css.js';
 
 import * as styles from './SocialCard.css.js';
 
 export type StillMfdProps = {
-  /** The profile drawn. */
+  /** The profile drawn: its first page, in its landscape layout. */
   document: MfdDocument;
-  /** The id of its page shown. */
-  page: string;
+  /** Each widget stopped, by widget id. */
+  stills: Record<string, Still>;
   /** The theme the MFD wears. */
   tokens: TokenValues;
-  /** The value each widget is stopped at, by widget id. */
-  values: Record<string, SignalValue>;
 };
 
-/** A page of a profile, stopped, filling the card: each widget at a value of its own, as the app draws them. */
-export function StillMfd({ document, page: pageId, tokens, values }: StillMfdProps) {
-  const page = document.pages.find(candidate => candidate.id === pageId) ?? document.pages[0]!;
+/**
+ * A profile's first page, stopped, filling what it's given: each widget at a value of its own, with
+ * the history it shows, as the app draws them.
+ */
+export function StillMfd({ document, stills, tokens }: StillMfdProps) {
+  const page = document.pages[0]!;
   const layout = selectLayout(page, 'landscape');
 
   return (
@@ -40,10 +46,11 @@ export function StillMfd({ document, page: pageId, tokens, values }: StillMfdPro
         <LayoutGrid className={liveStyles.page} grid={layout.grid} measuresCell minHeight='none'>
           {page.widgets.map(widget => {
             const area = layout.areas[widget.id];
+            const still = stills[widget.id];
 
-            return area ? (
+            return area && still ? (
               <LayoutArea area={area} key={widget.id} minHeight='none' minWidth='none'>
-                <StillWidget value={values[widget.id] ?? null} widget={widget} />
+                <StillWidget still={still} widget={widget} />
               </LayoutArea>
             ) : null;
           })}
@@ -53,7 +60,26 @@ export function StillMfd({ document, page: pageId, tokens, values }: StillMfdPro
   );
 }
 
-function StillWidget({ value, widget }: { value: SignalValue; widget: WidgetInstance }) {
+/** Records a still's history, four values a second, up to now. */
+function record(still: Still): SignalHistory | undefined {
+  if (!still.history) {
+    return undefined;
+  }
+
+  const history = new SignalHistory();
+  const now = performance.now();
+
+  for (let seconds = HISTORY_SECONDS; seconds > 0; seconds -= 0.25) {
+    history.push(now - seconds * 1000, still.history(seconds));
+  }
+
+  history.push(now, typeof still.value === 'number' ? still.value : null);
+
+  return history;
+}
+
+function StillWidget({ still, widget }: { still: Still; widget: WidgetInstance }) {
+  const [recorded] = useState(() => record(still));
   const manifest = widgetManifests[widget.type];
 
   if (!manifest) {
@@ -66,13 +92,22 @@ function StillWidget({ value, widget }: { value: SignalValue; widget: WidgetInst
     const signal = starCitizen.signals.find(candidate => candidate.id === binding.signal);
 
     if (signal) {
-      inputs[input] = resolveInput(signal, value, binding);
+      inputs[input] = resolveInput(signal, still.value, binding, recorded);
     }
   }
 
   const options = Object.fromEntries(
     Object.entries(manifest.options).map(([key, spec]) => [key, widget.options?.[key] ?? spec.default])
   );
+  const actionId = gameActionOf(widget);
+  const action: WidgetAction | undefined = actionId
+    ? {
+        available: true,
+        label: starCitizen.actions.find(candidate => candidate.id === actionId)?.label ?? actionId,
+        status: 'idle',
+        trigger: () => undefined
+      }
+    : undefined;
 
-  return <manifest.Component action={undefined} inputs={inputs} options={options} />;
+  return <manifest.Component action={manifest.actionable ? action : undefined} inputs={inputs} options={options} />;
 }
