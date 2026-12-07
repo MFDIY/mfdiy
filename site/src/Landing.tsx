@@ -217,7 +217,8 @@ export function Landing() {
       <Box paddingBlock='5x' paddingInline='5x' tagName='footer'>
         <Text color='text.faint' tagName='p' variant='body'>
           MFDIY is free and open source under the MIT licence. It’s an unofficial fan project, not affiliated with or
-          endorsed by Cloud Imperium Games. Star Citizen® is a registered trademark of Cloud Imperium Rights LLC.
+          endorsed by Cloud Imperium Games. Star Citizen® is a registered trademark of Cloud Imperium Rights LLC.{' '}
+          <TextLink to='/privacy/'>Privacy</TextLink>
         </Text>
       </Box>
     </Box>

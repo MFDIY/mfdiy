@@ -1,4 +1,4 @@
-// Deployed with `npm run deploy -w @mfdiy/subscribe` (see README.md). Secrets are set with
+// Deployed with `npm run deploy -w @mfdiy/subscribe`. Secrets are set with
 // `wrangler secret put`, never here: RESEND_API_KEY, SIGNING_SECRET and TURNSTILE_SECRET.
 {
   "name": "mfdiy-subscribe",

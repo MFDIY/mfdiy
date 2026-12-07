@@ -1,5 +1,5 @@
 import { subscribeRequestSchema } from '@mfdiy/schema';
-import { Box, Button, Text, TextField } from '@mfdiy/ui/components';
+import { Box, Button, Text, TextField, TextLink } from '@mfdiy/ui/components';
 import { useState, type FormEvent } from 'react';
 import * as v from 'valibot';
 
@@ -97,9 +97,14 @@ export function Subscribe({ config }: SubscribeProps) {
         </Button>
         <Box role='status'>
           <Text color='text.faint' tagName='p' variant='body'>
-            {status === 'failed'
-              ? 'That didn’t work. Try again in a moment.'
-              : 'One email to confirm, then only news of the beta. Unsubscribe any time.'}
+            {status === 'failed' ? (
+              'That didn’t work. Try again in a moment.'
+            ) : (
+              <>
+                One email to confirm, then only news of the beta. Unsubscribe any time.{' '}
+                <TextLink to='/privacy/'>Privacy</TextLink>
+              </>
+            )}
           </Text>
         </Box>
       </Box>

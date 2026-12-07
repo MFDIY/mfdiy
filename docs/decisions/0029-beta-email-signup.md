@@ -25,4 +25,4 @@ The beta waits for the game's telemetry to return (0020), so the landing page ha
 ## Consequences
 
 - A server-side piece now exists outside the bridge. It handles no telemetry and no player data beyond the address.
-- **Open:** a privacy notice on the landing page (who keeps the address, why, with which processors: Resend and Cloudflare), which the maintainer should check before the form goes live.
+- **A privacy page** (`/privacy/`, linked under the form and in the footer) says what's collected, why, for how long, who handles it (Resend, Cloudflare, and GitHub for hosting) and how to have it removed. It names MFDIY and `privacy@mfdiy.app` as the contact, never the maintainer's name (the maintainer, 2026-12-07, to avoid being doxxed); the address forwards to the maintainer through Cloudflare Email Routing.
