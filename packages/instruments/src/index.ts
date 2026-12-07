@@ -10,6 +10,8 @@ export { CornerBox, type CornerBoxProps } from './primitives/CornerBox.js';
 export { Label, type LabelProps } from './primitives/Label.js';
 export { Light, lightStates, type LightProps, type LightState } from './primitives/Light.js';
 export { MarqueeProvider } from './primitives/Marquee.js';
+export { Still, useStill, type StillProps } from './primitives/Still.js';
+export { still as stillRoot } from './primitives/Still.css.js';
 export { RecentRange, type RecentRangeProps } from './primitives/RecentRange.js';
 export { Pressable, pressStatuses, type PressableProps, type PressStatus } from './primitives/Pressable.js';
 export { pressHandlers } from './primitives/pressHandlers.js';

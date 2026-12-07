@@ -2,7 +2,7 @@ import type { Page, ProfileThemes, TokenValues } from '@mfdiy/schema';
 
 import { starCitizen } from '@mfdiy/adapter-star-citizen';
 import { Canvas, PageEditor } from '@mfdiy/builder';
-import { pageToken, shownTheme, themeOptions } from '@mfdiy/instruments';
+import { pageToken, shownTheme, Still, themeOptions } from '@mfdiy/instruments';
 import { uiVars } from '@mfdiy/ui';
 import { Box, ButtonLink, panelFormFor, ToastProvider } from '@mfdiy/ui/components';
 import { useMatchesMediaQuery } from '@mfdiy/ui/hooks';
@@ -12,6 +12,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import { FlightStore } from '../hero/FlightStore.js';
 import { DemoWidget } from '../hero/LiveMfd.js';
 import { demoProfile } from '../hero/demoProfile.js';
+import { useInView } from '../inView.js';
 
 import * as styles from './PlayedEditor.css.js';
 import { PretendPointer, type Point } from './pretend.js';
@@ -93,19 +94,24 @@ const IN_VIEW = 0.6;
  * The profile editor on the landing page. Where the editor would dock its panels as sidebars, it
  * plays its script; where it would open sheets (phones, tablets without a mouse, narrow windows),
  * the finished page is shown on its canvas alone. Either way, Try it yourself opens the editor at
- * `/try/`.
+ * `/try/`. Out of view, it rests: its flight stops, its widgets are held still and its script waits.
  */
 export default function EditorShowcase() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState<number | null>(null);
   const hasFinePointer = useMatchesMediaQuery('(any-pointer: fine)');
   const [store] = useState(() => new FlightStore());
+  const inView = useInView(stageRef);
 
   useEffect(() => {
+    if (!inView) {
+      return undefined;
+    }
+
     store.play();
 
     return () => store.stop();
-  }, [store]);
+  }, [inView, store]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -125,8 +131,10 @@ export default function EditorShowcase() {
 
   return (
     <Box className={styles.stage} overflow='hidden' position='relative' ref={stageRef} width='full'>
-      {form === 'sidebars' ? <PlayedEditor stageRef={stageRef} store={store} /> : null}
-      {form === 'sheets' ? <FinishedCanvas store={store} /> : null}
+      <Still held={!inView}>
+        {form === 'sidebars' ? <PlayedEditor stageRef={stageRef} store={store} /> : null}
+        {form === 'sheets' ? <FinishedCanvas store={store} /> : null}
+      </Still>
     </Box>
   );
 }

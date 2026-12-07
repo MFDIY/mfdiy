@@ -5,6 +5,7 @@ import { useMatchesMediaQuery } from '@mfdiy/ui/hooks';
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import * as styles from './Marquee.css.js';
+import { useStill } from './Still.js';
 
 /** In ems a second, so a text moves the same number of letters a second at any size. */
 const SPEED = 4;
@@ -52,7 +53,7 @@ export type MarqueeProps = Omit<BoxProps<'div'>, 'children' | 'ref'> & {
  * (0018). Cut, it appears whole up to the line's end, the unit pushed out of view; after a pause it
  * scrolls until its end and the unit are in view; after another, the unit stays in its place while
  * the text scrolls back behind it, and rests cut. Once each time it appears, never continuously, as
- * motion on an MFD should mean something changed; never with reduced motion, where it stays cut.
+ * motion on an MFD should mean something changed; never with reduced motion or in a `Still` MFD, where it stays cut.
  * Takes the line's layout as props.
  */
 export function Marquee({ children, className, labelClassName, unit, unitClassName, ...lineProps }: MarqueeProps) {
@@ -61,7 +62,8 @@ export function Marquee({ children, className, labelClassName, unit, unitClassNa
   const track = useRef<HTMLSpanElement>(null);
   const unitBox = useRef<HTMLSpanElement>(null);
   const epoch = useContext(MarqueeEpoch);
-  const reduced = useMatchesMediaQuery('(prefers-reduced-motion: reduce)');
+  const still = useStill() !== undefined;
+  const reduced = useMatchesMediaQuery('(prefers-reduced-motion: reduce)') || still;
 
   useLayoutEffect(() => {
     const lineElement = line.current;

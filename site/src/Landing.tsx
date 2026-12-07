@@ -7,6 +7,7 @@ import { useState, type ReactNode } from 'react';
 import * as styles from './Landing.css.js';
 import { EditorStage } from './editor/EditorStage.js';
 import { Hero, showcase } from './hero/Hero.js';
+import { SeedYourOwn } from './themes/SeedYourOwn.js';
 
 const REPOSITORY = 'https://github.com/MFDIY/mfdiy';
 
@@ -109,6 +110,13 @@ export function Landing() {
             </ButtonLink>
           </Box>
           <EditorStage />
+        </Section>
+        <Section title='Themes'>
+          <Text color='text.dim' tagName='p' variant='value'>
+            A theme is how your MFD looks: its colours, fonts and lines. Four standard themes come with MFDIY, or make
+            your own in the theme editor. The theme is yours to choose, for each profile and each page.
+          </Text>
+          <SeedYourOwn />
         </Section>
         <Section title='How it works'>
           <Tiles spacing='4x' tagName='ul'>
