@@ -18,3 +18,8 @@ export const beside = style({
 export const alone = style({
   width: '440px'
 });
+
+/** The wordmark's page, filling the card: a size container, so its `cqmin` resolves against it as on a device. */
+export const screen = style({
+  containerType: 'size'
+});

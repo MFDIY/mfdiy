@@ -8,13 +8,18 @@ import { FlightStore } from '../hero/FlightStore.js';
 import { LiveMfd } from '../hero/LiveMfd.js';
 
 import * as styles from './SocialCard.css.js';
+import { StillMfd } from './StillMfd.js';
+import { wordmark, wordmarkTokens, wordmarkValues } from './wordmark.js';
 
-export const layouts = ['brand', 'theme', 'screen'] as const;
+export const layouts = ['brand', 'theme', 'screen', 'wordmark'] as const;
 
 export type SocialCardProps = {
-  /** Where the words go: on the brand's chrome (`brand`), on the theme's background (`theme`), or none (`screen`). */
+  /**
+   * Where the words go: on the brand's chrome (`brand`), on the theme's background (`theme`), or
+   * none (`screen`); or the wordmark built from widgets (`wordmark`).
+   */
   layout: (typeof layouts)[number];
-  /** The id of the hero's page shown. */
+  /** The id of the hero's page shown, or of the wordmark's. */
   page: string;
   /** The second of the hero's script the MFD is stopped at. */
   seconds: number;
@@ -39,6 +44,19 @@ export function SocialCard({ layout, page, seconds, theme }: SocialCardProps) {
           [uiVars['text']]: pageToken('text', tokens, undefined) ?? '',
           [uiVars['text.dim']]: pageToken('text.dim', tokens, undefined) ?? ''
         });
+  if (layout === 'wordmark') {
+    return (
+      <Box className={styles.card} display='grid'>
+        <StillMfd
+          document={wordmark}
+          page={page}
+          tokens={{ ...tokens, ...wordmarkTokens[page] }}
+          values={wordmarkValues}
+        />
+      </Box>
+    );
+  }
+
   const mfd = <LiveMfd firstPage={page} portrait={false} store={store} tokens={tokens} />;
 
   if (layout === 'screen') {
