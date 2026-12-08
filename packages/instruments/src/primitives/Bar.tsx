@@ -395,6 +395,8 @@ export function Bar({
       <Box
         className={[styles.plot[laidOut], onLine && !single ? styles.acrossLine : undefined]}
         display='grid'
+        // Drawn anew when it turns, so its fill and lanes don't slide across from the other orientation.
+        key={laidOut}
         minHeight='none'
         minWidth='none'
       >

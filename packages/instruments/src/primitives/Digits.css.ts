@@ -33,8 +33,13 @@ export const position = createVar();
 /** Where the drum's digits end, in digits: always whole turns, so moving them changes nothing in view. */
 export const offset = createVar();
 
+/**
+ * The drum's digits, moved by their own height, one `step`, rather than by a length: a length
+ * changes with the size of the widget, and so rolled the drums whenever it was laid out anew, as
+ * when a page or the canvas's zoom changes, and not only when the digit did.
+ */
 export const strip = style({
-  transform: `translateY(calc(${step} * ${position}))`,
+  transform: `translateY(calc(${position} * 100%))`,
   transition: `transform ${TRANSITION} ease-out`,
 
   '@media': {
