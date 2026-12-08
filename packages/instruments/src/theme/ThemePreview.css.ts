@@ -1,13 +1,16 @@
+import { scaleNames, scaleSteps } from '@mfdiy/schema';
 import { style, styleVariants } from '@vanilla-extract/css';
 
+import { baselineDepth } from '../primitives/shared.css.js';
+import { FRACTION_SCALE } from '../primitives/sizes.js';
 import { glow } from '../primitives/styleHelpers.js';
 
 import { fontFamily, token } from './token.js';
 
-/** The scales a preview shows, a row of swatches each. */
-export const previewScales = ['accent', 'warning', 'critical'] as const;
+/** The scales a preview shows, a row of swatches each: the whole palette (0028). */
+export const previewScales = scaleNames;
 
-export const previewSteps = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+export const previewSteps = scaleSteps;
 
 type Swatch = `${(typeof previewScales)[number]}.${(typeof previewSteps)[number]}`;
 
@@ -86,10 +89,12 @@ export const light = style({
   }
 });
 
+const SPECIMEN_LINE_HEIGHT = 0.8;
+
 const specimen = {
   color: token('text'),
   fontSize: unit(28),
-  lineHeight: 0.8
+  lineHeight: SPECIMEN_LINE_HEIGHT
 };
 
 export const words = style({ ...specimen, fontFamily: fontFamily('font.text') });
@@ -99,6 +104,18 @@ export const digits = style({
   color: token('readout.value'),
   fontFamily: fontFamily('font.numeric'),
   fontVariantNumeric: 'tabular-nums'
+});
+
+/** A leading zero, as a Readout draws it (`readout.zeros`). */
+export const zeros = style({ color: token('readout.zeros') });
+
+/**
+ * A decimal, as a Readout draws it (0018): smaller, by `FRACTION_SCALE`, on the whole digits'
+ * baseline, lifted as `Digits` lifts it, less the half-leading the specimen's tighter lines take off.
+ */
+export const fraction = style({
+  fontSize: `${FRACTION_SCALE}em`,
+  transform: `translateY(calc(-1 * (1 / ${FRACTION_SCALE} - 1) * (${baselineDepth} - ${(1 - SPECIMEN_LINE_HEIGHT) / 2}) * 1em))`
 });
 
 export const track = style({

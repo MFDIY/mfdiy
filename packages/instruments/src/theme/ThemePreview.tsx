@@ -18,8 +18,9 @@ export type ThemePreviewProps = {
 /**
  * A theme at a glance, as the theme picker shows it (0027), drawn from the theme's own tokens:
  * a widget's box on its surface holding its name (scrolling once if cut, as a label does), its
- * fonts for words and numbers and a bar; three lights, critical (Fire), on and off, beside the box on its background;
- * and its accent, warning and critical scales. Stylised rather than real widgets, so it reads at
+ * fonts for words and numbers (067 as a Readout draws it, a leading zero and a decimal) and a bar;
+ * three lights, critical (Fire), on and off, beside the box on its background; and its palette,
+ * a row of swatches per scale. Stylised rather than real widgets, so it reads at
  * the size of a card. Fills the width it's given, at 16:10, as a screen three cells tall: the
  * theme's lengths (outlines, rims, radii, glows) are as on the reference screen, in proportion to
  * that cell (`PREVIEW_CELL`), so they keep their size beside the widgets drawn.
@@ -40,7 +41,11 @@ export function ThemePreview({ theme = builtInThemes[0] }: ThemePreviewProps) {
             </Marquee>
             <Box alignItems='flex-end' display='flex' justifyContent='space-between' minHeight='none'>
               <Box className={styles.words}>Aa</Box>
-              <Box className={styles.digits}>067</Box>
+              <Box alignItems='flex-end' className={styles.digits} display='flex'>
+                <Box className={styles.zeros}>0</Box>
+                <Box>6</Box>
+                <Box className={styles.fraction}>7</Box>
+              </Box>
             </Box>
             <Box className={styles.track} display='flex'>
               <Box className={styles.fill} />
