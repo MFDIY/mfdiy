@@ -14,9 +14,8 @@ import { ThemePreview } from './ThemePreview.js';
 import { candidateThemeOptions, themeOptions } from './themes.js';
 
 /**
- * Candidates for more standard themes (2026-12-07), beside the four that ship, so the maintainer
- * can pick which join them. Temporary: once chosen, the winners move into `themeOptions` and this
- * page goes.
+ * Candidates for Kitty Cat (2026-12-08), beside the standard themes, so the maintainer can pick
+ * one. Temporary: once chosen, it moves into `themeOptions` and this page goes.
  */
 const meta = {
   title: 'Theme / Candidates',
@@ -151,8 +150,4 @@ export const Cards: Story = {
 /** One candidate at a time, picked here rather than in the toolbar. */
 export const KittyCat: Story = { render: () => <Specimen name='Kitty Cat' /> };
 
-export const Halide: Story = { render: () => <Specimen name='Halide' /> };
-
-export const Safelight: Story = { render: () => <Specimen name='Safelight' /> };
-
-export const Fluorite: Story = { render: () => <Specimen name='Fluorite' /> };
+export const KittyCatBlueAccent: Story = { render: () => <Specimen name='Kitty Cat, blue accent' /> };

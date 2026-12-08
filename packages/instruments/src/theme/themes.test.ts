@@ -17,9 +17,8 @@ import {
   amberCrt,
   candidateThemeOptions,
   cherenkov,
-  fluorite,
-  halide,
   kittyCat,
+  kittyCatBlueAccent,
   paper,
   phosphorCrt,
   safelight,
@@ -36,10 +35,9 @@ const themes = {
   'Phosphor CRT': phosphorCrt.tokens,
   'Amber CRT': amberCrt.tokens,
   Paper: paper.tokens,
-  'Kitty Cat': kittyCat.tokens,
-  Halide: halide.tokens,
   Safelight: safelight.tokens,
-  Fluorite: fluorite.tokens
+  'Kitty Cat': kittyCat.tokens,
+  'Kitty Cat, blue accent': kittyCatBlueAccent.tokens
 } as Record<string, Partial<Record<TokenName, string>>>;
 
 describe.each(Object.entries(themes))('%s', (_, values) => {
