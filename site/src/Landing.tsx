@@ -1,11 +1,12 @@
 import { findThemeOption, pageToken } from '@mfdiy/instruments';
 import { uiVars } from '@mfdiy/ui';
-import { Box, ButtonLink, Divider, Logomark, Text, TextLink, Tiles } from '@mfdiy/ui/components';
+import { Box, ButtonLink, Divider, Text, TextLink, Tiles } from '@mfdiy/ui/components';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { useState, type ReactNode } from 'react';
 
 import * as styles from './Landing.css.js';
 import { EditorStage } from './editor/EditorStage.js';
+import { SiteHeader } from './header/SiteHeader.js';
 import { Hero, showcase } from './hero/Hero.js';
 import { Subscribe, subscribeConfig } from './subscribe/Subscribe.js';
 import { SeedYourOwn } from './themes/SeedYourOwn.js';
@@ -94,12 +95,9 @@ export function Landing() {
 
   return (
     <Box display='flex' flexDirection='column' minHeight='viewport'>
-      <Box alignItems='center' display='flex' height='control' paddingRight='3x' tagName='header'>
-        <Logomark color={accent} />
-        <Box flexGrow='1' />
+      <SiteHeader logomarkColor={accent}>
         <TextLink to={REPOSITORY}>GitHub</TextLink>
-      </Box>
-      <Divider />
+      </SiteHeader>
       <Box
         alignItems='center'
         display='flex'
