@@ -64,11 +64,79 @@ function ease(t: number) {
   return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 }
 
+/** How long after a press the page is held where it is, while what the press opens settles. */
+const HOLD_PAGE_MS = 500;
+
+/** What a visitor does to scroll the page themselves; any of it lets go of a held page. */
+const VISITOR_INPUT = ['keydown', 'pointerdown', 'touchstart', 'wheel'] as const;
+
+let letGo: (() => void) | null = null;
+let letGoTimer: ReturnType<typeof setTimeout> | undefined;
+
+/**
+ * Keeps the page where it is for a while, unless the visitor scrolls it: a popup the editor opens
+ * (a select's list) focuses and scrolls itself into view, which would scroll the page to the editor
+ * from wherever the visitor is reading. Meanwhile, focusing or scrolling to anything may scroll the
+ * editor's own boxes, but the page is put back at once, before it's drawn anywhere else; any other
+ * scroll of the page is put back as it's heard. Holding it again holds it longer.
+ */
+function holdPage(ms: number) {
+  clearTimeout(letGoTimer);
+  letGoTimer = setTimeout(() => letGo?.(), ms);
+
+  if (letGo) {
+    return;
+  }
+
+  const { scrollX: left, scrollY: top } = window;
+  const { focus } = HTMLElement.prototype;
+  const { scrollIntoView } = Element.prototype;
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  function putBack() {
+    if (window.scrollX !== left || window.scrollY !== top) {
+      window.scrollTo({ behavior: 'instant', left, top });
+    }
+  }
+
+  HTMLElement.prototype.focus = function (this: HTMLElement, options?: FocusOptions) {
+    focus.call(this, options);
+    putBack();
+  };
+  Element.prototype.scrollIntoView = function (this: Element, options?: boolean | ScrollIntoViewOptions) {
+    scrollIntoView.call(this, options);
+    putBack();
+  };
+  window.addEventListener('scroll', putBack, { signal });
+
+  for (const type of VISITOR_INPUT) {
+    window.addEventListener(
+      type,
+      event => {
+        if (event.isTrusted) {
+          letGo?.();
+        }
+      },
+      { capture: true, passive: true, signal }
+    );
+  }
+
+  letGo = () => {
+    HTMLElement.prototype.focus = focus;
+    Element.prototype.scrollIntoView = scrollIntoView;
+    controller.abort();
+    clearTimeout(letGoTimer);
+    letGo = null;
+  };
+}
+
 /**
  * A pointer that moves and presses on its own, sending the editor the events a mouse would, so the
  * editor does the work itself: its library drag, its drop, its fields. It keeps its place relative
- * to the stage, so scrolling the page while it plays doesn't throw it off, and rests before heading
- * for an element while the stage is out of view, so the script waits for the visitor.
+ * to the stage, so scrolling the page while it plays doesn't throw it off, rests before heading for
+ * an element while the stage is out of view, so the script waits for the visitor, and never scrolls
+ * the page itself.
  */
 export class PretendPointer {
   #at: Point = { x: 0, y: 0 };
@@ -192,10 +260,11 @@ export class PretendPointer {
     }
   }
 
-  /** Clicks an element where the pointer is. */
+  /** Clicks an element where the pointer is, holding the page where the visitor has it. */
   async click(element: HTMLElement, signal: AbortSignal) {
     this.#draw(this.#at, true);
     await wait(90 * this.#tempo, signal);
+    holdPage(HOLD_PAGE_MS);
     element.click();
     this.#draw(this.#at, false);
   }
