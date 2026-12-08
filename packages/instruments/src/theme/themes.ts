@@ -377,27 +377,8 @@ export const safelight: Theme = {
   }
 };
 
-/** A theme a player can choose, by the id their choice is saved under (0027). */
-export type ThemeOption = { id: string; theme: Theme };
-
-/** The themes a player can choose from: the built-in ones, Cherenkov first (0020). */
-export const themeOptions: readonly ThemeOption[] = [
-  { id: 'cherenkov', theme: { schema: THEME_SCHEMA_VERSION, name: 'Cherenkov', tokens: cherenkov } },
-  { id: 'phosphor-crt', theme: phosphorCrt },
-  { id: 'amber-crt', theme: amberCrt },
-  { id: 'paper', theme: paper },
-  { id: 'safelight', theme: safelight }
-];
-
-/*
- * Candidates for Kitty Cat (2026-12-08), shown side by side in Storybook (`Theme / Candidates`) and
- * offered in its theme toolbar, but not yet to players: the maintainer picks one, and it moves into
- * `themeOptions`. Each is whole and takes every colour from its palette, as a standard theme must
- * (0028), and is held to the same checks (`themes.test.ts`).
- */
-
 /**
- * A candidate standard theme, inspired by a cute idol cat of the game's world and the light blue,
+ * A standard theme (0020), inspired by a cute idol cat of the game's world and the light blue,
  * pink and black of her ship's livery, though never named after her: light blue letters and lines
  * on near black, with pink for what's lit. In Jost, rounder than any other theme, with a soft glow
  * on its letters. Lit Lights fill pink like candy buttons (`light.fill`), labels show as typed, and
@@ -469,79 +450,17 @@ export const kittyCat: Theme = {
   }
 };
 
-/**
- * Kitty Cat the other way round, to compare: pink-tinted greys on a deep plum, with light blue for
- * what's lit, so lit Lights fill light blue and Bars fill it.
- */
-export const kittyCatBlueAccent: Theme = {
-  schema: THEME_SCHEMA_VERSION,
-  name: 'Kitty Cat, blue accent',
-  tokens: {
-    'neutral.1': '#14090f',
-    'neutral.2': '#24141d',
-    'neutral.3': '#35202c',
-    'neutral.4': '#482e3c',
-    'neutral.5': '#5c3d4f',
-    'neutral.6': '#6f4f61',
-    'neutral.7': '#866477',
-    'neutral.8': '#c1a4b4',
-    'neutral.9': '#fae9f2',
+/** A theme a player can choose, by the id their choice is saved under (0027). */
+export type ThemeOption = { id: string; theme: Theme };
 
-    'accent.1': '#02090b',
-    'accent.2': '#0a1d21',
-    'accent.3': '#17343a',
-    'accent.4': '#264d55',
-    'accent.5': '#366771',
-    'accent.6': '#46828e',
-    'accent.7': '#599eac',
-    'accent.8': '#8fdcec',
-    'accent.9': '#ddf3f8',
-
-    'warning.1': '#0b0700',
-    'warning.2': '#221901',
-    'warning.3': '#3b2e00',
-    'warning.4': '#564402',
-    'warning.5': '#735c04',
-    'warning.6': '#927401',
-    'warning.7': '#b18e01',
-    'warning.8': '#ffd23f',
-    'warning.9': '#fbeeca',
-
-    'critical.1': '#160100',
-    'critical.2': '#310402',
-    'critical.3': '#500904',
-    'critical.4': '#6f1108',
-    'critical.5': '#911a0e',
-    'critical.6': '#b42315',
-    'critical.7': '#d7301f',
-    'critical.8': '#ff4733',
-    'critical.9': '#ffe9e5',
-
-    'font.text': 'Jost',
-    'font.numeric': 'Jost',
-    'label.case': 'none',
-    'label.tracking': '0.02em',
-    'bar.track.tint': '30%',
-    'light.off.tint': '35%',
-    'light.fill': 'on',
-    'warning.fill': 'off',
-    gap: '1.5cqmin',
-    padding: '0.14',
-    radius: '1.2cqmin',
-    'border.width': '0.15cqmin',
-    'corner.width': '0.26cqmin',
-    'corner.gap': '0.39cqmin',
-    glow: '1.2cqmin',
-    'text.glow': '0.25cqmin',
-    'blink.on': '7',
-    'blink.fade': '4'
-  }
-};
-
-/** Stories only, until the maintainer picks: candidates for Kitty Cat, each with its working id. */
-export const candidateThemeOptions: readonly ThemeOption[] = [
-  { id: 'kitty-cat', theme: kittyCat },
-  { id: 'kitty-cat-blue-accent', theme: kittyCatBlueAccent }
+/** The themes a player can choose from: the built-in ones, Cherenkov first (0020). */
+export const themeOptions: readonly ThemeOption[] = [
+  { id: 'cherenkov', theme: { schema: THEME_SCHEMA_VERSION, name: 'Cherenkov', tokens: cherenkov } },
+  { id: 'phosphor-crt', theme: phosphorCrt },
+  { id: 'amber-crt', theme: amberCrt },
+  { id: 'paper', theme: paper },
+  { id: 'safelight', theme: safelight },
+  { id: 'kitty-cat', theme: kittyCat }
 ];
 
 export const builtInThemes: Theme[] = themeOptions.map(option => option.theme);

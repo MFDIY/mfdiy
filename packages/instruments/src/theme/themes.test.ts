@@ -13,18 +13,7 @@ import { mfdiy } from '@mfdiy/ui';
 import { describe, expect, it } from 'vitest';
 
 import { contrast, distance } from './scales.js';
-import {
-  amberCrt,
-  candidateThemeOptions,
-  cherenkov,
-  kittyCat,
-  kittyCatBlueAccent,
-  paper,
-  phosphorCrt,
-  safelight,
-  shownTheme,
-  themeOptions
-} from './themes.js';
+import { amberCrt, cherenkov, kittyCat, paper, phosphorCrt, safelight, shownTheme, themeOptions } from './themes.js';
 
 /** Neighbouring steps closer than this read as the same colour, and the scale stops being useful (0022). */
 const MINIMUM_STEP_GAP = 0.04;
@@ -36,8 +25,7 @@ const themes = {
   'Amber CRT': amberCrt.tokens,
   Paper: paper.tokens,
   Safelight: safelight.tokens,
-  'Kitty Cat': kittyCat.tokens,
-  'Kitty Cat, blue accent': kittyCatBlueAccent.tokens
+  'Kitty Cat': kittyCat.tokens
 } as Record<string, Partial<Record<TokenName, string>>>;
 
 describe.each(Object.entries(themes))('%s', (_, values) => {
@@ -130,26 +118,23 @@ describe.each(Object.entries(checkedThemes))('%s on an MFD', (_, values) => {
   });
 });
 
-describe.each([...themeOptions, ...candidateThemeOptions].map(option => [option.theme.name, option.theme] as const))(
-  '%s',
-  (_, theme) => {
-    // A standard theme is one the theme editor could make: a colour that isn't a step follows one (0028).
-    // Whole, so it never changes when another theme does, and a copy of it is whole too (0028).
-    it('sets every primitive', () => {
-      for (const name of tokenNames.filter(name => tokens[name].tier === 'primitive')) {
-        expect(theme.tokens[name], name).toBeDefined();
-      }
-    });
+describe.each(themeOptions.map(option => [option.theme.name, option.theme] as const))('%s', (_, theme) => {
+  // A standard theme is one the theme editor could make: a colour that isn't a step follows one (0028).
+  // Whole, so it never changes when another theme does, and a copy of it is whole too (0028).
+  it('sets every primitive', () => {
+    for (const name of tokenNames.filter(name => tokens[name].tier === 'primitive')) {
+      expect(theme.tokens[name], name).toBeDefined();
+    }
+  });
 
-    it('takes every colour from its palette', () => {
-      for (const [name, value] of Object.entries(theme.tokens)) {
-        if (tokens[name as TokenName].type === 'color' && !isScaleTokenName(name)) {
-          expect(isScaleTokenName(value ?? ''), `${name}: ${value}`).toBe(true);
-        }
+  it('takes every colour from its palette', () => {
+    for (const [name, value] of Object.entries(theme.tokens)) {
+      if (tokens[name as TokenName].type === 'color' && !isScaleTokenName(name)) {
+        expect(isScaleTokenName(value ?? ''), `${name}: ${value}`).toBe(true);
       }
-    });
-  }
-);
+    }
+  });
+});
 
 describe('shownTheme', () => {
   it("wears the page's own theme first", () => {
