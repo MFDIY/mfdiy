@@ -159,6 +159,6 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
 
 ## Log
 
-- **S1** (2026-12-09): `write-adr` and `write-knowledge-page`, ADR-0001 to ADR-0003, this plan.
+- **S1** (2026-12-09, PR #61): `write-adr` and `write-knowledge-page`, ADR-0001 to ADR-0003, this plan.
   Learned: cap file names (added to the script), and write the skill before its output, which moved
   `edit-context` to the start of S2.
