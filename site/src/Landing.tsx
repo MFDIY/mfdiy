@@ -104,6 +104,7 @@ export function Landing() {
         flexDirection='column'
         flexGrow='1'
         gap='8x'
+        isolation='isolate'
         paddingBlock='7x'
         paddingInline='5x'
         tagName='main'

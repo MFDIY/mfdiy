@@ -23,6 +23,7 @@ export function Privacy() {
         display='flex'
         flexDirection='column'
         flexGrow='1'
+        isolation='isolate'
         paddingBlock='7x'
         paddingInline='5x'
         tagName='main'

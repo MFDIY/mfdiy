@@ -5,6 +5,7 @@ import { Canvas, PageEditor } from '@mfdiy/builder';
 import { pageToken, shownTheme, Still, themeOptions } from '@mfdiy/instruments';
 import { uiVars } from '@mfdiy/ui';
 import { Box, ButtonLink, panelFormFor, ToastProvider } from '@mfdiy/ui/components';
+import { PopupLayerProvider } from '@mfdiy/ui/contexts';
 import { useMatchesMediaQuery } from '@mfdiy/ui/hooks';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { useEffect, useRef, useState, type RefObject } from 'react';
@@ -130,7 +131,7 @@ export default function EditorShowcase() {
   const form = width === null ? null : panelFormFor(width, hasFinePointer);
 
   return (
-    <Box className={styles.stage} overflow='hidden' position='relative' ref={stageRef} width='full'>
+    <Box className={styles.stage} isolation='isolate' overflow='hidden' position='relative' ref={stageRef} width='full'>
       <Still held={!inView}>
         {form === 'sidebars' ? <PlayedEditor stageRef={stageRef} store={store} /> : null}
         {form === 'sheets' ? <FinishedCanvas store={store} /> : null}
@@ -214,28 +215,30 @@ function PlayedEditor({ stageRef, store }: PlayedEditorProps) {
 
   return (
     <>
-      <Box height='full' inert width='full'>
-        <ToastProvider>
-          <PageEditor
-            aspectRatio={16 / 10}
-            catalogue={catalogue}
-            documentTokens={tokens}
-            layout={page.layouts[0]!}
-            onChange={setPage}
-            onProfileChange={setProfile}
-            onSelect={setSelectedId}
-            onThemesChange={setThemes}
-            page={page}
-            profile={profile}
-            renderWidget={widget => (
-              <DemoWidget onShowPage={() => undefined} pageId={page.id} store={store} widget={widget} />
-            )}
-            selectedId={selectedId}
-            still
-            themes={themes}
-          />
-        </ToastProvider>
-      </Box>
+      <PopupLayerProvider>
+        <Box height='full' inert isolation='isolate' width='full'>
+          <ToastProvider>
+            <PageEditor
+              aspectRatio={16 / 10}
+              catalogue={catalogue}
+              documentTokens={tokens}
+              layout={page.layouts[0]!}
+              onChange={setPage}
+              onProfileChange={setProfile}
+              onSelect={setSelectedId}
+              onThemesChange={setThemes}
+              page={page}
+              profile={profile}
+              renderWidget={widget => (
+                <DemoWidget onShowPage={() => undefined} pageId={page.id} store={store} widget={widget} />
+              )}
+              selectedId={selectedId}
+              still
+              themes={themes}
+            />
+          </ToastProvider>
+        </Box>
+      </PopupLayerProvider>
       {pointerShown ? (
         <Box
           aria-hidden
@@ -245,6 +248,7 @@ function PlayedEditor({ stageRef, store }: PlayedEditorProps) {
           ref={pointerRef}
           tagName='svg'
           viewBox='0 0 24 24'
+          zIndex='2'
         >
           <path
             d='M4 2 L4 19 L8.5 14.8 L11.4 21.4 L14.2 20.2 L11.3 13.7 L17.5 13.7 Z'
