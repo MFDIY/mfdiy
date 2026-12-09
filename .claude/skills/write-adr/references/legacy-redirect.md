@@ -1,0 +1,50 @@
+# Moving a legacy record
+
+The records in `docs/decisions/` (`0001`–`0029`) are being replaced by ADRs and knowledge pages, one
+area at a time (ADR-0002; the areas and their order are in `docs/plans/ai-first.md`). Code cites the old
+numbers in about 250 files, so an old record stays in place as a **redirect** until those citations are
+updated in a later session.
+
+## Order of work for an area
+
+1. **Read every legacy record in the area in full**, and the knowledge already gathered for it in
+   `docs/knowledge/_inbox.md` if that file exists.
+2. **Propose the new set to the maintainer before writing anything:** which ADRs (one decision each),
+   which knowledge pages, and which old sections go where. Records that overlap may merge into one;
+   a record holding several decisions splits. Ideas never decided go to an issue or a page's **Open**
+   section, not to an ADR. Wait for agreement.
+3. **Write the knowledge pages** (`write-knowledge-page`), then **the ADRs** (this skill), so each ADR's
+   Knowledge line can link to pages that exist.
+4. **Check every settled point** of the old text against its new home, in a checklist in the PR
+   description. Nothing settled may be dropped silently; if something is deliberately left out (it no
+   longer holds, it was never built), say so in the checklist.
+5. **Turn each old record into a redirect** (below).
+6. Don't change code citations in these sessions; that is a session of its own.
+
+## Writing the redirect
+
+Commit the area's new records and pages first, then run:
+
+```sh
+node .claude/skills/write-adr/scripts/adr.ts legacy 18
+```
+
+It refuses a file with uncommitted changes or one that is already a redirect. It replaces the record
+with its title, a permanent link to its full text at the last commit that changed it, and a table with
+a row per `##` and `###` heading of the old text. Fill in **Now** for every row, with a link to the ADR
+or knowledge page (and its section) that took it over.
+
+- A section holding several things (a list of widgets under one heading) gets a row per thing: add
+  rows under it, named after the old text's bold lead-ins.
+- A section that went nowhere says why, in a few words: "Dropped: never built", "Issue #61: undecided".
+- Keep the redirect short. It's a signpost, not a summary.
+
+## Until an area moves
+
+A legacy record not yet moved is still in force and can still change. A new decision that overrides
+part of it is a new ADR, and the legacy record gets one line under its title, by hand, so readers
+following a citation find it:
+
+```markdown
+> Partly superseded: "History" by [ADR-0012](../adrs/ADR-0012-….md).
+```

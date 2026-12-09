@@ -1,6 +1,6 @@
 {
   "extends": ["@mfdiy/config/tsconfig.json"],
-  "include": ["eslint.config.js"],
+  "include": ["eslint.config.js", ".claude/skills/*/scripts/**/*.ts"],
   "files": [],
   "references": [
     { "path": "./apps/app" },

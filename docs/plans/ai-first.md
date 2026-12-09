@@ -1,0 +1,164 @@
+# Plan: an AI-first repository
+
+MFDIY is built by directing Claude Code, and outside contributors will run their own sessions with no
+prior knowledge of the repository. This plan moves the project's context out of one large `CLAUDE.md`,
+29 long decision records and personal memory into layers that load when a task needs them, so every
+session, ours or a contributor's, starts aligned and needs less correcting. The design is in
+[ADR-0001](../adrs/ADR-0001-keep-shared-context-in-the-repository-and-load-it.md),
+[ADR-0002](../adrs/ADR-0002-record-decisions-as-adrs-that-never-change-and-move-the.md) and
+[ADR-0003](../adrs/ADR-0003-land-every-change-through-a-pull-request.md).
+
+## Resuming
+
+Start a session with: **"Continue the AI-first plan in `docs/plans/ai-first.md`: start S*n*."** (the
+first session not done in the table below). The session then:
+
+1. Fetches `origin/main` and works in a worktree (ADR-0003); one pull request per session.
+2. Reads this file, ADR-0001 to ADR-0003, and the skills the session uses.
+3. Follows the principle the maintainer set for this plan: **build the skill before its output.**
+   Write or update the skill that produces something, then produce it with the skill, and fix the skill
+   whenever its output needs correcting.
+4. Agrees with the maintainer before recording any decision, and proposes before restructuring
+   (areas in S4–S8 are proposed first).
+5. Before finishing: ticks the session's criteria here, adds a line to the log, and says in the pull
+   request which session it completes.
+
+Sessions after S2 assume the previous session's pull request has merged. **S2 must run in the
+maintainer's own Claude Code**, as it reads their personal memory.
+
+## Agreed
+
+- Layers and their homes, budgets, "a wrong output is a context bug", private notes only in personal
+  memory: ADR-0001.
+- Records: `ADR-NNNN` in `docs/adrs/`, never changed once merged, Accepted when their pull request is
+  approved, no Proposed status; living knowledge pages in `docs/knowledge/`; legacy records rewritten
+  area by area and turned into redirects; code citations updated once, at the end: ADR-0002.
+- Every change through a pull request; design changes as drafts with options side by side: ADR-0003.
+- A small `CLAUDE.md` stays (unlike a rules-only setup), as the map a newcomer's session reads first.
+- Not now: mirrors for other agents (Cursor, `AGENTS.md`), automated evaluations of rules and skills.
+
+## Sessions
+
+| Session | What                                              | Status              |
+| ------- | ------------------------------------------------- | ------------------- |
+| S1      | The writing skills, then the first records        | Done, pending merge |
+| S2      | `edit-context`, then rules and a slim `CLAUDE.md` | Next                |
+| S3      | Workflow skills and the context check             |                     |
+| S4      | Knowledge: themes and tokens                      |                     |
+| S5      | Knowledge: widgets                                |                     |
+| S6      | Knowledge: the builder                            |                     |
+| S7      | Knowledge: bridge, app and display                |                     |
+| S8      | Knowledge: product, beta and site                 |                     |
+| S9      | Domain skills                                     |                     |
+| S10     | Ready for contributors                            |                     |
+| S11     | Sessions without memory                           |                     |
+| S12     | Update citations and remove redirects             |                     |
+
+### S1. The writing skills, then the first records
+
+- [x] `write-adr`: four sections, Accepted from the start, never changed once merged, MFDIY's writing,
+      a worked example, and the legacy redirect mode (`references/legacy-redirect.md`).
+- [x] Its script, `scripts/adr.ts` (plain Node): `new` (numbering, template, `--supersedes` in both
+      directions), `deprecate`, `index`, `legacy`. Tested on throwaway records and on 0018.
+- [x] `write-knowledge-page`: template with `code` and `decisions` front matter; How it works, On
+      trial, Open; about 1,200 words.
+- [x] `docs/adrs/` with its generated index, and `docs/knowledge/README.md`.
+- [x] ADR-0001 to ADR-0003, written with the skill; what the skill got wrong (file names over 90
+      characters) fixed in the skill first.
+- [x] This plan, and pointers to it from `CLAUDE.md`.
+
+### S2. `edit-context`, then rules and a slim `CLAUDE.md`
+
+- [ ] First, the `edit-context` skill: where a piece of context goes (rule, skill, knowledge page, ADR,
+      roadmap or issue, personal memory), how to write a rule (`paths:` scoping, short statements,
+      pointing at sources of truth rather than copying them), and the budgets from ADR-0001.
+- [ ] Always-loaded rules, written with it: the philosophy (a wrong output is a context bug; build the
+      skill before its output), maxims, workflow (ADR-0003), working with the maintainer.
+- [ ] `CLAUDE.md`'s Code rules become path-scoped rules: styling and `.css.ts`, `packages/ui` and Base
+      UI, instruments and `--mfd-*` tokens, stories, forms, schema and validation, bridge security,
+      the site, and words players read (the legacy 0025 glossary).
+- [ ] Every shared convention in the maintainer's personal memory becomes a rule; the maintainer
+      deletes those memories. Private notes stay.
+- [ ] `CLAUDE.md`'s Current state moves word for word into `docs/knowledge/_inbox.md` (not loaded),
+      to be spread over pages in S4–S8. From then on, new status goes to its new home, not to
+      `CLAUDE.md`.
+- [ ] "Next" and "Waiting on the maintainer" move to `docs/roadmap.md`, and to GitHub issues once the
+      maintainer agrees to creating them.
+- [ ] `CLAUDE.md` under 5 KB; everything loaded in every session under 10 KB.
+- [ ] The pull request maps every paragraph of the old `CLAUDE.md` to its new home.
+- [ ] A committed `.claude/settings.json`: safe commands allowed (lint, typecheck, test, git reads), and
+      a SessionStart hook that checks the Node version and `npm ci`, and warns when the checkout is
+      behind `origin/main`.
+
+### S3. Workflow skills and the context check
+
+- [ ] `start-work` (fetch, compare with `main`, worktree or fork branch, `npm ci`),
+      `create-pull-request` (description template, records it adds, stories touched, attribution),
+      `compare-looks` (a temporary prop and a Compare story, removed once the maintainer chooses),
+      `detect-drift` (rules, skills, pages and records against the code). `verify` trimmed; checking
+      motion on a second Storybook port joins it.
+- [ ] `npm run check:context`: fails on broken links, paths in backticks that don't exist, `paths:`
+      and `code:` globs that match nothing, a stale ADR index, budgets exceeded, and `ADR-NNNN`
+      citations that don't exist; warns on citations of superseded records. Runs in lint-staged and
+      `verify`.
+- [ ] Every skill description says when to use it and names its confusable siblings, in about 300
+      characters at most.
+
+### S4–S8. The knowledge base, one area per session
+
+| Session | Area                    | Legacy records                                                                |
+| ------- | ----------------------- | ----------------------------------------------------------------------------- |
+| S4      | Themes and tokens       | 0002, 0022, 0027, 0028; `docs/research/mfd-fonts.md`                          |
+| S5      | Widgets                 | 0018                                                                          |
+| S6      | The builder             | 0001, 0006, 0007, 0008, 0009, 0023, 0024, 0026                                |
+| S7      | Bridge, app and display | 0003, 0004, 0005, 0010, 0019, 0021; `docs/research/star-citizen-telemetry.md` |
+| S8      | Product, beta and site  | 0011–0017, 0020, 0025, 0029                                                   |
+
+For each, following `write-adr`'s `references/legacy-redirect.md`:
+
+- [ ] Propose the area's new ADRs and knowledge pages, and which old section goes where; the
+      maintainer agrees before anything is written.
+- [ ] Knowledge pages (`write-knowledge-page`), then ADRs (`write-adr`).
+- [ ] Undecided ideas (e.g. 0011, 0012) become issues or Open sections, not records.
+- [ ] Every settled point of the old text checked off against its new home in the pull request.
+- [ ] Each old record turned into a redirect (`adr.ts legacy`), every row filled in.
+- [ ] The area's part of `docs/knowledge/_inbox.md` removed; after S8 the file is gone.
+- [ ] A path-scoped rule points the area's code at its pages.
+- [ ] No code changes.
+
+### S9. Domain skills
+
+- [ ] Skills for work that keeps coming back, each pointing at pages and code rather than restating
+      them, and each tried once on a real or throwaway task: `create-ui-component`, `create-widget`,
+      `add-widget-option`, `add-theme-token`, `create-standard-theme`, `add-signal`, `add-font`,
+      `change-bridge-protocol`, `update-social-card`.
+
+### S10. Ready for contributors
+
+- [ ] CI runs lint, types, unit tests and `check:context` on every pull request; story screenshots too,
+      if their baselines can be made the same across platforms (legacy 0021).
+- [ ] `CONTRIBUTING.md` (fork, `start-work`, `verify`, `create-pull-request`, how designs are proposed),
+      pull request and issue templates, a contributing section in the README.
+- [ ] No rule or skill relies on a personal path, alias or memory (`detect-drift` checks).
+
+### S11. Sessions without memory
+
+- [ ] Three typical tasks (add a theme token, add a `packages/ui` component, fix a widget bug) run in
+      Claude Code with an empty configuration directory, so no personal memory loads.
+- [ ] Every correction they need becomes a change to a rule, skill or page, and the task runs again.
+- [ ] Done when all three need no steering beyond the task itself.
+
+### S12. Update citations and remove redirects
+
+- [ ] A script lists every citation of a legacy record and suggests its target from the redirect
+      tables and the file's area; Claude settles the ambiguous ones by reading the code.
+- [ ] No code or doc cites a legacy record; `check:context` now fails on one.
+- [ ] The redirects are deleted (git keeps them), or moved to `docs/decisions/superseded/` if outside
+      links matter.
+- [ ] `docs/decisions/` and the legacy notes in the skills, `CLAUDE.md` and the indexes are gone.
+
+## Log
+
+- **S1** (2026-12-09): `write-adr` and `write-knowledge-page`, ADR-0001 to ADR-0003, this plan.
+  Learned: cap file names (added to the script), and write the skill before its output, which moved
+  `edit-context` to the start of S2.
