@@ -2,9 +2,15 @@
 
 A no-code builder for custom browser-based MFDs (multi-function displays) driven by live game telemetry. First target: Star Citizen's local gRPC telemetry (introduced with Alpha 5.0). The goal is that players can build an MFD **without writing code**.
 
+## AI-first plan under way
+
+The repository is moving its context out of this file into rules, skills, knowledge pages and ADRs ([ADR-0001](docs/adrs/ADR-0001-keep-shared-context-in-the-repository-and-load-it.md)), over several sessions planned in [`docs/plans/ai-first.md`](docs/plans/ai-first.md). To continue it, read the plan's "Resuming" section and start the first session not done.
+
 ## Read first
 
-Decision records live in [`docs/decisions/`](docs/decisions/). Read them before designing or building anything; they record choices already made and why. They are **living documents**: when a decision changes or an open question is settled, edit the existing record so it always reflects the current decision. Add a new numbered record only for a new, separate decision.
+**New decisions** are ADRs in [`docs/adrs/`](docs/adrs/) (index: [`docs/adrs/README.md`](docs/adrs/README.md)), written with the `write-adr` skill, cited as `ADR-0001`, and never changed once merged; a change of mind is a new record that supersedes the old ([ADR-0002](docs/adrs/ADR-0002-record-decisions-as-adrs-that-never-change-and-move-the.md)). How things work now goes in knowledge pages ([`docs/knowledge/`](docs/knowledge/), the `write-knowledge-page` skill). Read the ADRs as well as the legacy records below before designing or building anything.
+
+**Legacy records** live in [`docs/decisions/`](docs/decisions/) and stay in force until their area moves to `docs/adrs/` and `docs/knowledge/`; then each becomes a redirect to its new homes. Don't add records here or give them new numbers. A new decision that overrides part of a legacy record is a new ADR, and the legacy record gets a "Partly superseded" line under its title (see the `write-adr` skill).
 
 - [0001: Responsive everywhere, including the builder](docs/decisions/0001-responsive-everywhere.md)
 - [0002: Deep theming and customisation from day one](docs/decisions/0002-themable-from-day-one.md)
@@ -38,8 +44,8 @@ Decision records live in [`docs/decisions/`](docs/decisions/). Read them before 
 
 ## Working with the maintainer
 
-- Discuss and align before recording a decision; the maintainer wants to agree on decisions, not receive them. Record each agreed decision in `docs/decisions/`, split into several records when they're separate decisions.
-- Don't relitigate accepted decisions; build on them. Raise a concern only with new information, and then update the record.
+- Discuss and align before recording a decision; the maintainer wants to agree on decisions, not receive them. Record each agreed decision with the `write-adr` skill, split into several records when they're separate decisions.
+- Don't relitigate accepted decisions; build on them. Raise a concern only with new information, and then record the change as a new ADR.
 - The builder is the part the maintainer most looks forward to; design it together rather than presenting finished interaction designs.
 
 ## Current state
@@ -137,7 +143,7 @@ Game (local gRPC, localhost) ──▶ MFDIY bridge (gaming PC) ──WebSocket/
 
 ## Conventions
 
-- Repository: `MFDIY/mfdiy` (the `MFDIY` GitHub org). Commit straight to `main`.
+- Repository: `MFDIY/mfdiy` (the `MFDIY` GitHub org). Every change lands through a pull request from a branch off a freshly fetched `origin/main`; Claude merges only once the maintainer has seen the result and asked ([ADR-0003](docs/adrs/ADR-0003-land-every-change-through-a-pull-request.md)).
 - The core is MIT. Paid add-ons (0013) live outside the core in separately licensed packages; never put paywalled code in MIT packages.
 - The landing page lives in `site/`, is built by `.github/workflows/pages.yml` (on changes to `site/`, `packages/` or the lockfile) and deploys to GitHub Pages, served at https://mfdiy.app (custom domain set in the repository's Pages settings, not via a `CNAME` file).
 - Don't use game trademarks ("Star Citizen", "RSI", "Verse") in the product name or branding. MFDIY is an unofficial fan project and should be able to support other games later.
