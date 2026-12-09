@@ -12,7 +12,7 @@ import {
   type RefObject
 } from 'react';
 
-import { sheetLayer } from '../../contexts/PopupLayer/popupLayer.css.js';
+import { portalClass } from '../../contexts/PopupLayer/popupLayer.js';
 import { designSystem } from '../../styles/design-system.js';
 import { onRaisedSurface } from '../../styles/surface.css.js';
 import { Box } from '../Box/Box.js';
@@ -24,21 +24,17 @@ import * as styles from './Sheet.css.js';
 export { stops } from './props/Stop.js';
 
 /** Covers the screen, but lets everything outside the sheet be pressed, unless the sheet is modal. */
-const viewportClass = [
-  designSystem({
-    alignItems: 'flex-end',
-    display: 'flex',
-    inset: 'none',
-    pointerEvents: 'none',
-    position: 'fixed'
-  }),
-  sheetLayer
-].join(' ');
+const viewportClass = designSystem({
+  alignItems: 'flex-end',
+  display: 'flex',
+  inset: 'none',
+  pointerEvents: 'none',
+  position: 'fixed'
+});
 
 /** Flat, like everything else (0022): darkened, never blurred. One per stack of sheets, under all of them. */
 const backdropClass = [
   designSystem({ backgroundColor: 'backdrop', inset: 'none', position: 'fixed' }),
-  sheetLayer,
   styles.backdrop
 ].join(' ');
 
@@ -280,7 +276,7 @@ export function Sheet({
       // A flick moves one stop at a time (full to half, half to closed), like a map's sheet.
       snapToSequentialPoints
     >
-      <Drawer.Portal>
+      <Drawer.Portal className={portalClass}>
         {nested ? null : <Drawer.Backdrop className={backdropClass} data-modal={modal ? '' : undefined} />}
         <Drawer.Viewport className={viewportClass}>
           <Drawer.Popup

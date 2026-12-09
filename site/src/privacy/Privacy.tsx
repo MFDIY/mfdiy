@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 
-import { Box, Divider, Logomark, Text, TextLink } from '@mfdiy/ui/components';
+import { Box, Text, TextLink } from '@mfdiy/ui/components';
 
 import * as styles from '../Landing.css.js';
+import { SiteHeader } from '../header/SiteHeader.js';
 
 /** Where players write about their data: the project's, so the maintainer's name stays out of it (0029). */
 export const PRIVACY_EMAIL = 'privacy@mfdiy.app';
@@ -14,17 +15,15 @@ export const PRIVACY_EMAIL = 'privacy@mfdiy.app';
 export function Privacy() {
   return (
     <Box display='flex' flexDirection='column' minHeight='viewport'>
-      <Box alignItems='center' display='flex' height='control' paddingRight='3x' tagName='header'>
-        <Logomark />
-        <Box flexGrow='1' />
+      <SiteHeader>
         <TextLink to='/'>Back to mfdiy.app</TextLink>
-      </Box>
-      <Divider />
+      </SiteHeader>
       <Box
         alignItems='center'
         display='flex'
         flexDirection='column'
         flexGrow='1'
+        isolation='isolate'
         paddingBlock='7x'
         paddingInline='5x'
         tagName='main'
