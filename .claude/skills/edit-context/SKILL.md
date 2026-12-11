@@ -63,6 +63,9 @@ paths:
 - **Short statements.** A bullet per rule, starting with the verb: "Use", "Never", "Keep". Add the why
   in one clause when it isn't obvious, because a rule with a reason is followed in cases it didn't
   foresee. No paragraphs, no examples longer than a line; a long example is a skill.
+- **Checks that can pass.** A rule that waits on a check (a review, a status, a command's output) must
+  hold in every case it covers, the code owner's own pull requests included: GitHub doesn't let
+  anyone approve their own pull request.
 - **Point, don't copy.** Name the file, export, story or record that holds a value or a list
   (`properties.ts`, `withUnit`, `Primitives/Bar`, legacy 0025). A copied value goes stale silently.
 - **Timeless and impersonal.** No dates, pull requests or "on 26 November the maintainer said". Rules

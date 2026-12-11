@@ -1,7 +1,7 @@
 # Contributing
 
-- Record a decision only once it's agreed. A decision recorded in a pull request is a proposal until a
-  code owner (`.github/CODEOWNERS`) approves it (ADR-0002, the `write-adr` skill).
+- Record a decision only once it's agreed. A decision recorded in a pull request is a proposal until
+  the pull request merges (ADR-0002, the `write-adr` skill).
 - Don't relitigate accepted decisions; build on them. Raise a concern only with new information, and
   record a change of mind as a new ADR that supersedes the old.
 - Code owners choose looks and interactions. Show the options instead of describing them: build them
