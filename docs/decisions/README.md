@@ -24,7 +24,7 @@ Code cites them by bare number (`0018`) until every area has moved.
 - [0015: Events, groups and business offerings](0015-events-groups-and-business.md)
 - [0016: Co-pilot suggestions powered by Jev](0016-copilot-suggestions.md)
 - [0017: Billing with Stripe](0017-billing-with-stripe.md)
-- [0018: Widget primitives](0018-widget-primitives.md) (Proposed)
+- [0018: Widget primitives](0018-widget-primitives.md) (moved)
 - [0019: Saving profiles](0019-saving-profiles.md)
 - [0020: What the first public beta contains](0020-launch-mvp.md)
 - [0021: Testing and visual regression](0021-testing.md)
