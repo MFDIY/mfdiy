@@ -17,18 +17,20 @@ until their area moves here, then redirects to their new homes.
 | [ADR-0003](ADR-0003-land-every-change-through-a-pull-request.md)                     | Land every change through a pull request                                                 | Accepted |
 | [ADR-0004](ADR-0004-build-every-look-on-an-mfd-from-theme-tokens-and-keep-themes.md) | Build every look on an MFD from theme tokens, and keep themes as data                    | Accepted |
 | [ADR-0005](ADR-0005-give-the-brand-the-mfds-token-names-under-variables-of-its.md)   | Give the brand the MFDs' token names, under variables of its own                         | Accepted |
-| [ADR-0006](ADR-0006-give-the-brand-a-flat-look-with-no-hue-of-its-own.md)            | Give the brand a flat look with no hue of its own                                        | Accepted |
-| [ADR-0007](ADR-0007-layer-tokens-in-three-tiers-with-a-token-of-its-own-for.md)      | Layer tokens in three tiers, with a token of its own for every part                      | Accepted |
-| [ADR-0008](ADR-0008-name-colour-scales-by-role-and-warning-and-critical-by.md)       | Name colour scales by role, and warning and critical by meaning                          | Accepted |
-| [ADR-0009](ADR-0009-let-a-fill-or-the-blink-tell-warning-and-critical-apart-so-a.md) | Let a fill or the blink tell warning and critical apart, so a theme can be monochrome    | Accepted |
-| [ADR-0010](ADR-0010-give-a-theme-s-lengths-in-thousandths-of-the-screen.md)          | Give a theme's lengths in thousandths of the screen                                      | Accepted |
-| [ADR-0011](ADR-0011-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)  | Make the blink the only themable motion, counted in steps of one beat                    | Accepted |
-| [ADR-0012](ADR-0012-bundle-the-fonts-a-theme-can-use-each-with-tabular-digits.md)    | Bundle the fonts a theme can use, each with tabular digits                               | Accepted |
-| [ADR-0013](ADR-0013-right-align-numbers-pad-them-with-zeros-and-leave-out.md)        | Right-align numbers, pad them with zeros and leave out separators                        | Accepted |
-| [ADR-0014](ADR-0014-answer-a-tap-on-the-mfd-with-a-ripple-and-the-game-s-reply.md)   | Answer a tap on the MFD with a ripple and the game's reply                               | Accepted |
-| [ADR-0015](ADR-0015-keep-players-theme-choices-in-their-library-on-the-bridge.md)    | Keep players' theme choices in their library on the bridge                               | Accepted |
-| [ADR-0016](ADR-0016-let-a-theme-s-colours-name-steps-of-its-palette.md)              | Let a theme's colours name steps of its palette                                          | Accepted |
-| [ADR-0017](ADR-0017-make-every-theme-set-every-primitive-itself.md)                  | Make every theme set every primitive itself                                              | Accepted |
-| [ADR-0018](ADR-0018-start-every-new-theme-from-a-seed.md)                            | Start every new theme from a seed                                                        | Accepted |
+| [ADR-0006](ADR-0006-layer-tokens-in-three-tiers-with-a-token-of-its-own-for.md)      | Layer tokens in three tiers, with a token of its own for every part                      | Accepted |
+| [ADR-0007](ADR-0007-name-colour-scales-by-role-and-warning-and-critical-by.md)       | Name colour scales by role, and warning and critical by meaning                          | Accepted |
+| [ADR-0008](ADR-0008-let-a-fill-or-the-blink-tell-warning-and-critical-apart-so-a.md) | Let a fill or the blink tell warning and critical apart, so a theme can be monochrome    | Accepted |
+| [ADR-0009](ADR-0009-give-a-theme-s-lengths-in-thousandths-of-the-screen.md)          | Give a theme's lengths in thousandths of the screen                                      | Accepted |
+| [ADR-0010](ADR-0010-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)  | Make the blink the only themable motion, counted in steps of one beat                    | Accepted |
+| [ADR-0011](ADR-0011-bundle-the-fonts-a-theme-can-use-each-with-tabular-digits.md)    | Bundle the fonts a theme can use, each with tabular digits                               | Accepted |
+| [ADR-0012](ADR-0012-keep-players-theme-choices-in-their-library-on-the-bridge.md)    | Keep players' theme choices in their library on the bridge                               | Accepted |
+| [ADR-0013](ADR-0013-let-a-theme-s-colours-name-steps-of-its-palette.md)              | Let a theme's colours name steps of its palette                                          | Accepted |
+| [ADR-0014](ADR-0014-make-every-theme-set-every-primitive-itself.md)                  | Make every theme set every primitive itself                                              | Accepted |
+| [ADR-0015](ADR-0015-track-all-of-mfdiy-s-work-on-github.md)                          | Track all of MFDIY's work on GitHub                                                      | Accepted |
+| [ADR-0016](ADR-0016-let-any-widget-take-an-action.md)                                | Let any widget take an action                                                            | Accepted |
+| [ADR-0017](ADR-0017-provide-the-page-shown-as-signals-the-mfd-provides.md)           | Provide the page shown as signals the MFD provides                                       | Accepted |
+| [ADR-0018](ADR-0018-size-a-widget-s-insides-in-shares-of-the-page-s-cell.md)         | Size a widget's insides in shares of the page's cell                                     | Accepted |
+| [ADR-0019](ADR-0019-steady-a-number-with-an-adaptive-deadband-and-a-ratchet.md)      | Steady a number with an adaptive deadband and a ratchet                                  | Accepted |
+| [ADR-0020](ADR-0020-keep-a-number-s-history-on-its-binding-for-any-widget-to.md)     | Keep a number's history on its binding for any widget to draw                            | Accepted |
 
 <!-- index:end -->

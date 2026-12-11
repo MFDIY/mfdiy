@@ -3,8 +3,8 @@
 What's next, what's waiting and what's owed. Not loaded into sessions: read it when picking up work.
 How things work now is in [the knowledge base](knowledge/README.md) (and, until each area moves,
 [the inbox](knowledge/_inbox.md)); decisions are in [`docs/adrs/`](adrs/README.md) and
-[`docs/decisions/`](decisions/README.md). Items move to GitHub issues once the maintainer agrees to
-creating them. Remove an item in the pull request that finishes it.
+[`docs/decisions/`](decisions/README.md). Work is moving to GitHub issues ([ADR-0015](adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)):
+file new work there with the `track-work` skill, not here. Remove an item in the pull request that finishes it.
 
 ## The first public beta
 
@@ -18,7 +18,8 @@ next piece with the maintainer.
    setup guides.
 2. **Profile editor**, limited to what 0020 lists.
    - The properties panel's looks are still to be worked out with the maintainer (0023).
-   - The widget redesign goes on with the maintainer, one widget at a time (0018).
+   - The widget redesign goes on with the maintainer, one widget at a time
+     ([widgets](knowledge/widgets/widget-types.md)).
    - Not built yet from 0008: a keyboard shortcut that focuses the library's search; dragging from the
      library on touch (long-press). Postponed: a split Save button.
    - On trial: the one-row header on phones; the exit's place, ☰, and double-tapping to enter and leave
@@ -38,7 +39,6 @@ next piece with the maintainer.
   maintainer where the setting lives (on the binding, as alerts do, or as a signal default) and how it
   reads in the properties panel. The landing page works around it: `combat.incoming-missiles` is a
   number with a critical alert at 1.
-- **Group**, a widget, was explored and dropped for now (0018, Later).
 - The app's home page is developer art, to be redesigned (not now).
 
 ## Waiting on the maintainer

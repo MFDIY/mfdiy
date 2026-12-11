@@ -1,4 +1,4 @@
-# ADR-0015: Keep players' theme choices in their library on the bridge
+# ADR-0012: Keep players' theme choices in their library on the bridge
 
 Date: 2026-12-11
 Knowledge: [Choosing a theme](../knowledge/themes/choosing-a-theme.md)

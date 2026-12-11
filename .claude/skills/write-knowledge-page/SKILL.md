@@ -1,6 +1,6 @@
 ---
 name: write-knowledge-page
-description: Write or update a knowledge page in `docs/knowledge/`: how a part of MFDIY works now, what's on trial, what's open. Use when behaviour changes, instead of status notes in `CLAUDE.md`, a rule or a record. Why it was decided: `write-adr`; checking pages against code: `detect-drift`.
+description: Write or update a knowledge page in `docs/knowledge/`: how a part of MFDIY works now, what's on trial, what's open. Use when behaviour changes, not for status notes. Why it was decided: `write-adr`; work to do: `track-work`; checking pages against code: `detect-drift`.
 argument-hint: '[<area>/<topic> | update <page>]'
 ---
 
@@ -68,7 +68,13 @@ Leave out **On trial** or **Open** when empty. Don't add other `##` sections.
 ## Writing
 
 - **Present tense, what's true now.** No history, dates or "the maintainer said"; git holds those. If a
-  past alternative matters, it's in the ADR.
+  past alternative matters to the architecture, it's in the ADR.
+- **Design lives here, with its guards.** Looks, motion, layout and tuned values are recorded on the
+  page, not in ADRs (`write-adr`), as they keep changing. Where an obvious change was tried and fails,
+  say why in a few present-tense words, so nobody tries it again: "a mask, as a CSS blur filter blurs
+  every way". Leave out the rest of how a design was chosen.
+- **States by meaning, never by hue.** Warning, critical, lit, accent: every colour on an MFD is a
+  theme's choice. Name a standard theme's hue only when describing that theme.
 - **Point at the source of truth; don't copy it.** Name the constant, token, schema or story that holds
   a value (`TRANSITION_MS`, `bar.track.tint`, `Primitives/Bar` → Collapsing) instead of restating the
   value, unless the value is the behaviour ("a new widget is 5 × 3 cells"). Never list what code

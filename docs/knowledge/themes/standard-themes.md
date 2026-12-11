@@ -6,9 +6,9 @@ code:
   - packages/instruments/src/theme/storybookThemes.ts
 decisions:
   - ADR-0004
-  - ADR-0009
-  - ADR-0016
-  - ADR-0017
+  - ADR-0008
+  - ADR-0013
+  - ADR-0014
 ---
 
 # Standard themes
@@ -40,7 +40,7 @@ Naming a new one follows the `themes` rule. Which themes the beta ships is legac
 
 ### Monochrome themes
 
-Phosphor CRT, Amber CRT and Safelight are truly monochrome ([ADR-0009](../../adrs/ADR-0009-let-a-fill-or-the-blink-tell-warning-and-critical-apart-so-a.md)): every scale is the one colour,
+Phosphor CRT, Amber CRT and Safelight are truly monochrome ([ADR-0008](../../adrs/ADR-0008-let-a-fill-or-the-blink-tell-warning-and-critical-apart-so-a.md)): every scale is the one colour,
 at full strength or dimmer, never lighter or whiter, as a lighter shade reads as another colour.
 Warning fills (`warning.fill`), and critical is told from it by its blink: the CRT themes flash filled
 for one of the beat's steps and fade for the rest, like phosphor; Safelight flashes hard, half on and
@@ -48,9 +48,9 @@ half off. A lit Light stays unfilled.
 
 ### Every theme is whole, its colours from its palette
 
-- **Whole** ([ADR-0017](../../adrs/ADR-0017-make-every-theme-set-every-primitive-itself.md)): every standard theme sets every primitive itself, so none changes when another
+- **Whole** ([ADR-0014](../../adrs/ADR-0014-make-every-theme-set-every-primitive-itself.md)): every standard theme sets every primitive itself, so none changes when another
   does, and a copy or an export of one is whole too. None is built on another's values.
-- **From its palette** ([ADR-0016](../../adrs/ADR-0016-let-a-theme-s-colours-name-steps-of-its-palette.md)): the palette's steps are a theme's only hex values; any other colour
+- **From its palette** ([ADR-0013](../../adrs/ADR-0013-let-a-theme-s-colours-name-steps-of-its-palette.md)): the palette's steps are a theme's only hex values; any other colour
   it sets names a step (`zeros: 'neutral.3'`), as the theme editor's fields do. So each standard
   theme is one the theme editor could make, and a copy keeps working when its palette is reseeded.
 - **Cherenkov is the net under every MFD**: its values sit beneath whatever theme is worn, only to

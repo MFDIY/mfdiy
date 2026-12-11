@@ -19,6 +19,21 @@ How an MFD's look is themed, and how players choose and make themes.
 - [The theme editor](themes/theme-editor.md): making and changing a theme.
 - [The theme library](themes/theme-library.md): the Themes tab, new themes, saving and files.
 
+## Widgets
+
+What MFDs are built from, and how each widget shows its data.
+
+- [Widget types](widgets/widget-types.md): primitives, manifests, the types and their previews.
+- [Pressing a widget](widgets/pressing.md): actions, corners, the game's answer and page buttons.
+- [The Light](widgets/light.md), [the Label](widgets/label.md), [the Readout](widgets/readout.md) and
+  [the Bar](widgets/bar.md).
+- [Digits](widgets/digits.md): drums, motion blur, smaller decimals.
+- [Steady numbers](widgets/steady-numbers.md): reducing jitter and updates per second.
+- [History](widgets/history.md): a number's recent past, recorded and drawn.
+- [Labels and legends](widgets/labels-and-legends.md): the marquee, and legends on two lines.
+- [Sizing and fitting](widgets/sizing.md): sizes in the page's cell, outlines, and small cells.
+- [How widgets show alerts](widgets/alerts.md): warning, critical, glows and the blink.
+
 ## Design
 
 MFDIY's own look, worn by the builder's chrome and the landing page.

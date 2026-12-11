@@ -9,11 +9,10 @@ code:
 decisions:
   - ADR-0004
   - ADR-0005
+  - ADR-0006
   - ADR-0007
   - ADR-0008
-  - ADR-0009
-  - ADR-0011
-  - ADR-0014
+  - ADR-0010
 ---
 
 # The theme contract
@@ -41,7 +40,7 @@ each value type accepts is in [Theme values](values.md); the themes MFDIY ships 
 ### Three tiers
 
 1. **Primitive**: the palette and other raw values (fonts, lengths, the blink). The only tokens with
-   values of their own; every theme sets them all ([ADR-0017](../../adrs/ADR-0017-make-every-theme-set-every-primitive-itself.md)).
+   values of their own; every theme sets them all ([ADR-0014](../../adrs/ADR-0014-make-every-theme-set-every-primitive-itself.md)).
 2. **Semantic**: what something means (`text.dim`, `status.warning`), falling back to a primitive.
 3. **Component**: one part of one widget (`bar.track.radius`), falling back to a token of its own part
    or to a semantic one.
@@ -50,7 +49,7 @@ Semantic and component tokens have no value on the MFD's root: `token()` resolve
 where the token is used, so a primitive overridden on one widget still reaches the tokens that follow
 it there. Read MFD tokens through `token()`, never `vars` directly (the `instruments` rule).
 
-**Nearly everything is themable, one part at a time** ([ADR-0007](../../adrs/ADR-0007-layer-tokens-in-three-tiers-with-a-token-of-its-own-for.md)). Standard themes set mostly shared
+**Nearly everything is themable, one part at a time** ([ADR-0006](../../adrs/ADR-0006-layer-tokens-in-three-tiers-with-a-token-of-its-own-for.md)). Standard themes set mostly shared
 tokens, so a theme has one roundness and one set of colours; each part a player may want to change
 on its own has a component token that falls back to the shared one (`bar.fill.radius` →
 `bar.track.radius` → `radius`), so changing it changes nothing else.
@@ -76,7 +75,7 @@ tokens changes (`npm run test:tokens -w @mfdiy/instruments`):
 ### The colour scales
 
 Four scales of nine steps, `.1` to `.9`: `neutral`, `accent` (the theme's colour, and whatever is on),
-`warning` and `critical` ([ADR-0008](../../adrs/ADR-0008-name-colour-scales-by-role-and-warning-and-critical-by.md)). They're named by role, never by hue, so a theme recolours a scale
+`warning` and `critical` ([ADR-0007](../../adrs/ADR-0007-name-colour-scales-by-role-and-warning-and-critical-by.md)). They're named by role, never by hue, so a theme recolours a scale
 without its name becoming wrong: Amber CRT's `neutral` is amber. Steps count contrast away from the
 background, so a light theme reverses a scale rather than renaming it. Every step stays clearly
 distinct from its neighbours. Themes use far fewer steps; all nine keep a player's changes
@@ -92,11 +91,11 @@ consistent.
 - **`accent`** is the scale's solid step, `accent.8`, unless set: the theme's colour where it marks
   rather than reports (the focus ring, tap to engage, a press waiting for the game). What's on,
   `status.on`, follows it unless set.
-- **Warning and critical are meanings, not hues** ([ADR-0008](../../adrs/ADR-0008-name-colour-scales-by-role-and-warning-and-critical-by.md)): warning needs attention soon, critical
+- **Warning and critical are meanings, not hues** ([ADR-0007](../../adrs/ADR-0007-name-colour-scales-by-role-and-warning-and-critical-by.md)): warning needs attention soon, critical
   means act now. Amber and red are the defaults; a theme may pick others, as long as each stands out
   from what's on, from the other and from the background. Critical also blinks, on a timing the theme
-  sets ([Theme values](values.md), [ADR-0011](../../adrs/ADR-0011-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)).
-- **Something other than colour may tell them apart** ([ADR-0009](../../adrs/ADR-0009-let-a-fill-or-the-blink-tell-warning-and-critical-apart-so-a.md)). With `warning.fill` on, a Readout, a
+  sets ([Theme values](values.md), [ADR-0010](../../adrs/ADR-0010-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)).
+- **Something other than colour may tell them apart** ([ADR-0008](../../adrs/ADR-0008-let-a-fill-or-the-blink-tell-warning-and-critical-apart-so-a.md)). With `warning.fill` on, a Readout, a
   Bar or a Light at warning fills as critical does, its text in `status.warning.text`; warning may then
   share the colour of what's lit, and critical, which blinks, may share warning's. `themes.test.ts`
   lets colours be alike only where a fill or the blink tells them apart. This is what lets a theme be
@@ -121,9 +120,9 @@ the MFD, like the logomark taking its accent. The builder doesn't edit these ove
 - **The space between widgets is** (`gap`), as players control it like any other part of the look.
 - **A screen's safe area isn't**: insets for a screen behind a frame belong to that screen, not to a
   look shared between screens (issue #66).
-- **Motion isn't**, except the blink's timing ([ADR-0011](../../adrs/ADR-0011-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)).
-- **Hover and pressed states aren't**: MFD widgets answer a tap, not a pointer ([ADR-0014](../../adrs/ADR-0014-answer-a-tap-on-the-mfd-with-a-ripple-and-the-game-s-reply.md)). The states
-  the builder's chrome needs are its own ([The brand](../design/brand.md)).
+- **Motion isn't**, except the blink's timing ([ADR-0010](../../adrs/ADR-0010-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)).
+- **Hover and pressed states aren't**: the MFD is used by touch, so a tap ripples and the game
+  answers on the widget's rim ([Pressing](../widgets/pressing.md)). The chrome's are its own ([The brand](../design/brand.md)).
 - **Nothing a player's theme sets reaches the chrome** ([ADR-0005](../../adrs/ADR-0005-give-the-brand-the-mfds-token-names-under-variables-of-its.md)).
 
 ## Open

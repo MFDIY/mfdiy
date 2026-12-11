@@ -7,7 +7,6 @@ code:
   - site/src/
 decisions:
   - ADR-0005
-  - ADR-0006
 ---
 
 # The brand
@@ -43,7 +42,9 @@ Storybook (`npm run dev -w @mfdiy/ui`) and https://mfdiy.app.
 
 - **Flat.** No elevation and no shadows: structure comes from hairlines and tone, as on the MFDs,
   which are flat too.
-- **No hue of its own** ([ADR-0006](../../adrs/ADR-0006-give-the-brand-a-flat-look-with-no-hue-of-its-own.md)): warm white on near-black. Selection and the primary action invert
+- **No hue of its own**: warm white on near-black, so the theme a player picks is the most colourful
+  thing on screen and the chrome never clashes with it. The MFD feel comes from structure (mono type,
+  hairlines, inversion, flatness), never from phosphor green, the look most MFD tools share. Selection and the primary action invert
   to solid white with dark ink. Colour is kept for meaning (warning, critical) and for the player's MFD.
 - **The logomark is the one exception**: in the header over a profile, in the profile editor and in the theme editor, it takes the accent of what's shown or edited, fading from one page's to the next. Without one, it's white.
 - **Floating layers** (dialogs, sheets, menus) sit on `surface.raised`, one tone step lighter than the

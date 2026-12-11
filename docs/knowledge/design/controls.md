@@ -1,8 +1,6 @@
 ---
 code:
   - packages/ui/src/components/
-decisions:
-  - ADR-0006
 ---
 
 # Controls

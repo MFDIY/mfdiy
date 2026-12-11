@@ -34,6 +34,9 @@ maintainer's own Claude Code**, as it reads their personal memory.
   approved, no Proposed status; living knowledge pages in `docs/knowledge/`; legacy records rewritten
   area by area and turned into redirects; code citations updated once, at the end: ADR-0002.
 - Every change through a pull request; design changes as drafts with options side by side: ADR-0003.
+- An ADR records architecture, or a choice a newcomer wouldn't expect; design (looks, motion, layout,
+  tuned values) lives on knowledge pages, as it keeps changing: `write-adr`.
+- All work is tracked on GitHub, never in another tool: ADR-0015, the `track-work` skill.
 - A small `CLAUDE.md` stays (unlike a rules-only setup), as the map a newcomer's session reads first.
 - Not now: mirrors for other agents (Cursor, `AGENTS.md`), automated evaluations of rules and skills.
 
@@ -44,9 +47,9 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S1      | The writing skills, then the first records        | Done                |
 | S2      | `edit-context`, then rules and a slim `CLAUDE.md` | Done                |
 | S3      | Workflow skills and the context check             | Done                |
-| S4      | Knowledge: themes and tokens                      | Done, pending merge |
-| S5      | Knowledge: widgets                                | Next                |
-| S6      | Knowledge: the builder                            |                     |
+| S4      | Knowledge: themes and tokens                      | Done                |
+| S5      | Knowledge: widgets                                | Done, pending merge |
+| S6      | Knowledge: the builder                            | Next                |
 | S7      | Knowledge: bridge, app and display                |                     |
 | S8      | Knowledge: product, beta and site                 |                     |
 | S9      | Domain skills                                     |                     |
@@ -120,7 +123,7 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S8      | Product, beta and site  | 0011–0017, 0020, 0025, 0029                                                   |
 
 For each, following `write-adr`'s `references/legacy-redirect.md` (the boxes are ticked once S8 is done; S4
-has done every one):
+and S5 have done every one):
 
 - [ ] Propose the area's new ADRs and knowledge pages, and which old section goes where; the
       maintainer agrees before anything is written.
@@ -145,6 +148,8 @@ has done every one):
       if their baselines can be made the same across platforms (legacy 0021).
 - [ ] With `check:context` in CI, decide whether it still runs on every commit (lint-staged) or only
       when context files change, leaving code renames to CI and `detect-drift`.
+- [ ] `docs/roadmap.md` moves to GitHub (ADR-0015): its items become issues (`track-work`), with
+      milestones or a Project where they help, and the file goes.
 - [ ] `CONTRIBUTING.md` (fork, `start-work`, `verify`, `create-pull-request`, how designs are proposed),
       pull request and issue templates, a contributing section in the README.
 - [ ] No rule or skill relies on a personal path, alias or memory (`detect-drift` checks).
@@ -198,7 +203,7 @@ has done every one):
   check keeps running on every commit until S10 reassesses it with CI.
 - **S4** (2026-12-11, PR #70): themes and tokens. Ten knowledge pages (`docs/knowledge/themes/`, and
   `docs/knowledge/design/` for the brand's design language, which 0022 also held), ADR-0004 to
-  ADR-0018, legacy 0002, 0022, 0027 and 0028 as redirects, issues #65 to #69 for 0002's undecided
+  ADR-0014, legacy 0002, 0022, 0027 and 0028 as redirects, issues #65 to #69 for 0002's undecided
   ideas, and the font research rewritten as reference. A subagent checked the pages against the code
   and found nine errors, among them points where the records had drifted from the code (when
   `themes.test.ts` runs, the theme editor's head column, the sections' states). Learned: ADR titles say plainly what was chosen, with no "X, not Y" contrasts, which read as a
@@ -206,3 +211,15 @@ has done every one):
   command for records not yet merged); check the approaches an ADR lists
   were really weighed in the legacy text, as two weren't and were cut; and Prettier on
   `docs/decisions` reformats records of other areas, so format only the files written.
+- **S5** (2026-12-11, PR #76): widgets. Twelve knowledge pages in `docs/knowledge/widgets/`, ADR-0016 to
+  ADR-0020, legacy 0018 as a redirect, issues #71 to #75 for the widget types not built, and a
+  `widgets` rule. Proposed with 20 ADRs; the maintainer pointed out that most were design, which keeps
+  changing, so `write-adr` now records only architecture and what a newcomer wouldn't expect, and
+  design goes on pages with a short reason where an obvious change fails (`write-knowledge-page`).
+  Records and pages name states by meaning, never by hue. S4 was fixed as if right first time: four
+  of its records (the brand's flat look, numbers, the tap's ripple, seeds) folded into their pages and
+  the rest renumbered ADR-0004 to ADR-0014. Agreed too: all work is tracked on GitHub (ADR-0015), with
+  the `track-work` skill, tried by labelling #65 to #69 `area: themes` and filing #71 to #75; it
+  learned that issue links must be full addresses. In review, the maintainer set the issue format:
+  the problem, then what success looks like, checkable by anyone, with no fix in either, to avoid the
+  X/Y problem; ideas for a fix are comments. All ten issues were rewritten to it. Moving `docs/roadmap.md` to GitHub joins S10.

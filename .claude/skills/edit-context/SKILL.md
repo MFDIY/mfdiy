@@ -1,6 +1,6 @@
 ---
 name: edit-context
-description: Decide where project context goes and write it: rules, `CLAUDE.md`, budgets, the context check. Use after Claude got something wrong or was corrected, or to ask "where does this go?". Decisions: `write-adr`; how a part works: `write-knowledge-page`; skills: `write-skill`.
+description: Decide where project context goes and write it: rules, `CLAUDE.md`, budgets, the context check. Use after Claude got something wrong, or to ask "where does this go?". Decisions: `write-adr`; work: `track-work`; how a part works: `write-knowledge-page`; skills: `write-skill`.
 argument-hint: '[where "<convention or correction>" | rule <topic> | budget]'
 ---
 
@@ -21,9 +21,9 @@ Ask these in order and stop at the first yes.
 | Question                                                                            | Home                                                |
 | ----------------------------------------------------------------------------------- | --------------------------------------------------- |
 | Must it stay private (launch dates, marketing, competitors, a person)?              | Personal memory, never the repository (it's public) |
-| Is it a choice between options that someone made, with a why?                       | An ADR: `write-adr`                                 |
-| Does it describe how a part of MFDIY works or behaves now?                          | A knowledge page: `write-knowledge-page`            |
-| Is it work to do, waiting on someone, or not yet decided?                           | `docs/roadmap.md`, or a GitHub issue once agreed    |
+| Is it architecture, or a choice a newcomer wouldn't expect, with a why?             | An ADR: `write-adr`                                 |
+| Does it describe how a part works, behaves or looks now, design choices included?   | A knowledge page: `write-knowledge-page`            |
+| Is it work to do, waiting on someone, or not yet decided?                           | A GitHub issue (`track-work`)                       |
 | Is it a repeatable procedure with steps, commands or a script?                      | A skill: `write-skill`                              |
 | Is it a must or never that applies whenever certain files are touched?              | A rule scoped to those paths                        |
 | Is it a must or never that truly applies to every task, code or not?                | An always-loaded rule (rare: check the budget)      |
@@ -53,7 +53,7 @@ paths:
 
 # Instruments
 
-- Read MFD tokens through `token()`, never `vars`: it follows the fallback chain (ADR-0007).
+- Read MFD tokens through `token()`, never `vars`: it follows the fallback chain (ADR-0006).
 - Size an MFD's parts in cells or units, never pixels, so the canvas matches the MFD at any zoom.
 ```
 

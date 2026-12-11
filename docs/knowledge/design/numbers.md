@@ -3,25 +3,23 @@ code:
   - packages/ui/src/components/NumberField/
   - packages/builder/src/properties/inputs.ts
   - packages/instruments/src/primitives/
-decisions:
-  - ADR-0013
 ---
 
 # Numbers
 
 How MFDIY writes numbers, on the MFD and in the chrome alike: as instruments do, so a changing value
-stays still where it can and a column of values lines up. The widgets' own drawing of numbers (drums,
-decimals, the Readout and the Bar) is legacy 0018's until it moves.
+stays still where it can and a column of values lines up. How the Readout and the Bar draw them (drums,
+smaller decimals) is in [Digits](../widgets/digits.md).
 
 ## How it works
 
 ### Right-aligned, unit in a fixed place
 
 Numbers that change, like a live speed, or that get compared, like a column of values, are
-right-aligned with their unit after them in a fixed place ([ADR-0013](../../adrs/ADR-0013-right-align-numbers-pad-them-with-zeros-and-leave-out.md)). A changing number then grows or
+right-aligned with their unit after them in a fixed place. A changing number then grows or
 shrinks only on the left, like an odometer, so its unit and last digit never move, and stacked numbers
 line up by place value. Text stays left-aligned. In the chrome this covers `NumberField`, whose number
-sits beside its unit; on the MFD, the Readout. Every font a theme can use has tabular digits for this
+sits beside its unit; on the MFD, the Readout and the Bar. Every font a theme can use has tabular digits for this
 ([Fonts](../themes/fonts.md)).
 
 ### Leading zeros
@@ -39,7 +37,8 @@ critical, its zeros take that colour too, dimmer.
 
 - **No group separators**: `1400`, never `1,400`, as avionics don't group digits and a separator would
   sit among padding zeros (`0,212`). A long number, such as an aUEC balance, reads harder for it.
-- **No decimal separator on drums**: decimals are set apart by their look instead (legacy 0018).
+- **No decimal separator on drums**: decimals are set apart by their look instead
+  ([Digits](../widgets/digits.md)).
 - Text, such as a Bar's end labels, keeps the device's locale's decimal separator.
 
 ### Units in running text
@@ -50,7 +49,3 @@ space (`4 s`, `2 m/s`, `7 g`, `10 min`, `2 px`), and a rate is a number over a u
 builder, `withUnit` (`packages/builder/src/properties/inputs.ts`) writes them. A field or widget that
 draws its unit as a part of its own (NumberField, the Readout, the Bar) places it itself. The
 `words-players-read` rule holds this for every text.
-
-## Open
-
-- The Bar's numbers: leading zeros and right alignment follow with its redesign.
