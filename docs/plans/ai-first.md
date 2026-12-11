@@ -221,4 +221,5 @@ and S5 have done every one):
   the rest renumbered ADR-0004 to ADR-0014. Agreed too: all work is tracked on GitHub (ADR-0015), with
   the `track-work` skill, tried by labelling #65 to #69 `area: themes` and filing #71 to #75; it
   learned that issue links must be full addresses. In review, the maintainer set the issue format:
-  the problem, then what success looks like, checkable by anyone; all ten issues were rewritten to it. Moving `docs/roadmap.md` to GitHub joins S10.
+  the problem, then what success looks like, checkable by anyone, with no fix in either, to avoid the
+  X/Y problem; ideas for a fix are comments. All ten issues were rewritten to it. Moving `docs/roadmap.md` to GitHub joins S10.

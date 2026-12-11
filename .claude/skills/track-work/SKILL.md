@@ -34,31 +34,38 @@ another. A closed one: read why before filing again, and link it.
 ## 3. Write it
 
 An issue describes a problem with MFDIY as it is: a gap, a bug, unpleasant UX, a missing feature. It
-says what's wrong, and how anyone, a person or a Claude Code session, can tell it's fixed.
+says what's wrong, and how anyone, a person or a Claude Code session, can tell it's fixed. It never
+prescribes the fix: an issue that asks for a solution (the X) invites building it, even when the
+problem behind it (the Y) needs something else.
 
-- **Title:** the problem, plainly, in sentence case, with no prefix or tag: "Dark sim rooms have no
-  low-brightness mode", "Shields per face have no widget to show them".
+- **Title:** the problem, as the person who has it would say it, in sentence case, with no prefix or
+  tag, and no fix in it: "A bright MFD spoils night vision in a dark sim room", never "Add a night
+  mode".
 - **Body:** two sections, always:
 
   ```markdown
   ## Problem
 
-  <What's wrong or missing, and who it hurts, from a player's side where there is one. What bears
-  on it: constraints, what was tried, the pages and ADRs that apply (linked, not copied). What isn't
-  decided yet, as questions. Last, where it came from, in one line: a legacy record, a page's Open
-  section, a pull request.>
+  <What's wrong, who it hurts and when, from a player's side where there is one. What bounds any
+  fix: constraints and decisions already made (ADRs and pages, linked, not copied). What isn't known
+  yet about the problem itself. Last, where it came from, in one line.>
 
   ## What success looks like
 
-  - [ ] <A result anyone can check: a behaviour to see in a named story, page or device, a test that
-        passes, a page or record that exists.>
+  - [ ] <The problem gone, seen from where it hurt, checkable by anyone: what a player can now do or
+        no longer suffers, on a named device, page or story.>
   ```
 
-- **Success is checkable and says the outcome, not a design.** Each box is something a reviewer or
-  a session can confirm without asking anyone ("a player can add it from the widget library and bind
-  a number to it"), never "works well". While the design is open, say who chooses it ("its look chosen
-  by a code owner from options side by side, `compare-looks`") instead of guessing it. Include the
-  knowledge page that describes it, when the fix changes how something works.
+- **Asked for a solution?** Find the problem behind it before filing: ask what it's for, or read
+  where it came from. When nobody knows yet, say so in the Problem section ("what a player can't do
+  today isn't established"), rather than inventing one.
+- **Success is the problem gone, never a fix built.** "A player in a dark room can dim the MFD
+  without changing their profile", not "a night theme exists". Each box can be confirmed without
+  asking anyone; never "works well". Add what any fix must also keep true (other screens unchanged,
+  readable in every standard theme).
+- **Ideas for a fix go in a comment**, after filing, each as one idea among others
+  (`gh issue comment <n> --body-file <file>`), so the body stays open to a better one. Where an idea
+  came from a decision record, say so.
 - **Public:** no private notes, people's names, email addresses or personal paths (the `principles`
   rule). The player's words for anything a player sees (the `words-players-read` rule).
 - **Links are full addresses** on `main` (`https://github.com/MFDIY/mfdiy/blob/main/docs/…`), as
@@ -104,8 +111,8 @@ a duplicate) takes a comment saying why: `gh issue close <n> --comment "<why>"`.
 ## Before filing
 
 - [ ] Searched, and no open issue covers it.
-- [ ] The title says the problem plainly; the body has Problem, then What success looks like, with
-      boxes anyone can check.
+- [ ] The title and body name the problem, never a fix; ideas for a fix are comments.
+- [ ] The body has Problem, then What success looks like, with boxes that check the problem is gone.
 - [ ] One kind label and one area label.
 - [ ] Nothing private in it.
 - [ ] The place it was noted links it.
