@@ -220,4 +220,5 @@ and S5 have done every one):
   of its records (the brand's flat look, numbers, the tap's ripple, seeds) folded into their pages and
   the rest renumbered ADR-0004 to ADR-0014. Agreed too: all work is tracked on GitHub (ADR-0015), with
   the `track-work` skill, tried by labelling #65 to #69 `area: themes` and filing #71 to #75; it
-  learned that issue links must be full addresses. Moving `docs/roadmap.md` to GitHub joins S10.
+  learned that issue links must be full addresses. In review, the maintainer set the issue format:
+  the problem, then what success looks like, checkable by anyone; all ten issues were rewritten to it. Moving `docs/roadmap.md` to GitHub joins S10.

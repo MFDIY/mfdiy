@@ -1,6 +1,6 @@
 ---
 name: track-work
-description: File, find and label work on GitHub: wants, bugs, ideas not yet decided, checks owed. Use to record work for later, to find what to pick up, or when a page's Open item needs an issue. Decisions: `write-adr`; how a part works: `write-knowledge-page`; opening a PR: `create-pull-request`.
+description: File, find and label work on GitHub: each issue a problem (a gap, a bug, poor UX, a missing feature) and what success looks like. Use to record work or find what to pick up. Decisions: `write-adr`; how a part works: `write-knowledge-page`; opening a PR: `create-pull-request`.
 argument-hint: '[file "<title>" | find "<words>"]'
 ---
 
@@ -14,8 +14,8 @@ knowledge pages, rules).
 
 ## 1. Is it work?
 
-- **Work, so an issue:** a want or an idea not yet designed, a bug, a check owed (on a device, by a
-  person), tech debt, a question that blocks something.
+- **Work, so an issue:** a problem with MFDIY as it is: a gap, a bug, unpleasant UX, a missing
+  feature, tech debt, a check owed (on a device, by a person), a question that blocks something.
 - **Not an issue:** a decision (`write-adr`), how something works now (`write-knowledge-page`), a must
   for every session (`edit-context`). A knowledge page's **Open** section may list what's undecided,
   and links the issue when there is one.
@@ -33,21 +33,39 @@ another. A closed one: read why before filing again, and link it.
 
 ## 3. Write it
 
-- **Title:** the want or the problem, plainly, in sentence case, with no prefix or tag: "A night or
-  low-brightness mode for dark sim rooms", "Facing gauge widget".
-- **Body**, in this order, short:
-  1. What and why, from a player's side where there is one.
-  2. What's known: the constraints, the pages and ADRs that bear on it (linked, not copied), and what
-     was tried.
-  3. What isn't decided, as questions, or "Not designed yet."
-  4. Where it came from, in one line: a legacy record, a page's Open section, a pull request.
+An issue describes a problem with MFDIY as it is: a gap, a bug, unpleasant UX, a missing feature. It
+says what's wrong, and how anyone, a person or a Claude Code session, can tell it's fixed.
+
+- **Title:** the problem, plainly, in sentence case, with no prefix or tag: "Dark sim rooms have no
+  low-brightness mode", "Shields per face have no widget to show them".
+- **Body:** two sections, always:
+
+  ```markdown
+  ## Problem
+
+  <What's wrong or missing, and who it hurts, from a player's side where there is one. What bears
+  on it: constraints, what was tried, the pages and ADRs that apply (linked, not copied). What isn't
+  decided yet, as questions. Last, where it came from, in one line: a legacy record, a page's Open
+  section, a pull request.>
+
+  ## What success looks like
+
+  - [ ] <A result anyone can check: a behaviour to see in a named story, page or device, a test that
+        passes, a page or record that exists.>
+  ```
+
+- **Success is checkable and says the outcome, not a design.** Each box is something a reviewer or
+  a session can confirm without asking anyone ("a player can add it from the widget library and bind
+  a number to it"), never "works well". While the design is open, say who chooses it ("its look chosen
+  by a code owner from options side by side, `compare-looks`") instead of guessing it. Include the
+  knowledge page that describes it, when the fix changes how something works.
 - **Public:** no private notes, people's names, email addresses or personal paths (the `principles`
   rule). The player's words for anything a player sees (the `words-players-read` rule).
 - **Links are full addresses** on `main` (`https://github.com/MFDIY/mfdiy/blob/main/docs/…`), as
   relative links don't resolve in an issue. A page added by an open pull request resolves once it
   merges.
 - Write the body to a file in a temporary folder and pass it with `--body-file`, so quotes and
-  backticks survive.
+  backticks survive; in a shell, a quoted heredoc (`<<'EOF'`) keeps them as written.
 
 ## 4. Label it
 
@@ -86,8 +104,8 @@ a duplicate) takes a comment saying why: `gh issue close <n> --comment "<why>"`.
 ## Before filing
 
 - [ ] Searched, and no open issue covers it.
-- [ ] The title says the want or problem plainly; the body says what, what's known, what's open and
-      where it came from.
+- [ ] The title says the problem plainly; the body has Problem, then What success looks like, with
+      boxes anyone can check.
 - [ ] One kind label and one area label.
 - [ ] Nothing private in it.
 - [ ] The place it was noted links it.
