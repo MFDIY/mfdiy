@@ -16,8 +16,9 @@ first session not done in the table below). The session then:
 1. Fetches `origin/main` and works in a worktree (ADR-0003); one pull request per session.
 2. Reads this file, ADR-0001 to ADR-0003, and the skills the session uses.
 3. Follows the principle the maintainer set for this plan: **build the skill before its output.**
-   Write or update the skill that produces something, then produce it with the skill, and fix the skill
-   whenever its output needs correcting.
+   Write or update the skill that produces something, always through the `write-skill` skill, then
+   produce it with the skill, and fix the skill (again through `write-skill`) whenever its output needs
+   correcting.
 4. Agrees with the maintainer before recording any decision, and proposes before restructuring
    (areas in S4–S8 are proposed first).
 5. Before finishing: ticks the session's criteria here, marks the session Done and the next one Next

@@ -8,7 +8,7 @@ description: Check a change before committing: which checks to run for which cha
 Run only what the change can break, scoped to the workspaces it touches. Don't write throwaway
 scripts or install tools: everything needed is in the repository. The one exception is driving your
 own Storybook with a real mouse or in full motion (section 4). If something is missing, say so
-instead of working around it. Background: decision 0021. A new worktree needs `npm ci` first
+instead of working around it. Background: ADR-0043 and the testing page (`docs/knowledge/development/testing.md`). A new worktree needs `npm ci` first
 (`start-work`).
 
 | The change touches                         | Run                                                      |

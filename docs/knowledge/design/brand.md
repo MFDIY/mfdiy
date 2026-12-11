@@ -7,6 +7,8 @@ code:
   - site/src/
 decisions:
   - ADR-0005
+  - ADR-0032
+  - ADR-0033
 ---
 
 # The brand
@@ -84,8 +86,10 @@ comes from the MFD in its hero, and its logomark takes the accent of the theme t
 
 ### How the chrome is built
 
-Bonsai's mechanics stay (`createGlobalThemeContract`, Sprinkles, `Box` with style props, Storybook);
-its looks were replaced by the shared semantic tokens and the `mfdiy` theme, and its components
-by MFDIY's own on Base UI ([Controls](controls.md), the `ui` and `styling` rules). Sprinkles only
+The chrome's mechanics came from an earlier design system, Bonsai: a vanilla-extract theme contract
+(`createGlobalThemeContract`), Sprinkles, `Box` with style props, and Storybook
+([ADR-0032](../../adrs/ADR-0032-style-with-vanilla-extract-and-build-every-screen-from-box.md)). Its
+looks were replaced by the shared semantic tokens and the `mfdiy` theme, and its components by
+MFDIY's own on Base UI ([Controls](controls.md), the `ui` and `styling` rules). Sprinkles only
 multiply what's used: layout props respond to container widths, colour and interaction props to the
 pointer and the element's state, and type to nothing.

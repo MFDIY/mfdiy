@@ -7,6 +7,7 @@ decisions:
   - ADR-0022
   - ADR-0023
   - ADR-0026
+  - ADR-0021
 ---
 
 # Showing a profile
@@ -35,8 +36,8 @@ On a profile (`AppHeader`) it holds only:
 - once the screen is engaged, whether it stays on ("Screen stays on" or "Screen may turn off"), in a
   toggletip.
 
-Until a tap engages it, the MFD waits behind a screen asking for one (`EngageScreen`), which turns
-keep-awake on (legacy 0005).
+Until a tap engages it, the MFD waits behind a screen asking for one (`EngageScreen`), which keeps the
+screen on ([Keeping the screen on](keeping-the-screen-on.md)).
 
 On the home page the strip holds the logomark, then the **Profiles** and **Themes** tabs behind a
 divider, as the editor's page tabs are, and **Connect a device**. Outside fullscreen, the header takes a row from the screen, and the MFD is fitted

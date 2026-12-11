@@ -7,9 +7,9 @@ paths:
 
 # Styling
 
-- In `apps/app`, `packages/builder` and `packages/instruments`, use `Box` and the other Bonsai components
-  instead of native elements, and style props instead of CSS (legacy 0003).
-- `className` or `style` on a Bonsai component is a code smell, in stories too: look the
+- In `apps/app`, `packages/builder` and `packages/instruments`, use `Box` and ui's other components
+  instead of native elements, and style props instead of CSS (ADR-0032).
+- `className` or `style` on one of ui's components is a code smell, in stories too: look the
   property up in `packages/ui/src/styles/properties.ts`, and if a style or scale value is missing,
   raise it in the pull request rather than work around it. Allowed: MFD looks from `--mfd-*` tokens
   through `className`, and values computed from the document, wrapped in components such as
@@ -29,4 +29,4 @@ paths:
   stacking context at 3 (`portalClass` in ui's `contexts/PopupLayer`); a box whose own layers must show
   above its popups renders them inside it with `PopupLayerProvider`.
 - Interactive parts come from `@mfdiy/ui`. Base UI is imported only inside `packages/ui` (lint enforces
-  it), and nothing that Base UI or Bonsai already solves is handrolled.
+  it), and nothing that Base UI or ui already solves is handrolled (ADR-0033).

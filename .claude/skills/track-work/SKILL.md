@@ -1,6 +1,6 @@
 ---
 name: track-work
-description: File, find and label work on GitHub: each issue a problem (a gap, a bug, poor UX, a missing feature) and what success looks like. Use to record work or find what to pick up. Decisions: `write-adr`; how a part works: `write-knowledge-page`; opening a PR: `create-pull-request`.
+description: File, find and label work on GitHub: each issue a problem (a gap, a bug, poor UX, a missing feature) and what success looks like. Use to record work or find what to pick up. Decisions: `write-adr`; what's agreed about a part: `write-knowledge-page`; opening a PR: `create-pull-request`.
 argument-hint: '[file "<title>" | find "<words>"]'
 ---
 
@@ -16,7 +16,7 @@ knowledge pages, rules).
 
 - **Work, so an issue:** a problem with MFDIY as it is: a gap, a bug, unpleasant UX, a missing
   feature, tech debt, a check owed (on a device, by a person), a question that blocks something.
-- **Not an issue:** a decision (`write-adr`), how something works now (`write-knowledge-page`), a must
+- **Not an issue:** a decision (`write-adr`), what's agreed about how something works (`write-knowledge-page`), a must
   for every session (`edit-context`). A knowledge page's **Open** section may list what's undecided,
   and links the issue when there is one.
 - Until `docs/roadmap.md` has moved to GitHub (`docs/plans/ai-first.md`), new work goes to issues, not

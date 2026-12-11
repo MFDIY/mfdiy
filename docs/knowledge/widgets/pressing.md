@@ -8,6 +8,8 @@ code:
 decisions:
   - ADR-0016
   - ADR-0017
+  - ADR-0039
+  - ADR-0040
 ---
 
 # Pressing a widget
@@ -21,10 +23,20 @@ How a widget takes an action, shows that it can, and shows the game's answer. Se
 
 - A widget without a touch interaction of its own can take an action: a game action, or showing a
   page ([ADR-0016](../../adrs/ADR-0016-let-any-widget-take-an-action.md)). A widget never has one by
-  default; it becomes pressable when its author gives it one. Hold and guard are options of the action
-  (legacy 0010), so every pressable widget gets them.
-- Actions fire on touch (`pressHandlers`), and a pressable widget is named by the label it shows
-  (`label` on `Pressable`), so assistive technology can announce it.
+  default; it becomes pressable when its author gives it one.
+- **One action per widget**, with no double-tap or press-and-hold variants: a function that needs
+  another action gets a widget of its own, or goes on another page. A game action that needs a key held
+  is held by the bridge for a set time (`holdMs`), so a single touch does it
+  ([ADR-0040](../../adrs/ADR-0040-give-a-widget-one-action-and-let-the-bridge-hold-the-game-s.md)).
+- **Actions fire on touch** (`pressHandlers`, on `pointerdown`), not on release
+  ([ADR-0039](../../adrs/ADR-0039-fire-a-widget-s-action-when-it-s-touched.md)). Each finger fires on
+  its own, so several widgets can be pressed at once, and a finger resting on the screen fires too.
+  Assistive technology, which clicks without a pointer, still fires it, and a press never gives the
+  widget the focus, or a stray Space or Enter would fire it again.
+- A pressable widget is named by the label it shows (`label` on `Pressable`), so assistive technology
+  can announce it.
+- **Gestures on the MFD never edit it**: editing takes the Edit button
+  ([Showing a profile](../app/showing-a-profile.md#edit)).
 - **Actions are only input.** The game answers a press with whether it took it (`action-result`),
   never with what changed; that comes back through the signals. So a widget shows the state its action
   changes by being bound to it, like any data: a gear button is a Light bound to the gear signal, whose
@@ -86,3 +98,9 @@ page (`pageSignals`). Signals the MFD provides start with `mfd.`, which game ada
 - A Label with a page action is a page button that doesn't mark it.
 - The MFD has no page tabs of its own, so a profile with more than one page needs page buttons, usually
   in a [shared subgrid](../builder/shared-subgrids.md). The starter profile's are Lights.
+
+## Open
+
+- **Guarded actions**, for dangerous ones: agreed, not built (issue
+  [#87](https://github.com/MFDIY/mfdiy/issues/87)).
+- **Feeling a press**, not only seeing it (issue [#86](https://github.com/MFDIY/mfdiy/issues/86)).

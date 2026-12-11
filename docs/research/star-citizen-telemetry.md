@@ -1,8 +1,14 @@
-# Star Citizen telemetry: what we know
+# Star Citizen telemetry: what's known
 
-Collected from community sources in November 2026. **Nothing here has been verified against a live game yet.** The API is undocumented and reverse-engineered by the community; expect details to change between patches. Update this file as soon as real frames have been captured.
+The evidence behind [Signals and sources](../knowledge/bridge/signals-and-sources.md): what the
+community has documented about Star Citizen's local telemetry, how it compares with the signals in
+`packages/adapter-star-citizen`, and what only a real frame can settle. Use it when connecting the
+bridge to the game, or changing the catalogue. Collected from community sources in November 2026;
+**nothing here has been checked against a live game.** The API is undocumented and reverse-engineered
+by the community, and changes between patches: update this note as soon as real frames are captured.
 
-**Status, 27 November 2026:** the game developer removed the gRPC telemetry feed in a recent patch. The community expects it to return; until it does, MFDIY runs on the simulator only, and the beta waits (0020).
+The game's telemetry feed was removed in a patch on 27 November 2026, and the community expects it back;
+until then, MFDIY runs on the simulator only, and the beta waits ([the roadmap](../roadmap.md)).
 
 ## Enabling it
 
@@ -53,7 +59,7 @@ The schema doesn't have to wait for a captured frame: the game contains its prot
 - **Every signal in `packages/adapter-star-citizen` has a counterpart**, vehicle, flight and player alike.
 - **Values that differ from our catalogue:** fuel, boost, shields and hull are 0–1, not 0–100 (ranges come from that author's comments, not the game, so **unverified**); health and oxygen are a `Gauge` (`current`, `max`); flight-assist settings are an `Availability` (`enabled`, `active`), and the game reports _coupled_ where we have _decoupled_; gear is a deployment state (retracted, deploying, deployed, retracting), not a flag; doors have an open state and a lock state; power is one flag per system.
 - **Master mode has a third value, `STEALTH`**, which our catalogue lacks.
-- **Useful signals we lack:** ten annunciators (`pwr`, `wpn`, `thr`, `shld`, `cool`, `qdrv`, `radr`, `prox`, `hit`, `misl`; nominal, off, or minor / major, flashing / on), countermeasures (decoy, noise), heading, vertical speed, radar altitude, power per system, landed, and ship name, class and manufacturer (the latter for 0012).
+- **Useful signals we lack:** ten annunciators (`pwr`, `wpn`, `thr`, `shld`, `cool`, `qdrv`, `radr`, `prox`, `hit`, `misl`; nominal, off, or minor / major, flashing / on), countermeasures (decoy, noise), heading, vertical speed, radar altitude, power per system, landed, and ship name, class and manufacturer (the latter for automatic profiles, legacy 0012).
 - Shield faces are an unnamed list; the order isn't in the schema.
 - **Versions:** LIVE 4.10.3 is reported as display only, with fewer fields (no shields or hull); actions need 5.0. On 2026-11-25, 5.0 was on PTU with no confirmed LIVE date.
 

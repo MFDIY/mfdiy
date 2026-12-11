@@ -83,7 +83,7 @@ Save is a plain button that **shows the save status itself**, on every screen: t
 are changes to save, a quiet greyed-out button when there are none. No status text sits beside it, as
 text of changing length shifts the buttons around it. A failed save says why in a toast that stays
 until dismissed; a profile changed on another device is explained when Save is pressed. How profiles
-are saved is legacy 0019.
+are saved is [Saving profiles](../app/saving-profiles.md).
 
 ### Undo and redo
 

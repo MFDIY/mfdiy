@@ -14,4 +14,4 @@ paths:
   container query units resolve against an element's _ancestor_ container.
 - Size an MFD's parts in the page's cells or the theme's units, never pixels, so the canvas shows the MFD
   as it will look at any zoom (ADR-0018, ADR-0009).
-- Pressable MFD elements use `pressHandlers`, so they fire on touch (legacy 0010).
+- Pressable MFD elements use `pressHandlers`, so they fire on touch (ADR-0039).

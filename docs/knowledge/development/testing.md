@@ -1,0 +1,55 @@
+---
+code:
+  - packages/config/vitest.ts
+  - packages/config/storybook.setup.ts
+decisions:
+  - ADR-0043
+---
+
+# Testing
+
+How MFDIY is tested: stories for anything with a look, run in a real browser and compared with
+screenshots committed beside them, and plain unit tests for logic
+([ADR-0043](../../adrs/ADR-0043-test-the-ui-through-its-stories-in-a-real-browser-against.md)). Which
+checks to run for a change, and how, is the `verify` skill's; the shared setup is in `packages/config`.
+
+## How it works
+
+### Stories are the UI's tests
+
+- **Components stay "stupid"**: driven by props, with few smarts inside, so every state worth checking
+  can be a story (the `stories` rule).
+- **Every story is a test**, in ui, instruments and the builder: it renders in headless Chromium, runs
+  its `play` function, and is compared with its screenshot, with motion reduced so the picture holds
+  still.
+- **A state worth checking that nobody needs to browse** gets a test story, hidden from Storybook's
+  sidebar (`!dev`) and still tested. Its state comes from props where possible; `play` is for what
+  props can't express (focus, hover, an open popup).
+- **A hook is tested through a small story that drives it**, in the same browser. Never a simulated DOM
+  such as jsdom: it behaves differently from a browser (layout, `:has()`, popovers). If such stories
+  ever get awkward, `vitest-browser-react` renders in the same real browser.
+- **Logic without a look** gets plain unit tests (`npm test`, in seconds).
+
+### Screenshots
+
+- **Every story has one**, unless it opts out (`!visual`).
+- **Baselines are committed beside their stories**, so anyone, and any session, can look at a change
+  and its diff, with no service in between.
+- **No pixel may differ.** Changing a baseline is a deliberate step, and the commit says which stories
+  changed and why.
+- **A baseline holds only on the platform that made it**, macOS today.
+
+### Storybook is updated through Storybook
+
+Storybook and its addons are updated and added with Storybook's own commands, which run its
+migrations, never by editing versions by hand (the `verify` skill's
+[dependencies](../../../.claude/skills/verify/references/dependencies.md)).
+
+## Open
+
+- **Screenshots in CI**, on Linux, need baselines of their own, made in a pinned container (the plan's
+  S11).
+- **Accessibility**: only ui's stories are checked, and a failure is reported, not failed. A comment in
+  `packages/config/vitest.ts` says every story is checked.
+- **Type checks** are slow wherever ui changes, as every package checks ui's source; building ui to
+  declaration files would end that.

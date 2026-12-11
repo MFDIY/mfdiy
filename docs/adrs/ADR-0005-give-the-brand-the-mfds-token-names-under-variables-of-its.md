@@ -1,7 +1,7 @@
 # ADR-0005: Give the brand the MFDs' token names, under variables of its own
 
 Date: 2026-12-11
-Knowledge: [The brand](../knowledge/design/brand.md), [The theme contract](../knowledge/themes/contract.md)
+Knowledge: [The brand](../knowledge/design/brand.md), [The theme contract](../knowledge/themes/contract.md), [The packages](../knowledge/development/packages.md)
 
 ## Status
 
