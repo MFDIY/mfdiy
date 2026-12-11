@@ -26,7 +26,8 @@ instead of working around it. Background: decision 0021. A new worktree needs `n
   takes ~20 s per package that imports `@mfdiy/ui` (~90 s for the root `npm run typecheck`), so
   only run the root one when a shared package (`schema`, `ui`, `instruments`) changed.
 - **Lint**, only changed files: `npx eslint --fix <files>`. The commit hook lints and formats too.
-- **Unit tests**: `npm test -w <workspace>`, or `npm test` for the repository (seconds).
+- **Unit tests**: `npm test -w <workspace>`, or `npm test` for the repository (seconds); narrow
+  them as in "Choosing what runs" (section 2).
 
 ## 2. UI: stories are the tests
 
@@ -62,7 +63,7 @@ or write a story for it, never a script that clicks through the app.
 Before writing a `play` function, or when a story fails in a way the code doesn't explain, read
 [references/story-pitfalls.md](references/story-pitfalls.md).
 
-## Choosing what runs
+### Choosing what runs
 
 The full suites keep growing, so run the smallest set that covers the change. These work for
 `npm test` (unit) and `npm run test:stories` alike, per workspace; arguments after `--` go to
@@ -110,6 +111,8 @@ these yourself:
 4. Stop your Storybook by its own process, and say in the commit what you checked. Name the story in
    the pull request, so reviewers can try it themselves.
 
-## 5. Before committing
+## Before committing
 
-Report what you ran and the result, in your own words. A skipped check is said out loud, with why.
+- [ ] Every check the table above names for this change ran, scoped to the workspaces it touches.
+- [ ] Every new or changed baseline was read, and the commit message lists it with why.
+- [ ] You've said what ran and the result, in your own words, and any check skipped, with why.

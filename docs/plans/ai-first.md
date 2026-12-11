@@ -132,8 +132,8 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
 
 ### S9. Domain skills
 
-- [ ] Skills for work that keeps coming back, each pointing at pages and code rather than restating
-      them, and each tried once on a real or throwaway task: `create-ui-component`, `create-widget`,
+- [ ] Skills for work that keeps coming back, written with `write-skill`, each pointing at pages and
+      code rather than restating them, and each tried once on a real or throwaway task: `create-ui-component`, `create-widget`,
       `add-widget-option`, `add-theme-token`, `create-standard-theme`, `add-signal`, `add-font`,
       `change-bridge-protocol`, `update-social-card`.
 
@@ -181,5 +181,10 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
   every description under 300 characters, naming its siblings. Learned: the citation check must see
   untracked files (a commit's new files aren't tracked yet), and paths git ignores
   (`.claude/worktrees/`) can't be checked; code in Markdown marks an example, so made-up citations
-  go in code. `detect-drift` tried on the rules (every name they cite exists; no personal paths);
-  `compare-looks` not yet tried, as no look was in question.
+  go in code. `detect-drift` tried on the rules (every name they cite exists; no personal paths).
+  Then, asked in review, "Writing a skill" became the `write-skill` skill (`edit-context` back to
+  8.8 KB), and the session's skills were audited against it: final checklists added or unnumbered,
+  four code spans split over lines (now a check), `detect-drift` citing its ADR and fixing skills
+  with `write-skill`. Trying `compare-looks` on a throwaway found two errors: `Comparison`'s tokens
+  apply to a whole table, not a row, and a Compare story needs its screenshot, both to look at and
+  to show in the pull request. Learned: check claims about code in the code, not only its names.

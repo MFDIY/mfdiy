@@ -42,7 +42,7 @@ In the component's stories file, after the others:
 ```tsx
 /** Temporary, to choose <what> (<record>): <the options in a sentence>. */
 export const Compare<What>: Story = {
-  tags: ['!autodocs', '!visual'],
+  tags: ['!autodocs'],
   render: () => …
 };
 ```
@@ -52,34 +52,38 @@ export const Compare<What>: Story = {
 - **Where it will be seen:** an MFD's options on a phone's page and a tablet's; the builder's at
   the widths that matter.
 - **Instruments:** `Comparison` (`packages/instruments/src/primitives/Comparison.tsx`) draws rows of
-  widgets on an MFD in the theme picked in the toolbar, and takes token values per row.
+  widgets on an MFD in the theme picked in the toolbar. Its `tokens` apply to the whole table, so
+  options that differ only in token values are one labelled `Comparison` each, stacked (as
+  `StatesFilled` in `Light.stories.tsx` passes its tokens).
 - **Motion and interaction:** the story has to run them: live values, or a button that sets them
   off again (a critical alert, a press).
-- `!visual`: no screenshot baseline, since the story is gone once a choice is made. It still renders
-  and runs its checks.
+- **Its screenshot is committed** with the draft: it's how you look at the options yourself (the
+  first run writes it; read it, as `verify`'s section 2 says), and it shows them in the pull
+  request's files to anyone who doesn't run Storybook. It goes with the story.
 
-Look at each option yourself before showing them (`verify`, sections 2 and 4), and measure what can
-be measured (a gap in pixels on a phone, a fade in milliseconds).
+Look at each option before showing them (motion in your own Storybook: `verify`, section 4), and
+measure what can be measured (a gap in pixels on a phone, a fade in milliseconds).
 
 ## 4. A draft pull request
 
-Open it as a draft with `create-pull-request`: its title says what's compared (`Bar: compare
-segment gaps, twice the outline or a share of the cell`), and its description names the options,
+Open it as a draft with `create-pull-request`: its title says what's compared ("Bar: compare
+segment gaps, twice the outline or a share of the cell"), and its description names the options,
 your recommendation, the measurements, and in **To try** the command and the story
 (`npm run dev -w @mfdiy/instruments`, Primitives/Bar → Compare Segment Gaps), or the page and the
 device. Then wait for the choice: don't build further on any option.
 
-## 5. Once one is chosen
+## Once one is chosen
 
 In the same pull request:
 
 - [ ] The chosen option becomes the only behaviour; the others, the prop or model, its list and
-      type, and the Compare story are gone. `git grep` for their names finds nothing.
+      type, the Compare story and its screenshot are gone. `git grep` for their names finds
+      nothing.
 - [ ] Baselines change only where the chosen option differs from what was built: accept them and
       list them (`verify`, section 2).
 - [ ] If the choice settles a decision, it's recorded (`write-adr`) or its knowledge page updated
       (`write-knowledge-page`).
-- [ ] The commit says what was chosen over what: `Bar: segment gaps and zero's cut, 0.04 of a cell
-  … Chosen over 0.06 and twice the outline.`
+- [ ] The commit says what was chosen over what ("Chosen over 0.06 of a cell and twice the
+      outline", `git show d4ae09e`).
 - [ ] The description is rewritten for what's now in it, and the pull request marked ready
       (`gh pr ready <number>`).

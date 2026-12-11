@@ -19,8 +19,9 @@ Read before writing a `play` function, or when a story test fails in a way the c
   `prefers-reduced-motion` for their screenshots to be stable.
 - **Paths before `--update`.** Vitest's `--update` takes an optional value (`new`, `all`), so in
   `--update <path>` the path is read as that value: the whole package runs and every differing
-  baseline is overwritten. Put the paths first (`-- src/components/Tabs src/components/Menu
---update`), and check `git status` for the baselines you expected.
+  baseline is overwritten. Put the paths first
+  (`-- src/components/Tabs src/components/Menu --update`), and check `git status` for the baselines
+  you expected.
 - **Stale styles.** Vitest's on-disk module cache is off in the shared projects
   (`packages/config/vitest.ts`), because a `.css.ts` is evaluated with what it imports. Leave it
   off; if styles ever look stale in Node tests, delete `node_modules/.vitest-cache`.

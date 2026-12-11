@@ -1,6 +1,6 @@
 ---
 name: edit-context
-description: Decide where project context goes and write it: rules, skills, `CLAUDE.md`, budgets, the context check. Use after Claude got something wrong or was corrected, or to ask "where does this go?". Decisions: `write-adr`; how a part works: `write-knowledge-page`; prose against code: `detect-drift`.
+description: Decide where project context goes and write it: rules, `CLAUDE.md`, budgets, the context check. Use after Claude got something wrong or was corrected, or to ask "where does this go?". Decisions: `write-adr`; how a part works: `write-knowledge-page`; skills: `write-skill`.
 argument-hint: '[where "<convention or correction>" | rule <topic> | budget]'
 ---
 
@@ -18,16 +18,16 @@ the fix itself. Don't only fix the code, and never only remember it in personal 
 
 Ask these in order and stop at the first yes.
 
-| Question                                                                            | Home                                                   |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Must it stay private (launch dates, marketing, competitors, a person)?              | Personal memory, never the repository (it's public)    |
-| Is it a choice between options that someone made, with a why?                       | An ADR: `write-adr`                                    |
-| Does it describe how a part of MFDIY works or behaves now?                          | A knowledge page: `write-knowledge-page`               |
-| Is it work to do, waiting on someone, or not yet decided?                           | `docs/roadmap.md`, or a GitHub issue once agreed       |
-| Is it a repeatable procedure with steps, commands or a script?                      | A skill in `.claude/skills/` (a new one, or a section) |
-| Is it a must or never that applies whenever certain files are touched?              | A rule scoped to those paths                           |
-| Is it a must or never that truly applies to every task, code or not?                | An always-loaded rule (rare: check the budget)         |
-| Is it what a newcomer needs first: what MFDIY is, where things live, how to run it? | `CLAUDE.md`                                            |
+| Question                                                                            | Home                                                |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Must it stay private (launch dates, marketing, competitors, a person)?              | Personal memory, never the repository (it's public) |
+| Is it a choice between options that someone made, with a why?                       | An ADR: `write-adr`                                 |
+| Does it describe how a part of MFDIY works or behaves now?                          | A knowledge page: `write-knowledge-page`            |
+| Is it work to do, waiting on someone, or not yet decided?                           | `docs/roadmap.md`, or a GitHub issue once agreed    |
+| Is it a repeatable procedure with steps, commands or a script?                      | A skill: `write-skill`                              |
+| Is it a must or never that applies whenever certain files are touched?              | A rule scoped to those paths                        |
+| Is it a must or never that truly applies to every task, code or not?                | An always-loaded rule (rare: check the budget)      |
+| Is it what a newcomer needs first: what MFDIY is, where things live, how to run it? | `CLAUDE.md`                                         |
 
 - **One home per fact.** Elsewhere, link to it. A rule may name the knowledge page, ADR, constant or
   story that holds the detail; it never copies it.
@@ -83,25 +83,7 @@ context lives, the layout of the workspaces and the everyday commands. Nothing e
 in `.claude/rules/`), no status, no feature descriptions. A command only one area uses goes to that
 area's rule or skill.
 
-## 4. Writing a skill
-
-A skill is a procedure Claude follows step by step: `.claude/skills/<verb-noun>/SKILL.md`, named for
-what it does (`write-adr`, `start-work`), with `name`, `description` and, if it takes arguments,
-`argument-hint` in its front matter.
-
-- **The description picks the skill.** Claude chooses a skill from its description alone, so in at
-  most 300 characters say what it does, when to use it (the requests and moments that should load
-  it), and which sibling to use instead for nearby work ("Not for X: that's `y`").
-- **Steps in order**, as numbered sections, with commands that run as written from the repository
-  root, and a checklist at the end.
-- **Scripts for the mechanical steps** in `scripts/`, in TypeScript that Node runs as is
-  (`node <script>.ts`), printing what they did and exiting with 1 on failure. Parts read only now
-  and then go in `references/`, linked with when to read them.
-- **Point, don't copy.** A skill says how; the rule says must, the page says what is. Link them.
-- **Build the skill before its output**, then make the output with it, and fix the skill whenever
-  its output needs correcting.
-
-## 5. Budgets and the context check
+## 4. Budgets and the context check
 
 | What                                                           | Budget              |
 | -------------------------------------------------------------- | ------------------- |
@@ -132,13 +114,14 @@ tightly, or merge two rules that say the same thing. Don't trim words until the 
 What the check can't see (a renamed export, a claim the code no longer bears out) is the
 `detect-drift` skill's job.
 
-## 6. Personal memory
+## 5. Personal memory
 
 Personal memory loads only on one machine, so a contributor's session never sees it. Keep there what
 must stay private, and one person's way of working (how they like to decide, review or be shown
 things): it isn't a convention for everyone, and a rule would impose it on every contributor. When a
-memory turns out to be a shared convention, write it as a rule (or put it in its home from section 1), then tell the maintainer which memory it replaces so they can delete it
-once the change has merged.
+memory turns out to be a shared convention, write it as a rule (or put it in its home from section
+1), then tell the maintainer which memory it replaces so they can delete it once the change has
+merged.
 
 ## After editing
 

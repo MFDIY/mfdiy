@@ -47,7 +47,8 @@ On a branch that's behind `<main>`:
 Name it for the change, short and in kebab case (`bar-segment-gaps`), never after a person.
 
 - **In Claude Code, with push access:** the `EnterWorktree` tool with that name. It branches
-  `worktree-<name>` from a freshly fetched `origin/main` under `.claude/worktrees/`.
+  `worktree-<name>` from a freshly fetched `origin/main` under `.claude/worktrees/`, unless the
+  `worktree.baseRef` setting is `head` (the check below catches that).
 - **In a fork:** `EnterWorktree` would branch from your fork's `main`, which may be stale. Make the
   worktree from `upstream/main` instead, then enter it with `EnterWorktree`'s `path`:
 

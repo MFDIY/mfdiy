@@ -15,6 +15,9 @@
  * - a rule's `paths` or a knowledge page's `code` that matches nothing;
  * - an `ADR-NNNN` citation, anywhere in the repository, of a record that doesn't exist;
  * - a stale `docs/adrs/README.md` (`adr.ts index --check`);
+ * - code in backticks split over two lines (outside ADRs), which hides its paths from this check;
+ * - a skill whose `name` isn't its folder's, or whose `SKILL.md` never names one of its scripts or
+ *   references;
  * - anything over budget.
  *
  * It warns on citations of superseded records outside `docs/adrs/`. In Markdown, code (fenced or in
@@ -141,7 +144,7 @@ const budget = (exit = true) => {
     over = tooLong || over;
   }
 
-  if (over && exit) fail('over budget: move detail to its home (the edit-context skill, section 5)');
+  if (over && exit) fail('over budget: move detail to its home (the edit-context skill, section 4)');
   return over;
 };
 
@@ -262,6 +265,9 @@ const check = () => {
 
     if (isAdr) continue;
     prose(text, true).forEach((line, index) => {
+      if ((line.replace(/\\`/g, '').match(/`/g)?.length ?? 0) % 2 === 1) {
+        failures.push(`${file}:${index + 1}: code in backticks runs onto the next line; keep it on one`);
+      }
       for (const [, code] of line.matchAll(/`([^`]+)`/g)) {
         for (const raw of code!.split(/\s+/)) {
           const word = raw
@@ -276,6 +282,20 @@ const check = () => {
         }
       }
     });
+  }
+
+  for (const skill of skillFiles()) {
+    const folder = relative(root, skill.slice(0, -'/SKILL.md'.length));
+    const text = readFileSync(skill, 'utf8');
+    const name = /^name:\s*(.+)$/m.exec(frontMatter(text))?.[1]?.trim();
+    if (name !== folder.split('/').at(-1))
+      failures.push(`${folder}/SKILL.md: name ${name ?? '(none)'} isn't the folder's`);
+    for (const part of files.filter(
+      file => /^(scripts|references)\//.test(file.slice(folder.length + 1)) && file.startsWith(`${folder}/`)
+    )) {
+      const own = part.slice(folder.length + 1);
+      if (!text.includes(own.split('/').at(-1)!)) failures.push(`${part}: SKILL.md never names it`);
+    }
   }
 
   const ignored = ignoredPaths(missingPaths.map(missing => missing.path));
@@ -344,12 +364,12 @@ const check = () => {
   }
 
   const overBudget = budget(false);
-  if (overBudget) failures.push('over budget (above): move detail to its home (the edit-context skill, section 5)');
+  if (overBudget) failures.push('over budget (above): move detail to its home (the edit-context skill, section 4)');
 
   if (warnings.length > 0) console.log(`\nWarnings\n${warnings.map(warning => `! ${warning}`).join('\n')}`);
   if (failures.length > 0) {
     console.error(`\nFailures\n${failures.map(failure => `✗ ${failure}`).join('\n')}`);
-    fail(`${failures.length} problem(s) in the context (the edit-context skill, section 5)`);
+    fail(`${failures.length} problem(s) in the context (the edit-context skill, section 4)`);
   }
   console.log('\nThe context check passed.');
 };

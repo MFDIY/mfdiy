@@ -1,6 +1,6 @@
 ---
 name: detect-drift
-description: Audit rules, skills, knowledge pages, ADRs and `CLAUDE.md` against the code for drift the context check can't see: renamed names, claims the code contradicts, commands that fail, personal paths or memory. Use after big changes or when context misleads. Fixing it: `edit-context`.
+description: Audit rules, skills, knowledge pages, ADRs and `CLAUDE.md` against the code for drift the context check can't see: renamed names, claims the code contradicts, commands that fail, personal paths or memory. Use after big changes or when context misleads. Fixing: `edit-context`, `write-skill`.
 argument-hint: '[all | rules | skills | knowledge | adrs | <path>]'
 ---
 
@@ -10,7 +10,8 @@ Prose drifts from the code it describes: a rule names an export that was renamed
 behaviour that has since changed, a skill's command takes other flags now. A session that trusts
 drifted context does the wrong thing confidently. `npm run check:context` catches what's mechanical
 (links, paths, globs, citations, budgets); this skill finds the rest, by reading the context
-against the code, and fixes it or reports it.
+against the code, and fixes it or reports it. It's the drift audit ADR-0001 relies on to keep the
+context's many files true.
 
 ## 1. The mechanical check first
 
@@ -24,8 +25,8 @@ From the argument, or ask:
 - **A layer:** `rules`, `skills`, `knowledge`, `adrs`, or `all` (with `CLAUDE.md`).
 - **A path:** the context about some code: the rules it loads
   (`node .claude/skills/edit-context/scripts/context.ts match <path>`), the knowledge pages whose
-  `code` covers it, the ADRs those pages cite, and the skills that name it (`git grep -l <path> --
-.claude`).
+  `code` covers it, the ADRs those pages cite, and the skills that name it
+  (`git grep -l <path> -- .claude`).
 
 Out of scope until their area moves (`docs/plans/ai-first.md`): the legacy records in
 `docs/decisions/` and `docs/knowledge/_inbox.md`, which are being rewritten, not kept up.
@@ -78,9 +79,17 @@ One table, most misleading first:
 
 ## 5. Fix
 
-- **The prose is wrong, the code right** (a rename, a moved file): fix the rule, skill or page with
-  `edit-context` or `write-knowledge-page`, in one pull request (`create-pull-request`) that lists
-  each drift it fixes.
+- **The prose is wrong, the code right** (a rename, a moved file): fix the rule with
+  `edit-context`, the skill with `write-skill`, the page with `write-knowledge-page`, in one pull
+  request (`create-pull-request`) that lists each drift it fixes.
 - **The code is wrong, the prose right:** a bug; fix it in its own pull request, or report it.
 - **Not clear which, or a decision changed:** ask a code owner. An ADR the code no longer follows is
   never edited: either the code goes back, or a new record supersedes it (`write-adr`), once agreed.
+
+## After the audit
+
+- [ ] `npm run check:context` passes.
+- [ ] Every finding is in the table, with a fix or a question, and what couldn't be checked is said.
+- [ ] Prose fixes are in one pull request that lists each drift; code fixes and open questions are
+      reported, not folded in.
+- [ ] No ADR was edited, beyond its Status or Knowledge line.

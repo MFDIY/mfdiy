@@ -110,3 +110,10 @@ gh pr create --repo MFDIY/mfdiy --title "<title>" --body-file <file>   # from a 
   only once a code owner has approved it (the `workflow` rule). Agreeing a direction isn't
   approving what was built: leave it open and name what to look at. Merge with a merge commit,
   never a squash or a rebase: `gh pr merge <number> --merge`.
+
+## Before handing over
+
+- [ ] The description has every line `pr-facts.ts` printed, and leaves out empty sections.
+- [ ] It's a draft if it waits on a choice or isn't finished, and says on what.
+- [ ] The person has the link, what to look at first, and what approving it accepts.
+- [ ] Nothing was merged without being asked.
