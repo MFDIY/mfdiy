@@ -142,6 +142,8 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
 
 - [ ] CI runs lint, types, unit tests and `check:context` on every pull request; story screenshots too,
       if their baselines can be made the same across platforms (legacy 0021).
+- [ ] With `check:context` in CI, decide whether it still runs on every commit (lint-staged) or only
+      when context files change, leaving code renames to CI and `detect-drift`.
 - [ ] `CONTRIBUTING.md` (fork, `start-work`, `verify`, `create-pull-request`, how designs are proposed),
       pull request and issue templates, a contributing section in the README.
 - [ ] No rule or skill relies on a personal path, alias or memory (`detect-drift` checks).
@@ -191,4 +193,5 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
   to show in the pull request. Learned: check claims about code in the code, not only its names.
   Decided in review: only ADR-0001's two "under" budgets fail (`CLAUDE.md`, everything loaded in
   every session); the "about" ones warn. New scripts aren't allowed in the shared
-  `.claude/settings.json`; each person allows them in their own `.claude/settings.local.json`.
+  `.claude/settings.json`; each person allows them in their own `.claude/settings.local.json`. The
+  check keeps running on every commit until S10 reassesses it with CI.
