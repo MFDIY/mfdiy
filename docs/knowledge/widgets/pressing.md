@@ -15,7 +15,7 @@ decisions:
 # Pressing a widget
 
 How a widget takes an action, shows that it can, and shows the game's answer. See
-`Primitives/Pressable` (Pressing, States) in the instruments' Storybook.
+`Primitives / Pressable` (Pressing, States) in the instruments' Storybook.
 
 ## How it works
 
@@ -25,10 +25,9 @@ How a widget takes an action, shows that it can, and shows the game's answer. Se
   page ([ADR-0016](../../adrs/ADR-0016-let-any-widget-take-an-action.md)). A widget never has one by
   default; it becomes pressable when its author gives it one.
 - **One action per widget**, with no double-tap or press-and-hold variants: a function that needs
-  another action gets a widget of its own, or goes on another page. A game action that needs a key held
-  is held by the bridge for a set time (`holdMs`), so a single touch does it
+  another action gets a widget of its own, or goes on another page
   ([ADR-0040](../../adrs/ADR-0040-give-a-widget-one-action-and-let-the-bridge-hold-the-game-s.md)).
-- **Actions fire on touch** (`pressHandlers`, on `pointerdown`), not on release
+- **Actions fire on touch** (`pressHandlers`), not on release
   ([ADR-0039](../../adrs/ADR-0039-fire-a-widget-s-action-when-it-s-touched.md)). Each finger fires on
   its own, so several widgets can be pressed at once, and a finger resting on the screen fires too.
   Assistive technology, which clicks without a pointer, still fires it, and a press never gives the
@@ -101,6 +100,9 @@ page (`pageSignals`). Signals the MFD provides start with `mfd.`, which game ada
 
 ## Open
 
+- **Held actions**: a game action that needs its key held would be held by the bridge for a set time,
+  so a single touch still does it. Agreed, not built: neither a profile's action nor a press carries a
+  hold yet ([Connecting data](../builder/connecting-data.md)).
 - **Guarded actions**, for dangerous ones: agreed, not built (issue
   [#87](https://github.com/MFDIY/mfdiy/issues/87)).
 - **Feeling a press**, not only seeing it (issue [#86](https://github.com/MFDIY/mfdiy/issues/86)).

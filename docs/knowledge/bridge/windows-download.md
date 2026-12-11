@@ -10,15 +10,15 @@ decisions:
 # The Windows download
 
 How players on Windows get the bridge: **one zip, with Node in it**, so nothing needs installing first
-(no Node, npm or Git). `npm run package:windows` builds it on any OS; behind a proxy, Node's `fetch`
-needs `NODE_USE_ENV_PROXY=1`. The launcher and the player's README are in `apps/bridge/windows/`.
+(no Node, npm or Git). `npm run package:windows` builds it on any OS (the `bridge` rule); the launcher
+and the player's README are in `apps/bridge/windows/`.
 
 ## How it works
 
 ### What a player gets
 
-A folder, **always called `MFDIY`**, holding a launcher (`MFDIY.cmd`), a README, Node, the bridge in one
-file, and the built app: not the repository or its dependencies. Extracting a new version over it keeps
+A folder, **always called `MFDIY`**, with a launcher (`MFDIY.cmd`), a README and everything it runs:
+never the repository or its dependencies. Extracting a new version over it keeps
 the firewall rule Windows made for its Node, as the path stays the same, and keeps the player's
 profiles, which live outside it ([Running the bridge](running-the-bridge.md#its-folder)).
 

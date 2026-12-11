@@ -52,12 +52,13 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S4      | Knowledge: themes and tokens                      | Done   |
 | S5      | Knowledge: widgets                                | Done   |
 | S6      | Knowledge: the builder                            | Done   |
-| S7      | Knowledge: bridge, app and display                | Next   |
-| S8      | Knowledge: product, beta and site                 |        |
-| S9      | Domain skills                                     |        |
-| S10     | Ready for contributors                            |        |
-| S11     | Sessions without memory                           |        |
-| S12     | Update citations and remove redirects             |        |
+| S7      | Knowledge: bridge, app and display                | Done   |
+| S8      | Knowledge: product, beta and site                 | Next   |
+| S9      | Trim the knowledge pages                          |        |
+| S10     | Domain skills                                     |        |
+| S11     | Ready for contributors                            |        |
+| S12     | Sessions without memory                           |        |
+| S13     | Update citations and remove redirects             |        |
 
 ### S1. The writing skills, then the first records
 
@@ -125,7 +126,7 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S8      | Product, beta and site  | 0011–0017, 0020, 0025, 0029                                                   |
 
 For each, following `write-adr`'s `references/legacy-redirect.md` (the boxes are ticked once S8 is done; S4
-to S6 have done every one):
+to S7 have done every one):
 
 - [ ] Propose the area's new ADRs and knowledge pages, and which old section goes where; the
       maintainer agrees before anything is written.
@@ -137,14 +138,29 @@ to S6 have done every one):
 - [ ] A path-scoped rule points the area's code at its pages.
 - [ ] No code changes.
 
-### S9. Domain skills
+### S9. Trim the knowledge pages
+
+Pages hold only what the code can't say
+([ADR-0044](../adrs/ADR-0044-keep-knowledge-pages-to-what-the-code-can-t-say.md)); S4 to S6 wrote theirs
+with mechanism, which drifts.
+
+- [ ] Every page in `docs/knowledge/themes/`, `widgets/`, `builder/` and `design/`, and
+      `app/showing-a-profile.md`, rewritten with `write-knowledge-page`: agreed behaviour, guards,
+      design and status, no mechanism.
+- [ ] `npm run check:context` warns about no page's length.
+- [ ] Mechanism that guards something worth keeping becomes a test or a comment beside the code,
+      listed in the pull request; nothing settled is dropped silently.
+- [ ] Every redirect row that links a page's section still resolves.
+- [ ] `detect-drift` on `knowledge` reports no mechanism.
+
+### S10. Domain skills
 
 - [ ] Skills for work that keeps coming back, written with `write-skill`, each pointing at pages and
       code rather than restating them, and each tried once on a real or throwaway task: `create-ui-component`, `create-widget`,
       `add-widget-option`, `add-theme-token`, `create-standard-theme`, `add-signal`, `add-font`,
       `change-bridge-protocol`, `update-social-card`.
 
-### S10. Ready for contributors
+### S11. Ready for contributors
 
 - [ ] CI runs lint, types, unit tests and `check:context` on every pull request; story screenshots too,
       if their baselines can be made the same across platforms (legacy 0021).
@@ -156,14 +172,14 @@ to S6 have done every one):
       pull request and issue templates, a contributing section in the README.
 - [ ] No rule or skill relies on a personal path, alias or memory (`detect-drift` checks).
 
-### S11. Sessions without memory
+### S12. Sessions without memory
 
 - [ ] Three typical tasks (add a theme token, add a `packages/ui` component, fix a widget bug) run in
       Claude Code with an empty configuration directory, so no personal memory loads.
 - [ ] Every correction they need becomes a change to a rule, skill or page, and the task runs again.
 - [ ] Done when all three need no steering beyond the task itself.
 
-### S12. Update citations and remove redirects
+### S13. Update citations and remove redirects
 
 - [ ] A script lists every citation of a legacy record and suggests its target from the redirect
       tables and the file's area; Claude settles the ambiguous ones by reading the code.
@@ -201,7 +217,7 @@ to S6 have done every one):
   Decided in review: only ADR-0001's two "under" budgets fail (`CLAUDE.md`, everything loaded in
   every session); the "about" ones warn. New scripts aren't allowed in the shared
   `.claude/settings.json`; each person allows them in their own `.claude/settings.local.json`. The
-  check keeps running on every commit until S10 reassesses it with CI.
+  check keeps running on every commit until S11 reassesses it with CI.
 - **S4** (2026-12-11, PR #70): themes and tokens. Ten knowledge pages (`docs/knowledge/themes/`, and
   `docs/knowledge/design/` for the brand's design language, which 0022 also held), ADR-0004 to
   ADR-0014, legacy 0002, 0022, 0027 and 0028 as redirects, issues #65 to #69 for 0002's undecided
@@ -223,7 +239,7 @@ to S6 have done every one):
   the `track-work` skill, tried by labelling #65 to #69 `area: themes` and filing #71 to #75; it
   learned that issue links must be full addresses. In review, the maintainer set the issue format:
   the problem, then what success looks like, checkable by anyone, with no fix in either, to avoid the
-  X/Y problem; ideas for a fix are comments. All ten issues were rewritten to it. Moving `docs/roadmap.md` to GitHub joins S10.
+  X/Y problem; ideas for a fix are comments. All ten issues were rewritten to it. Moving `docs/roadmap.md` to GitHub joins S11.
 - **S6** (2026-12-11): the builder. Eight knowledge pages in `docs/knowledge/builder/` and the first in
   `docs/knowledge/app/` (showing a profile, which S7's area joins), ADR-0021 to ADR-0030, legacy 0001,
   0006, 0007, 0008, 0009, 0023, 0024 and 0026 as redirects, issues #77 to #81 under a new
@@ -234,3 +250,18 @@ to S6 have done every one):
   of ☰ on a phone, Delete and Backspace removing the selection, Reset only for number signals) and a
   mitigation in ADR-0025 claiming tests that don't exist. Learned: write a session's status as Done,
   never "pending merge", so the plan is right once its pull request merges (added to Resuming).
+- **S7** (2026-12-11): bridge, app and display. Five pages in a new `docs/knowledge/bridge/`, three more
+  in `docs/knowledge/app/`, two in a new `docs/knowledge/development/`, ADR-0031 to ADR-0043, legacy
+  0003, 0004, 0005, 0010, 0019 and 0021 as redirects, the telemetry research rewritten as reference,
+  issues #83 to #88 under new `area: bridge` and `area: app` labels, and a new `development` rule.
+  Proposed with 13 ADRs, agreed as proposed. The research subagents found a dozen points where the
+  records had drifted from the code, nearly all mechanism (the order addresses are ranked in, which
+  folder files go to, when starter profiles appear, which packages check accessibility). Asked what
+  pages are worth when implementation drifts, the maintainer agreed pages hold only what the code
+  can't say: agreed behaviour, guards, design and status, never mechanism (ADR-0044).
+  `write-knowledge-page` gained a test for every sentence, `detect-drift` reports mechanism, pages are
+  about 800 words, and S9 now trims S4 to S6's pages. Learned: edit a skill through `write-skill`
+  (skipped at first; Resuming now says so), and describe what a private name stands for (Bonsai) rather
+  than name it. The page check found eleven wrong claims, among them holds described as built (the
+  app sends none, and a profile's action can't carry one) and the origin check letting any IP address
+  through.

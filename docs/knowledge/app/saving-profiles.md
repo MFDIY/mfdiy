@@ -23,12 +23,14 @@ is a "profile" in everything a player reads; code and files say "document".
 ### The Profiles tab
 
 The home page is the library, in two tabs, each an address of its own: **Profiles** (`/`) and
-**Themes** (`/themes`). Profiles shows a card per profile, by name, with **Open** and "…".
+**Themes** (`/themes`). Profiles shows a card per profile, by name, with its number of pages, **Open**
+and "…". Over them, a line says whether the bridge is connected, and whether it simulates the game.
 
 - **Open** shows the profile, working ([Showing a profile](showing-a-profile.md)).
 - **"…"** offers **Rename**, **Duplicate** and **Delete**. Duplicate asks nothing: the copy appears,
-  named after the original. Delete asks first, and deletes only the version the player saw, so newer
-  work from another device is never deleted unseen.
+  named after the original. Delete asks first, saying it's gone for every device and can't be brought
+  back, and deletes only the version the player saw, so newer work from another device is never
+  deleted unseen.
 - **New** asks only the screen's shape, then a theme, which can be skipped, and opens the new profile
   in the editor ([Shapes and grids](../builder/shapes-and-grids.md)). It waits for the bridge.
 
@@ -45,6 +47,8 @@ every device showing the profile follows each save at once.
 - **Leaving with unsaved changes** (by the exit, the browser's back or another address) asks: **Save**,
   **Discard** or **Keep editing**. Closing the tab gets the browser's own warning.
 - **Undoing every change** leaves nothing to save, and saving keeps the undo history.
+- **A save that fails** for another reason (not connected, the library full) says why in a toast that
+  stays until dismissed, and keeps the changes.
 
 ### Revisions and conflicts
 
@@ -70,8 +74,8 @@ with the player's choice of themes for its pages; a profile never holds a theme 
 
 ### When the bridge is gone
 
-Editing and saving need the bridge. A device that loses it keeps showing the last saved profile, and
-picks up again by itself ([The protocol](../bridge/protocol.md#losing-the-connection)).
+Saving needs the bridge. A device that loses it keeps showing the last saved profile, and picks up
+again by itself ([The protocol](../bridge/protocol.md#losing-the-connection)).
 
 ## Open
 

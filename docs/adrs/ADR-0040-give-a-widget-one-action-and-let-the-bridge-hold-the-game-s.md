@@ -33,16 +33,16 @@ closes by itself after a few seconds.
 Approach 2. Every interaction stays a simple tap, while held and dangerous actions are still possible. A
 function that needs another action gets a widget of its own, or goes on another page.
 
-- An action says whether the game needs it held, and a document's action holds the time and whether it's
-  guarded.
+- An action says whether the game lets it be held. A profile's action is to carry its hold time and
+  whether it's guarded, and a press its hold, which the bridge performs.
 - Gestures on the MFD never edit it; editing is a deliberate control
   ([ADR-0026](ADR-0026-show-and-edit-a-profile-at-one-address-with-one-editor.md)).
 
 **Exceptions:**
 
 - Guarded buttons: agreed, not built (issue [#87](https://github.com/MFDIY/mfdiy/issues/87)).
-- The hold time isn't in the builder yet: whether any allowed game action needs it is known only once
-  the bridge connects to the game ([Connecting data](../knowledge/builder/connecting-data.md)).
+- Holds: agreed, not built beyond the protocol. Whether any allowed game action needs one is known only
+  once the bridge connects to the game ([Connecting data](../knowledge/builder/connecting-data.md)).
 
 ## Consequences
 

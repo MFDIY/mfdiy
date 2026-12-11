@@ -25,9 +25,9 @@ Each game is described as signals and actions MFDIY defines (`packages/schema/sr
 widgets, profiles and the builder work the same for any game, and survive a patch that renames the
 game's fields ([ADR-0034](../../adrs/ADR-0034-describe-every-game-as-game-agnostic-signals-and-actions.md)).
 
-- **A signal** has a kind, a label, and a group the builder's signal picker sorts by. A number signal
-  carries its range, unit and the alerts it starts with ([Connecting data](../builder/connecting-data.md)).
-- **An action** says whether the game needs its key held, which the bridge then does for a press
+- **A signal** says what kind of data it is and how to show it, so the builder offers a widget only the
+  signals it can show ([Connecting data](../builder/connecting-data.md)).
+- **An action** says whether the game lets it be held
   ([ADR-0040](../../adrs/ADR-0040-give-a-widget-one-action-and-let-the-bridge-hold-the-game-s.md)).
 - **Signals the MFD provides** start with `mfd.`, which no game may use
   ([Pressing a widget](../widgets/pressing.md#page-buttons)).
@@ -45,13 +45,11 @@ players need.
 
 ### Sources
 
-The bridge's hub talks only to a source, so nothing else in the bridge cares which one runs.
-
-- **The simulator** is the default until the game's connection exists. Its values are made up, and
-  everything a player sees says so: the console and the home page ("Simulating Star Citizen"). Its
-  actions answer, and toggles change the signal they name, so a profile's buttons can be tried.
-- **The game** isn't built: asking for it (`--source game`) stops the bridge with a message saying so.
-- **The launcher in the Windows download passes no source**, so the default can move to the game
+- **The simulator** is the default until the game's connection exists. Its values are made up, and the
+  console and the home page say so ("Simulating Star Citizen"). Its actions answer, and toggles change
+  the signal they name, so a profile's buttons can be tried.
+- **The game** isn't built: asking for it stops the bridge with a message saying so.
+- **The Windows download's launcher never chooses a source**, so the default can move to the game
   without a new launcher.
 
 ### The game

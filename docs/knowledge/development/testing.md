@@ -19,9 +19,10 @@ checks to run for a change, and how, is the `verify` skill's; the shared setup i
 
 - **Components stay "stupid"**: driven by props, with few smarts inside, so every state worth checking
   can be a story (the `stories` rule).
-- **Every story is a test**, in ui, instruments and the builder: it renders in headless Chromium, runs
-  its `play` function, and is compared with its screenshot, with motion reduced so the picture holds
-  still.
+- **Every story is a test**, in ui, instruments and the builder: it renders in a real browser and is
+  compared with its screenshot.
+- **Storybook shows the chrome as the app does**, popups and sheets included, so a screenshot shows
+  what a player sees.
 - **A state worth checking that nobody needs to browse** gets a test story, hidden from Storybook's
   sidebar (`!dev`) and still tested. Its state comes from props where possible; `play` is for what
   props can't express (focus, hover, an open popup).

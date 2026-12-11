@@ -27,22 +27,22 @@ to any address, the bridge's included.
 
 ### Only its own pages, at a local address
 
-The bridge takes a WebSocket only from a page it served itself, at an address only a local network can
-have ([ADR-0042](../../adrs/ADR-0042-accept-websockets-only-from-the-bridge-s-own-pages-at-a.md),
+The bridge takes a WebSocket only from a page it served itself, at an IP address or a name only a local
+network can have ([ADR-0042](../../adrs/ADR-0042-accept-websockets-only-from-the-bridge-s-own-pages-at-a.md),
 `isAllowedOrigin`).
 
 - **Its own page**, so a website can't connect from the player's browser.
-- **A local address** (an IP address, a name without a dot, or a local network's name ending), so a
-  website can't point a name of its own at the bridge (DNS rebinding) and pass as its page.
+- **A local name**, so a website can't point a name of its own at the bridge (DNS rebinding) and pass
+  as its page.
 - **Programs that aren't browsers** are let through: they could reach the bridge anyway, and the check
   is only against websites.
 
 ### Nothing sent is trusted
 
 - **Every message** is checked against the protocol's schema before anything happens
-  ([The protocol](protocol.md)), and an oversized one closes the connection.
-- **Actions** must be in the adapter's list, and a connection may send only a few a second, so a stuck
-  or hostile page can't flood the game.
+  ([The protocol](protocol.md)), and its size is capped.
+- **Actions** must be in the adapter's list, and are rate-limited per connection, so a stuck or hostile
+  page can't flood the game.
 - **The bridge names its files.** Ids are made by the bridge and looked up in what it holds, so nothing
   a device sends becomes part of a path.
 - **The library is bounded**, in profiles and themes, so a device can't fill the disk.

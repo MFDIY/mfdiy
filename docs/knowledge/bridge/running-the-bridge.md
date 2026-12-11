@@ -45,13 +45,13 @@ Until the bridge has a window of its own, its console is it. A player learns the
 - whether the MFD shows **simulated** data or the game's;
 - a **QR code** of its likeliest address, every address, and that `/connect` on the PC shows the same;
 - on Windows, that a **firewall** prompt is coming and what to allow, and how to allow it after a Cancel;
-- where profiles are saved, and how to stop it.
+- where profiles are saved, and on Windows, how to stop it.
 
 ### Its folder
 
 Profiles and themes are kept in the operating system's folder for app data (`%APPDATA%\MFDIY` on
-Windows), never beside the program, so a new version keeps them. `npm run dev` keeps its own, apart
-from the developer's real one. What's in it is in [Saving profiles](../app/saving-profiles.md).
+Windows), never beside the program, so a new version keeps them. `npm run dev` keeps its own, so
+developing never touches a developer's real profiles. What's in it is in [Saving profiles](../app/saving-profiles.md).
 
 ## On trial
 
