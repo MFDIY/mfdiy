@@ -167,8 +167,7 @@ to S6 have done every one):
 - [ ] A script lists every citation of a legacy record and suggests its target from the redirect
       tables and the file's area; Claude settles the ambiguous ones by reading the code.
 - [ ] No code or doc cites a legacy record; `check:context` now fails on one.
-- [ ] The redirects are deleted (git keeps them), or moved to a `superseded` folder in `docs/decisions/` if outside
-      links matter.
+- [ ] The redirects are deleted (git keeps them).
 - [ ] `docs/decisions/` and the legacy notes in the skills, `CLAUDE.md` and the indexes are gone.
 
 ## Log
