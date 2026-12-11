@@ -53,3 +53,8 @@ to an older revision ([Saving profiles](../app/saving-profiles.md)).
 A device that loses the bridge keeps everything it had: the MFD shows the last saved profile and the
 last values, with a gap in every history, and its buttons can't be pressed. It reconnects by itself,
 and picks up where it was.
+
+## Open
+
+- A gaming PC with more than 16 network addresses would never connect, as the app refuses what the
+  bridge sends first (issue [#90](https://github.com/MFDIY/mfdiy/issues/90)).
