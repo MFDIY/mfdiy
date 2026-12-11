@@ -63,6 +63,7 @@ Never number or template a record by hand. From the repository root:
 node .claude/skills/write-adr/scripts/adr.ts new "Title in sentence case"
 node .claude/skills/write-adr/scripts/adr.ts new "Title" --supersedes 3   # flips ADR-0003 to Superseded, links both ways
 node .claude/skills/write-adr/scripts/adr.ts deprecate 3 "Why it no longer holds"
+node .claude/skills/write-adr/scripts/adr.ts retitle 3 "New title"         # before it merges: renames it, fixes links
 node .claude/skills/write-adr/scripts/adr.ts index                        # regenerate docs/adrs/README.md
 ```
 
@@ -85,8 +86,12 @@ Before the PR merges, anything in the new record can still change.
 
 ## 6. The shape
 
-The title names the decision, not the topic: "Draw a number's decimals smaller instead of a decimal
-point", not "Decimals". Then:
+The title names the decision, not the topic, and says plainly what was chosen: "Draw a number's
+decimals smaller than its whole digits", not "Decimals". What was rejected belongs in Context, so a
+title has no contrast ("X, not Y", "X, never Y", "X instead of Y", "X, but Y") and no colon followed
+by a list: they read as a model's writing, and a "never" can attach to the wrong thing ("The player
+chooses the theme shown, never the profile" also reads as the player never choosing the profile).
+"Keep players' theme choices in their library on the bridge" says it plainly. Then:
 
 ```markdown
 # ADR-0007: Title

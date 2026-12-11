@@ -43,9 +43,9 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | ------- | ------------------------------------------------- | ------------------- |
 | S1      | The writing skills, then the first records        | Done                |
 | S2      | `edit-context`, then rules and a slim `CLAUDE.md` | Done                |
-| S3      | Workflow skills and the context check             | Done, pending merge |
-| S4      | Knowledge: themes and tokens                      | Next                |
-| S5      | Knowledge: widgets                                |                     |
+| S3      | Workflow skills and the context check             | Done                |
+| S4      | Knowledge: themes and tokens                      | Done, pending merge |
+| S5      | Knowledge: widgets                                | Next                |
 | S6      | Knowledge: the builder                            |                     |
 | S7      | Knowledge: bridge, app and display                |                     |
 | S8      | Knowledge: product, beta and site                 |                     |
@@ -119,7 +119,8 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S7      | Bridge, app and display | 0003, 0004, 0005, 0010, 0019, 0021; `docs/research/star-citizen-telemetry.md` |
 | S8      | Product, beta and site  | 0011–0017, 0020, 0025, 0029                                                   |
 
-For each, following `write-adr`'s `references/legacy-redirect.md`:
+For each, following `write-adr`'s `references/legacy-redirect.md` (the boxes are ticked once S8 is done; S4
+has done every one):
 
 - [ ] Propose the area's new ADRs and knowledge pages, and which old section goes where; the
       maintainer agrees before anything is written.
@@ -195,3 +196,13 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
   every session); the "about" ones warn. New scripts aren't allowed in the shared
   `.claude/settings.json`; each person allows them in their own `.claude/settings.local.json`. The
   check keeps running on every commit until S10 reassesses it with CI.
+- **S4** (2026-12-11, PR #70): themes and tokens. Ten knowledge pages (`docs/knowledge/themes/`, and
+  `docs/knowledge/design/` for the brand's design language, which 0022 also held), ADR-0004 to
+  ADR-0018, legacy 0002, 0022, 0027 and 0028 as redirects, issues #65 to #69 for 0002's undecided
+  ideas, and the font research rewritten as reference. A subagent checked the pages against the code
+  and found nine errors, among them points where the records had drifted from the code (when
+  `themes.test.ts` runs, the theme editor's head column, the sections' states). Learned: ADR titles say plainly what was chosen, with no "X, not Y" contrasts, which read as a
+  model's writing and can attach a "never" to the wrong thing (added to `write-adr`, with a `retitle`
+  command for records not yet merged); check the approaches an ADR lists
+  were really weighed in the legacy text, as two weren't and were cut; and Prettier on
+  `docs/decisions` reformats records of other areas, so format only the files written.

@@ -15,7 +15,7 @@ paths:
 - A part that must stay in view while its container scrolls (a search field) is `position: sticky`, on
   `backgroundColor='inherit'`.
 - A scroll area shows hairlines only where something stays put next to it, such as a sheet's header
-  (legacy 0022). Where nothing does (a sidebar, a menu, a page under a header that draws its own line),
+  (`docs/knowledge/design/controls.md`). Where nothing does (a sidebar, a menu, a page under a header that draws its own line),
   `ScrollContainer` takes `hideEdges`; otherwise its edge doubles the border beside it.
 - `body` is the root container, so container queries also work in popups (rendered at the end of the
   page) and in parts that span the page. Something that spans the page and has a popup (the builder's

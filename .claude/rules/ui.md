@@ -5,6 +5,8 @@ paths:
 
 # The builder's design system
 
+- How the chrome looks and behaves is in `docs/knowledge/design/`: read the brand and controls pages
+  before changing a component's look or behaviour (ADR-0005, ADR-0006).
 - Build interactive components on Base UI, wrapped in our own components and styled with the chrome's
   tokens (legacy 0003). Bonsai is the styling contract (tokens, Sprinkles, `Box`) and a reference for
   patterns; fork one of its components only where Base UI has no part. Never handroll what either
@@ -21,9 +23,9 @@ paths:
 - Parts of a field (an input and its buttons, a select and its ×) sit in one box from
   `Field/fieldStyles.ts`: `fieldBoxClass` brightens with hover, focus and press; `fieldButtonClass` is a
   square button behind a hairline that inherits the box's border colour. A group of options
-  (SegmentedControl) keeps a fixed frame instead (legacy 0022).
+  (SegmentedControl) keeps a fixed frame instead.
 - Form components are controlled: the page owns the value.
 - Put new shared pieces in `src/contexts` or `src/hooks`, never in a component's folder: components
   already import each other across folders, which risks circular imports.
 - For a new icon, add its Material Symbols name to `scripts/generate-icons.ts` and run
-  `npm run icons -w @mfdiy/ui` (weight 300, legacy 0022).
+  `npm run icons -w @mfdiy/ui` (weight 300).

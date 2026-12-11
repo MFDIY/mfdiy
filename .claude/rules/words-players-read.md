@@ -13,4 +13,5 @@ paths:
 - "Editor" never stands alone (legacy 0025).
 - Plain words, short sentences, British spelling.
 - A number and its unit written as text attach symbols and space words: `25%`, `90°`, but `4 s`,
-  `2 m/s`; a rate is `4/s` (legacy 0022). In the builder, write them with `withUnit`.
+  `2 m/s`; a rate is `4/s` (`docs/knowledge/design/numbers.md`). In the builder, write them with
+  `withUnit`.

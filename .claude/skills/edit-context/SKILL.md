@@ -53,7 +53,7 @@ paths:
 
 # Instruments
 
-- Read MFD tokens through `token()`, never `vars`: it follows the fallback chain (legacy 0022).
+- Read MFD tokens through `token()`, never `vars`: it follows the fallback chain (ADR-0007).
 - Size an MFD's parts in cells or units, never pixels, so the canvas matches the MFD at any zoom.
 ```
 
