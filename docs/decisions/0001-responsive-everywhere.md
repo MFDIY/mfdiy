@@ -1,26 +1,24 @@
 # 0001: Responsive everywhere, including the builder
 
-- **Status:** Accepted
-- **Date:** 2026-11-24
+<!-- legacy-redirect -->
 
-## Decision
+- **Status:** Superseded while the records move to `docs/adrs/` (ADR-0002)
+- **Full text:** [as of d15aac0](https://github.com/MFDIY/mfdiy/blob/d15aac0282157422a2eb2abbfbc5619cb24f01b3/docs/decisions/0001-responsive-everywhere.md)
 
-1. **Built MFDs work on any screen size.** A layout must render correctly on a phone, a tablet, a desktop monitor, a small square panel in a sim pit, or a Raspberry Pi touchscreen.
-2. **The builder works on any screen size too.** Creating and editing an MFD, including drag-and-drop and resizing widgets, must be usable on touch devices and small screens, not only on a desktop with a mouse.
+Code may still cite this number until the citations are updated. Every part of this record now lives in the place named beside it:
 
-## Why
-
-People will build on whatever device is nearest: often the same tablet or phone that will become the MFD. A builder that only works on a desktop would force a round trip between devices for every tweak.
-
-## Consequences
-
-- Layouts are stored in **relative units** (grid cells, fractions, aspect ratio), never absolute pixels.
-- Drag, drop and resize use **Pointer Events** (one code path for mouse, touch and pen). The native HTML5 Drag and Drop API is out because it doesn't work on touch.
-- Handles and hit targets must be touch-sized, and resizing can't depend on hover.
-- Every drag or resize needs a **non-drag alternative** (keyboard, or numeric inputs in a properties panel) for accessibility and for precise placement on small screens.
-- Editing on a small screen will probably need a different interaction mode from desktop, for example "select, then adjust" rather than freeform dragging. Design the builder interaction model with small screens first, then scale up.
-
-## Resolved questions
-
-- **One layout that adapts, or several per target?** One stretching grid per page, with optional orientation variants later. See 0006.
-- **Previewing other screen sizes while editing:** the builder has a preview switcher. See 0006 and 0008.
+| Was                                             | Now                                                                                                                                                                                                                 |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Decision                                        |                                                                                                                                                                                                                     |
+| ↳ Built MFDs work on any screen size            | [ADR-0023](../adrs/ADR-0023-give-a-profile-the-shape-of-its-screen.md), [Showing a profile → Fitting the screen](../knowledge/app/showing-a-profile.md#fitting-the-screen)                                          |
+| ↳ The builder works on any screen size too      | [ADR-0021](../adrs/ADR-0021-make-the-builder-work-on-phones-and-tablets-as-well-as.md)                                                                                                                              |
+| Why                                             | [ADR-0021](../adrs/ADR-0021-make-the-builder-work-on-phones-and-tablets-as-well-as.md)                                                                                                                              |
+| Consequences                                    |                                                                                                                                                                                                                     |
+| ↳ Layouts in relative units                     | [ADR-0021](../adrs/ADR-0021-make-the-builder-work-on-phones-and-tablets-as-well-as.md), [Shapes and grids → A grid per page](../knowledge/builder/shapes-and-grids.md#a-grid-per-page)                              |
+| ↳ Pointer Events; no HTML5 drag and drop        | [ADR-0025](../adrs/ADR-0025-build-dragging-and-resizing-on-pointer-events-in-our-own.md)                                                                                                                            |
+| ↳ Touch-sized handles; nothing depends on hover | [Adding and arranging widgets → Built for fingers first](../knowledge/builder/arranging-widgets.md#built-for-fingers-first)                                                                                         |
+| ↳ A non-drag alternative                        | [Adding and arranging widgets → Move and resize](../knowledge/builder/arranging-widgets.md#move-and-resize)                                                                                                         |
+| ↳ Small screens first; select, then adjust      | [ADR-0021](../adrs/ADR-0021-make-the-builder-work-on-phones-and-tablets-as-well-as.md), [Adding and arranging widgets → Built for fingers first](../knowledge/builder/arranging-widgets.md#built-for-fingers-first) |
+| Resolved questions                              |                                                                                                                                                                                                                     |
+| ↳ One layout that adapts                        | [ADR-0023](../adrs/ADR-0023-give-a-profile-the-shape-of-its-screen.md), [Shapes and grids → One layout per page](../knowledge/builder/shapes-and-grids.md#one-layout-per-page)                                      |
+| ↳ Previewing other screen sizes                 | [Shapes and grids → A profile has a shape](../knowledge/builder/shapes-and-grids.md#a-profile-has-a-shape), Issue [#77](https://github.com/MFDIY/mfdiy/issues/77): postponed                                        |

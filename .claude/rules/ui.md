@@ -11,6 +11,8 @@ paths:
   tokens (legacy 0003). Bonsai is the styling contract (tokens, Sprinkles, `Box`) and a reference for
   patterns; fork one of its components only where Base UI has no part. Never handroll what either
   solves.
+- How `PanelLayout`, `PanelTask` and `Sheet` place the builder's panels is in
+  `docs/knowledge/builder/panels-and-sheets.md`.
 - Style Base UI's parts with `className={designSystem({ … })}`, or a function of the part's state
   (`state => designSystem({ backgroundColor: state.highlighted ? 'hover' : 'transparent' })`), so they
   reuse Sprinkles' classes. A `.css.ts` is only for what Sprinkles can't express, such as Base UI's CSS

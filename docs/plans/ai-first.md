@@ -20,8 +20,9 @@ first session not done in the table below). The session then:
    whenever its output needs correcting.
 4. Agrees with the maintainer before recording any decision, and proposes before restructuring
    (areas in S4–S8 are proposed first).
-5. Before finishing: ticks the session's criteria here, adds a line to the log, and says in the pull
-   request which session it completes.
+5. Before finishing: ticks the session's criteria here, marks the session Done and the next one Next
+   (never "pending merge": the file should be right once the pull request merges), adds a line to the
+   log, and says in the pull request which session it completes.
 
 Sessions after S2 assume the previous session's pull request has merged. **S2 must run in the
 maintainer's own Claude Code**, as it reads their personal memory.
@@ -42,20 +43,20 @@ maintainer's own Claude Code**, as it reads their personal memory.
 
 ## Sessions
 
-| Session | What                                              | Status              |
-| ------- | ------------------------------------------------- | ------------------- |
-| S1      | The writing skills, then the first records        | Done                |
-| S2      | `edit-context`, then rules and a slim `CLAUDE.md` | Done                |
-| S3      | Workflow skills and the context check             | Done                |
-| S4      | Knowledge: themes and tokens                      | Done                |
-| S5      | Knowledge: widgets                                | Done, pending merge |
-| S6      | Knowledge: the builder                            | Next                |
-| S7      | Knowledge: bridge, app and display                |                     |
-| S8      | Knowledge: product, beta and site                 |                     |
-| S9      | Domain skills                                     |                     |
-| S10     | Ready for contributors                            |                     |
-| S11     | Sessions without memory                           |                     |
-| S12     | Update citations and remove redirects             |                     |
+| Session | What                                              | Status |
+| ------- | ------------------------------------------------- | ------ |
+| S1      | The writing skills, then the first records        | Done   |
+| S2      | `edit-context`, then rules and a slim `CLAUDE.md` | Done   |
+| S3      | Workflow skills and the context check             | Done   |
+| S4      | Knowledge: themes and tokens                      | Done   |
+| S5      | Knowledge: widgets                                | Done   |
+| S6      | Knowledge: the builder                            | Done   |
+| S7      | Knowledge: bridge, app and display                | Next   |
+| S8      | Knowledge: product, beta and site                 |        |
+| S9      | Domain skills                                     |        |
+| S10     | Ready for contributors                            |        |
+| S11     | Sessions without memory                           |        |
+| S12     | Update citations and remove redirects             |        |
 
 ### S1. The writing skills, then the first records
 
@@ -123,7 +124,7 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S8      | Product, beta and site  | 0011–0017, 0020, 0025, 0029                                                   |
 
 For each, following `write-adr`'s `references/legacy-redirect.md` (the boxes are ticked once S8 is done; S4
-and S5 have done every one):
+to S6 have done every one):
 
 - [ ] Propose the area's new ADRs and knowledge pages, and which old section goes where; the
       maintainer agrees before anything is written.
@@ -166,8 +167,7 @@ and S5 have done every one):
 - [ ] A script lists every citation of a legacy record and suggests its target from the redirect
       tables and the file's area; Claude settles the ambiguous ones by reading the code.
 - [ ] No code or doc cites a legacy record; `check:context` now fails on one.
-- [ ] The redirects are deleted (git keeps them), or moved to a `superseded` folder in `docs/decisions/` if outside
-      links matter.
+- [ ] The redirects are deleted (git keeps them).
 - [ ] `docs/decisions/` and the legacy notes in the skills, `CLAUDE.md` and the indexes are gone.
 
 ## Log
@@ -223,3 +223,13 @@ and S5 have done every one):
   learned that issue links must be full addresses. In review, the maintainer set the issue format:
   the problem, then what success looks like, checkable by anyone, with no fix in either, to avoid the
   X/Y problem; ideas for a fix are comments. All ten issues were rewritten to it. Moving `docs/roadmap.md` to GitHub joins S10.
+- **S6** (2026-12-11): the builder. Eight knowledge pages in `docs/knowledge/builder/` and the first in
+  `docs/knowledge/app/` (showing a profile, which S7's area joins), ADR-0021 to ADR-0030, legacy 0001,
+  0006, 0007, 0008, 0009, 0023, 0024 and 0026 as redirects, issues #77 to #81 under a new
+  `area: builder` label, the `builder` rule pointing at the pages and a new `app` rule. Proposed with
+  ten ADRs, agreed as proposed; the design (panels, pan and zoom, adding a widget as a type first) went
+  on pages. A subagent checked the pages against the code and found seven wrong claims, among them
+  points the records had drifted from (the new-profile dialog's theme step, undo and redo at the top
+  of ☰ on a phone, Delete and Backspace removing the selection, Reset only for number signals) and a
+  mitigation in ADR-0025 claiming tests that don't exist. Learned: write a session's status as Done,
+  never "pending merge", so the plan is right once its pull request merges (added to Resuming).

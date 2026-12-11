@@ -16,14 +16,15 @@ next piece with the maintainer.
    generated from the installed game; a real frame is still needed for units and the order of shield
    faces ([research](research/star-citizen-telemetry.md)). Also not built: `mfdiy.local` and the device
    setup guides.
-2. **Profile editor**, limited to what 0020 lists.
-   - The properties panel's looks are still to be worked out with the maintainer (0023).
+2. **Profile editor**, limited to what 0020 lists ([the builder's pages](knowledge/README.md#the-builder)).
+   - The properties panel's looks are still to be worked out with the maintainer
+     ([The properties panel](knowledge/builder/properties-panel.md)).
    - The widget redesign goes on with the maintainer, one widget at a time
      ([widgets](knowledge/widgets/widget-types.md)).
-   - Not built yet from 0008: a keyboard shortcut that focuses the library's search; dragging from the
-     library on touch (long-press). Postponed: a split Save button.
-   - On trial: the one-row header on phones; the exit's place, ☰, and double-tapping to enter and leave
-     a shared subgrid; any tap in the app engaging the screen.
+   - Open issues: [#77](https://github.com/MFDIY/mfdiy/issues/77) to
+     [#81](https://github.com/MFDIY/mfdiy/issues/81). Postponed: a split Save button.
+   - On trial (each page's On trial section): the one-row header on phones; the exit's place, ☰, and
+     double-tapping to enter and leave a shared subgrid; any tap in the app engaging the screen.
 3. **Windows download and QR code.** Built; waiting on the maintainer's checks (below). The download is a
    zip for now; a single `.exe` comes later (0003).
 4. **Starter profiles and standard themes.** Which fonts ship isn't chosen: all ten candidates are

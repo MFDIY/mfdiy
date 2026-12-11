@@ -92,7 +92,7 @@ Storybook.
   in that colour and warning dimmed. It blinks ([How widgets show alerts](alerts.md)).
 - Where a theme fills what warns (`warning.fill`), warning fills the whole bar as critical does, with
   everything on it in `status.warning.text`.
-- The colours follow the binding's state, so Hold alert for steadies them (legacy 0023).
+- The colours follow the binding's state, so Hold alert for steadies them ([Connecting data and alerts](../builder/connecting-data.md#hold-alert-for)).
 
 ### Cost
 

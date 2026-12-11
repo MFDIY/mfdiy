@@ -19,7 +19,7 @@ States Filled, Long Legends) in the instruments' Storybook.
 
 - **On an on/off signal**, it's lit while the signal is on (`light.on`).
 - **On a number**, it's off while the value is normal, and at warning or critical by the binding's
-  alerts (legacy 0023; `lightState`).
+  alerts ([Connecting data and alerts](../builder/connecting-data.md); `lightState`).
 
 ### A lit legend, not a lit lens
 
