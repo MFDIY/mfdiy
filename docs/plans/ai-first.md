@@ -42,9 +42,9 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | Session | What                                              | Status              |
 | ------- | ------------------------------------------------- | ------------------- |
 | S1      | The writing skills, then the first records        | Done                |
-| S2      | `edit-context`, then rules and a slim `CLAUDE.md` | Done, pending merge |
-| S3      | Workflow skills and the context check             | Next                |
-| S4      | Knowledge: themes and tokens                      |                     |
+| S2      | `edit-context`, then rules and a slim `CLAUDE.md` | Done                |
+| S3      | Workflow skills and the context check             | Done, pending merge |
+| S4      | Knowledge: themes and tokens                      | Next                |
 | S5      | Knowledge: widgets                                |                     |
 | S6      | Knowledge: the builder                            |                     |
 | S7      | Knowledge: bridge, app and display                |                     |
@@ -96,16 +96,16 @@ maintainer's own Claude Code**, as it reads their personal memory.
 
 ### S3. Workflow skills and the context check
 
-- [ ] `start-work` (fetch, compare with `main`, worktree or fork branch, `npm ci`),
+- [x] `start-work` (fetch, compare with `main`, worktree or fork branch, `npm ci`),
       `create-pull-request` (description template, records it adds, stories touched, attribution),
       `compare-looks` (a temporary prop and a Compare story, removed once the maintainer chooses),
       `detect-drift` (rules, skills, pages and records against the code). `verify` trimmed; checking
       motion on a second Storybook port joins it.
-- [ ] `npm run check:context`: fails on broken links, paths in backticks that don't exist, `paths:`
+- [x] `npm run check:context`: fails on broken links, paths in backticks that don't exist, `paths:`
       and `code:` globs that match nothing, a stale ADR index, budgets exceeded, and `ADR-NNNN`
       citations that don't exist; warns on citations of superseded records. Runs in lint-staged and
       `verify`.
-- [ ] Every skill description says when to use it and names its confusable siblings, in about 300
+- [x] Every skill description says when to use it and names its confusable siblings, in about 300
       characters at most.
 
 ### S4–S8. The knowledge base, one area per session
@@ -157,7 +157,7 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
 - [ ] A script lists every citation of a legacy record and suggests its target from the redirect
       tables and the file's area; Claude settles the ambiguous ones by reading the code.
 - [ ] No code or doc cites a legacy record; `check:context` now fails on one.
-- [ ] The redirects are deleted (git keeps them), or moved to `docs/decisions/superseded/` if outside
+- [ ] The redirects are deleted (git keeps them), or moved to a `superseded` folder in `docs/decisions/` if outside
       links matter.
 - [ ] `docs/decisions/` and the legacy notes in the skills, `CLAUDE.md` and the indexes are gone.
 
@@ -174,3 +174,12 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
   `.claude/settings.json` itself, as it allows commands and runs a hook; the maintainer added it.
   Rules can't load by who runs the session, so "working with the maintainer" became neutral
   `contributing` rules that name a code owner, and the maintainer's working style went back to memory.
+- **S3** (2026-12-11): `edit-context` gained "Writing a skill" and `npm run check:context` (in
+  lint-staged on every commit, 0.3 s), then `start-work`, `create-pull-request` (with
+  `scripts/pr-facts.ts`), `compare-looks` and `detect-drift`; `verify` from 9.6 KB to 8.1 KB with
+  motion, hover and press on a second Storybook port, its pitfalls and dependencies in `references/`;
+  every description under 300 characters, naming its siblings. Learned: the citation check must see
+  untracked files (a commit's new files aren't tracked yet), and paths git ignores
+  (`.claude/worktrees/`) can't be checked; code in Markdown marks an example, so made-up citations
+  go in code. `detect-drift` tried on the rules (every name they cite exists; no personal paths);
+  `compare-looks` not yet tried, as no look was in question.

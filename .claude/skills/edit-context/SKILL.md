@@ -1,6 +1,6 @@
 ---
 name: edit-context
-description: Decide where project context goes and write it there, rules above all. Use whenever Claude got something wrong, after a correction, to add or change a rule in `.claude/rules/` or `CLAUDE.md`, or to ask "where does this go?". For decisions use `write-adr`; for how a part works now, `write-knowledge-page`.
+description: Decide where project context goes and write it: rules, skills, `CLAUDE.md`, budgets, the context check. Use after Claude got something wrong or was corrected, or to ask "where does this go?". Decisions: `write-adr`; how a part works: `write-knowledge-page`; prose against code: `detect-drift`.
 argument-hint: '[where "<convention or correction>" | rule <topic> | budget]'
 ---
 
@@ -83,7 +83,25 @@ context lives, the layout of the workspaces and the everyday commands. Nothing e
 in `.claude/rules/`), no status, no feature descriptions. A command only one area uses goes to that
 area's rule or skill.
 
-## 4. Budgets
+## 4. Writing a skill
+
+A skill is a procedure Claude follows step by step: `.claude/skills/<verb-noun>/SKILL.md`, named for
+what it does (`write-adr`, `start-work`), with `name`, `description` and, if it takes arguments,
+`argument-hint` in its front matter.
+
+- **The description picks the skill.** Claude chooses a skill from its description alone, so in at
+  most 300 characters say what it does, when to use it (the requests and moments that should load
+  it), and which sibling to use instead for nearby work ("Not for X: that's `y`").
+- **Steps in order**, as numbered sections, with commands that run as written from the repository
+  root, and a checklist at the end.
+- **Scripts for the mechanical steps** in `scripts/`, in TypeScript that Node runs as is
+  (`node <script>.ts`), printing what they did and exiting with 1 on failure. Parts read only now
+  and then go in `references/`, linked with when to read them.
+- **Point, don't copy.** A skill says how; the rule says must, the page says what is. Link them.
+- **Build the skill before its output**, then make the output with it, and fix the skill whenever
+  its output needs correcting.
+
+## 5. Budgets and the context check
 
 | What                                                           | Budget              |
 | -------------------------------------------------------------- | ------------------- |
@@ -91,11 +109,18 @@ area's rule or skill.
 | Loaded in every session: `CLAUDE.md` and rules with no `paths` | under 10 KB         |
 | One scoped rule                                                | about 3 KB at most  |
 | A skill's `SKILL.md`                                           | about 10 KB at most |
+| A skill's description                                          | 300 characters      |
 | A knowledge page                                               | about 1,200 words   |
 
-Check them, and which rules a file loads, with the script:
+`npm run check:context` checks the budgets and everything else mechanical (links, paths in
+backticks, globs, citations, the ADR index; the script's header lists them), and runs on every
+commit. In Markdown it reads code, fenced or in backticks, as an example and skips its links and
+citations: cite records and link pages as plain text, and put made-up ones in code.
+
+One check at a time:
 
 ```sh
+node .claude/skills/edit-context/scripts/context.ts check           # everything: what check:context runs
 node .claude/skills/edit-context/scripts/context.ts budget          # sizes against the budgets; fails if over
 node .claude/skills/edit-context/scripts/context.ts match <file>…   # the rules that load for these files
 node .claude/skills/edit-context/scripts/context.ts unmatched       # globs in rules that match no tracked file
@@ -104,12 +129,15 @@ node .claude/skills/edit-context/scripts/context.ts unmatched       # globs in r
 Over budget means something is in the wrong layer: move detail to a page or skill, scope a rule more
 tightly, or merge two rules that say the same thing. Don't trim words until the meaning goes.
 
-## 5. Personal memory
+What the check can't see (a renamed export, a claim the code no longer bears out) is the
+`detect-drift` skill's job.
+
+## 6. Personal memory
 
 Personal memory loads only on one machine, so a contributor's session never sees it. Keep there what
 must stay private, and one person's way of working (how they like to decide, review or be shown
-things): it isn't a convention for everyone, and a rule would impose it on every contributor. When a memory turns out to be a shared convention, write it as a rule (or put
-it in its home from section 1), then tell the maintainer which memory it replaces so they can delete it
+things): it isn't a convention for everyone, and a rule would impose it on every contributor. When a
+memory turns out to be a shared convention, write it as a rule (or put it in its home from section 1), then tell the maintainer which memory it replaces so they can delete it
 once the change has merged.
 
 ## After editing
@@ -118,7 +146,6 @@ once the change has merged.
 - [ ] Every file, export, story and record a rule names exists (`git grep` for each); paths are given
       from the repository root or from the package the rule is scoped to.
 - [ ] Text moved to another folder has its relative links fixed, and nothing else in it changed.
-- [ ] `budget` passes, `unmatched` lists nothing new, and `match` loads the new rule for a file it
-      should cover.
+- [ ] `npm run check:context` passes, and `match` loads a new rule for a file it should cover.
 - [ ] `npx prettier --write` on the files you wrote.
 - [ ] The pull request says which correction or convention each change carries.

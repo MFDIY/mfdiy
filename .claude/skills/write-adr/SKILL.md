@@ -1,6 +1,6 @@
 ---
 name: write-adr
-description: Write an architecture decision record (ADR) in `docs/adrs/`: "record that we decided X", "why we picked X over Y", supersede or deprecate a record, or turn a legacy `docs/decisions` record into a redirect. Use instead of writing a record by hand. Not for how something works now: that's `write-knowledge-page`.
+description: Write an architecture decision record in `docs/adrs/`: "record that we decided X", "why X over Y", supersede or deprecate one, or turn a legacy `docs/decisions` record into a redirect. Use instead of writing one by hand. How a part works now: `write-knowledge-page`; rules: `edit-context`.
 argument-hint: '[new "<decision>" | supersede <N> | deprecate <N> | legacy <old number>]'
 ---
 

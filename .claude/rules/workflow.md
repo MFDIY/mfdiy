@@ -1,9 +1,10 @@
 # Workflow
 
 - Before starting work, run `git fetch origin` and branch from the fresh `origin/main`, in a worktree or
-  a fork (ADR-0003). Rebase a branch made from a stale base before building further.
-- Every change lands through a pull request, merged with a merge commit. Never push to `main` or
-  force-push.
+  a fork (ADR-0003, the `start-work` skill). Rebase a branch made from a stale base before building
+  further.
+- Every change lands through a pull request (the `create-pull-request` skill), merged with a merge
+  commit. Never push to `main` or force-push.
 - Merge only when the person you're working with asks. A contributor's pull request first needs an
   approving review from a code owner (`.github/CODEOWNERS`); a code owner's own can't be approved on
   GitHub, so their asking is the approval. Agreeing a direction isn't approving what was built: leave

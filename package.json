@@ -20,6 +20,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
+    "check:context": "node .claude/skills/edit-context/scripts/context.ts check",
     "dev": "run-p dev:bridge dev:app",
     "dev:app": "npm run dev -w @mfdiy/app",
     "dev:bridge": "npm run dev -w @mfdiy/bridge",

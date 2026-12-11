@@ -1,6 +1,6 @@
 ---
 name: write-knowledge-page
-description: Write or update a knowledge page in `docs/knowledge/`: how a part of MFDIY works now, what's on trial and what's still open. Use when behaviour changes, instead of adding current-state notes to CLAUDE.md, a rule or a record. Not for why something was decided: that's `write-adr`.
+description: Write or update a knowledge page in `docs/knowledge/`: how a part of MFDIY works now, what's on trial, what's open. Use when behaviour changes, instead of status notes in `CLAUDE.md`, a rule or a record. Why it was decided: `write-adr`; checking pages against code: `detect-drift`.
 argument-hint: '[<area>/<topic> | update <page>]'
 ---
 
