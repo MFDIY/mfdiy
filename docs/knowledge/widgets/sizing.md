@@ -84,8 +84,8 @@ Each step only when the one before isn't enough (`fitHorizontalBar` in `barFit.t
 
 Steps 2 to 4 come in once the track would be thinner than two lanes. **The step is the same at any
 size**: the Bar measures its room inside its outline in the page's cells, which is the same at any
-size, so the canvas shows what the MFD will. A new Bar (5 × 3) with end labels, a band and a range
-shows its value on the top line; without them, under it. See `Primitives/Bar` → Collapsing, One Line.
+size, so the canvas shows what the MFD will. A new Bar (5 × 3 cells) keeps its value under the top line,
+even with end labels, a band and a range (`barFit.test.ts`). See `Primitives/Bar` → Collapsing, One Line.
 
 ### A narrow vertical Bar turns
 

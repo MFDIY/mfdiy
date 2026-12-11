@@ -62,9 +62,14 @@ All within the corner box, with nothing solid beyond it (only glows):
 - **Unavailable** (not connected, not in the game's list of actions, a deleted page): the corners hide,
   while the widget's data stays as it is, since it's still true. Pressing it shows it refused, without
   sending it.
-- **Reduced motion:** the rim is still, and nothing pulses.
+- **Reduced motion:** no ripple; the rim is still, nothing pulses, and an accepted rim holds until the
+  answer clears.
+- **Page actions** never wait for an answer: a page button ripples and the page changes. A page button
+  sets `aria-current` while its page is shown (`current`), which changes nothing visible; its Light's
+  binding shows it.
 
-The ripple and rim take `TRANSITION_MS` and its multiples, which no theme changes
+The ripple takes twice `TRANSITION_MS`; the rim has fixed timings of its own (in `Pressable.css.ts`).
+No theme changes either
 ([ADR-0010](../../adrs/ADR-0010-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)).
 
 ### Page buttons

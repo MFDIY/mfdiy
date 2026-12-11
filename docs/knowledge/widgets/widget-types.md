@@ -42,8 +42,22 @@ The types built:
 - **[Readout](readout.md):** a value as a number or text, with a unit and an optional history.
 - **[Bar](bar.md):** a linear gauge: how much of its range a value uses, at a glance.
 
-A new widget is 5 × 3 cells (`defaultSize`). An option offered only while a widget has no action
+A new widget takes 5/24 × 3/16 of the page (`defaultSize`): 5 × 3 cells on a new page's grid. An option offered only while a widget has no action
 says so (`withoutAction`), and the properties panel hides it otherwise.
+
+### What a new widget's primitive does
+
+The four primitives meet the same contract, which a new one follows:
+
+- It draws inside `Frame`, which clips everything at the widget's border, so a ripple or a glow never
+  sticks out.
+- It joins the blink while critical (`useBlink`) and sets the blink's steps and its outline from its
+  own tokens ([How widgets show alerts](alerts.md), [Sizing and fitting](sizing.md)).
+- It sets its pressable corner box to its own outline's width (a `globalStyle` on `pressable`, as in
+  `Light.css.ts`), so a press's ripple stays inside the outline.
+- Its manifest's `tokens` list every token it reads: the theme editor and the overrides offer those.
+- Unset options come from the manifest's `default`, and a stored value of the wrong type is ignored
+  (`readOption`); the primitive's own fallback matches the manifest's default.
 
 ### In the widget library
 

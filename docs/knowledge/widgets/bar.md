@@ -60,7 +60,7 @@ Storybook.
 - **The track grows into what isn't shown:** without a recent range or alerts, their lane goes and the
   track takes its room, as it takes the end labels' rows without ends. Bars of one size are as thick as
   each other while they show the same parts.
-- **The empty track** is `bar.track`, falling back to `primary.3`, a step brighter than off.
+- **The empty track** is `bar.track`, falling back to the semantic `track` (`accent.3`).
 - **As round as the theme:** the tracks take `bar.track.radius`, and the fill's leading end
   `bar.fill.radius`, which falls back to the track's, which falls back to `radius`. The fill starts
   square at zero's cut. The recent range takes `bar.range.radius`, and each alert's part

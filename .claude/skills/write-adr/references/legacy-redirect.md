@@ -17,11 +17,15 @@ updated in a later session.
    `write-adr`'s "Is it worth a record?". Wait for agreement.
 3. **Write the knowledge pages** (`write-knowledge-page`), then **the ADRs** (this skill), so each ADR's
    Knowledge line can link to pages that exist.
-4. **Check every settled point** of the old text against its new home, in a checklist in the PR
+4. **Check the pages against the code**, in a general-purpose subagent that reports only wrong or
+   unsupported claims, with file and line: a legacy record drifts from the code it describes (a
+   token's fallback, a default, which step a widget takes), and its wording carries the drift into
+   the pages. Fix them before the redirect, as its rows link to the pages' sections.
+5. **Check every settled point** of the old text against its new home, in a checklist in the PR
    description. Nothing settled may be dropped silently; if something is deliberately left out (it no
    longer holds, it was never built), say so in the checklist.
-5. **Turn each old record into a redirect** (below).
-6. Don't change code citations in these sessions; that is a session of its own.
+6. **Turn each old record into a redirect** (below).
+7. Don't change code citations in these sessions; that is a session of its own.
 
 ## Writing the redirect
 

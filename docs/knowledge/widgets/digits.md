@@ -50,8 +50,9 @@ A fast drum blurs, only vertically, by how fast it rolls:
   however often it changes, while a large swing back blurs like any fast roll.
 - The blur holds while the drum keeps rolling and fades as it stops (`transitionend`), never by
   restarting a fade with every number, which triples the time spent on styles.
-- On by default, at the strength chosen in `drumBlur.ts`. With reduced motion the blurred layer isn't
-  drawn at all.
+- Always on, except with reduced motion, where the blurred layer isn't drawn at all. Its strength is
+  set where the strips are drawn (`packages/instruments/scripts/generate-drum-blur.ts`), and the
+  levels' opacities in `Digits.css.ts`; `drumBlur.ts` is generated.
 
 ### Decimals
 

@@ -48,7 +48,7 @@ Steady numbers section of the properties panel (`SteadyFields`).
 - **Never averages or smooths**: that lags exactly when it matters, and shows a number that isn't the
   current one.
 - **Alerts are judged on the value itself**, never on the number shown, so warning and critical come
-  on at once. The properties panel says so under the alerts once either setting is on.
+  on at once. The Steady numbers section of the properties panel says so.
 - **A Bar's fill always follows the value itself**; only its number is steadied.
 
 ### Where it happens

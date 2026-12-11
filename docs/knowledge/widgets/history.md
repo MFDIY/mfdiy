@@ -23,7 +23,8 @@ Readout draws a trace behind its value; a Bar, a recent range beside it ([The Ba
 
 ### The window
 
-**History**, an option per input (`history` on the binding, under Data, `HistoryFields`): **Off**,
+**History**, an option per input (`history` on the binding), in the History section of the input's tab in the
+properties panel (`HistoryFields`): **Off**,
 **10 s**, **30 s**, **1 min** or **5 min**. Fixed windows, each answering its own question: what's
 happening now (10 s: G-force and speed while manoeuvring), a short trend (30 s: shields recharging),
 one engagement or approach (1 min), slow drift (5 min: quantum fuel, coolers). Nothing past 5 min:
