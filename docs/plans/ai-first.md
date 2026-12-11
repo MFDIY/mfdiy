@@ -43,9 +43,9 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | ------- | ------------------------------------------------- | ------------------- |
 | S1      | The writing skills, then the first records        | Done                |
 | S2      | `edit-context`, then rules and a slim `CLAUDE.md` | Done                |
-| S3      | Workflow skills and the context check             | Done, pending merge |
-| S4      | Knowledge: themes and tokens                      | Next                |
-| S5      | Knowledge: widgets                                |                     |
+| S3      | Workflow skills and the context check             | Done                |
+| S4      | Knowledge: themes and tokens                      | Done, pending merge |
+| S5      | Knowledge: widgets                                | Next                |
 | S6      | Knowledge: the builder                            |                     |
 | S7      | Knowledge: bridge, app and display                |                     |
 | S8      | Knowledge: product, beta and site                 |                     |
@@ -119,7 +119,8 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S7      | Bridge, app and display | 0003, 0004, 0005, 0010, 0019, 0021; `docs/research/star-citizen-telemetry.md` |
 | S8      | Product, beta and site  | 0011–0017, 0020, 0025, 0029                                                   |
 
-For each, following `write-adr`'s `references/legacy-redirect.md`:
+For each, following `write-adr`'s `references/legacy-redirect.md` (the boxes are ticked once S8 is done; S4
+has done every one):
 
 - [ ] Propose the area's new ADRs and knowledge pages, and which old section goes where; the
       maintainer agrees before anything is written.

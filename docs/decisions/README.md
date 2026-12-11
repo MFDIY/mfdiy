@@ -8,7 +8,7 @@ ADR, and the legacy record gets a "Partly superseded" line under its title (see 
 Code cites them by bare number (`0018`) until every area has moved.
 
 - [0001: Responsive everywhere, including the builder](0001-responsive-everywhere.md)
-- [0002: Deep theming and customisation from day one](0002-themable-from-day-one.md)
+- [0002: Deep theming and customisation from day one](0002-themable-from-day-one.md) (moved)
 - [0003: Tech stack and styling architecture](0003-tech-stack.md)
 - [0004: Reaching the bridge on the local network](0004-local-network-access.md)
 - [0005: Keeping the display awake](0005-keeping-the-display-awake.md)
@@ -28,11 +28,11 @@ Code cites them by bare number (`0018`) until every area has moved.
 - [0019: Saving profiles](0019-saving-profiles.md)
 - [0020: What the first public beta contains](0020-launch-mvp.md)
 - [0021: Testing and visual regression](0021-testing.md)
-- [0022: One design language for the brand and the MFDs](0022-one-design-language.md)
+- [0022: One design language for the brand and the MFDs](0022-one-design-language.md) (moved)
 - [0023: The properties panel](0023-properties-panel.md)
 - [0024: Panning and zooming the canvas](0024-canvas-pan-and-zoom.md)
 - [0025: Vocabulary](0025-vocabulary.md)
 - [0026: Shared subgrids](0026-shared-subgrids.md)
-- [0027: Which theme is shown](0027-which-theme-is-shown.md)
-- [0028: The theme editor](0028-theme-editor.md) (Proposed)
+- [0027: Which theme is shown](0027-which-theme-is-shown.md) (moved)
+- [0028: The theme editor](0028-theme-editor.md) (moved)
 - [0029: Email signup for the beta](0029-beta-email-signup.md)
