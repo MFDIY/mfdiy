@@ -40,7 +40,8 @@ node .claude/skills/create-pull-request/scripts/pr-facts.ts
 
 It lists the branch's commits and its files by kind against `main`: records added or changed,
 knowledge pages, context (rules, skills, `CLAUDE.md`, the roadmap), stories, baselines by story
-name, dependencies, and anything not yet committed. Every line it prints belongs in the description.
+name, `package.json` files, and anything not yet committed. Every line it prints belongs in the
+description.
 
 ## 4. The description
 

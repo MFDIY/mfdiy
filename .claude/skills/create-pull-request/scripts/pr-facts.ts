@@ -7,7 +7,7 @@
  *
  * A base or head given (a stacked branch, a past change) replaces `main` and `HEAD`.
  * Prints the commits, then the files that change by kind: records, knowledge pages, context, stories,
- * screenshot baselines (as story names) and dependencies. Uncommitted changes are listed as a warning.
+ * screenshot baselines (as story names) and `package.json` files. Uncommitted changes are listed as a warning.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -81,7 +81,7 @@ section(
   )
 );
 section(
-  'Dependencies',
+  'Packages: say whether dependencies changed or only scripts',
   listed(path => /(^|\/)package(-lock)?\.json$/.test(path))
 );
 
