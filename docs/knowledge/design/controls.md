@@ -19,8 +19,7 @@ look they share is [the brand](brand.md).
 - **One control size.** Buttons, fields and every other control share one height (`size.control`), so
   they always line up, larger on touch screens than with a mouse. Button has no `size` prop.
 - **Variants only when a screen needs them.** Button: `default` (a hairline outline), `primary` (solid,
-  inverted), `quiet` (no outline) and `danger` (critical). Text: `label` (uppercase, tracked), `body`,
-  `value` and `heading`, setting type only; colour is a separate prop.
+  inverted), `quiet` (no outline) and `danger` (critical). Text: `label` (uppercase, tracked), `body`, `value`, `heading` and `display` (the landing page's headline), setting type only; colour is a separate prop.
 
 ### States
 

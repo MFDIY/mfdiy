@@ -62,7 +62,7 @@ and a revision (`apps/bridge/src/themeLibrary.ts`); standard themes are never st
 every one of the player's themes in full, on connecting and whenever one changes (the `themes` message),
 as any MFD may wear one. Requests are `theme-create`, `theme-save` (renaming is a save) and
 `theme-delete`, refused when made to an older revision, as a profile's are. The app holds them in its
-`DocumentStore` (`useThemes`).
+`DocumentStore` (`useThemes`, from `DocumentsProvider`).
 
 New and Duplicate make the theme on the bridge at once and open it, as New profile does; one
 abandoned stays until it's deleted.
@@ -71,7 +71,7 @@ abandoned stays until it's deleted.
 
 - **The theme editor's header** (`ThemeEditorHeader`) is one row, like the profile editor's: the
   logomark in the theme's accent, the theme's name (which renames it, saved by Save like any change),
-  undo, redo, **Save** (in the accent while there's something to save), a menu (☰) with **Import** and
+  undo, redo, **Save** (primary while there's something to save), a menu (☰) with **Import** and
   **Export** (and undo and redo on a phone), and an exit (×) back to Themes.
 - **Saved explicitly**, as profiles are. Leaving with unsaved changes asks Save, Discard or Keep editing;
   a save refused because the theme changed or was deleted on another device offers Save as new,

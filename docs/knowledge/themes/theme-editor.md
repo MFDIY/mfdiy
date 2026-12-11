@@ -23,9 +23,7 @@ where it opens from, and how themes are made, kept and saved, is in
 ### One column on every device
 
 The theme editor is one column as wide as the narrowest phone supported (`size.column`, padding
-included), so it's laid out the same everywhere. Where two columns fit (`size.columns`), each
-section's head (its title, widget and drawing) sits in a column of its own beside its fields, a third
-of the width, and stays in view while the section's fields scroll.
+included), so it's laid out the same everywhere. From 700 px of width (`ThemePanel.css.ts`), each section's head (its title, widget and drawing) sits in a column of its own beside its fields, a panel wide and a third of the rest, and stays in view while the section's fields scroll.
 
 ### Sections build up the theme
 
@@ -61,8 +59,7 @@ gives a theme its identity to what refines it:
 A section's widget is drawn as it looks on the reference screen ([Theme values](values.md)), the same
 on every device, so a theme looks the same while it's made on a phone or a PC. It's never magnified,
 which would show its labels larger than they can be; it's given as many cells as fit the narrowest
-column instead (`SPECIMEN_SIZE`), the same for every widget so they compare. Where a widget has a
-critical state, the section shows it at rest over it at critical, so a critical glow set there shows.
+column instead (`SPECIMEN_SIZE`), the same for every widget so they compare (Interaction's keys are smaller, two to a row). A widget's section shows it in each state that changes its colours (at rest, warning and critical; a Light off and on too), so a critical glow set there shows.
 
 ### Drawings
 

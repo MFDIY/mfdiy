@@ -58,14 +58,13 @@ half off. A lit Light stays unfilled.
 
 ### Held to their checks
 
-`themes.test.ts` checks every standard theme, before every commit that touches it:
+`themes.test.ts` checks every standard theme, with the unit tests (`npm test`):
 
 - every value valid, and every primitive set;
 - every colour but the steps names a step of its palette;
 - each scale's steps clearly distinct from their neighbours, in OKLCH lightness, running away from
   the background (`scales.ts` holds the maths);
-- text and lit legends readable on what they sit on, by WCAG contrast (4.5 for text, 3 for large text
-  and shapes; the pairs are listed in the test);
+- text and lit legends readable on what they sit on, by WCAG contrast (the pairs and the least each needs are in the test: 4.5 for text, 3 for large text and shapes);
 - warning, critical and what's on clearly different in colour, unless a fill or the blink tells them
   apart.
 

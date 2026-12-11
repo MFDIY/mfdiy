@@ -59,7 +59,7 @@ them; a page's choice goes when the page does, and duplicating a page copies it.
   page wear the profile's again. The profile's theme's card is dashed while the page has none of its
   own, and choosing the profile's theme on a page is the same as Reset, so the page keeps following the
   profile.
-- What's chosen is worn at once by the canvas, the shown profile and the profile editor's logomark.
+- What's chosen is worn at once by the canvas and the profile editor's logomark; the shown profile wears it once it's saved.
 
 ### Theme previews
 

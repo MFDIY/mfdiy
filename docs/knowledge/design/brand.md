@@ -45,8 +45,7 @@ Storybook (`npm run dev -w @mfdiy/ui`) and https://mfdiy.app.
   which are flat too.
 - **No hue of its own** ([ADR-0006](../../adrs/ADR-0006-give-the-brand-a-flat-look-with-no-hue-of-its-own.md)): warm white on near-black. Selection and the primary action invert
   to solid white with dark ink. Colour is kept for meaning (warning, critical) and for the player's MFD.
-- **The logomark is the one exception**: in the profile editor's and theme editor's headers it takes
-  the accent of what's being edited, fading from one page's to the next. Without one, it's white.
+- **The logomark is the one exception**: in the header over a profile, in the profile editor and in the theme editor, it takes the accent of what's shown or edited, fading from one page's to the next. Without one, it's white.
 - **Floating layers** (dialogs, sheets, menus) sit on `surface.raised`, one tone step lighter than the
   page, never on a shadow. Only one step, as the next is the hover fill and would hide hovered rows.
 

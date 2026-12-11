@@ -65,9 +65,9 @@ tokens changes (`npm run test:tokens -w @mfdiy/instruments`):
 - Each widget reads only its own component tokens. Where two widgets show the same kind of thing, each
   has a token of its own following a shared semantic one (`readout.zeros` and `bar.zeros` → `zeros`).
 - Two semantic tokens don't start at the same step side by side, unless they mean different things
-  that only start out alike (`sharedDefaults` lists them: `background` and `status.critical.text` both
-  start at `neutral.1`, as a theme may give its background a mid tone while text on a fill needs the
-  far end of the scale).
+  that only start out alike (`sharedDefaults` lists them: `background` and text on a filled warning or
+  critical all start at `neutral.1`, as a theme may give its background a mid tone while text on a
+  fill needs the far end of the scale).
 - Every token is read by something, directly or as a fallback, the builder chrome included. A token
   nothing reads is removed; a token for a feature arrives with the feature. Adding a token is never a
   breaking change; renaming or removing one is, and needs a `THEME_SCHEMA_VERSION` bump and a
@@ -79,8 +79,8 @@ Four scales of nine steps, `.1` to `.9`: `neutral`, `accent` (the theme's colour
 `warning` and `critical` ([ADR-0008](../../adrs/ADR-0008-name-colour-scales-by-role-and-warning-and-critical-by.md)). They're named by role, never by hue, so a theme recolours a scale
 without its name becoming wrong: Amber CRT's `neutral` is amber. Steps count contrast away from the
 background, so a light theme reverses a scale rather than renaming it. Every step stays clearly
-distinct from its neighbours. Themes use far fewer steps than nine; all are there so a player's
-changes stay consistent.
+distinct from its neighbours. Themes use far fewer steps; all nine keep a player's changes
+consistent.
 
 ### What the semantic tokens mean
 
