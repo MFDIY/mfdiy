@@ -1,7 +1,7 @@
 # ADR-0008: Let a fill or the blink tell warning and critical apart, so a theme can be monochrome
 
 Date: 2026-12-11
-Knowledge: [The theme contract](../knowledge/themes/contract.md), [Standard themes](../knowledge/themes/standard-themes.md)
+Knowledge: [The theme contract](../knowledge/themes/contract.md), [Standard themes](../knowledge/themes/standard-themes.md), [How widgets show alerts](../knowledge/widgets/alerts.md)
 
 ## Status
 

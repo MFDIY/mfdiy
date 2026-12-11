@@ -18,7 +18,8 @@ next piece with the maintainer.
    setup guides.
 2. **Profile editor**, limited to what 0020 lists.
    - The properties panel's looks are still to be worked out with the maintainer (0023).
-   - The widget redesign goes on with the maintainer, one widget at a time (0018).
+   - The widget redesign goes on with the maintainer, one widget at a time
+     ([widgets](knowledge/widgets/widget-types.md)).
    - Not built yet from 0008: a keyboard shortcut that focuses the library's search; dragging from the
      library on touch (long-press). Postponed: a split Save button.
    - On trial: the one-row header on phones; the exit's place, ☰, and double-tapping to enter and leave
@@ -38,7 +39,6 @@ next piece with the maintainer.
   maintainer where the setting lives (on the binding, as alerts do, or as a signal default) and how it
   reads in the properties panel. The landing page works around it: `combat.incoming-missiles` is a
   number with a critical alert at 1.
-- **Group**, a widget, was explored and dropped for now (0018, Later).
 - The app's home page is developer art, to be redesigned (not now).
 
 ## Waiting on the maintainer

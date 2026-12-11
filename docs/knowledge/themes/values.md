@@ -70,7 +70,7 @@ screen, and on the canvas at any zoom.
   fades into its wink; together they never exceed the beat, so whatever a theme or a widget picks
   still winks in step with every other blinking widget. 0 on never lights up; a whole beat on never
   blinks. The theme editor keeps the pair within the beat (`beat.ts` in builder); how the blink looks
-  is the widgets' (legacy 0018).
+  is the widgets' ([How widgets show alerts](../widgets/alerts.md)).
 
 ### What a theme can't time
 

@@ -1,7 +1,7 @@
 # ADR-0010: Make the blink the only themable motion, counted in steps of one beat
 
 Date: 2026-12-11
-Knowledge: [Theme values](../knowledge/themes/values.md), [The theme contract](../knowledge/themes/contract.md)
+Knowledge: [Theme values](../knowledge/themes/values.md), [The theme contract](../knowledge/themes/contract.md), [How widgets show alerts](../knowledge/widgets/alerts.md), [Digits](../knowledge/widgets/digits.md), [Pressing a widget](../knowledge/widgets/pressing.md)
 
 ## Status
 

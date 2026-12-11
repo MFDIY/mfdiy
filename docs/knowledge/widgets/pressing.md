@@ -1,0 +1,83 @@
+---
+code:
+  - packages/instruments/src/primitives/Pressable.tsx
+  - packages/instruments/src/primitives/Pressable.css.ts
+  - packages/instruments/src/primitives/CornerBox.tsx
+  - packages/instruments/src/primitives/pressHandlers.ts
+  - packages/schema/src/pageSignals.ts
+decisions:
+  - ADR-0016
+  - ADR-0017
+---
+
+# Pressing a widget
+
+How a widget takes an action, shows that it can, and shows the game's answer. See
+`Primitives/Pressable` (Pressing, States) in the instruments' Storybook.
+
+## How it works
+
+### Any widget can take an action
+
+- A widget without a touch interaction of its own can take an action: a game action, or showing a
+  page ([ADR-0016](../../adrs/ADR-0016-let-any-widget-take-an-action.md)). A widget never has one by
+  default; it becomes pressable when its author gives it one. Hold and guard are options of the action
+  (legacy 0010), so every pressable widget gets them.
+- Actions fire on touch (`pressHandlers`), and a pressable widget is named by the label it shows
+  (`label` on `Pressable`), so assistive technology can announce it.
+- **Actions are only input.** The game answers a press with whether it took it (`action-result`),
+  never with what changed; that comes back through the signals. So a widget shows the state its action
+  changes by being bound to it, like any data: a gear button is a Light bound to the gear signal, whose
+  action toggles the gear.
+
+### Corners show what can be pressed
+
+On a touch screen nothing can be found by pointing at it, and pressing to find out does something in
+the game. So a pressable widget shows **corners** at rest: a fixed look, never a hover or pressed
+state, which touch doesn't have (the theme contract has none).
+
+- **Every widget has a corner box**, as in a CSS box model: corner box, then border, then padding. A
+  pressable widget draws its corners in it; one without an action keeps it empty (`CornerBox`). So the
+  two line up, and giving a widget an action moves nothing.
+- The corners' thickness and their gap from the border are theme tokens (`corner.width`,
+  `corner.gap`), in the theme's units; their arms are a share of the page's cell. So the corner box
+  scales with the screen. Their colour is `press.cue`.
+- **Corners follow a round widget**: the corners and the rim curve around it at the same distance,
+  never rounder than twice the widget's radius, so square stays square.
+- Not in the accent: it can't be told apart from an accepted press.
+
+### A press and the game's answer
+
+All within the corner box, with nothing solid beyond it (only glows):
+
+- **Tap:** a ripple from the touch point (`press.ripple`), clipped by the widget's border. Every widget clips its
+  content there.
+- **Waiting** for the game: the corner box becomes a rim with two lights chasing around it
+  (`press.pending`), shown only after a moment, so the usual quick answer doesn't flash.
+- **Accepted:** the rim turns solid in `press.accepted` and fades out.
+- **Refused:** the rim turns solid in `press.failed` and pulses three times in the time accepted takes
+  to fade.
+- The answer shows for a moment, then the rim fades out as the corners fade back in. The corners hide
+  while any rim shows.
+- **Unavailable** (not connected, not in the game's list of actions, a deleted page): the corners hide,
+  while the widget's data stays as it is, since it's still true. Pressing it shows it refused, without
+  sending it.
+- **Reduced motion:** the rim is still, and nothing pulses.
+
+The ripple and rim take `TRANSITION_MS` and its multiples, which no theme changes
+([ADR-0010](../../adrs/ADR-0010-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)).
+
+### Page buttons
+
+Which page the MFD shows is the one state that doesn't come from the game, so **the MFD provides it
+as signals** ([ADR-0017](../../adrs/ADR-0017-provide-the-page-shown-as-signals-the-mfd-provides.md)):
+one on/off signal per page, on while it's shown, `mfd.page.<id>`, in a "Pages" group, named after the
+page (`pageSignals`). Signals the MFD provides start with `mfd.`, which game adapters don't use.
+
+- **A page button that marks the shown page** is a Light bound to that page's signal, with Show page
+  as its action. It lights through the Light's own tokens; its corners tell it from a status light.
+- Giving a page action to a widget whose input asks for it (`pageShown`, the Light's) while it has no
+  data binds the page's signal too, which can still be changed.
+- A Label with a page action is a page button that doesn't mark it.
+- The MFD has no page tabs of its own, so a profile with more than one page needs page buttons, usually
+  in a shared subgrid (legacy 0026). The starter profile's are Lights.

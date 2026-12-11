@@ -122,7 +122,7 @@ the MFD, like the logomark taking its accent. The builder doesn't edit these ove
   look shared between screens (issue #66).
 - **Motion isn't**, except the blink's timing ([ADR-0010](../../adrs/ADR-0010-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)).
 - **Hover and pressed states aren't**: the MFD is used by touch, so a tap ripples and the game
-  answers on the widget's rim (legacy 0018). The chrome's are its own ([The brand](../design/brand.md)).
+  answers on the widget's rim ([Pressing](../widgets/pressing.md)). The chrome's are its own ([The brand](../design/brand.md)).
 - **Nothing a player's theme sets reaches the chrome** ([ADR-0005](../../adrs/ADR-0005-give-the-brand-the-mfds-token-names-under-variables-of-its.md)).
 
 ## Open
