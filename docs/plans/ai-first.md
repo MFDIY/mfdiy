@@ -20,8 +20,9 @@ first session not done in the table below). The session then:
    whenever its output needs correcting.
 4. Agrees with the maintainer before recording any decision, and proposes before restructuring
    (areas in S4–S8 are proposed first).
-5. Before finishing: ticks the session's criteria here, adds a line to the log, and says in the pull
-   request which session it completes.
+5. Before finishing: ticks the session's criteria here, marks the session Done and the next one Next
+   (never "pending merge": the file should be right once the pull request merges), adds a line to the
+   log, and says in the pull request which session it completes.
 
 Sessions after S2 assume the previous session's pull request has merged. **S2 must run in the
 maintainer's own Claude Code**, as it reads their personal memory.
@@ -42,20 +43,20 @@ maintainer's own Claude Code**, as it reads their personal memory.
 
 ## Sessions
 
-| Session | What                                              | Status              |
-| ------- | ------------------------------------------------- | ------------------- |
-| S1      | The writing skills, then the first records        | Done                |
-| S2      | `edit-context`, then rules and a slim `CLAUDE.md` | Done                |
-| S3      | Workflow skills and the context check             | Done                |
-| S4      | Knowledge: themes and tokens                      | Done                |
-| S5      | Knowledge: widgets                                | Done, pending merge |
-| S6      | Knowledge: the builder                            | Next                |
-| S7      | Knowledge: bridge, app and display                |                     |
-| S8      | Knowledge: product, beta and site                 |                     |
-| S9      | Domain skills                                     |                     |
-| S10     | Ready for contributors                            |                     |
-| S11     | Sessions without memory                           |                     |
-| S12     | Update citations and remove redirects             |                     |
+| Session | What                                              | Status |
+| ------- | ------------------------------------------------- | ------ |
+| S1      | The writing skills, then the first records        | Done   |
+| S2      | `edit-context`, then rules and a slim `CLAUDE.md` | Done   |
+| S3      | Workflow skills and the context check             | Done   |
+| S4      | Knowledge: themes and tokens                      | Done   |
+| S5      | Knowledge: widgets                                | Done   |
+| S6      | Knowledge: the builder                            | Done   |
+| S7      | Knowledge: bridge, app and display                | Next   |
+| S8      | Knowledge: product, beta and site                 |        |
+| S9      | Domain skills                                     |        |
+| S10     | Ready for contributors                            |        |
+| S11     | Sessions without memory                           |        |
+| S12     | Update citations and remove redirects             |        |
 
 ### S1. The writing skills, then the first records
 
@@ -123,7 +124,7 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S8      | Product, beta and site  | 0011–0017, 0020, 0025, 0029                                                   |
 
 For each, following `write-adr`'s `references/legacy-redirect.md` (the boxes are ticked once S8 is done; S4
-and S5 have done every one):
+to S6 have done every one):
 
 - [ ] Propose the area's new ADRs and knowledge pages, and which old section goes where; the
       maintainer agrees before anything is written.

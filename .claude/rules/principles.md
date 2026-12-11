@@ -8,7 +8,7 @@
 - Point at the source of truth (a file, an export, a story, an ADR, a page); never copy a value or a
   list into prose, where it goes stale.
 - Players build their MFD without writing code: anything a player must do, they do in the interface.
-- Everything works on phones, tablets and desktops, the builder included (legacy 0001), and every look
+- Everything works on phones, tablets and desktops, the builder included (ADR-0021), and every look
   on an MFD comes from its theme (ADR-0004).
 - The repository is public: never commit private notes, people's names or email addresses, or personal
   paths.

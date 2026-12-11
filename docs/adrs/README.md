@@ -32,5 +32,15 @@ until their area moves here, then redirects to their new homes.
 | [ADR-0018](ADR-0018-size-a-widget-s-insides-in-shares-of-the-page-s-cell.md)         | Size a widget's insides in shares of the page's cell                                     | Accepted |
 | [ADR-0019](ADR-0019-steady-a-number-with-an-adaptive-deadband-and-a-ratchet.md)      | Steady a number with an adaptive deadband and a ratchet                                  | Accepted |
 | [ADR-0020](ADR-0020-keep-a-number-s-history-on-its-binding-for-any-widget-to.md)     | Keep a number's history on its binding for any widget to draw                            | Accepted |
+| [ADR-0021](ADR-0021-make-the-builder-work-on-phones-and-tablets-as-well-as.md)       | Make the builder work on phones and tablets as well as desktops                          | Accepted |
+| [ADR-0022](ADR-0022-fit-every-mfd-page-to-its-screen-and-page-what-doesn-t-fit.md)   | Fit every MFD page to its screen, and page what doesn't fit                              | Accepted |
+| [ADR-0023](ADR-0023-give-a-profile-the-shape-of-its-screen.md)                       | Give a profile the shape of its screen                                                   | Accepted |
+| [ADR-0024](ADR-0024-let-widgets-overlap-and-highlight-where-they-do.md)              | Let widgets overlap, and highlight where they do                                         | Accepted |
+| [ADR-0025](ADR-0025-build-dragging-and-resizing-on-pointer-events-in-our-own.md)     | Build dragging and resizing on Pointer Events in our own code                            | Accepted |
+| [ADR-0026](ADR-0026-show-and-edit-a-profile-at-one-address-with-one-editor.md)       | Show and edit a profile at one address, with one editor                                  | Accepted |
+| [ADR-0027](ADR-0027-write-the-profile-editor-once-for-every-page-that-hosts-it.md)   | Write the profile editor once, for every page that hosts it                              | Accepted |
+| [ADR-0028](ADR-0028-generate-the-properties-panel-from-the-widget-s-manifest.md)     | Generate the properties panel from the widget's manifest                                 | Accepted |
+| [ADR-0029](ADR-0029-keep-alerts-on-each-binding-and-give-widgets-the-state.md)       | Keep alerts on each binding, and give widgets the state                                  | Accepted |
+| [ADR-0030](ADR-0030-share-widgets-across-pages-in-subgrids-with-grids-of-their.md)   | Share widgets across pages in subgrids with grids of their own                           | Accepted |
 
 <!-- index:end -->

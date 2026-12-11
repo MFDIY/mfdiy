@@ -34,6 +34,30 @@ What MFDs are built from, and how each widget shows its data.
 - [Sizing and fitting](widgets/sizing.md): sizes in the page's cell, outlines, and small cells.
 - [How widgets show alerts](widgets/alerts.md): warning, critical, glows and the blink.
 
+## The builder
+
+How a player builds a profile in the profile editor.
+
+- [The profile editor](builder/profile-editor.md): one editor for every host; the header, pages, Save,
+  undo and leaving.
+- [Panels and sheets](builder/panels-and-sheets.md): the library and properties as sidebars or sheets,
+  and side tasks.
+- [Shapes and grids](builder/shapes-and-grids.md): a profile's shape, a page's grid, overlap and
+  stacking.
+- [Adding and arranging widgets](builder/arranging-widgets.md): adding, moving, resizing, copying and
+  pasting.
+- [Panning and zooming](builder/pan-and-zoom.md): the canvas's view, by fingers, mouse and keys.
+- [The properties panel](builder/properties-panel.md): a widget's, a page's and the profile's settings.
+- [Connecting data and alerts](builder/connecting-data.md): a slot's signal, its alerts and Reset.
+- [Shared subgrids](builder/shared-subgrids.md): widgets on every page, and entering a subgrid.
+
+## The app
+
+The app around the MFD and the editor.
+
+- [Showing a profile](app/showing-a-profile.md): its address, the header strip, Fullscreen and Edit,
+  and fitting the screen.
+
 ## Design
 
 MFDIY's own look, worn by the builder's chrome and the landing page.

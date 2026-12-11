@@ -8,13 +8,14 @@ code:
 decisions:
   - ADR-0008
   - ADR-0010
+  - ADR-0029
 ---
 
 # How widgets show alerts
 
 What every widget does at warning and critical: the colours, the fills, the glows and the critical
 blink. Each widget's own look is on its page ([Light](light.md), [Readout](readout.md),
-[Bar](bar.md)); which values are warning or critical is the binding's alerts (legacy 0023). Colours here
+[Bar](bar.md)); which values are warning or critical is the binding's alerts ([Connecting data and alerts](../builder/connecting-data.md)). Colours here
 are named by meaning: each theme picks its own. See `Primitives/Blink` in the instruments' Storybook.
 
 ## How it works
@@ -72,7 +73,7 @@ catch the eye from the side.
 - **0 steps on never lights up; all twelve never blink:** on for no steps, a critical widget shows only
   the wink, whatever the fade, with reduced motion too; on for all, it stays filled. Both are read again
   each beat, so a theme changed while critical takes over.
-- **A held critical alert ends on the beat:** with Hold alert for (legacy 0023), a critical alert that
+- **A held critical alert ends on the beat:** with Hold alert for ([Connecting data and alerts](../builder/connecting-data.md#hold-alert-for)), a critical alert that
   clears stays until just before the beat after its hold, ending on its wink in step with every
   blinking widget rather than mid-blink, at most a beat later than its hold (`holdEnds`). A warning,
   which doesn't blink, and an alert without a hold clear when they're due.

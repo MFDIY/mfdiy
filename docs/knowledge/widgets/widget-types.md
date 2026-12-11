@@ -25,7 +25,7 @@ game's data on the MFD; each type must show it in a way clearly better than a pl
   inputs (the signals it takes, and which kinds), its options, whether it can take an action
   (`actionable`), its default and smallest size, and the theme tokens it reads.
 - **Inputs** carry what describes the signal rather than the widget, set per input in the properties
-  panel: alerts (legacy 0023), [steady numbers](steady-numbers.md) and [history](history.md). The
+  panel: [alerts](../builder/connecting-data.md), [steady numbers](steady-numbers.md) and [history](history.md). The
   widget gets them resolved (`ResolvedInput`), alerts only for the levels switched on.
 
 ### Types differ in how they show a signal

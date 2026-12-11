@@ -85,4 +85,4 @@ page (`pageSignals`). Signals the MFD provides start with `mfd.`, which game ada
   data binds the page's signal too, which can still be changed.
 - A Label with a page action is a page button that doesn't mark it.
 - The MFD has no page tabs of its own, so a profile with more than one page needs page buttons, usually
-  in a shared subgrid (legacy 0026). The starter profile's are Lights.
+  in a [shared subgrid](../builder/shared-subgrids.md). The starter profile's are Lights.
