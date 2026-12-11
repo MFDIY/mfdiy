@@ -10,3 +10,4 @@
   GitHub, so their asking is the approval. Agreeing a direction isn't approving what was built: leave
   the pull request open and name what to look at.
 - Before committing, follow the `verify` skill and say what you ran.
+- Track work in GitHub issues, never in another tool (ADR-0015, the `track-work` skill).

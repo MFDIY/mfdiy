@@ -11,7 +11,7 @@ updated in a later session.
    `docs/knowledge/_inbox.md` if that file exists.
 2. **Propose the new set to the maintainer before writing anything:** which ADRs (one decision each),
    which knowledge pages, and which old sections go where. Records that overlap may merge into one;
-   a record holding several decisions splits. Ideas never decided go to an issue or a page's **Open**
+   a record holding several decisions splits. Ideas never decided go to an issue (`track-work`) or a page's **Open**
    section, not to an ADR. Most of a legacy record is design (looks, motion, layout, tuned values),
    which goes to pages even where options were compared; propose an ADR only for what passes
    `write-adr`'s "Is it worth a record?". Wait for agreement.

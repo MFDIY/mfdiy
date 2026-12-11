@@ -1,6 +1,6 @@
 ---
 name: write-adr
-description: Write an architecture decision record in `docs/adrs/`: "record that we decided X", "why X over Y", supersede or deprecate one, or turn a legacy `docs/decisions` record into a redirect. Use instead of writing one by hand. How a part works now: `write-knowledge-page`; rules: `edit-context`.
+description: Write an architecture decision record in `docs/adrs/`: "record that we decided X", "why X over Y", supersede or deprecate one, or turn a legacy `docs/decisions` record into a redirect. How a part works now: `write-knowledge-page`; ideas not decided: `track-work`; rules: `edit-context`.
 argument-hint: '[new "<decision>" | supersede <N> | deprecate <N> | legacy <old number>]'
 ---
 
@@ -46,7 +46,7 @@ A record states a decision someone made, never one Claude proposes.
   as you talk, and write the records once a round has settled (or when asked), not after every reply.
 - **Every record starts as `Accepted`.** Approving the pull request that adds it is what accepts it;
   rejecting it means closing the PR or asking for changes. There is no `Proposed` status: an idea not
-  yet decided belongs in an issue or in the **Open** section of a knowledge page.
+  yet decided belongs in an issue (`track-work`) or in the **Open** section of a knowledge page.
 - **A contributor** without the maintainer in the session writes the record as the decision they
   propose, and the PR review decides it.
 

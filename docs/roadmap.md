@@ -3,8 +3,8 @@
 What's next, what's waiting and what's owed. Not loaded into sessions: read it when picking up work.
 How things work now is in [the knowledge base](knowledge/README.md) (and, until each area moves,
 [the inbox](knowledge/_inbox.md)); decisions are in [`docs/adrs/`](adrs/README.md) and
-[`docs/decisions/`](decisions/README.md). Items move to GitHub issues once the maintainer agrees to
-creating them. Remove an item in the pull request that finishes it.
+[`docs/decisions/`](decisions/README.md). Work is moving to GitHub issues ([ADR-0015](adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)):
+file new work there with the `track-work` skill, not here. Remove an item in the pull request that finishes it.
 
 ## The first public beta
 
