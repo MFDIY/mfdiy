@@ -60,6 +60,7 @@ Node 24 (`.tool-versions`), npm workspaces. A new checkout or worktree needs `np
 - `npm run typecheck -w <workspace>`: incremental; the root run takes ~90 s cold
 - `npm test`: unit tests (seconds)
 - `npm run test:stories:changed`: the story screenshot tests a change affects; `verify` says what else
+- `npm run check:context`: links, paths, citations and budgets in the context; runs on every commit
 - `npm run dev -w @mfdiy/ui`, `@mfdiy/instruments`, `@mfdiy/builder`: Storybook on 6006, 6007, 6008
 - `npm run dev -w @mfdiy/site`: the landing page on http://localhost:4100
 

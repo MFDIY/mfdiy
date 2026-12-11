@@ -1,19 +1,23 @@
 ---
 name: verify
-description: How to check a change in MFDIY before committing — which checks to run for which kind of change, fast, how to look at UI and regression-test it through Storybook stories, and how to update Storybook. Use before every commit, whenever you want to see a component or builder state, and before touching Storybook dependencies.
+description: Check a change before committing: which checks to run for which change (types, lint, tests, story screenshots, the context check), and how to look at UI, motion and hover yourself. Use before every commit and to see a component's state. Opening the PR afterwards: `create-pull-request`.
 ---
 
 # Verify a change
 
 Run only what the change can break, scoped to the workspaces it touches. Don't write throwaway
-scripts or install tools: everything needed is in the repository. The one exception is checking
-hover and press with a real mouse (below). If something is missing, say
-so instead of working around it. Background: decision 0021.
+scripts or install tools: everything needed is in the repository. The one exception is driving your
+own Storybook with a real mouse or in full motion (section 4). If something is missing, say so
+instead of working around it. Background: decision 0021. A new worktree needs `npm ci` first
+(`start-work`).
 
-## 0. Fresh worktree
-
-A new worktree has no `node_modules`: run `npm ci` once (seconds). Playwright's Chromium is shared
-across worktrees; if story tests say it's missing, run `npx playwright install chromium`.
+| The change touches                         | Run                                                      |
+| ------------------------------------------ | -------------------------------------------------------- |
+| Code                                       | Section 1: types, lint, unit tests                       |
+| Anything a story renders                   | Section 2: the affected stories                          |
+| Motion, hover or press                     | Section 4: your own Storybook                            |
+| Rules, skills, docs, or any path they name | `npm run check:context` (also on every commit)           |
+| Dependencies or Storybook's version        | [references/dependencies.md](references/dependencies.md) |
 
 ## 1. Logic: types, lint, unit tests
 
@@ -22,7 +26,8 @@ across worktrees; if story tests say it's missing, run `npx playwright install c
   takes ~20 s per package that imports `@mfdiy/ui` (~90 s for the root `npm run typecheck`), so
   only run the root one when a shared package (`schema`, `ui`, `instruments`) changed.
 - **Lint**, only changed files: `npx eslint --fix <files>`. The commit hook lints and formats too.
-- **Unit tests**: `npm test -w <workspace>`, or `npm test` for the repository (seconds).
+- **Unit tests**: `npm test -w <workspace>`, or `npm test` for the repository (seconds); narrow
+  them as in "Choosing what runs" (section 2).
 
 ## 2. UI: stories are the tests
 
@@ -52,40 +57,13 @@ or write a story for it, never a script that clicks through the app.
   each new baseline, then run those stories again: they pass against what was written. Always read
   a new baseline before committing it: it's what every future run is held to.
 - **Looking at something yourself**: write or pick the story, run it, and read its baseline or
-  `actual` image. The maintainer checks the look in Storybook (`npm run dev -w <workspace>`), so
-  name the story to open.
+  `actual` image. Reviewers check the look in Storybook (`npm run dev -w <workspace>`), so name
+  the story to open.
 
-### What stories can't check, and pitfalls
+Before writing a `play` function, or when a story fails in a way the code doesn't explain, read
+[references/story-pitfalls.md](references/story-pitfalls.md).
 
-- **Hover and press.** Storybook's `userEvent.hover` and `click` dispatch events; they never
-  trigger CSS `:hover` or `:active`, so a story can't show or assert those states. To check one,
-  run the package's Storybook and drive it with a real mouse in a short Playwright script (the
-  `playwright` package is installed), reading `getComputedStyle` at rest, hovered and with the
-  button held. Keep the script out of the repository, and say in the commit what you checked.
-- **Hit areas.** `userEvent.click(element)` fires at that element, skipping the browser's hit
-  testing. To test what a press at a point reaches (a label stretched over a row), click
-  `document.elementFromPoint(x, y)`. See Switch's Toggling story.
-- **Keyboard in lists.** Base UI highlights items a moment after opening; wait for
-  `data-highlighted` on the expected item before the next key, or the test flakes under load.
-- **Positions right after rendering.** A `play` function starts before the first frame, while
-  anything sized by a ResizeObserver (the canvas fitting its page, `PanelLayout`'s sidebars) may
-  still change in that frame. Measure for clicks and drags only once the element holds still
-  across frames, reading from the first frame on: a frame's ResizeObserver runs after its
-  `requestAnimationFrame` callbacks. See `gridOf` in `PageEditor.stories.tsx`.
-- **A failure that only shows in a full run** often needs a cold Vite cache: delete
-  `node_modules/.vite` in the package (and the root's) before each run to reproduce it, and log
-  with `--silent=false` to see a passing story's console.
-- **Motion.** Story tests run with reduced motion, so components must honour
-  `prefers-reduced-motion` for their screenshots to be stable.
-- **Paths before `--update`.** Vitest's `--update` takes an optional value (`new`, `all`), so in
-  `--update <path>` the path is read as that value: the whole package runs and every differing
-  baseline is overwritten. Put the paths first (`-- src/components/Tabs src/components/Menu
---update`), and check `git status` for the baselines you expected.
-- **Stale styles.** Vitest's on-disk module cache is off in the shared projects
-  (`packages/config/vitest.ts`), because a `.css.ts` is evaluated with what it imports. Leave it
-  off; if styles ever look stale in Node tests, delete `node_modules/.vitest-cache`.
-
-## Choosing what runs
+### Choosing what runs
 
 The full suites keep growing, so run the smallest set that covers the change. These work for
 `npm test` (unit) and `npm run test:stories` alike, per workspace; arguments after `--` go to
@@ -108,30 +86,33 @@ Vitest.
 - `--update` can be combined with any of these, after them, to accept only the baselines you meant
   to change.
 
-## 3. Dependencies
+## 3. The context
 
-Change dependencies with npm (`npm install -D <pkg> -w <workspace>`, `npm uninstall`), not by
-editing a `package.json`. If you do edit one, run `npm install` afterwards. The pre-commit hook
-re-syncs `package-lock.json` whenever a `package.json` is staged, so the committed lockfile is
-what the maintainer's `npm install` produces; don't fight it.
+`npm run check:context` (seconds) checks links, paths, globs, citations and budgets in the rules,
+skills and docs (the `edit-context` skill). It runs on every commit, so a rename that breaks a path
+a rule names fails there: fix the rule in the same change.
 
-A workspace's `peerDependencies` count as production dependencies in the lockfile. Use
-`devDependencies` for tooling, including in `@mfdiy/config`.
+## 4. What stories can't show: motion, hover and press
 
-Never run `npm audit fix --force`: it makes breaking version changes. The advisories `npm audit`
-reports are known tech debt ([the roadmap](../../../docs/roadmap.md)).
+Story tests run with reduced motion, so they can't show that an animation runs. Storybook's
+`userEvent.hover` and `click` dispatch events and never trigger CSS `:hover` or `:active`. Check
+these yourself:
 
-### Storybook
+1. Start a Storybook of your own on a free port in the background, never 6006–6008, which may be
+   someone's own Storybook (never stop those):
+   `npm exec -w @mfdiy/instruments -- storybook dev -p 6017 --ci --no-open` (or `@mfdiy/ui`,
+   `@mfdiy/builder`).
+2. Drive it with a short Playwright script kept outside the repository (the `playwright` package is
+   installed). Open the story's iframe, wait for `load`, never `networkidle`, and select elements
+   under `#storybook-root`.
+3. For motion, open the page with `reducedMotion: 'no-preference'` and sample computed styles over
+   time. For hover and press, move a real mouse and read `getComputedStyle` at rest, hovered and
+   with the button held.
+4. Stop your Storybook by its own process, and say in the commit what you checked. Name the story in
+   the pull request, so reviewers can try it themselves.
 
-Never edit Storybook versions by hand. Use its commands, which also run its migrations:
+## Before committing
 
-- Upgrade all three: `npx storybook@<version> upgrade --yes -c packages/ui/.storybook packages/instruments/.storybook packages/builder/.storybook`
-- Add an addon: `npx storybook@<version> add <addon> --yes -c packages/<workspace>/.storybook`
-
-Then review the diff: they may add addons nobody asked for, or write `"latest"` instead of a
-version range. Raise added addons with the maintainer; pin versions; run section 2 for every
-package.
-
-## 4. Before committing
-
-Report what you ran and the result, in your own words. A skipped check is said out loud, with why.
+- [ ] Every check the table above names for this change ran, scoped to the workspaces it touches.
+- [ ] Every new or changed baseline was read, and the commit message lists it with why.
+- [ ] You've said what ran and the result, in your own words, and any check skipped, with why.

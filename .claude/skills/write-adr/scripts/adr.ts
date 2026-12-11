@@ -4,9 +4,10 @@
  *   node .claude/skills/write-adr/scripts/adr.ts new "Title in sentence case" [--supersedes 3]…
  *   node .claude/skills/write-adr/scripts/adr.ts deprecate 3 "Why it no longer holds"
  *   node .claude/skills/write-adr/scripts/adr.ts legacy 18
- *   node .claude/skills/write-adr/scripts/adr.ts index
+ *   node .claude/skills/write-adr/scripts/adr.ts index [--check]
  *
- * Prints the path of every file it writes. Never overwrites a record's body.
+ * Prints the path of every file it writes. Never overwrites a record's body. `index --check` writes
+ * nothing and exits with 1 when the index is out of date (the context check runs it).
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -76,11 +77,37 @@ const setStatus = (record: AdrRecord, status: string) => {
   console.log(relative(root, path));
 };
 
+const indexCells = () =>
+  records().map(({ file, number, status, title }) => [
+    `[${adrId(number)}](${file})`,
+    title,
+    status.replace(/\|/g, '\\|')
+  ]);
+
+const cellsOf = (line: string) =>
+  line
+    .trim()
+    .replace(/^\||\|$/g, '')
+    .split(/(?<!\\)\|/)
+    .map(cell => cell.trim());
+
+/** Whether the index lists every record as it is now, however Prettier has aligned the table. */
+const checkIndex = () => {
+  const current = existsSync(indexFile) ? readFileSync(indexFile, 'utf8') : '';
+  const block = current.slice(current.indexOf(INDEX_START), current.indexOf(INDEX_END));
+  const listed = block
+    .split('\n')
+    .filter(line => line.startsWith('|'))
+    .slice(2)
+    .map(cellsOf);
+  if (JSON.stringify(listed) !== JSON.stringify(indexCells())) {
+    fail(`${relative(root, indexFile)} is out of date: run adr.ts index`);
+  }
+};
+
 const writeIndex = () => {
   mkdirSync(adrDir, { recursive: true });
-  const rows = records().map(
-    ({ file, number, status, title }) => `| [${adrId(number)}](${file}) | ${title} | ${status.replace(/\|/g, '\\|')} |`
-  );
+  const rows = indexCells().map(cells => `| ${cells.join(' | ')} |`);
   const table = ['| Record | Decision | Status |', '| --- | --- | --- |', ...rows].join('\n');
   const block = `${INDEX_START}\n\n${table}\n\n${INDEX_END}`;
   const current = existsSync(indexFile)
@@ -199,5 +226,5 @@ const [command, ...args] = process.argv.slice(2);
 if (command === 'new') commandNew(args);
 else if (command === 'deprecate') commandDeprecate(args);
 else if (command === 'legacy') commandLegacy(args);
-else if (command === 'index') writeIndex();
-else fail('commands: new "Title" [--supersedes N]… | deprecate N "Why" | legacy N | index');
+else if (command === 'index') (args[0] === '--check' ? checkIndex : writeIndex)();
+else fail('commands: new "Title" [--supersedes N]… | deprecate N "Why" | legacy N | index [--check]');
