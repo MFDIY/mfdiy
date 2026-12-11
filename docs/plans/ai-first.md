@@ -86,10 +86,9 @@ maintainer's own Claude Code**, as it reads their personal memory.
       maintainer agrees to creating them.
 - [x] `CLAUDE.md` under 5 KB; everything loaded in every session under 10 KB.
 - [x] The pull request maps every paragraph of the old `CLAUDE.md` to its new home.
-- [ ] A committed `.claude/settings.json`: safe commands allowed (lint, typecheck, test, git reads), and
-      a SessionStart hook that checks the Node version and `npm ci`, and warns when the checkout is
-      behind `origin/main`. The hook is written (`.claude/hooks/session-start.mjs`); the settings that
-      allow the commands and run it wait on the maintainer's approval, as Claude may not write them.
+- [x] A committed `.claude/settings.json`: safe commands allowed (lint, typecheck, test, git reads), and
+      a SessionStart hook (`.claude/hooks/session-start.mjs`) that checks the Node version and
+      `npm ci`, and warns when the checkout is behind `origin/main`.
 
 ### S3. Workflow skills and the context check
 
@@ -168,4 +167,4 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
   (7 KB loaded in every session), `docs/knowledge/_inbox.md`, `docs/roadmap.md`,
   `docs/decisions/README.md` and the SessionStart hook. Learned: check every name a rule cites (one
   was wrong) and fix links in moved text (both added to the skill). Claude may not write
-  `.claude/settings.json` itself; the maintainer adds it.
+  `.claude/settings.json` itself, as it allows commands and runs a hook; the maintainer added it.
