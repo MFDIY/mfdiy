@@ -6,9 +6,6 @@ thing, grouped by area, changed in the same pull request as the behaviour it des
 is left to the code ([ADR-0044](../adrs/ADR-0044-keep-knowledge-pages-to-what-the-code-can-t-say.md)). Write pages with the `write-knowledge-page` skill. Why things were
 decided is in [`docs/adrs/`](../adrs/) ([ADR-0001](../adrs/ADR-0001-keep-shared-context-in-the-repository-and-load-it.md)).
 
-Areas still to move from the legacy records in [`docs/decisions/`](../decisions/) are set out in
-[the plan](../plans/ai-first.md); until then, search [`_inbox.md`](_inbox.md).
-
 ## Themes
 
 How an MFD's look is themed, and how players choose and make themes.
@@ -83,6 +80,23 @@ MFDIY's own look, worn by the builder's chrome and the landing page.
 - [The brand](design/brand.md): Panel white, the `mfdiy` theme and the chrome's tokens.
 - [Controls](design/controls.md): how the chrome's components behave.
 - [Numbers](design/numbers.md): how numbers and units are written, on the MFD and in the chrome.
+- [The glossary](design/glossary.md): one word for each thing, in everything a player reads.
+
+## Product
+
+What MFDIY offers, and who pays for what.
+
+- [Paid offerings](product/paid-offerings.md): what stays free, who pays, and the plans to come.
+
+## The site
+
+The landing page at https://mfdiy.app, and the mailing list.
+
+- [The landing page](site/landing-page.md): its copy, sections, accent, resting out of view and the
+  social preview.
+- [The hero](site/hero.md): the live MFD, its two pages, their flights and the themes.
+- [The played editor](site/played-editor.md): the profile editor playing itself, and `/try/`.
+- [The mailing list](site/mailing-list.md): signing up, confirming, and the privacy page.
 
 ## Development
 

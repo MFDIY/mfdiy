@@ -48,9 +48,8 @@ to the code, or turn it into a test or a code comment beside it.
   decided (a new option, a fixed edge case) only updates the page.
 - **Read the code the page covers**, so it describes what is built rather than what was planned. When
   the two disagree, say so to the person instead of picking one.
-- During the migration (`docs/plans/ai-first.md`), the area's legacy records in `docs/decisions/` and
-  `docs/knowledge/_inbox.md` are the sources; `write-adr`'s `references/legacy-redirect.md` says how an
-  area moves.
+- A legacy record in `docs/decisions/` is a redirect: its full text, one link away, is a source for
+  what was settled; `write-adr`'s `references/legacy-redirect.md` says how a record was moved.
 
 ## 4. The shape
 
@@ -102,7 +101,7 @@ Leave out **On trial** or **Open** when empty. Don't add other `##` sections.
   agreed behaviour ("a new widget is 5 × 3 cells"); otherwise leave it out, or name the token or story
   a reader would look at (`bar.track.tint`, `Primitives/Bar` → Collapsing). Never list what code
   enumerates (every token, every signal, every message).
-- **The player's words.** Anything a player reads uses the glossary (legacy 0025 until it moves). Plain
+- **The player's words.** Anything a player reads uses the glossary (`docs/knowledge/design/glossary.md`). Plain
   words, short sentences, British spelling, units as the code rules write them (`4 s`, `25%`).
 - **About 800 words at most**, most far fewer. A longer page is usually holding mechanism; cut that
   before splitting it.

@@ -53,8 +53,8 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S5      | Knowledge: widgets                                | Done   |
 | S6      | Knowledge: the builder                            | Done   |
 | S7      | Knowledge: bridge, app and display                | Done   |
-| S8      | Knowledge: product, beta and site                 | Next   |
-| S9      | Trim the knowledge pages                          |        |
+| S8      | Knowledge: product, beta and site                 | Done   |
+| S9      | Trim the knowledge pages                          | Next   |
 | S10     | Domain skills                                     |        |
 | S11     | Ready for contributors                            |        |
 | S12     | Sessions without memory                           |        |
@@ -89,7 +89,7 @@ maintainer's own Claude Code**, as it reads their personal memory.
 - [x] Every shared convention in the maintainer's personal memory becomes a rule; the maintainer
       deletes those memories once the pull request has merged. Private notes, and how the maintainer
       likes to work, stay.
-- [x] `CLAUDE.md`'s Current state moves word for word into `docs/knowledge/_inbox.md` (not loaded),
+- [x] `CLAUDE.md`'s Current state moves word for word into an inbox in `docs/knowledge/` (not loaded),
       to be spread over pages in S4–S8. From then on, new status goes to its new home, not to
       `CLAUDE.md`.
 - [x] "Next" and "Waiting on the maintainer" move to `docs/roadmap.md`, and to GitHub issues once the
@@ -125,18 +125,17 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S7      | Bridge, app and display | 0003, 0004, 0005, 0010, 0019, 0021; `docs/research/star-citizen-telemetry.md` |
 | S8      | Product, beta and site  | 0011–0017, 0020, 0025, 0029                                                   |
 
-For each, following `write-adr`'s `references/legacy-redirect.md` (the boxes are ticked once S8 is done; S4
-to S7 have done every one):
+For each, following `write-adr`'s `references/legacy-redirect.md` (S4 to S8 have done every one):
 
-- [ ] Propose the area's new ADRs and knowledge pages, and which old section goes where; the
+- [x] Propose the area's new ADRs and knowledge pages, and which old section goes where; the
       maintainer agrees before anything is written.
-- [ ] Knowledge pages (`write-knowledge-page`), then ADRs (`write-adr`).
-- [ ] Undecided ideas (e.g. 0011, 0012) become issues or Open sections, not records.
-- [ ] Every settled point of the old text checked off against its new home in the pull request.
-- [ ] Each old record turned into a redirect (`adr.ts legacy`), every row filled in.
-- [ ] The area's part of `docs/knowledge/_inbox.md` removed; after S8 the file is gone.
-- [ ] A path-scoped rule points the area's code at its pages.
-- [ ] No code changes.
+- [x] Knowledge pages (`write-knowledge-page`), then ADRs (`write-adr`).
+- [x] Undecided ideas (e.g. 0011, 0012) become issues or Open sections, not records.
+- [x] Every settled point of the old text checked off against its new home in the pull request.
+- [x] Each old record turned into a redirect (`adr.ts legacy`), every row filled in.
+- [x] The area's part of the inbox removed; after S8 the file is gone.
+- [x] A path-scoped rule points the area's code at its pages.
+- [x] No code changes.
 
 ### S9. Trim the knowledge pages
 
@@ -194,7 +193,7 @@ with mechanism, which drifts.
   `edit-context` to the start of S2.
 - **S2** (2026-12-11, PR #62): `edit-context` (with `scripts/context.ts`: budgets, which rules a file loads,
   globs that match nothing), 3 always-loaded and 14 path-scoped rules, `.github/CODEOWNERS`, `CLAUDE.md`
-  from 59 KB to 4 KB (6.6 KB loaded in every session), `docs/knowledge/_inbox.md`, `docs/roadmap.md`,
+  from 59 KB to 4 KB (6.6 KB loaded in every session), the inbox in `docs/knowledge/`, `docs/roadmap.md`,
   `docs/decisions/README.md` and the SessionStart hook. Learned: check every name a rule cites (one
   was wrong) and fix links in moved text (both added to the skill). Claude may not write
   `.claude/settings.json` itself, as it allows commands and runs a hook; the maintainer added it.

@@ -7,8 +7,7 @@ updated in a later session.
 
 ## Order of work for an area
 
-1. **Read every legacy record in the area in full**, and the knowledge already gathered for it in
-   `docs/knowledge/_inbox.md` if that file exists.
+1. **Read every legacy record in the area in full.**
 2. **Propose the new set to the maintainer before writing anything:** which ADRs (one decision each),
    which knowledge pages, and which old sections go where. Records that overlap may merge into one;
    a record holding several decisions splits. Ideas never decided go to an issue (`track-work`) or a page's **Open**

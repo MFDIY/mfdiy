@@ -154,7 +154,7 @@ bullets each; don't pad for balance.
 ## 7. Writing
 
 - **Write as the rest of MFDIY does:** plain words, short sentences, British spelling, the glossary's
-  words for anything a player sees (legacy 0025 until it moves), numbers with units as the code rules
+  words for anything a player sees (`docs/knowledge/design/glossary.md`), numbers with units as the code rules
   write them (`4 s`, `25%`).
 - **States by meaning, never by hue.** Write warning, critical, lit or accent, not amber, red or
   green: every colour on an MFD is a theme's choice, and a hue in a record reads as a decision to use
