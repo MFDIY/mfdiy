@@ -38,6 +38,8 @@ or knowledge page (and its section) that took it over.
   rows under it, named after the old text's bold lead-ins.
 - A section that went nowhere says why, in a few words: "Dropped: never built", "Issue #61: undecided".
 - Keep the redirect short. It's a signpost, not a summary.
+- Format only the redirects you wrote (`npx prettier --write <file>`), never the whole
+  `docs/decisions/` folder: it reformats records of areas not yet moved.
 
 ## Until an area moves
 
