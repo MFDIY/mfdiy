@@ -174,7 +174,7 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
   `.claude/settings.json` itself, as it allows commands and runs a hook; the maintainer added it.
   Rules can't load by who runs the session, so "working with the maintainer" became neutral
   `contributing` rules that name a code owner, and the maintainer's working style went back to memory.
-- **S3** (2026-12-11): `edit-context` gained "Writing a skill" and `npm run check:context` (in
+- **S3** (2026-12-11, PR #64): `edit-context` gained "Writing a skill" and `npm run check:context` (in
   lint-staged on every commit, 0.3 s), then `start-work`, `create-pull-request` (with
   `scripts/pr-facts.ts`), `compare-looks` and `detect-drift`; `verify` from 9.6 KB to 8.1 KB with
   motion, hover and press on a second Storybook port, its pitfalls and dependencies in `references/`;
