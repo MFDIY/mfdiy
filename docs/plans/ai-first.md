@@ -102,8 +102,9 @@ maintainer's own Claude Code**, as it reads their personal memory.
       `detect-drift` (rules, skills, pages and records against the code). `verify` trimmed; checking
       motion on a second Storybook port joins it.
 - [x] `npm run check:context`: fails on broken links, paths in backticks that don't exist, `paths:`
-      and `code:` globs that match nothing, a stale ADR index, budgets exceeded, and `ADR-NNNN`
-      citations that don't exist; warns on citations of superseded records. Runs in lint-staged and
+      and `code:` globs that match nothing, a stale ADR index, the hard budgets exceeded, and
+      `ADR-NNNN` citations that don't exist; warns on citations of superseded records and on the
+      soft budgets. Runs in lint-staged and
       `verify`.
 - [x] Every skill description says when to use it and names its confusable siblings, in about 300
       characters at most.
@@ -188,3 +189,6 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
   with `write-skill`. Trying `compare-looks` on a throwaway found two errors: `Comparison`'s tokens
   apply to a whole table, not a row, and a Compare story needs its screenshot, both to look at and
   to show in the pull request. Learned: check claims about code in the code, not only its names.
+  Decided in review: only ADR-0001's two "under" budgets fail (`CLAUDE.md`, everything loaded in
+  every session); the "about" ones warn. New scripts aren't allowed in the shared
+  `.claude/settings.json`; each person allows them in their own `.claude/settings.local.json`.

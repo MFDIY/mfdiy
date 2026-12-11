@@ -53,11 +53,11 @@ argument-hint: '[<form> | <other form>]'
   and commands; `###` only inside a step that has clearly separate parts.
 - **The last section is a checklist, unnumbered,** named for the moment it's checked ("Before
   committing", "After writing", "Before building"). Each box is something that can be checked.
-- About 10 KB at most (`npm run check:context` fails over).
+- About 10 KB at most (`npm run check:context` warns over).
 
 ## 3. The description
 
-Claude chooses a skill from its description alone, before reading anything else, so in at most 300
+Claude chooses a skill from its description alone, before reading anything else, so in about 300
 characters it says:
 
 - **what it does**, as the work it covers;
@@ -95,8 +95,10 @@ characters it says:
 
 - **References** in `references/`, for parts read only now and then. Each opens with when to read
   it ("Read before changing a dependency."), and `SKILL.md` links it with the same words.
-- **Allowing a script:** `.claude/settings.json` allows commands and runs hooks, so a code owner
-  edits it, never Claude. To let a script run without a prompt, ask in the pull request.
+- **Allowing a script:** don't add it to `.claude/settings.json`. That file is shared, allows
+  commands and runs hooks, so it stays small and only a code owner changes it, never Claude. To run
+  a script without a prompt, each person allows it in their own `.claude/settings.local.json`
+  (gitignored), or with `/permissions`.
 
 ## 6. Try it once
 

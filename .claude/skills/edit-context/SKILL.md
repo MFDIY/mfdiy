@@ -85,14 +85,18 @@ area's rule or skill.
 
 ## 4. Budgets and the context check
 
-| What                                                           | Budget              |
-| -------------------------------------------------------------- | ------------------- |
-| `CLAUDE.md`                                                    | under 5 KB          |
-| Loaded in every session: `CLAUDE.md` and rules with no `paths` | under 10 KB         |
-| One scoped rule                                                | about 3 KB at most  |
-| A skill's `SKILL.md`                                           | about 10 KB at most |
-| A skill's description                                          | 300 characters      |
-| A knowledge page                                               | about 1,200 words   |
+| What                                                           | Budget               |
+| -------------------------------------------------------------- | -------------------- |
+| `CLAUDE.md`                                                    | under 5 KB           |
+| Loaded in every session: `CLAUDE.md` and rules with no `paths` | under 10 KB          |
+| One scoped rule                                                | about 3 KB at most   |
+| A skill's `SKILL.md`                                           | about 10 KB at most  |
+| A skill's description                                          | about 300 characters |
+| A knowledge page                                               | about 1,200 words    |
+
+The first two are hard: they hold what every session pays for, so the check fails over them. The
+rest are soft: the check warns, and a warning is a prompt to look for detail in the wrong layer,
+not to trim words.
 
 `npm run check:context` checks the budgets and everything else mechanical (links, paths in
 backticks, globs, citations, the ADR index; the script's header lists them), and runs on every

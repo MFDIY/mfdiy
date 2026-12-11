@@ -18,9 +18,10 @@
  * - code in backticks split over two lines (outside ADRs), which hides its paths from this check;
  * - a skill whose `name` isn't its folder's, or whose `SKILL.md` never names one of its scripts or
  *   references;
- * - anything over budget.
+ * - `CLAUDE.md` over 5 KB, or everything loaded in every session over 10 KB (ADR-0001's hard budgets).
  *
- * It warns on citations of superseded records outside `docs/adrs/`. In Markdown, code (fenced or in
+ * It warns on citations of superseded records outside `docs/adrs/`, and on the soft budgets: a
+ * scoped rule, a skill, a skill's description or a knowledge page over its "about" size. In Markdown, code (fenced or in
  * backticks) is an example: its links and citations aren't checked.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -82,10 +83,13 @@ const trackedFiles = () =>
 
 const kb = (bytes: number) => `${(bytes / KB).toFixed(1)} KB`;
 
-const row = (label: string, size: number, budget: number) => {
-  const over = size > budget;
-  console.log(`${over ? '✗' : '✓'} ${label.padEnd(64)} ${kb(size).padStart(8)} / ${kb(budget)}`);
-  return over;
+type Over = { failed: string[]; warned: string[] };
+
+/** Prints a size against its budget: ✗ over a hard budget (ADR-0001's "under"), ! over a soft one ("about"). */
+const row = (over: Over, label: string, size: number, budget: number, hard: boolean, unit = kb) => {
+  const isOver = size > budget;
+  if (isOver) (hard ? over.failed : over.warned).push(`${label}: ${unit(size)}, over ${unit(budget)}`);
+  console.log(`${isOver ? (hard ? '✗' : '!') : '✓'} ${label.padEnd(64)} ${unit(size).padStart(8)} / ${unit(budget)}`);
 };
 
 const skillFiles = () => listFiles(skillsDir).filter(file => file.endsWith('SKILL.md'));
@@ -105,46 +109,43 @@ const words = (text: string) =>
 const knowledgePages = () =>
   listFiles(join(root, 'docs', 'knowledge')).filter(file => !/(^|\/)(README|_inbox)\.md$/.test(file));
 
-const budget = (exit = true) => {
+const budget = (exit = true): Over => {
   const rules = readRules();
   const claudeMd = join(root, 'CLAUDE.md');
   const claudeSize = existsSync(claudeMd) ? statSync(claudeMd).size : 0;
   const always = rules.filter(rule => rule.paths.length === 0);
   const alwaysSize = claudeSize + always.reduce((sum, rule) => sum + rule.size, 0);
-  let over = false;
+  const over: Over = { failed: [], warned: [] };
+  const count = (n: number) => String(n);
 
-  console.log('Loaded in every session');
-  over = row('CLAUDE.md', claudeSize, CLAUDE_MD_BUDGET) || over;
+  console.log('Loaded in every session (hard budgets: ✗ fails)');
+  row(over, 'CLAUDE.md', claudeSize, CLAUDE_MD_BUDGET, true);
   for (const rule of always) console.log(`  ${rule.file.padEnd(64)} ${kb(rule.size).padStart(8)}`);
-  over = row('Together', alwaysSize, ALWAYS_LOADED_BUDGET) || over;
+  row(over, 'Together', alwaysSize, ALWAYS_LOADED_BUDGET, true);
 
-  console.log('\nScoped rules');
-  for (const rule of rules.filter(rule => rule.paths.length > 0)) {
-    over = row(rule.file, rule.size, SCOPED_RULE_BUDGET) || over;
-  }
+  console.log('\nScoped rules (soft budgets from here: ! warns)');
+  for (const rule of rules.filter(rule => rule.paths.length > 0))
+    row(over, rule.file, rule.size, SCOPED_RULE_BUDGET, false);
 
   console.log('\nSkills, and their descriptions in characters');
   for (const skill of skillFiles()) {
-    over = row(relative(root, skill), statSync(skill).size, SKILL_BUDGET) || over;
+    const file = relative(root, skill);
+    row(over, file, statSync(skill).size, SKILL_BUDGET, false);
     const description = descriptionOf(readFileSync(skill, 'utf8'));
-    const length = [...description].length;
-    const tooLong = description === '' || length > SKILL_DESCRIPTION_BUDGET;
-    console.log(`${tooLong ? '✗' : '✓'}   description ${String(length).padStart(62)} / ${SKILL_DESCRIPTION_BUDGET}`);
-    over = tooLong || over;
+    if (description === '') over.failed.push(`${file}: no description, so Claude can't pick the skill`);
+    row(over, `${file} description`, [...description].length, SKILL_DESCRIPTION_BUDGET, false, count);
   }
 
   const pages = knowledgePages();
   if (pages.length > 0) console.log('\nKnowledge pages, in words');
   for (const page of pages) {
-    const count = words(readFileSync(page, 'utf8'));
-    const tooLong = count > KNOWLEDGE_PAGE_WORDS;
-    console.log(
-      `${tooLong ? '✗' : '✓'} ${relative(root, page).padEnd(64)} ${String(count).padStart(8)} / ${KNOWLEDGE_PAGE_WORDS}`
-    );
-    over = tooLong || over;
+    row(over, relative(root, page), words(readFileSync(page, 'utf8')), KNOWLEDGE_PAGE_WORDS, false, count);
   }
 
-  if (over && exit) fail('over budget: move detail to its home (the edit-context skill, section 4)');
+  if (exit) {
+    if (over.warned.length > 0) console.log(`\nOver a soft budget\n${over.warned.map(line => `! ${line}`).join('\n')}`);
+    if (over.failed.length > 0) fail(`over budget: ${over.failed.join('; ')} (the edit-context skill, section 4)`);
+  }
   return over;
 };
 
@@ -363,8 +364,9 @@ const check = () => {
     );
   }
 
-  const overBudget = budget(false);
-  if (overBudget) failures.push('over budget (above): move detail to its home (the edit-context skill, section 4)');
+  const over = budget(false);
+  failures.push(...over.failed.map(line => `over budget: ${line}`));
+  warnings.push(...over.warned.map(line => `over a soft budget: ${line}`));
 
   if (warnings.length > 0) console.log(`\nWarnings\n${warnings.map(warning => `! ${warning}`).join('\n')}`);
   if (failures.length > 0) {
