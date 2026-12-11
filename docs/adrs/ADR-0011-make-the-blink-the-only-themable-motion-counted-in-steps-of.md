@@ -1,4 +1,4 @@
-# ADR-0011: Keep motion fixed, and theme only the blink, in steps of one beat
+# ADR-0011: Make the blink the only themable motion, counted in steps of one beat
 
 Date: 2026-12-11
 Knowledge: [Theme values](../knowledge/themes/values.md), [The theme contract](../knowledge/themes/contract.md)

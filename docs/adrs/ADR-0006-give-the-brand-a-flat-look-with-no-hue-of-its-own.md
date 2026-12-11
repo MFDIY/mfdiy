@@ -10,7 +10,7 @@ Accepted
 ## Context
 
 The builder's chrome and the landing page needed a look of their own
-([ADR-0005](ADR-0005-share-one-token-vocabulary-with-the-brand-but-keep-players.md)). Two things
+([ADR-0005](ADR-0005-give-the-brand-the-mfds-token-names-under-variables-of-its.md)). Two things
 constrain it. Most MFD tools, many of them made quickly with AI, share one look: phosphor green, the
 same few fonts, generic sci-fi. MFDIY should look like an MFD without looking like all of them. And the
 chrome frames a player's MFD in whatever theme they chose, so any colour of its own risks clashing with

@@ -1,4 +1,4 @@
-# ADR-0014: Answer a tap on the MFD, with no hover or pressed state
+# ADR-0014: Answer a tap on the MFD with a ripple and the game's reply
 
 Date: 2026-12-11
 Knowledge: [The theme contract](../knowledge/themes/contract.md)

@@ -1,4 +1,4 @@
-# ADR-0017: Make every theme whole, never built on another
+# ADR-0017: Make every theme set every primitive itself
 
 Date: 2026-12-11
 Knowledge: [Standard themes](../knowledge/themes/standard-themes.md), [The theme library](../knowledge/themes/theme-library.md)

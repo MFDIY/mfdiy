@@ -1,4 +1,4 @@
-# ADR-0015: Keep the choice of theme with the player, never in a profile
+# ADR-0015: Keep players' theme choices in their library on the bridge
 
 Date: 2026-12-11
 Knowledge: [Choosing a theme](../knowledge/themes/choosing-a-theme.md)

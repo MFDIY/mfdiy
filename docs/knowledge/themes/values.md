@@ -34,7 +34,7 @@ are drawn, see `Theme/ThemePreview` and the instruments' stories in Storybook.
 
 Every length (`gap`, `radius`, `border.width`, `corner.width`, `corner.gap`, `glow`, `text.glow`,
 `light.rim.width` and the widgets' own radii and widths) is in **units: thousandths of the screen's
-shorter side** ([ADR-0010](../../adrs/ADR-0010-give-a-theme-s-lengths-in-units-of-the-screen-never-in.md)). A unit is about a pixel on most screens (0.8 px on a 16:10 tablet, 1 px on
+shorter side** ([ADR-0010](../../adrs/ADR-0010-give-a-theme-s-lengths-in-thousandths-of-the-screen.md)). A unit is about a pixel on most screens (0.8 px on a 16:10 tablet, 1 px on
 a 1080p laptop), so the numbers feel familiar, and a theme looks the same on a phone and on a large
 screen, and on the canvas at any zoom.
 
@@ -66,7 +66,7 @@ screen, and on the canvas at any zoom.
   mixed case more easily; `light.fill` and `warning.fill` fill what's lit or what warns.
 - **`font`**: the name of a bundled font, never a font stack ([Fonts](fonts.md)).
 - **`steps`**: the blink's timing, a whole number of steps of one shared beat, from 0 to
-  `BLINK_STEPS` ([ADR-0011](../../adrs/ADR-0011-keep-motion-fixed-and-theme-only-the-blink-in-steps-of-one.md)). `blink.on` is how long critical stays lit and `blink.fade` how long it
+  `BLINK_STEPS` ([ADR-0011](../../adrs/ADR-0011-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)). `blink.on` is how long critical stays lit and `blink.fade` how long it
   fades into its wink; together they never exceed the beat, so whatever a theme or a widget picks
   still winks in step with every other blinking widget. 0 on never lights up; a whole beat on never
   blinks. The theme editor keeps the pair within the beat (`beat.ts` in builder); how the blink looks
@@ -75,7 +75,7 @@ screen, and on the canvas at any zoom.
 ### What a theme can't time
 
 Transitions and rolling digits take `TRANSITION_MS` on every MFD, and a tap's ripple twice that; no
-theme changes them ([ADR-0011](../../adrs/ADR-0011-keep-motion-fixed-and-theme-only-the-blink-in-steps-of-one.md)). Only the blink is themable.
+theme changes them ([ADR-0011](../../adrs/ADR-0011-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)). Only the blink is themable.
 
 ### Versions
 

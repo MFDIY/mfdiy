@@ -48,7 +48,7 @@ half off. A lit Light stays unfilled.
 
 ### Every theme is whole, its colours from its palette
 
-- **Whole** ([ADR-0017](../../adrs/ADR-0017-make-every-theme-whole-never-built-on-another.md)): every standard theme sets every primitive itself, so none changes when another
+- **Whole** ([ADR-0017](../../adrs/ADR-0017-make-every-theme-set-every-primitive-itself.md)): every standard theme sets every primitive itself, so none changes when another
   does, and a copy or an export of one is whole too. None is built on another's values.
 - **From its palette** ([ADR-0016](../../adrs/ADR-0016-let-a-theme-s-colours-name-steps-of-its-palette.md)): the palette's steps are a theme's only hex values; any other colour
   it sets names a step (`zeros: 'neutral.3'`), as the theme editor's fields do. So each standard

@@ -1,4 +1,4 @@
-# ADR-0005: Share one token vocabulary with the brand, but keep players' themes out of it
+# ADR-0005: Give the brand the MFDs' token names, under variables of its own
 
 Date: 2026-12-11
 Knowledge: [The brand](../knowledge/design/brand.md), [The theme contract](../knowledge/themes/contract.md)

@@ -21,7 +21,7 @@ against and why others were left out are in [`docs/research/mfd-fonts.md`](../..
 
 ### Bundled, named by a theme
 
-- **Every font is bundled** ([ADR-0012](../../adrs/ADR-0012-let-themes-name-only-bundled-fonts-with-tabular-digits.md)), never left to the fonts a viewer has installed, and never
+- **Every font is bundled** ([ADR-0012](../../adrs/ADR-0012-bundle-the-fonts-a-theme-can-use-each-with-tabular-digits.md)), never left to the fonts a viewer has installed, and never
   fetched from a CDN, as the bridge serves the app on the local network.
 - **A theme names a font** (`font.text` for labels and words, `font.numeric` for numbers), from
   `bundledFonts` in `packages/schema/src/tokens.ts`. A font token holds only the name, never a font

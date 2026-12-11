@@ -41,7 +41,7 @@ each its preview over its name. Over the cards are **Import** and **New**; under
 
 ### A new theme starts from a seed
 
-A theme editor never opens on a blank theme ([ADR-0018](../../adrs/ADR-0018-start-every-new-theme-from-a-seed-never-from-a-blank-theme.md)). **New** asks for a seed in a dialog
+A theme editor never opens on a blank theme ([ADR-0018](../../adrs/ADR-0018-start-every-new-theme-from-a-seed.md)). **New** asks for a seed in a dialog
 (`NewThemeDialog`), never a name; the theme is called "New theme" until it's renamed.
 
 - **Display mode**, Dark or Light, dark by default: whether the scales run light from a dark background
@@ -53,7 +53,7 @@ A theme editor never opens on a blank theme ([ADR-0018](../../adrs/ADR-0018-star
 
 `seedTokens` (`packages/instruments/src/theme/seed.ts`) builds each scale's nine steps from its colour,
 pinning the accent, warning and critical at step 8, and gives every other primitive from Cherenkov's,
-so a new theme is whole ([ADR-0017](../../adrs/ADR-0017-make-every-theme-whole-never-built-on-another.md); `seed.test.ts`).
+so a new theme is whole ([ADR-0017](../../adrs/ADR-0017-make-every-theme-set-every-primitive-itself.md); `seed.test.ts`).
 
 ### Kept on the bridge
 

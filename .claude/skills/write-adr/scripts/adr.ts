@@ -3,6 +3,7 @@
  *
  *   node .claude/skills/write-adr/scripts/adr.ts new "Title in sentence case" [--supersedes 3]…
  *   node .claude/skills/write-adr/scripts/adr.ts deprecate 3 "Why it no longer holds"
+ *   node .claude/skills/write-adr/scripts/adr.ts retitle 3 "New title"   (only before it merges)
  *   node .claude/skills/write-adr/scripts/adr.ts legacy 18
  *   node .claude/skills/write-adr/scripts/adr.ts index [--check]
  *
@@ -10,7 +11,7 @@
  * nothing and exits with 1 when the index is out of date (the context check runs it).
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
@@ -222,9 +223,57 @@ ${sections.join('\n')}
   console.log(relative(root, path));
 };
 
+const mainRef = () =>
+  ['upstream/main', 'origin/main'].find(ref => {
+    try {
+      execFileSync('git', ['rev-parse', '--verify', '--quiet', ref], { cwd: root, stdio: 'ignore' });
+      return true;
+    } catch {
+      return false;
+    }
+  });
+
+const onMain = (file: string) => {
+  const ref = mainRef();
+  if (!ref) return false;
+  try {
+    execFileSync('git', ['cat-file', '-e', `${ref}:docs/adrs/${file}`], { cwd: root, stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const commandRetitle = ([numberArg, ...words]: string[]) => {
+  const record = findRecord(Number(numberArg));
+  const title = words.join(' ').trim() || fail('retitle needs a title: adr.ts retitle 3 "New title"');
+  if (onMain(record.file)) fail(`${adrId(record.number)} has merged, and a merged record never changes`);
+  const file = `${adrId(record.number)}-${slug(title)}.md`;
+  const path = join(adrDir, file);
+  if (file !== record.file) renameSync(join(adrDir, record.file), path);
+  writeFileSync(path, readFileSync(path, 'utf8').replace(/^# ADR-\d{4}: .+$/m, `# ${adrId(record.number)}: ${title}`));
+  console.log(relative(root, path));
+  if (file === record.file) return writeIndex();
+  const markdown = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '*.md'], {
+    cwd: root,
+    encoding: 'utf8'
+  })
+    .split('\n')
+    .filter(name => name && existsSync(join(root, name)));
+  for (const name of markdown) {
+    const text = readFileSync(join(root, name), 'utf8');
+    if (!text.includes(record.file)) continue;
+    writeFileSync(join(root, name), text.replaceAll(record.file, file));
+    console.log(name);
+  }
+  writeIndex();
+};
+
 const [command, ...args] = process.argv.slice(2);
 if (command === 'new') commandNew(args);
 else if (command === 'deprecate') commandDeprecate(args);
+else if (command === 'retitle') commandRetitle(args);
 else if (command === 'legacy') commandLegacy(args);
 else if (command === 'index') (args[0] === '--check' ? checkIndex : writeIndex)();
-else fail('commands: new "Title" [--supersedes N]… | deprecate N "Why" | legacy N | index [--check]');
+else
+  fail('commands: new "Title" [--supersedes N]… | deprecate N "Why" | retitle N "Title" | legacy N | index [--check]');

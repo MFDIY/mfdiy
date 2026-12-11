@@ -201,7 +201,8 @@ has done every one):
   ADR-0018, legacy 0002, 0022, 0027 and 0028 as redirects, issues #65 to #69 for 0002's undecided
   ideas, and the font research rewritten as reference. A subagent checked the pages against the code
   and found nine errors, among them points where the records had drifted from the code (when
-  `themes.test.ts` runs, the theme editor's head column, the sections' states). Learned: a title's
-  "never" can attach to the wrong thing (added to `write-adr`); check the approaches an ADR lists
+  `themes.test.ts` runs, the theme editor's head column, the sections' states). Learned: ADR titles say plainly what was chosen, with no "X, not Y" contrasts, which read as a
+  model's writing and can attach a "never" to the wrong thing (added to `write-adr`, with a `retitle`
+  command for records not yet merged); check the approaches an ADR lists
   were really weighed in the legacy text, as two weren't and were cut; and Prettier on
   `docs/decisions` reformats records of other areas, so format only the files written.

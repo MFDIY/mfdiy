@@ -1,4 +1,4 @@
-# ADR-0018: Start every new theme from a seed, never from a blank theme
+# ADR-0018: Start every new theme from a seed
 
 Date: 2026-12-11
 Knowledge: [The theme library](../knowledge/themes/theme-library.md), [The theme editor](../knowledge/themes/theme-editor.md)
@@ -11,7 +11,7 @@ Accepted
 
 Players make their own themes in the theme editor, without writing a theme file. A theme has dozens of
 primitives: four scales of nine colours each, fonts, lengths and the blink
-([ADR-0017](ADR-0017-make-every-theme-whole-never-built-on-another.md) has them all set). Asking a player
+([ADR-0017](ADR-0017-make-every-theme-set-every-primitive-itself.md) has them all set). Asking a player
 to fill in thirty-six colours, each distinct from its neighbours and readable on the others, is a chore
 most won't finish, and a theme half filled in looks broken. Yet what makes a theme theirs is only a few
 choices: its colours, whether it's dark or light, how round and how heavy it is.

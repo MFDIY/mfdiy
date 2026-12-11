@@ -1,4 +1,4 @@
-# ADR-0013: Write numbers as instruments do: right-aligned, zero-padded, never grouped
+# ADR-0013: Right-align numbers, pad them with zeros and leave out separators
 
 Date: 2026-12-11
 Knowledge: [Numbers](../knowledge/design/numbers.md)
@@ -58,4 +58,4 @@ apart by their look.
 - Long numbers, such as an aUEC balance (`1000000000`), are harder to read without separators.
   _Mitigation:_ none; accepted for the stillness and alignment the rule gives.
 - Every font must have tabular digits. _Mitigation:_ only such fonts are bundled
-  ([ADR-0012](ADR-0012-let-themes-name-only-bundled-fonts-with-tabular-digits.md)).
+  ([ADR-0012](ADR-0012-bundle-the-fonts-a-theme-can-use-each-with-tabular-digits.md)).

@@ -14,7 +14,7 @@ decisions:
 
 MFDIY's own look, worn by the builder's chrome and the landing page: **Panel white**, flat and
 colourless, so the player's MFD is the most colourful thing on screen. It speaks the same token
-vocabulary as MFD themes, but a player's theme never reaches it ([ADR-0005](../../adrs/ADR-0005-share-one-token-vocabulary-with-the-brand-but-keep-players.md)). See `packages/ui`'s
+vocabulary as MFD themes, but a player's theme never reaches it ([ADR-0005](../../adrs/ADR-0005-give-the-brand-the-mfds-token-names-under-variables-of-its.md)). See `packages/ui`'s
 Storybook (`npm run dev -w @mfdiy/ui`) and https://mfdiy.app.
 
 ## How it works

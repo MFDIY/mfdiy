@@ -1,4 +1,4 @@
-# ADR-0010: Give a theme's lengths in units of the screen, never in pixels
+# ADR-0010: Give a theme's lengths in thousandths of the screen
 
 Date: 2026-12-11
 Knowledge: [Theme values](../knowledge/themes/values.md)

@@ -41,7 +41,7 @@ each value type accepts is in [Theme values](values.md); the themes MFDIY ships 
 ### Three tiers
 
 1. **Primitive**: the palette and other raw values (fonts, lengths, the blink). The only tokens with
-   values of their own; every theme sets them all ([ADR-0017](../../adrs/ADR-0017-make-every-theme-whole-never-built-on-another.md)).
+   values of their own; every theme sets them all ([ADR-0017](../../adrs/ADR-0017-make-every-theme-set-every-primitive-itself.md)).
 2. **Semantic**: what something means (`text.dim`, `status.warning`), falling back to a primitive.
 3. **Component**: one part of one widget (`bar.track.radius`), falling back to a token of its own part
    or to a semantic one.
@@ -95,7 +95,7 @@ consistent.
 - **Warning and critical are meanings, not hues** ([ADR-0008](../../adrs/ADR-0008-name-colour-scales-by-role-and-warning-and-critical-by.md)): warning needs attention soon, critical
   means act now. Amber and red are the defaults; a theme may pick others, as long as each stands out
   from what's on, from the other and from the background. Critical also blinks, on a timing the theme
-  sets ([Theme values](values.md), [ADR-0011](../../adrs/ADR-0011-keep-motion-fixed-and-theme-only-the-blink-in-steps-of-one.md)).
+  sets ([Theme values](values.md), [ADR-0011](../../adrs/ADR-0011-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)).
 - **Something other than colour may tell them apart** ([ADR-0009](../../adrs/ADR-0009-let-a-fill-or-the-blink-tell-warning-and-critical-apart-so-a.md)). With `warning.fill` on, a Readout, a
   Bar or a Light at warning fills as critical does, its text in `status.warning.text`; warning may then
   share the colour of what's lit, and critical, which blinks, may share warning's. `themes.test.ts`
@@ -121,10 +121,10 @@ the MFD, like the logomark taking its accent. The builder doesn't edit these ove
 - **The space between widgets is** (`gap`), as players control it like any other part of the look.
 - **A screen's safe area isn't**: insets for a screen behind a frame belong to that screen, not to a
   look shared between screens (issue #66).
-- **Motion isn't**, except the blink's timing ([ADR-0011](../../adrs/ADR-0011-keep-motion-fixed-and-theme-only-the-blink-in-steps-of-one.md)).
-- **Hover and pressed states aren't**: MFD widgets answer a tap, not a pointer ([ADR-0014](../../adrs/ADR-0014-answer-a-tap-on-the-mfd-with-no-hover-or-pressed-state.md)). The states
+- **Motion isn't**, except the blink's timing ([ADR-0011](../../adrs/ADR-0011-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)).
+- **Hover and pressed states aren't**: MFD widgets answer a tap, not a pointer ([ADR-0014](../../adrs/ADR-0014-answer-a-tap-on-the-mfd-with-a-ripple-and-the-game-s-reply.md)). The states
   the builder's chrome needs are its own ([The brand](../design/brand.md)).
-- **Nothing a player's theme sets reaches the chrome** ([ADR-0005](../../adrs/ADR-0005-share-one-token-vocabulary-with-the-brand-but-keep-players.md)).
+- **Nothing a player's theme sets reaches the chrome** ([ADR-0005](../../adrs/ADR-0005-give-the-brand-the-mfds-token-names-under-variables-of-its.md)).
 
 ## Open
 
