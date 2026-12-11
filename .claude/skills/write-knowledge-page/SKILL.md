@@ -28,7 +28,8 @@ Only what the code can't say:
   true ("displays always show the saved version"; "the app never depends on a game's adapter"). It's
   the yardstick for the code: when the two disagree, one of them is a bug, so ask which.
 - **Guards:** an obvious change that was tried, or would fail, and why, in a few words, so nobody
-  "fixes" it: "the video covers the whole viewport, as Chrome ignores a small one".
+  "fixes" it: "the video covers the whole viewport, as Chrome ignores a small one". The reason comes
+  from a source (a record, a code comment, the person); when none gives one, state the guard alone.
 - **Design:** looks, motion, layout and wording that were chosen, which change too often for an ADR.
   The chosen thing, not the value that tunes it (that's in the code).
 - **Status:** what's built but not yet confirmed (On trial), and what's agreed but not built or not
@@ -81,7 +82,7 @@ One paragraph: what it is, what it's for, and where to see it (`Primitives/Bar` 
   Everything here is settled: it changes only with a code owner, in a PR that updates this page. Group
   it under `###` headings by sub-topic.
 - **On trial**: built, but not yet confirmed by the maintainer (on a real device, by feel). Say what
-  would confirm it.
+  would confirm it. List only what a source says is waiting; never add a check of your own.
 - **Open**: what isn't decided: questions, and wants agreed but not yet designed. Link an issue when
   there is one.
 

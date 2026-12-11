@@ -22,7 +22,8 @@ updated in a later session.
    the pages. Fix them before the redirect, as its rows link to the pages' sections.
 5. **Check every settled point** of the old text against its new home, in a checklist in the PR
    description. Nothing settled may be dropped silently; if something is deliberately left out (it no
-   longer holds, it was never built), say so in the checklist.
+   longer holds, it was never built), say so in the checklist. Personal details in the old text (where
+   someone lives, what they've done before) don't carry over: the repository is public.
 6. **Turn each old record into a redirect** (below).
 7. Don't change code citations in these sessions; that is a session of its own.
 
