@@ -211,7 +211,7 @@ and S5 have done every one):
   command for records not yet merged); check the approaches an ADR lists
   were really weighed in the legacy text, as two weren't and were cut; and Prettier on
   `docs/decisions` reformats records of other areas, so format only the files written.
-- **S5** (2026-12-11): widgets. Twelve knowledge pages in `docs/knowledge/widgets/`, ADR-0016 to
+- **S5** (2026-12-11, PR #76): widgets. Twelve knowledge pages in `docs/knowledge/widgets/`, ADR-0016 to
   ADR-0020, legacy 0018 as a redirect, issues #71 to #75 for the widget types not built, and a
   `widgets` rule. Proposed with 20 ADRs; the maintainer pointed out that most were design, which keeps
   changing, so `write-adr` now records only architecture and what a newcomer wouldn't expect, and
