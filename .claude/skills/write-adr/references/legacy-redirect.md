@@ -12,7 +12,9 @@ updated in a later session.
 2. **Propose the new set to the maintainer before writing anything:** which ADRs (one decision each),
    which knowledge pages, and which old sections go where. Records that overlap may merge into one;
    a record holding several decisions splits. Ideas never decided go to an issue or a page's **Open**
-   section, not to an ADR. Wait for agreement.
+   section, not to an ADR. Most of a legacy record is design (looks, motion, layout, tuned values),
+   which goes to pages even where options were compared; propose an ADR only for what passes
+   `write-adr`'s "Is it worth a record?". Wait for agreement.
 3. **Write the knowledge pages** (`write-knowledge-page`), then **the ADRs** (this skill), so each ADR's
    Knowledge line can link to pages that exist.
 4. **Check every settled point** of the old text against its new home, in a checklist in the PR

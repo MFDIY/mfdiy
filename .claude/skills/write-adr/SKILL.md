@@ -20,9 +20,18 @@ the shape of a new record, and never given new numbers.
 
 A record loses value when the folder fills with small ones: readers stop looking.
 
-- **Worth recording:** it shapes the architecture, the product's behaviour, the stack or how we work;
-  options were genuinely weighed; reversing it would cost a rewrite or a migration; or an outside
-  constraint (the game, a licence, a law, a platform) forced it.
+An ADR records what a newcomer wouldn't expect: architecture, or a choice that departs from the usual
+way, with why and the alternatives weighed. What is simply true now, however carefully it was chosen,
+is a knowledge page's (`write-knowledge-page`).
+
+- **Worth recording:** it shapes the architecture, the stack, a public format or how we work; or a
+  newcomer would expect it done otherwise (a usual pattern, a standard, what real avionics or other apps
+  do) and might "fix" it; options were genuinely weighed; reversing it would cost a rewrite or a
+  migration; or an outside constraint (the game, a licence, a law, a platform) forced it.
+- **Not a record: design.** Looks, motion, layout, wording and tuned values are expected to keep
+  changing, and a record would need superseding at every small change. They go on the knowledge page
+  of the thing they shape, even when options were compared side by side. A design choice earns a
+  record only through what's architectural or non-standard about it, and the record says only that.
 - **Probably not:** it follows an established pattern, it's routine, or its why fits in a commit
   message, a PR description or a knowledge page. Name that alternative before going further, and write
   the record only if the person still wants one.
@@ -86,8 +95,8 @@ Before the PR merges, anything in the new record can still change.
 
 ## 6. The shape
 
-The title names the decision, not the topic, and says plainly what was chosen: "Draw a number's
-decimals smaller than its whole digits", not "Decimals". What was rejected belongs in Context, so a
+The title names the decision, not the topic, and says plainly what was chosen: "Provide the page
+shown as signals the MFD provides", not "Pages". What was rejected belongs in Context, so a
 title has no contrast ("X, not Y", "X, never Y", "X instead of Y", "X, but Y") and no colon followed
 by a list: they read as a model's writing, and a "never" can attach to the wrong thing ("The player
 chooses the theme shown, never the profile" also reads as the player never choosing the profile).
@@ -97,7 +106,7 @@ chooses the theme shown, never the profile" also reads as the player never choos
 # ADR-0007: Title
 
 Date: YYYY-MM-DD
-Knowledge: [The Readout](../knowledge/widgets/readout.md), [Numbers](../knowledge/widgets/numbers.md)
+Knowledge: [Pressing a widget](../knowledge/widgets/pressing.md), [Widget types](../knowledge/widgets/widget-types.md)
 
 ## Status
 
@@ -147,6 +156,9 @@ bullets each; don't pad for balance.
 - **Write as the rest of MFDIY does:** plain words, short sentences, British spelling, the glossary's
   words for anything a player sees (legacy 0025 until it moves), numbers with units as the code rules
   write them (`4 s`, `25%`).
+- **States by meaning, never by hue.** Write warning, critical, lit or accent, not amber, red or
+  green: every colour on an MFD is a theme's choice, and a hue in a record reads as a decision to use
+  it.
 - **Decisions, not values.** Name the constant, token or file that holds a number rather than copying
   it, unless the number is the decision itself ("drums roll in a quarter of a second" is a decision;
   the token that holds it is not).
