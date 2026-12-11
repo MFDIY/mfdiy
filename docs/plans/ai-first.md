@@ -224,3 +224,13 @@ to S6 have done every one):
   learned that issue links must be full addresses. In review, the maintainer set the issue format:
   the problem, then what success looks like, checkable by anyone, with no fix in either, to avoid the
   X/Y problem; ideas for a fix are comments. All ten issues were rewritten to it. Moving `docs/roadmap.md` to GitHub joins S10.
+- **S6** (2026-12-11): the builder. Eight knowledge pages in `docs/knowledge/builder/` and the first in
+  `docs/knowledge/app/` (showing a profile, which S7's area joins), ADR-0021 to ADR-0030, legacy 0001,
+  0006, 0007, 0008, 0009, 0023, 0024 and 0026 as redirects, issues #77 to #81 under a new
+  `area: builder` label, the `builder` rule pointing at the pages and a new `app` rule. Proposed with
+  ten ADRs, agreed as proposed; the design (panels, pan and zoom, adding a widget as a type first) went
+  on pages. A subagent checked the pages against the code and found seven wrong claims, among them
+  points the records had drifted from (the new-profile dialog's theme step, undo and redo at the top
+  of ☰ on a phone, Delete and Backspace removing the selection, Reset only for number signals) and a
+  mitigation in ADR-0025 claiming tests that don't exist. Learned: write a session's status as Done,
+  never "pending merge", so the plan is right once its pull request merges (added to Resuming).

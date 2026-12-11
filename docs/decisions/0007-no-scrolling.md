@@ -1,23 +1,18 @@
 # 0007: No scrolling, paging instead
 
-- **Status:** Accepted
-- **Date:** 2026-11-24
+<!-- legacy-redirect -->
 
-## Decision
+- **Status:** Superseded while the records move to `docs/adrs/` (ADR-0002)
+- **Full text:** [as of dbd6994](https://github.com/MFDIY/mfdiy/blob/dbd6994db846ba467d92453d0d4053d70f32594c/docs/decisions/0007-no-scrolling.md)
 
-1. **The display never scrolls.** An MFD page always fills the screen exactly. When a layout gets crowded, users add a page or use a finer grid; pages replace scrolling, as on real MFDs.
-2. **The builder canvas never scrolls.** It has the shape of a page and is fitted into whatever space it is given (see 0008). The only exception is **zoom while editing**, an editing aid that doesn't change the layout.
-3. **Widgets with more content than fits** (e.g. a future list of missions or contacts) page through it inside the widget with previous / next controls, not by scrolling.
-4. Because nothing scrolls, the display and the canvas claim all touch gestures (`touch-action: none`) and disable overscroll (`overscroll-behavior: none`), so drags never compete with page scrolling, pull-to-refresh or browser back-swipes. In the builder, widgets can therefore be dragged directly on touch screens (0006).
+Code may still cite this number until the citations are updated. Every part of this record now lives in the place named beside it:
 
-## Why
-
-- Real MFDs show one fixed screen per page and split long content into numbered pages; MFDIY follows the same mental model.
-- A display that always fits the screen is essential for sim pits, where the screen is mounted and nobody wants to scroll mid-flight.
-- Owning all touch gestures makes drag and resize reliable on phones and tablets.
-
-## Consequences
-
-- Layout density is limited by the grid and the page count, never by page length.
-- The builder needs zoom (pinch, and a zoom control for mouse and keyboard users) for precise editing on small screens.
-- List-like widgets need built-in paging from the start.
+| Was                                                    | Now                                                                                                                                                                                                                                                   |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Decision                                               |                                                                                                                                                                                                                                                       |
+| ↳ The display never scrolls                            | [ADR-0022](../adrs/ADR-0022-fit-every-mfd-page-to-its-screen-and-page-what-doesn-t-fit.md), [Showing a profile → Fitting the screen](../knowledge/app/showing-a-profile.md#fitting-the-screen)                                                        |
+| ↳ The builder canvas never scrolls; zoom while editing | [ADR-0022](../adrs/ADR-0022-fit-every-mfd-page-to-its-screen-and-page-what-doesn-t-fit.md), [Panning and zooming → The canvas never scrolls](../knowledge/builder/pan-and-zoom.md#the-canvas-never-scrolls)                                           |
+| ↳ Widgets with more content than fits page through it  | [ADR-0022](../adrs/ADR-0022-fit-every-mfd-page-to-its-screen-and-page-what-doesn-t-fit.md), [Showing a profile → Fitting the screen](../knowledge/app/showing-a-profile.md#fitting-the-screen), Issue [#75](https://github.com/MFDIY/mfdiy/issues/75) |
+| ↳ Touch gestures claimed; no overscroll                | [ADR-0022](../adrs/ADR-0022-fit-every-mfd-page-to-its-screen-and-page-what-doesn-t-fit.md), [Panning and zooming → The canvas never scrolls](../knowledge/builder/pan-and-zoom.md#the-canvas-never-scrolls)                                           |
+| Why                                                    | [ADR-0022](../adrs/ADR-0022-fit-every-mfd-page-to-its-screen-and-page-what-doesn-t-fit.md)                                                                                                                                                            |
+| Consequences                                           | [ADR-0022](../adrs/ADR-0022-fit-every-mfd-page-to-its-screen-and-page-what-doesn-t-fit.md), [Panning and zooming](../knowledge/builder/pan-and-zoom.md)                                                                                               |
