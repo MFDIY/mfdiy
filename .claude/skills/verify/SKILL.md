@@ -118,6 +118,9 @@ what the maintainer's `npm install` produces; don't fight it.
 A workspace's `peerDependencies` count as production dependencies in the lockfile. Use
 `devDependencies` for tooling, including in `@mfdiy/config`.
 
+Never run `npm audit fix --force`: it makes breaking version changes. The advisories `npm audit`
+reports are known tech debt ([the roadmap](../../../docs/roadmap.md)).
+
 ### Storybook
 
 Never edit Storybook versions by hand. Use its commands, which also run its migrations:

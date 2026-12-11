@@ -41,9 +41,9 @@ maintainer's own Claude Code**, as it reads their personal memory.
 
 | Session | What                                              | Status              |
 | ------- | ------------------------------------------------- | ------------------- |
-| S1      | The writing skills, then the first records        | Done, pending merge |
-| S2      | `edit-context`, then rules and a slim `CLAUDE.md` | Next                |
-| S3      | Workflow skills and the context check             |                     |
+| S1      | The writing skills, then the first records        | Done                |
+| S2      | `edit-context`, then rules and a slim `CLAUDE.md` | Done, pending merge |
+| S3      | Workflow skills and the context check             | Next                |
 | S4      | Knowledge: themes and tokens                      |                     |
 | S5      | Knowledge: widgets                                |                     |
 | S6      | Knowledge: the builder                            |                     |
@@ -69,26 +69,30 @@ maintainer's own Claude Code**, as it reads their personal memory.
 
 ### S2. `edit-context`, then rules and a slim `CLAUDE.md`
 
-- [ ] First, the `edit-context` skill: where a piece of context goes (rule, skill, knowledge page, ADR,
+- [x] First, the `edit-context` skill: where a piece of context goes (rule, skill, knowledge page, ADR,
       roadmap or issue, personal memory), how to write a rule (`paths:` scoping, short statements,
       pointing at sources of truth rather than copying them), and the budgets from ADR-0001.
-- [ ] Always-loaded rules, written with it: the philosophy (a wrong output is a context bug; build the
-      skill before its output), maxims, workflow (ADR-0003), working with the maintainer.
-- [ ] `CLAUDE.md`'s Code rules become path-scoped rules: styling and `.css.ts`, `packages/ui` and Base
+- [x] Always-loaded rules, written with it: the philosophy (a wrong output is a context bug; build the
+      skill before its output), maxims, workflow (ADR-0003), contributing. Rules load for everyone and
+      can't tell who runs the session, so they hold for anyone and name a role, a code owner
+      (`.github/CODEOWNERS`), where approval or choice is the rule; the maintainer's own way of working
+      stays in their personal memory.
+- [x] `CLAUDE.md`'s Code rules become path-scoped rules: styling and `.css.ts`, `packages/ui` and Base
       UI, instruments and `--mfd-*` tokens, stories, forms, schema and validation, bridge security,
       the site, and words players read (the legacy 0025 glossary).
-- [ ] Every shared convention in the maintainer's personal memory becomes a rule; the maintainer
-      deletes those memories. Private notes stay.
-- [ ] `CLAUDE.md`'s Current state moves word for word into `docs/knowledge/_inbox.md` (not loaded),
+- [x] Every shared convention in the maintainer's personal memory becomes a rule; the maintainer
+      deletes those memories once the pull request has merged. Private notes, and how the maintainer
+      likes to work, stay.
+- [x] `CLAUDE.md`'s Current state moves word for word into `docs/knowledge/_inbox.md` (not loaded),
       to be spread over pages in S4–S8. From then on, new status goes to its new home, not to
       `CLAUDE.md`.
-- [ ] "Next" and "Waiting on the maintainer" move to `docs/roadmap.md`, and to GitHub issues once the
+- [x] "Next" and "Waiting on the maintainer" move to `docs/roadmap.md`, and to GitHub issues once the
       maintainer agrees to creating them.
-- [ ] `CLAUDE.md` under 5 KB; everything loaded in every session under 10 KB.
-- [ ] The pull request maps every paragraph of the old `CLAUDE.md` to its new home.
-- [ ] A committed `.claude/settings.json`: safe commands allowed (lint, typecheck, test, git reads), and
-      a SessionStart hook that checks the Node version and `npm ci`, and warns when the checkout is
-      behind `origin/main`.
+- [x] `CLAUDE.md` under 5 KB; everything loaded in every session under 10 KB.
+- [x] The pull request maps every paragraph of the old `CLAUDE.md` to its new home.
+- [x] A committed `.claude/settings.json`: safe commands allowed (lint, typecheck, test, git reads), and
+      a SessionStart hook (`.claude/hooks/session-start.mjs`) that checks the Node version and
+      `npm ci`, and warns when the checkout is behind `origin/main`.
 
 ### S3. Workflow skills and the context check
 
@@ -162,3 +166,11 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
 - **S1** (2026-12-09, PR #61): `write-adr` and `write-knowledge-page`, ADR-0001 to ADR-0003, this plan.
   Learned: cap file names (added to the script), and write the skill before its output, which moved
   `edit-context` to the start of S2.
+- **S2** (2026-12-11, PR #62): `edit-context` (with `scripts/context.ts`: budgets, which rules a file loads,
+  globs that match nothing), 3 always-loaded and 14 path-scoped rules, `.github/CODEOWNERS`, `CLAUDE.md`
+  from 59 KB to 4 KB (6.6 KB loaded in every session), `docs/knowledge/_inbox.md`, `docs/roadmap.md`,
+  `docs/decisions/README.md` and the SessionStart hook. Learned: check every name a rule cites (one
+  was wrong) and fix links in moved text (both added to the skill). Claude may not write
+  `.claude/settings.json` itself, as it allows commands and runs a hook; the maintainer added it.
+  Rules can't load by who runs the session, so "working with the maintainer" became neutral
+  `contributing` rules that name a code owner, and the maintainer's working style went back to memory.

@@ -33,9 +33,9 @@ const UnreadableRequestSchema = v.object({
 
 /**
  * Fans telemetry, saved documents and the player's themes out to connected browsers and validates
- * what they send back. Only actions the adapter declares can be triggered (the allowlist from
- * CLAUDE.md). `addresses` is asked on every connection, as the gaming PC's network can change while
- * the bridge runs.
+ * what they send back. Only actions the adapter declares can be triggered (the allowlist in
+ * `.claude/rules/bridge.md`). `addresses` is asked on every connection, as the gaming PC's network
+ * can change while the bridge runs.
  */
 export function createHub(
   source: TelemetrySource,

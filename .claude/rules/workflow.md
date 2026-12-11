@@ -1,0 +1,10 @@
+# Workflow
+
+- Before starting work, run `git fetch origin` and branch from the fresh `origin/main`, in a worktree or
+  a fork (ADR-0003). Rebase a branch made from a stale base before building further.
+- Every change lands through a pull request, merged with a merge commit. Never push to `main` or
+  force-push.
+- Merge only once a code owner (`.github/CODEOWNERS`) has approved the pull request
+  (`gh pr view --json reviewDecision`), and only when the person you're working with asks. Agreeing a
+  direction isn't approving what was built: leave the pull request open and name what to look at.
+- Before committing, follow the `verify` skill and say what you ran.
