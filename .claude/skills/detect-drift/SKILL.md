@@ -47,9 +47,11 @@ the `.stories.tsx`; for commands, `package.json`'s scripts and the script's own 
   `paths` cover where it matters: `match` on a file it should load for.
 - **Skills:** each step still works with today's tooling. Run what is safe to run (read-only
   commands, `--help`, a dry run); read the rest against the configs and scripts they use.
-- **Knowledge pages:** How it works matches the code under `code`. On trial items may have been
-  confirmed or dropped since; ask rather than guess. Every ADR in `decisions` links back on its
-  Knowledge line.
+- **Knowledge pages:** How it works matches the code under `code`. A page that describes mechanism
+  (files and functions walked through, orders of steps, defaults, limits, lists the code enumerates)
+  is drift waiting to happen, even where it's still true: report it as Loose, and cut it with
+  `write-knowledge-page`. On trial items may have been confirmed or dropped since; ask rather than
+  guess. Every ADR in `decisions` links back on its Knowledge line.
 - **ADRs:** never edited. Check that the code still follows each Accepted record and its Knowledge
   line points at live pages.
 - **`CLAUDE.md`:** the layout matches the folders and `package.json`'s workspaces, and every command

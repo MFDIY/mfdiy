@@ -1,7 +1,9 @@
 # Knowledge base
 
-How each part of MFDIY works now: one page per thing, grouped by area, changed in the same pull request
-as the behaviour it describes. Write pages with the `write-knowledge-page` skill. Why things were
+What's agreed about each part of MFDIY that the code can't say: its behaviour as players and developers
+meet it, guards against obvious changes that fail, design, and what's on trial or open. One page per
+thing, grouped by area, changed in the same pull request as the behaviour it describes; how it's built
+is left to the code ([ADR-0044](../adrs/ADR-0044-keep-knowledge-pages-to-what-the-code-can-t-say.md)). Write pages with the `write-knowledge-page` skill. Why things were
 decided is in [`docs/adrs/`](../adrs/) ([ADR-0001](../adrs/ADR-0001-keep-shared-context-in-the-repository-and-load-it.md)).
 
 Areas still to move from the legacy records in [`docs/decisions/`](../decisions/) are set out in
@@ -53,10 +55,26 @@ How a player builds a profile in the profile editor.
 
 ## The app
 
-The app around the MFD and the editor.
+The app around the MFD and the editor: showing it, keeping it on, connecting and saving.
 
 - [Showing a profile](app/showing-a-profile.md): its address, the header strip, Fullscreen and Edit,
   and fitting the screen.
+- [Keeping the screen on](app/keeping-the-screen-on.md): tap to engage, Wake Lock and the silent video.
+- [Connecting a device](app/connecting-a-device.md): the QR codes and the Connect a device page.
+- [Saving profiles](app/saving-profiles.md): the Profiles tab, Save, revisions and conflicts, and the
+  library on the bridge.
+
+## The bridge
+
+The app on the gaming PC that serves the app, holds the game's data and keeps the library.
+
+- [Running the bridge](bridge/running-the-bridge.md): serving the app, ports, the console, addresses
+  and its folder.
+- [The protocol](bridge/protocol.md): what the bridge and the app say over the WebSocket.
+- [Signals and sources](bridge/signals-and-sources.md): the catalogue, adapters, the simulator and the
+  game.
+- [Who can reach the bridge](bridge/security.md): which connections it takes and what it checks.
+- [The Windows download](bridge/windows-download.md): the zip, its launcher, and Windows' prompts.
 
 ## Design
 
@@ -65,3 +83,10 @@ MFDIY's own look, worn by the builder's chrome and the landing page.
 - [The brand](design/brand.md): Panel white, the `mfdiy` theme and the chrome's tokens.
 - [Controls](design/controls.md): how the chrome's components behave.
 - [Numbers](design/numbers.md): how numbers and units are written, on the MFD and in the chrome.
+
+## Development
+
+How the repository is built and checked.
+
+- [The packages](development/packages.md): the workspaces, who uses whom, and what lint enforces.
+- [Testing](development/testing.md): stories as tests, screenshots, and the commands.

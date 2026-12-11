@@ -1,31 +1,22 @@
 # 0010: How actions work on the display
 
-- **Status:** Accepted
-- **Date:** 2026-11-24
+<!-- legacy-redirect -->
 
-## Decision
+- **Status:** Superseded while the records move to `docs/adrs/` (ADR-0002)
+- **Full text:** [as of aff4983](https://github.com/MFDIY/mfdiy/blob/aff4983f2d1a438859a3f3bec1ce090a5f9a415b/docs/decisions/0010-actions-on-the-display.md)
 
-1. **One action per widget.** A widget triggers at most one action. There are no double-tap or press-and-hold variants on the display. A function that needs a different action gets its own labelled button, or goes on another page.
-2. **Actions fire on touch** (`pointerdown`), not on release, with immediate visual feedback. In combat, a button must respond the instant it's touched. The feedback is a ripple from the touch point, inside the widget, and the game's answer on a rim around it (0018); there is no pressed state to hold (0022).
-3. **Multi-touch:** each pointer is handled independently, so several buttons can be pressed at the same time.
-4. **Game actions that need a hold are configured, not performed.** In the builder, a widget's action can be set to "hold for _n_ ms". A single touch then makes the bridge hold the action for that long (`holdMs` in the protocol), so the user never has to hold their finger down.
-5. **Dangerous actions use a guarded button**, the cockpit idiom: the first touch lifts a cover, a second touch fires. The cover closes again by itself after a few seconds.
-6. **Gestures on the display never edit the layout.** Entering edit mode (0009) always takes a deliberate, dedicated control.
+Code may still cite this number until the citations are updated. Every part of this record now lives in the place named beside it:
 
-## Why
-
-- Overloading one control with press, hold and double-tap is a HOTAS habit born from having too few physical buttons, and it's exactly what forces players to memorise layouts. MFDs have screen space instead; dedicated, labelled buttons are the point of MFDIY.
-- Firing on touch is what competitive players expect; firing on release feels laggy.
-- Configured holds and guarded buttons keep every interaction to simple taps while still supporting hold-type and dangerous actions.
-
-## Consequences
-
-- Widget actions use `pointerdown`, not `click`. Activation by assistive technology (a `click` without a pointer) must still work.
-- Pressing a button never gives it the focus. Otherwise a stray Space or Enter would fire the last pressed action again.
-- Resting a finger on the screen fires actions; layouts should give dangerous actions a guard rather than rely on careful touches.
-- The action configuration in a document needs a hold duration and a "guarded" flag.
-- Changing pages is an action too, so page buttons (0018, 0026) also fire on `pointerdown`.
-
-## Open questions
-
-- **Haptic feedback on a tap.** The Vibration API (`navigator.vibrate`) works in Chrome on Android. Safari on iOS has no API for it; a known workaround (toggling a hidden `<input type="checkbox" switch>`) triggers the system haptic but is fragile. Haptics would be a per-device setting, not a theme token.
+| Was                               | Now                                                                                                                                                                                                                                                                                        |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Decision                          |                                                                                                                                                                                                                                                                                            |
+| ↳ One action per widget           | [ADR-0040](../adrs/ADR-0040-give-a-widget-one-action-and-let-the-bridge-hold-the-game-s.md), [Pressing a widget → Any widget can take an action](../knowledge/widgets/pressing.md#any-widget-can-take-an-action)                                                                           |
+| ↳ Actions fire on touch           | [ADR-0039](../adrs/ADR-0039-fire-a-widget-s-action-when-it-s-touched.md)                                                                                                                                                                                                                   |
+| ↳ Multi-touch                     | [ADR-0039](../adrs/ADR-0039-fire-a-widget-s-action-when-it-s-touched.md)                                                                                                                                                                                                                   |
+| ↳ Holds configured, not performed | [ADR-0040](../adrs/ADR-0040-give-a-widget-one-action-and-let-the-bridge-hold-the-game-s.md), [Pressing a widget](../knowledge/widgets/pressing.md) (Open)                                                                                                                                  |
+| ↳ Guarded buttons                 | [ADR-0040](../adrs/ADR-0040-give-a-widget-one-action-and-let-the-bridge-hold-the-game-s.md), Issue [#87](https://github.com/MFDIY/mfdiy/issues/87): agreed, not built                                                                                                                      |
+| ↳ Gestures never edit the layout  | [ADR-0040](../adrs/ADR-0040-give-a-widget-one-action-and-let-the-bridge-hold-the-game-s.md), [Showing a profile → Edit](../knowledge/app/showing-a-profile.md#edit)                                                                                                                        |
+| Why                               | [ADR-0039](../adrs/ADR-0039-fire-a-widget-s-action-when-it-s-touched.md), [ADR-0040](../adrs/ADR-0040-give-a-widget-one-action-and-let-the-bridge-hold-the-game-s.md)                                                                                                                      |
+| Consequences                      | [ADR-0039](../adrs/ADR-0039-fire-a-widget-s-action-when-it-s-touched.md), [ADR-0040](../adrs/ADR-0040-give-a-widget-one-action-and-let-the-bridge-hold-the-game-s.md), [Pressing a widget → Any widget can take an action](../knowledge/widgets/pressing.md#any-widget-can-take-an-action) |
+| Open questions                    |                                                                                                                                                                                                                                                                                            |
+| ↳ Haptic feedback                 | Issue [#86](https://github.com/MFDIY/mfdiy/issues/86)                                                                                                                                                                                                                                      |

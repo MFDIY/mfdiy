@@ -18,16 +18,17 @@ the fix itself. Don't only fix the code, and never only remember it in personal 
 
 Ask these in order and stop at the first yes.
 
-| Question                                                                            | Home                                                |
-| ----------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Must it stay private (launch dates, marketing, competitors, a person)?              | Personal memory, never the repository (it's public) |
-| Is it architecture, or a choice a newcomer wouldn't expect, with a why?             | An ADR: `write-adr`                                 |
-| Does it describe how a part works, behaves or looks now, design choices included?   | A knowledge page: `write-knowledge-page`            |
-| Is it work to do, waiting on someone, or not yet decided?                           | A GitHub issue (`track-work`)                       |
-| Is it a repeatable procedure with steps, commands or a script?                      | A skill: `write-skill`                              |
-| Is it a must or never that applies whenever certain files are touched?              | A rule scoped to those paths                        |
-| Is it a must or never that truly applies to every task, code or not?                | An always-loaded rule (rare: check the budget)      |
-| Is it what a newcomer needs first: what MFDIY is, where things live, how to run it? | `CLAUDE.md`                                         |
+| Question                                                                            | Home                                                 |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Must it stay private (launch dates, marketing, competitors, a person)?              | Personal memory, never the repository (it's public)  |
+| Is it architecture, or a choice a newcomer wouldn't expect, with a why?             | An ADR: `write-adr`                                  |
+| Is it how the code does something (files, steps, defaults, limits)?                 | The code: a test or a comment beside it, never prose |
+| Is it agreed behaviour, a guard, a design choice or a status the code can't say?    | A knowledge page: `write-knowledge-page`             |
+| Is it work to do, waiting on someone, or not yet decided?                           | A GitHub issue (`track-work`)                        |
+| Is it a repeatable procedure with steps, commands or a script?                      | A skill: `write-skill`                               |
+| Is it a must or never that applies whenever certain files are touched?              | A rule scoped to those paths                         |
+| Is it a must or never that truly applies to every task, code or not?                | An always-loaded rule (rare: check the budget)       |
+| Is it what a newcomer needs first: what MFDIY is, where things live, how to run it? | `CLAUDE.md`                                          |
 
 - **One home per fact.** Elsewhere, link to it. A rule may name the knowledge page, ADR, constant or
   story that holds the detail; it never copies it.
@@ -92,7 +93,7 @@ area's rule or skill.
 | One scoped rule                                                | about 3 KB at most   |
 | A skill's `SKILL.md`                                           | about 10 KB at most  |
 | A skill's description                                          | about 300 characters |
-| A knowledge page                                               | about 1,200 words    |
+| A knowledge page                                               | about 800 words      |
 
 The first two are hard: they hold what every session pays for, so the check fails over them. The
 rest are soft: the check warns, and a warning is a prompt to look for detail in the wrong layer,

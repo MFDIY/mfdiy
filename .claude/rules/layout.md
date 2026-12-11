@@ -11,7 +11,7 @@ paths:
   panel never sets its own width or flex share, pads itself or scrolls itself; it touches the edges of
   its container and adapts through container queries. Whatever places it decides its size, padding and
   scrolling: a `Box` inside `Columns`, `Stack`, `ScrollContainer`, `PanelLayout`'s sidebars, `Sheet`,
-  the page. Bonsai's `Columns` assumes its children are such layout `Box`es.
+  the page. ui's `Columns` assumes its children are such layout `Box`es.
 - A part that must stay in view while its container scrolls (a search field) is `position: sticky`, on
   `backgroundColor='inherit'`.
 - A scroll area shows hairlines only where something stays put next to it, such as a sheet's header

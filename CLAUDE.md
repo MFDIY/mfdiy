@@ -13,14 +13,14 @@ out over WebSocket and forwards presses to the game as actions.
 
 ## Where context lives
 
-| What                                                   | Where                                         |
-| ------------------------------------------------------ | --------------------------------------------- |
-| Musts and nevers, loaded for the files you touch       | `.claude/rules/`                              |
-| Workflows: checking, recording, editing the context    | `.claude/skills/`                             |
-| How each part works now                                | [`docs/knowledge/`](docs/knowledge/README.md) |
-| Why: decisions, cited `ADR-0001`                       | [`docs/adrs/`](docs/adrs/README.md)           |
-| Legacy decisions, cited `0018`, until their area moves | [`docs/decisions/`](docs/decisions/README.md) |
-| What's next and what's waiting                         | [`docs/roadmap.md`](docs/roadmap.md)          |
+| What                                                    | Where                                         |
+| ------------------------------------------------------- | --------------------------------------------- |
+| Musts and nevers, loaded for the files you touch        | `.claude/rules/`                              |
+| Workflows: checking, recording, editing the context     | `.claude/skills/`                             |
+| What's agreed about each part, which the code can't say | [`docs/knowledge/`](docs/knowledge/README.md) |
+| Why: decisions, cited `ADR-0001`                        | [`docs/adrs/`](docs/adrs/README.md)           |
+| Legacy decisions, cited `0018`, until their area moves  | [`docs/decisions/`](docs/decisions/README.md) |
+| What's next and what's waiting                          | [`docs/roadmap.md`](docs/roadmap.md)          |
 
 Read the decisions a task touches before designing or building. When Claude gets something wrong, fix
 the context that should have prevented it (the `edit-context` skill).
@@ -43,7 +43,7 @@ an area has its knowledge pages, how it works now is in
   and the `--mfd-*` theme contract.
 - `packages/builder`: the profile editor, its canvas and panels, and the theme editor, independent of the
   page hosting them.
-- `packages/ui`: the builder's design system: Bonsai's styling contract (tokens, Sprinkles, `Box`) and
+- `packages/ui`: the builder's design system: its styling contract (tokens, Sprinkles, `Box`) and
   components built on Base UI.
 - `packages/adapter-star-citizen`: the game's signals and actions, and the starter profiles.
 - `packages/config`: shared TypeScript and Vitest config.

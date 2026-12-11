@@ -6,7 +6,7 @@ paths:
 
 # Stories
 
-- Stories are the UI tests (legacy 0021): keep components driven by props, so every state worth checking
+- Stories are the UI tests (ADR-0043, `docs/knowledge/development/testing.md`): keep components driven by props, so every state worth checking
   can be a story. The `verify` skill says how to run and update them.
 - Every component has a Documentation page (`autodocs`) and a `Default` story whose props are all
   `undefined` or their default values. Pages of examples that aren't a component (`Instruments/Tokens`)

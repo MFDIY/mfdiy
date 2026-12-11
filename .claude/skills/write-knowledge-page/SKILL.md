@@ -1,25 +1,47 @@
 ---
 name: write-knowledge-page
-description: Write or update a knowledge page in `docs/knowledge/`: how a part of MFDIY works now, what's on trial, what's open. Use when behaviour changes, not for status notes. Why it was decided: `write-adr`; work to do: `track-work`; checking pages against code: `detect-drift`.
+description: Write or update a knowledge page in `docs/knowledge/`: what the code can't say about a part (agreed behaviour, guards, design, what's on trial or open). Use when those change, or a page holds mechanism. Why: `write-adr`; work to do: `track-work`; checking pages against code: `detect-drift`.
 argument-hint: '[<area>/<topic> | update <page>]'
 ---
 
 # Write a knowledge page
 
-A knowledge page describes one part of MFDIY as it is **now**: the Bar, the theme contract, the
-properties panel, the bridge's protocol. It's what Claude reads before changing that part, so it says
-what must stay true and points at the code for everything else. Pages change whenever the behaviour
-does, in the same pull request. Why a choice was made belongs in an ADR (`write-adr`), which the page
-links to. The split is recorded in ADR-0001 and ADR-0002.
+A knowledge page holds what a session needs before changing one part of MFDIY (the Bar, the theme
+contract, the properties panel, the bridge's protocol) and **can't learn from the code**: what was
+agreed, what mustn't be "fixed", and what isn't settled. The code is the only description of how it's
+built. Pages change whenever the agreed behaviour does, in the same pull request. Why a choice was
+made belongs in an ADR (`write-adr`), which the page links to. The split is recorded in ADR-0001,
+ADR-0002 and ADR-0044.
 
-## Where pages live
+## 1. Where pages live
 
 `docs/knowledge/<area>/<topic>.md`, with `docs/knowledge/README.md` listing every area and page. The
 folders are the source of truth for which areas exist; add an area only when a page fits none of them.
 One page per thing a player or a developer would name; when a page outgrows its budget, split it by
 sub-topic and link the parts from a short overview page.
 
-## Before writing
+## 2. What goes on a page
+
+Only what the code can't say:
+
+- **Agreed behaviour, as a player or a developer meets it:** what they see and do, and what must stay
+  true ("displays always show the saved version"; "the app never depends on a game's adapter"). It's
+  the yardstick for the code: when the two disagree, one of them is a bug, so ask which.
+- **Guards:** an obvious change that was tried, or would fail, and why, in a few words, so nobody
+  "fixes" it: "the video covers the whole viewport, as Chrome ignores a small one".
+- **Design:** looks, motion, layout and wording that were chosen, which change too often for an ADR.
+  The chosen thing, not the value that tunes it (that's in the code).
+- **Status:** what's built but not yet confirmed (On trial), and what's agreed but not built or not
+  decided (Open), each linking its issue when there is one.
+
+**Never mechanism**: how the code does it. No walkthrough of files or functions, no order of steps or
+messages, no defaults, limits, timings, flags, folder layouts or lists the code enumerates, and no
+statuses or wording the code already holds. Name an entry point once, where a reader starts
+(`TelemetryStore`, `routes/profile.tsx`), and stop there. **The test for every sentence:** would it
+still be true after a rewrite that keeps the behaviour? If not, it's mechanism and will drift: leave it
+to the code, or turn it into a test or a code comment beside it.
+
+## 3. Before writing
 
 - **Read the page if it exists, and the ADRs it links.** A change that contradicts **How it works** is a
   new decision: agree it, record it with `write-adr`, then update the page. A refinement within what's
@@ -30,7 +52,7 @@ sub-topic and link the parts from a short overview page.
   `docs/knowledge/_inbox.md` are the sources; `write-adr`'s `references/legacy-redirect.md` says how an
   area moves.
 
-## The shape
+## 4. The shape
 
 ```markdown
 ---
@@ -56,8 +78,9 @@ One paragraph: what it is, what it's for, and where to see it (`Primitives/Bar` 
 - **`code`**: the folders or files the page describes. Drift checks and path-scoped rules use it, so
   keep it exact.
 - **`decisions`**: the ADRs behind the page.
-- **How it works**: the behaviour as built and agreed. Everything here is settled: it changes only with
-  the maintainer, in a PR that updates this page. Group it under `###` headings by sub-topic.
+- **How it works**: the agreed behaviour, its guards and its design, never mechanism (above).
+  Everything here is settled: it changes only with a code owner, in a PR that updates this page. Group
+  it under `###` headings by sub-topic.
 - **On trial**: built, but not yet confirmed by the maintainer (on a real device, by feel). Say what
   would confirm it.
 - **Open**: what isn't decided: questions, and wants agreed but not yet designed. Link an issue when
@@ -65,28 +88,28 @@ One paragraph: what it is, what it's for, and where to see it (`Primitives/Bar` 
 
 Leave out **On trial** or **Open** when empty. Don't add other `##` sections.
 
-## Writing
+## 5. Writing
 
 - **Present tense, what's true now.** No history, dates or "the maintainer said"; git holds those. If a
   past alternative matters to the architecture, it's in the ADR.
-- **Design lives here, with its guards.** Looks, motion, layout and tuned values are recorded on the
-  page, not in ADRs (`write-adr`), as they keep changing. Where an obvious change was tried and fails,
-  say why in a few present-tense words, so nobody tries it again: "a mask, as a CSS blur filter blurs
-  every way". Leave out the rest of how a design was chosen.
+- **Design lives here, with its guards.** Looks, motion and layout are recorded on the page, not in
+  ADRs (`write-adr`), as they keep changing. Where an obvious change was tried and fails, say why in a
+  few present-tense words, so nobody tries it again: "a mask, as a CSS blur filter blurs every way".
+  Leave out the rest of how a design was chosen.
 - **States by meaning, never by hue.** Warning, critical, lit, accent: every colour on an MFD is a
   theme's choice. Name a standard theme's hue only when describing that theme.
-- **Point at the source of truth; don't copy it.** Name the constant, token, schema or story that holds
-  a value (`TRANSITION_MS`, `bar.track.tint`, `Primitives/Bar` → Collapsing) instead of restating the
-  value, unless the value is the behaviour ("a new widget is 5 × 3 cells"). Never list what code
-  enumerates (every token, every signal): link the file.
-- **Behaviour first, mechanism second.** Lead with what a player sees and does; name the hook or file
-  that does it after.
+- **Point at the source of truth; don't copy it.** A value belongs on a page only when the value is the
+  agreed behaviour ("a new widget is 5 × 3 cells"); otherwise leave it out, or name the token or story
+  a reader would look at (`bar.track.tint`, `Primitives/Bar` → Collapsing). Never list what code
+  enumerates (every token, every signal, every message).
 - **The player's words.** Anything a player reads uses the glossary (legacy 0025 until it moves). Plain
   words, short sentences, British spelling, units as the code rules write them (`4 s`, `25%`).
-- **About 1,200 words at most.** Past that, split the page.
+- **About 800 words at most**, most far fewer. A longer page is usually holding mechanism; cut that
+  before splitting it.
 
 ## After writing
 
+- [ ] Every sentence passes the test in step 2: no mechanism is left.
 - [ ] `docs/knowledge/README.md` lists the page.
 - [ ] Every ADR the page cites links back to it on its Knowledge line (only that line may change in a
       merged record).

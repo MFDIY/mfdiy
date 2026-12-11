@@ -8,9 +8,8 @@ paths:
 - How the chrome looks and behaves is in `docs/knowledge/design/`: read the brand and controls pages
   before changing a component's look or behaviour (ADR-0005).
 - Build interactive components on Base UI, wrapped in our own components and styled with the chrome's
-  tokens (legacy 0003). Bonsai is the styling contract (tokens, Sprinkles, `Box`) and a reference for
-  patterns; fork one of its components only where Base UI has no part. Never handroll what either
-  solves.
+  tokens (ADR-0033). Where Base UI has no part, build it here on `Box` and the styling contract
+  (tokens, Sprinkles, style props; ADR-0032). Never handroll what either solves.
 - How `PanelLayout`, `PanelTask` and `Sheet` place the builder's panels is in
   `docs/knowledge/builder/panels-and-sheets.md`.
 - Style Base UI's parts with `className={designSystem({ … })}`, or a function of the part's state

@@ -1,7 +1,7 @@
 # ADR-0004: Build every look on an MFD from theme tokens, and keep themes as data
 
 Date: 2026-12-11
-Knowledge: [The theme contract](../knowledge/themes/contract.md), [Theme values](../knowledge/themes/values.md), [Standard themes](../knowledge/themes/standard-themes.md)
+Knowledge: [The theme contract](../knowledge/themes/contract.md), [Theme values](../knowledge/themes/values.md), [Standard themes](../knowledge/themes/standard-themes.md), [Who can reach the bridge](../knowledge/bridge/security.md), [The packages](../knowledge/development/packages.md)
 
 ## Status
 

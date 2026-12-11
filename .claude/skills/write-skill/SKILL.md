@@ -63,7 +63,7 @@ characters it says:
 - **what it does**, as the work it covers;
 - **when to use it**: the requests ("record that we decided X") and the moments (before every
   commit) that should load it;
-- **its confusable siblings**, and what each is for instead: "How a part works now:
+- **its confusable siblings**, and what each is for instead: "What's agreed about a part:
   `write-knowledge-page`". When you add a skill, add it to the description of each sibling it could be
   mistaken for, too.
 

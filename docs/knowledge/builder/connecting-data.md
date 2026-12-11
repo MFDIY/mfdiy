@@ -9,6 +9,7 @@ code:
 decisions:
   - ADR-0028
   - ADR-0029
+  - ADR-0040
 ---
 
 # Connecting data and alerts
@@ -118,10 +119,11 @@ changed.
 
 ## Open
 
-- **Hold for _n_ ms**, an option of an action (legacy 0010), isn't in the panel. On the display it would
-  still be a single tap (the bridge holds the game's key), and real MFDs never ask the pilot to hold.
-  Once the bridge is connected to the game: if an allowed action needs a hold, add the field; if none
-  does, drop it from 0010.
+- **Hold for _n_ ms**, an option of an action
+  ([ADR-0040](../../adrs/ADR-0040-give-a-widget-one-action-and-let-the-bridge-hold-the-game-s.md)),
+  isn't in the panel. On the display it would still be a single tap (the bridge holds the game's key),
+  and real MFDs never ask the pilot to hold. Once the bridge is connected to the game: if an allowed
+  action needs a hold, add the field; if none does, deprecate the option with a new record.
 - **Slots whose number the player sets.** A manifest declares a fixed set of inputs. A widget such as a
   segmented circle, whose segments the player chooses, needs slots that come and go with an option; how
   a manifest declares them, and what happens to a slot's binding when the count goes down, is decided

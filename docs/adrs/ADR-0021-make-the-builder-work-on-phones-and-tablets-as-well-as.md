@@ -1,7 +1,7 @@
 # ADR-0021: Make the builder work on phones and tablets as well as desktops
 
 Date: 2026-12-11
-Knowledge: [Adding and arranging widgets](../knowledge/builder/arranging-widgets.md), [Panels and sheets](../knowledge/builder/panels-and-sheets.md), [Shapes and grids](../knowledge/builder/shapes-and-grids.md)
+Knowledge: [Adding and arranging widgets](../knowledge/builder/arranging-widgets.md), [Panels and sheets](../knowledge/builder/panels-and-sheets.md), [Shapes and grids](../knowledge/builder/shapes-and-grids.md), [Showing a profile](../knowledge/app/showing-a-profile.md)
 
 ## Status
 

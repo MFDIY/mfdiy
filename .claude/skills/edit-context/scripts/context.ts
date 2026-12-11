@@ -38,7 +38,7 @@ const ALWAYS_LOADED_BUDGET = 10 * KB;
 const SCOPED_RULE_BUDGET = 3 * KB;
 const SKILL_BUDGET = 10 * KB;
 const SKILL_DESCRIPTION_BUDGET = 300;
-const KNOWLEDGE_PAGE_WORDS = 1200;
+const KNOWLEDGE_PAGE_WORDS = 800;
 
 type Rule = { file: string; paths: string[]; size: number };
 

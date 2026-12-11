@@ -1,7 +1,7 @@
 # ADR-0027: Write the profile editor once, for every page that hosts it
 
 Date: 2026-12-11
-Knowledge: [The profile editor](../knowledge/builder/profile-editor.md)
+Knowledge: [The profile editor](../knowledge/builder/profile-editor.md), [The packages](../knowledge/development/packages.md)
 
 ## Status
 
