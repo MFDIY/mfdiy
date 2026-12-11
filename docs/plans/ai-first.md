@@ -73,12 +73,16 @@ maintainer's own Claude Code**, as it reads their personal memory.
       roadmap or issue, personal memory), how to write a rule (`paths:` scoping, short statements,
       pointing at sources of truth rather than copying them), and the budgets from ADR-0001.
 - [x] Always-loaded rules, written with it: the philosophy (a wrong output is a context bug; build the
-      skill before its output), maxims, workflow (ADR-0003), working with the maintainer.
+      skill before its output), maxims, workflow (ADR-0003), contributing. Rules load for everyone and
+      can't tell who runs the session, so they hold for anyone and name a role, a code owner
+      (`.github/CODEOWNERS`), where approval or choice is the rule; the maintainer's own way of working
+      stays in their personal memory.
 - [x] `CLAUDE.md`'s Code rules become path-scoped rules: styling and `.css.ts`, `packages/ui` and Base
       UI, instruments and `--mfd-*` tokens, stories, forms, schema and validation, bridge security,
       the site, and words players read (the legacy 0025 glossary).
 - [x] Every shared convention in the maintainer's personal memory becomes a rule; the maintainer
-      deletes those memories once the pull request has merged. Private notes stay.
+      deletes those memories once the pull request has merged. Private notes, and how the maintainer
+      likes to work, stay.
 - [x] `CLAUDE.md`'s Current state moves word for word into `docs/knowledge/_inbox.md` (not loaded),
       to be spread over pages in S4–S8. From then on, new status goes to its new home, not to
       `CLAUDE.md`.
@@ -163,8 +167,10 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
   Learned: cap file names (added to the script), and write the skill before its output, which moved
   `edit-context` to the start of S2.
 - **S2** (2026-12-11, PR #62): `edit-context` (with `scripts/context.ts`: budgets, which rules a file loads,
-  globs that match nothing), 3 always-loaded and 13 path-scoped rules, `CLAUDE.md` from 59 KB to 4 KB
-  (7 KB loaded in every session), `docs/knowledge/_inbox.md`, `docs/roadmap.md`,
+  globs that match nothing), 3 always-loaded and 14 path-scoped rules, `.github/CODEOWNERS`, `CLAUDE.md`
+  from 59 KB to 4 KB (6.6 KB loaded in every session), `docs/knowledge/_inbox.md`, `docs/roadmap.md`,
   `docs/decisions/README.md` and the SessionStart hook. Learned: check every name a rule cites (one
   was wrong) and fix links in moved text (both added to the skill). Claude may not write
   `.claude/settings.json` itself, as it allows commands and runs a hook; the maintainer added it.
+  Rules can't load by who runs the session, so "working with the maintainer" became neutral
+  `contributing` rules that name a code owner, and the maintainer's working style went back to memory.

@@ -11,7 +11,7 @@ paths:
   instead of native elements, and style props instead of CSS (legacy 0003).
 - `className` or `style` on a Bonsai component is a code smell (legacy 0022), in stories too: look the
   property up in `packages/ui/src/styles/properties.ts`, and if a style or scale value is missing,
-  raise it with the maintainer rather than work around it. Allowed: MFD looks from `--mfd-*` tokens
+  raise it in the pull request rather than work around it. Allowed: MFD looks from `--mfd-*` tokens
   through `className`, and values computed from the document, wrapped in components such as
   `LayoutGrid` and `LayoutArea`.
 - **A `.css.ts` holds only what style props can't**, in every package: `--mfd-*` tokens, sizes relative

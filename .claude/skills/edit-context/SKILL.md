@@ -10,7 +10,7 @@ Everything a Claude session knows about MFDIY comes from the repository's contex
 skills, knowledge pages, ADRs and the roadmap. This skill decides where a piece of context belongs and
 how to write a rule. The layers and their budgets are recorded in ADR-0001.
 
-**A wrong output is a context bug.** When Claude gets something wrong, or the maintainer corrects it,
+**A wrong output is a context bug.** When Claude gets something wrong, or someone corrects it,
 find the rule, skill or page that should have prevented it and fix that, in the same pull request as
 the fix itself. Don't only fix the code, and never only remember it in personal memory.
 
@@ -65,9 +65,11 @@ paths:
   foresee. No paragraphs, no examples longer than a line; a long example is a skill.
 - **Point, don't copy.** Name the file, export, story or record that holds a value or a list
   (`properties.ts`, `withUnit`, `Primitives/Bar`, legacy 0025). A copied value goes stale silently.
-- **Timeless and impersonal.** No dates, pull requests or "on 26 November the maintainer said". Write
-  "the maintainer" only where the maintainer's role is the rule (they approve, they choose looks).
-  Never a person's name, email or a personal path: contributors read these too.
+- **Timeless and impersonal.** No dates, pull requests or "on 26 November the maintainer said". Rules
+  load for everyone who runs Claude Code here, maintainer and contributors alike, and nothing tells
+  Claude who that is: write them so they hold for anyone. Where a role is the rule (approving, choosing
+  looks), name the role, "a code owner" (`.github/CODEOWNERS`), never a person. No names, emails or
+  personal paths.
 - **Players' words** for anything a player reads, per the glossary (legacy 0025), in British English.
 - **Group by heading** only when a rule file holds clearly separate parts; most need none.
 
@@ -101,8 +103,9 @@ tightly, or merge two rules that say the same thing. Don't trim words until the 
 
 ## 5. Personal memory
 
-Personal memory loads only on one machine, so a contributor's session never sees it. Keep there only
-what must stay private. When a memory turns out to be a shared convention, write it as a rule (or put
+Personal memory loads only on one machine, so a contributor's session never sees it. Keep there what
+must stay private, and one person's way of working (how they like to decide, review or be shown
+things): it isn't a convention for everyone, and a rule would impose it on every contributor. When a memory turns out to be a shared convention, write it as a rule (or put
 it in its home from section 1), then tell the maintainer which memory it replaces so they can delete it
 once the change has merged.
 
