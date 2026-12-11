@@ -1,4 +1,4 @@
-# ADR-0012: Bundle the fonts a theme can use, each with tabular digits
+# ADR-0011: Bundle the fonts a theme can use, each with tabular digits
 
 Date: 2026-12-11
 Knowledge: [Fonts](../knowledge/themes/fonts.md)

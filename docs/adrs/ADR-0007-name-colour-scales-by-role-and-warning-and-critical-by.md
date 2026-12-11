@@ -1,4 +1,4 @@
-# ADR-0008: Name colour scales by role, and warning and critical by meaning
+# ADR-0007: Name colour scales by role, and warning and critical by meaning
 
 Date: 2026-12-11
 Knowledge: [The theme contract](../knowledge/themes/contract.md)
@@ -10,7 +10,7 @@ Accepted
 ## Context
 
 A theme's colours are its primitives
-([ADR-0007](ADR-0007-layer-tokens-in-three-tiers-with-a-token-of-its-own-for.md)), and everything else
+([ADR-0006](ADR-0006-layer-tokens-in-three-tiers-with-a-token-of-its-own-for.md)), and everything else
 falls back to them. How they're named and structured decides what a theme can express. Two problems
 showed early. Scales named after a hue go wrong as soon as a theme recolours them: an amber CRT's
 "green" scale. And the first status names, `caution` for amber and `warning` for red, read as

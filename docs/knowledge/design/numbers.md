@@ -3,8 +3,6 @@ code:
   - packages/ui/src/components/NumberField/
   - packages/builder/src/properties/inputs.ts
   - packages/instruments/src/primitives/
-decisions:
-  - ADR-0013
 ---
 
 # Numbers
@@ -18,7 +16,7 @@ decimals, the Readout and the Bar) is legacy 0018's until it moves.
 ### Right-aligned, unit in a fixed place
 
 Numbers that change, like a live speed, or that get compared, like a column of values, are
-right-aligned with their unit after them in a fixed place ([ADR-0013](../../adrs/ADR-0013-right-align-numbers-pad-them-with-zeros-and-leave-out.md)). A changing number then grows or
+right-aligned with their unit after them in a fixed place. A changing number then grows or
 shrinks only on the left, like an odometer, so its unit and last digit never move, and stacked numbers
 line up by place value. Text stays left-aligned. In the chrome this covers `NumberField`, whose number
 sits beside its unit; on the MFD, the Readout. Every font a theme can use has tabular digits for this

@@ -1,4 +1,4 @@
-# ADR-0007: Layer tokens in three tiers, with a token of its own for every part
+# ADR-0006: Layer tokens in three tiers, with a token of its own for every part
 
 Date: 2026-12-11
 Knowledge: [The theme contract](../knowledge/themes/contract.md)

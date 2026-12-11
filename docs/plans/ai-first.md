@@ -198,7 +198,7 @@ has done every one):
   check keeps running on every commit until S10 reassesses it with CI.
 - **S4** (2026-12-11, PR #70): themes and tokens. Ten knowledge pages (`docs/knowledge/themes/`, and
   `docs/knowledge/design/` for the brand's design language, which 0022 also held), ADR-0004 to
-  ADR-0018, legacy 0002, 0022, 0027 and 0028 as redirects, issues #65 to #69 for 0002's undecided
+  ADR-0014, legacy 0002, 0022, 0027 and 0028 as redirects, issues #65 to #69 for 0002's undecided
   ideas, and the font research rewritten as reference. A subagent checked the pages against the code
   and found nine errors, among them points where the records had drifted from the code (when
   `themes.test.ts` runs, the theme editor's head column, the sections' states). Learned: ADR titles say plainly what was chosen, with no "X, not Y" contrasts, which read as a

@@ -6,8 +6,7 @@ code:
   - packages/ui/src/components/NumberField/
   - packages/instruments/src/layout/referenceScreen.ts
 decisions:
-  - ADR-0016
-  - ADR-0018
+  - ADR-0013
 ---
 
 # The theme editor
@@ -73,7 +72,7 @@ has one so far.
 
 ### Fields
 
-- **Every colour but the palette's is picked from the palette** ([ADR-0016](../../adrs/ADR-0016-let-a-theme-s-colours-name-steps-of-its-palette.md)): a field opens the palette
+- **Every colour but the palette's is picked from the palette** ([ADR-0013](../../adrs/ADR-0013-let-a-theme-s-colours-name-steps-of-its-palette.md)): a field opens the palette
   as a grid like the Palette table (`PaletteField` in ui) and keeps the step's name, such as
   `neutral.5`, so the colour follows the step. Only the palette's own steps use the browser's colour
   picker, beside the hex value (`ColorField`).

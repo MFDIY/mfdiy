@@ -9,14 +9,14 @@ code:
   - packages/builder/src/properties/PageProperties.tsx
   - apps/app/src/documents/NewProfileDialog.tsx
 decisions:
-  - ADR-0015
+  - ADR-0012
 ---
 
 # Choosing a theme
 
 Which theme an MFD wears. A profile never holds or points at a theme: every choice of theme is the
 player's, kept with their library on the bridge, so a profile shared with another player wears that
-player's themes and never depends on themes they don't have ([ADR-0015](../../adrs/ADR-0015-keep-players-theme-choices-in-their-library-on-the-bridge.md)). See `Theme/ThemePreview` and
+player's themes and never depends on themes they don't have ([ADR-0012](../../adrs/ADR-0012-keep-players-theme-choices-in-their-library-on-the-bridge.md)). See `Theme/ThemePreview` and
 the profile editor's properties panel in Storybook (`Builder/ProfileEditor`).
 
 ## How it works

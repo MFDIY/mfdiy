@@ -1,4 +1,4 @@
-# ADR-0009: Let a fill or the blink tell warning and critical apart, so a theme can be monochrome
+# ADR-0008: Let a fill or the blink tell warning and critical apart, so a theme can be monochrome
 
 Date: 2026-12-11
 Knowledge: [The theme contract](../knowledge/themes/contract.md), [Standard themes](../knowledge/themes/standard-themes.md)
@@ -10,7 +10,7 @@ Accepted
 ## Context
 
 Warning and critical are meanings
-([ADR-0008](ADR-0008-name-colour-scales-by-role-and-warning-and-critical-by.md)), and each must stand
+([ADR-0007](ADR-0007-name-colour-scales-by-role-and-warning-and-critical-by.md)), and each must stand
 out from what's on and from the other. Until now only colour told them apart, so every theme needed at
 least three distinct hues. That rules out themes players and sim pits want: a true monochrome CRT, one
 phosphor colour at full strength or dimmer, or a red-only theme for flying in the dark. A CRT theme with

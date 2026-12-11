@@ -1,4 +1,4 @@
-# ADR-0016: Let a theme's colours name steps of its palette
+# ADR-0013: Let a theme's colours name steps of its palette
 
 Date: 2026-12-11
 Knowledge: [Theme values](../knowledge/themes/values.md), [The theme editor](../knowledge/themes/theme-editor.md), [Standard themes](../knowledge/themes/standard-themes.md)
@@ -10,7 +10,7 @@ Accepted
 ## Context
 
 A theme's palette is its four scales of nine steps
-([ADR-0008](ADR-0008-name-colour-scales-by-role-and-warning-and-critical-by.md)). Every other colour,
+([ADR-0007](ADR-0007-name-colour-scales-by-role-and-warning-and-critical-by.md)). Every other colour,
 semantic or component, falls back to a step, but a theme can also set one directly. When colours were
 hex only, setting one meant copying a step's value: change the palette later, and that colour stayed
 behind, now matching nothing. The theme editor makes this worse, as players change the palette often
