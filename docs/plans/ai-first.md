@@ -163,7 +163,7 @@ For each, following `write-adr`'s `references/legacy-redirect.md`:
 - **S1** (2026-12-09, PR #61): `write-adr` and `write-knowledge-page`, ADR-0001 to ADR-0003, this plan.
   Learned: cap file names (added to the script), and write the skill before its output, which moved
   `edit-context` to the start of S2.
-- **S2** (2026-12-11): `edit-context` (with `scripts/context.ts`: budgets, which rules a file loads,
+- **S2** (2026-12-11, PR #62): `edit-context` (with `scripts/context.ts`: budgets, which rules a file loads,
   globs that match nothing), 3 always-loaded and 13 path-scoped rules, `CLAUDE.md` from 59 KB to 4 KB
   (7 KB loaded in every session), `docs/knowledge/_inbox.md`, `docs/roadmap.md`,
   `docs/decisions/README.md` and the SessionStart hook. Learned: check every name a rule cites (one
