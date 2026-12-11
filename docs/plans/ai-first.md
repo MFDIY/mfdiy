@@ -264,3 +264,15 @@ with mechanism, which drifts.
   than name it. The page check found eleven wrong claims, among them holds described as built (the
   app sends none, and a profile's action can't carry one) and the origin check letting any IP address
   through.
+- **S8** (2026-12-11): product, beta and site. Six pages: the glossary in `docs/knowledge/design/`, paid
+  offerings in a new `docs/knowledge/product/`, and the landing page, the hero, the played editor and
+  the mailing list in a new `docs/knowledge/site/`. ADR-0045 to ADR-0049; legacy 0011–0017, 0020, 0025
+  and 0029 as redirects; issues #91 to #94 for 0011's and 0012's undecided ideas; the `site` rule
+  pointing at its pages. Proposed with six ADRs; the maintainer dropped the one on the beta's gates and
+  kept the beta's scope out of ADRs altogether, as it changes too freely, so it moved to the roadmap,
+  and asked for the mailing list's record to outlive the beta. Paid offerings got no issues: they wait
+  on the product page until scheduled. The inbox is gone, and every rule, skill and page cites the new
+  homes. The page check found eight wrong claims, among them which themes the hero leaves out, what the
+  played editor shows with reduced motion, and "nothing is kept" before confirming, when Resend logs the
+  emails it sends. Learned: keep personal details (where the maintainer lives) out of records, even
+  when the legacy text had them, and don't invent On trial items or reasons the sources don't give.

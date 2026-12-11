@@ -1,32 +1,17 @@
 # 0015: Events, groups and business offerings
 
-- **Status:** Accepted
-- **Date:** 2026-11-25
+<!-- legacy-redirect -->
 
-## Decision
+- **Status:** Superseded while the records move to `docs/adrs/` (ADR-0002)
+- **Full text:** [as of 5c0d1f2](https://github.com/MFDIY/mfdiy/blob/5c0d1f2091bc296b6f73fa06a7eaf55078022dd8/docs/decisions/0015-events-groups-and-business.md)
 
-Following 0013, these offerings are paid because their users profit from them or because they need servers.
+Code may still cite this number until the citations are updated. Every part of this record now lives in the place named beside it:
 
-### Included
-
-1. **Caster dashboards.** Combine several pilots' telemetry into one view for races, tournaments and organised events. Needs a server relay; organisers often have sponsors, so the running costs are quickly recovered.
-2. **Commercial licence for hardware sellers.** Sim-pit builders and MFD bezel makers bundling MFDIY or shipping presets for their products pay a licence or partnership fee.
-
-### Maybe
-
-3. **Fleet view.** Wingmates opt in to share hull, shields and fuel with each other's displays. Only if the game's terms allow it: seeing teammates' shields is a big advantage and would be very popular. Needs a server relay.
-
-### Undecided
-
-4. **Venue licence** for LAN centres and sim arcades using MFDIY commercially.
-
-## Why
-
-- Event organisers and businesses earn money with MFDIY or need infrastructure that costs money to run.
-- Caster dashboards and fleet view are only possible with a relay, so a paid service is the honest way to provide them.
-
-## Consequences
-
-- Relay-based features (caster dashboards, fleet view, the viewer page from 0014) share one relay service; design it once.
-- Participants must explicitly opt in before their telemetry leaves their PC.
-- The game developer's terms must be checked before building fleet view.
+| Was          | Now                                                                                                                                                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Decision     | [Paid offerings](../knowledge/product/paid-offerings.md) (Open)                                                                                                                                                       |
+| ↳ Included   | [Paid offerings](../knowledge/product/paid-offerings.md) (Open): events and business                                                                                                                                  |
+| ↳ Maybe      | [Paid offerings](../knowledge/product/paid-offerings.md) (Open): a fleet view                                                                                                                                         |
+| ↳ Undecided  | [Paid offerings](../knowledge/product/paid-offerings.md) (Open): a venue licence                                                                                                                                      |
+| Why          | [ADR-0045](../adrs/ADR-0045-charge-only-people-who-earn-with-mfdiy-and-for-features-that.md)                                                                                                                          |
+| Consequences | [Paid offerings](../knowledge/product/paid-offerings.md) (Open) (one relay); [Paid offerings → Telemetry leaves the PC only by choice](../knowledge/product/paid-offerings.md#telemetry-leaves-the-pc-only-by-choice) |
