@@ -67,8 +67,8 @@ stilled. A root taking `stillRoot` doesn't transition either. `held={false}` let
 
 ## Open
 
-- More types, each to be designed with a code owner: a Dial, a Facing gauge, a Selector display, an
-  Icon, and list widgets with paging (issues to come).
+- More types, each to be designed with a code owner: a Dial (#71), a Facing gauge (#72), a Selector
+  display (#73), an Icon (#74), and list widgets with paging (#75).
 - Sliders, knobs and XY pads, which have a touch interaction of their own, wait on the virtual input
   device (legacy 0011).
 - **Group**, a titled frame around several widgets, was explored and set aside: a hairline frame had

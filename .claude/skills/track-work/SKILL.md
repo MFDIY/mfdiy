@@ -43,6 +43,9 @@ another. A closed one: read why before filing again, and link it.
   4. Where it came from, in one line: a legacy record, a page's Open section, a pull request.
 - **Public:** no private notes, people's names, email addresses or personal paths (the `principles`
   rule). The player's words for anything a player sees (the `words-players-read` rule).
+- **Links are full addresses** on `main` (`https://github.com/MFDIY/mfdiy/blob/main/docs/…`), as
+  relative links don't resolve in an issue. A page added by an open pull request resolves once it
+  merges.
 - Write the body to a file in a temporary folder and pass it with `--body-file`, so quotes and
   backticks survive.
 
