@@ -9,7 +9,7 @@ paths:
 
 - In `apps/app`, `packages/builder` and `packages/instruments`, use `Box` and the other Bonsai components
   instead of native elements, and style props instead of CSS (legacy 0003).
-- `className` or `style` on a Bonsai component is a code smell (legacy 0022), in stories too: look the
+- `className` or `style` on a Bonsai component is a code smell, in stories too: look the
   property up in `packages/ui/src/styles/properties.ts`, and if a style or scale value is missing,
   raise it in the pull request rather than work around it. Allowed: MFD looks from `--mfd-*` tokens
   through `className`, and values computed from the document, wrapped in components such as

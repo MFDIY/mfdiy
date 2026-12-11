@@ -86,7 +86,10 @@ Before the PR merges, anything in the new record can still change.
 ## 6. The shape
 
 The title names the decision, not the topic: "Draw a number's decimals smaller instead of a decimal
-point", not "Decimals". Then:
+point", not "Decimals". Read it as someone who doesn't know the decision: a "never" or "not" must
+attach to one thing only. "The player chooses the theme shown, never the profile" can also read as
+the player never choosing the profile; "Keep the choice of theme with the player, never in a profile"
+can't. Then:
 
 ```markdown
 # ADR-0007: Title

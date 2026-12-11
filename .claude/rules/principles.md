@@ -9,7 +9,7 @@
   list into prose, where it goes stale.
 - Players build their MFD without writing code: anything a player must do, they do in the interface.
 - Everything works on phones, tablets and desktops, the builder included (legacy 0001), and every look
-  on an MFD comes from its theme (legacy 0002, 0022).
+  on an MFD comes from its theme (ADR-0004).
 - The repository is public: never commit private notes, people's names or email addresses, or personal
   paths.
 - The core is MIT: paid add-ons live in separately licensed packages, never in an MIT one (legacy 0013).

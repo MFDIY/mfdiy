@@ -26,8 +26,8 @@ next piece with the maintainer.
 3. **Windows download and QR code.** Built; waiting on the maintainer's checks (below). The download is a
    zip for now; a single `.exe` comes later (0003).
 4. **Starter profiles and standard themes.** Which fonts ship isn't chosen: all ten candidates are
-   bundled on trial ([research](research/mfd-fonts.md), 0022).
-5. **Theme editor** (0028): the rest of it. The preview's widgets and layouts, where clicking a part
+   bundled on trial ([Fonts](knowledge/themes/fonts.md)).
+5. **Theme editor** ([its page](knowledge/themes/theme-editor.md)): the rest of it. The preview's widgets and layouts, where clicking a part
    opens its token; more drawings; seeding; contrast checks; words for the fields (0025).
 
 ## Wants, not yet designed

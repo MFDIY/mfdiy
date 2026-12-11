@@ -1,111 +1,112 @@
-# Fonts for MFD themes: candidates
+# Fonts for MFD themes: measurements
 
-Collected on 2026-11-30 while exploring a theme per ship manufacturer (`Exploration/Manufacturers`), and narrowed on 2026-12-01 (below). That exploration, its `Exploration/Fonts` stories and the Fontsource packages behind them were removed on 2026-12-03, as the theming system had moved on; they're in the repository's history before then. Since 2026-12-03, all ten candidates below are bundled on trial and offered in the theme editor's font pickers (0022). **Which fonts to ship isn't decided.** 0022 says themes pick from a limited set of bundled fonts, starting with Martian Mono; this note is for choosing what comes next, together.
+The evidence behind [Fonts](../knowledge/themes/fonts.md): every font considered for MFD themes, how
+it measured against the rules a font must pass, and why the ones left out were left out. Use it when
+adding a font, or narrowing the set on trial. The values MFDIY draws with are the ones recorded in
+`packages/instruments/src/theme/fonts.ts`; where this note and that file differ, the file wins.
 
-## Why more fonts
+## Measuring a font
 
-With one font, themes can only differ by colour, lines, corners and letter spacing. In the manufacturer exploration, a font pairing per brand changed the character of a theme more than any colour did: a stencil for a military maker, a wide face for a precise one, a rounded face for an alien one.
+Measure in Chromium, from the Fontsource files the app would load (`@fontsource` or
+`@fontsource-variable`), at `font-variant-numeric: tabular-nums`:
 
-## What a font must do on an MFD
+1. **Licence**: SIL Open Font License, read from the font's npm package.
+2. **Tabular**: draw each digit, 0 to 9, and compare their widths. Every one must match exactly; a
+   difference of 0.005 em (Exo 2's 4) is enough to shift the digits beside it.
+3. **Advance**: the digits' width as a share of the font size, at the width and weight the theme
+   would draw it (a width axis changes it: Saira is 0.62 at its normal width, 0.482 at 75%).
+4. **Baseline**: how far the digits' baseline sits above the bottom of a line set solid, as a share of
+   the size.
+5. **Scripts**: Latin Extended must be covered; Cyrillic isn't required.
+6. **Size**: the latin subset as woff2. A variable font covers every weight, and width where it has the
+   axis, in one file.
 
-- **Free to bundle**: SIL Open Font License, served by the bridge with the app, offline (0004, 0022). Every candidate below is OFL-1.1 (checked in its npm package, `@fontsource` / `@fontsource-variable`).
-- **For numbers (`font.numeric`): tabular figures.** Digits roll on drums, one column per place, and numbers stay right-aligned (0022); with proportional digits, columns jump.
-- **Known digit width.** The Readout and the Bar size their digits to fill the width for the most characters a signal can show, with a fixed advance of **0.65 em** (`ADVANCE` in `Readout.css.ts` and `Bar.css.ts`), which is Martian Mono's at 87.5 % width. Candidates range from 0.37 to 0.95 em, so a second numeric font needs its advance as data, next to `bundledFonts` in the schema. The MFD root also sets `font-stretch: 87.5 %` for Martian Mono; that belongs with the font too.
-- **For labels (`font.text`):** legible small, in capitals with tracking and in mixed case.
-- **Size**: latin subsets as woff2 are 12–40 kB per file; a variable font covers all weights (and widths, where it has the axis) in one file.
+Then record the font in `bundledFonts` (schema) and `fonts.ts` (instruments), and generate its drum
+blur strip (`npm run drum-blur -w @mfdiy/instruments`).
 
-## Measured
+## Candidates
 
-Digit advance at `font-variant-numeric: tabular-nums`, in em; "tabular" means every digit has the same width. Measured in Chromium from the Fontsource files.
+Advances at the font's normal width and regular weight unless noted. "Bundled" fonts are on trial in
+the theme editor's pickers.
 
-| Font                  | Kind                   | Advance   | Tabular | Latin woff2 | Character                                            |
-| --------------------- | ---------------------- | --------- | ------- | ----------- | ---------------------------------------------------- |
-| Martian Mono          | mono, width and weight | 0.65      | yes     | 40 kB       | the house font (at 87.5 % width)                     |
-| B612                  | sans                   | 0.65      | yes     | 24 kB       | designed with Airbus for cockpit screens             |
-| B612 Mono             | mono                   | 0.65      | yes     | 20 kB       | its monospace twin                                   |
-| JetBrains Mono        | mono, weight           | 0.60      | yes     | 40 kB       | neutral, technical                                   |
-| IBM Plex Mono         | mono                   | 0.60      | yes     | 16 kB       | precise, engineered                                  |
-| Share Tech Mono       | mono                   | 0.54      | yes     | 16 kB       | narrow, rugged, digital                              |
-| Space Mono            | mono                   | 0.61      | yes     | 20 kB       | retro-futurist, quirky                               |
-| Azeret Mono           | mono, weight           | 0.65      | yes     | 28 kB       | wide, airy                                           |
-| Recursive             | mono↔sans, casual      | 0.60      | yes     | 300 kB      | one file from strict mono to soft casual sans; heavy |
-| Saira                 | sans, width and weight | 0.48–0.74 | yes     | 100 kB      | condensed industrial to expanded, one file           |
-| Barlow Condensed      | sans, condensed        | 0.43      | yes     | 24 kB       | DIN-like, utilitarian                                |
-| Oxanium               | sans, weight           | 0.58      | yes     | 16 kB       | angular sci-fi                                       |
-| Michroma              | sans, extended         | 0.95      | yes     | 20 kB       | very wide, precise; capitals only, really            |
-| Jost                  | sans, weight           | 0.58      | yes     | 28 kB       | geometric, elegant                                   |
-| Space Grotesk         | sans, weight           | 0.62      | yes     | 24 kB       | quirky grotesk, pairs with Space Mono                |
-| Exo 2                 | sans, weight           | 0.62      | yes     | 40 kB       | soft sci-fi                                          |
-| Rajdhani              | sans, condensed        | 0.51      | **no**  | 16 kB       | squared, bold industrial; labels only                |
-| Chakra Petch          | sans                   | 0.63      | **no**  | 12 kB       | chamfered, military; labels only                     |
-| Quicksand             | sans, rounded, weight  | 0.60      | **no**  | 28 kB       | round, friendly; labels only                         |
-| Big Shoulders Stencil | stencil, weight        | 0.37      | **no**  | 36 kB       | military stencil; labels only                        |
+| Font                  | Kind                   | Advance                           | Latin woff2 | Character                                  | Verdict                       |
+| --------------------- | ---------------------- | --------------------------------- | ----------- | ------------------------------------------ | ----------------------------- |
+| Martian Mono          | mono, width and weight | 0.70; 0.65 at 87.5%               | 40 kB       | the house font, drawn at 87.5% width       | bundled                       |
+| Azeret Mono           | mono, weight           | 0.65                              | 28 kB       | wide, airy                                 | bundled                       |
+| Barlow Condensed      | sans, condensed        | 0.434; 0.457 at 500               | 24 kB       | DIN-like, utilitarian                      | bundled                       |
+| IBM Plex Mono         | mono                   | 0.60                              | 16 kB       | precise, engineered                        | bundled                       |
+| JetBrains Mono        | mono, weight           | 0.60                              | 40 kB       | neutral, technical                         | bundled                       |
+| Jost                  | sans, weight           | 0.58; 0.568 at Light              | 28 kB       | geometric, elegant                         | bundled                       |
+| Oxanium               | sans, weight           | 0.578                             | 16 kB       | angular sci-fi                             | bundled                       |
+| Saira                 | sans, width and weight | 0.62; 0.482 at 75%, 0.74 expanded | 100 kB      | condensed industrial to expanded, one file | bundled                       |
+| Space Grotesk         | sans, weight           | 0.62                              | 24 kB       | quirky grotesk, pairs with Space Mono      | bundled                       |
+| Space Mono            | mono                   | 0.612                             | 20 kB       | retro-futurist, quirky                     | bundled                       |
+| B612                  | sans                   | 0.65                              | 24 kB       | designed with Airbus for cockpit screens   | out: basic Latin only         |
+| B612 Mono             | mono                   | 0.65                              | 20 kB       | its monospace twin                         | out: basic Latin only         |
+| Share Tech Mono       | mono                   | 0.54                              | 16 kB       | narrow, rugged, digital                    | out: basic Latin only         |
+| Exo 2                 | sans, weight           | 0.62                              | 40 kB       | soft sci-fi                                | out: its 4 is 0.5% narrower   |
+| Michroma              | sans, extended         | 0.95                              | 20 kB       | very wide, precise; capitals only, really  | out: its 4, 7 and 9 are wider |
+| Recursive             | mono↔sans, casual      | 0.60                              | 300 kB      | strict mono to soft casual sans; heavy     | out: the maintainer's choice  |
+| Rajdhani              | sans, condensed        | 0.51                              | 16 kB       | squared, bold industrial                   | out: digits not tabular       |
+| Chakra Petch          | sans                   | 0.63                              | 12 kB       | chamfered, military                        | out: digits not tabular       |
+| Quicksand             | sans, rounded, weight  | 0.60                              | 28 kB       | round, friendly                            | out: digits not tabular       |
+| Big Shoulders Stencil | stencil, weight        | 0.37                              | 36 kB       | military stencil                           | out: digits not tabular       |
+| Orbitron and the like | sans                   |                                   |             | generic sci-fi                             | out: the look MFDIY avoids    |
 
-Left out on purpose: Orbitron and similar "generic sci-fi" faces, which 0022 wants MFDIY to avoid looking like.
+## Pixel fonts
 
-## Narrowed (2026-12-01)
+For the monochrome CRT themes. Every candidate is OFL-1.1 on Fontsource.
 
-The maintainer decided (0022) that numbers need tabular digits, that the set favours fonts doing both text and numbers, and that fonts cover Latin Extended (Cyrillic isn't required). That leaves ten candidates, shown in `Exploration/Fonts` → All Specimens, with their scripts and digit widths measured from the Fontsource files:
+| Font                  | Advance | Baseline | Character                                          | Verdict                 |
+| --------------------- | ------- | -------- | -------------------------------------------------- | ----------------------- |
+| VT323                 | 0.40    | 0.20     | DEC VT320 terminal; narrow                         | bundled, drawn at 125%  |
+| Jersey 15             | 0.407   | 0.22     | Jersey 10 on a finer grid                          | runner-up               |
+| DotGothic16           | 0.50    | 0.07     | clean 16-pixel bitmap sans                         | runner-up               |
+| Jersey 10             | 0.375   | 0.24     | condensed scoreboard pixels                        | passes                  |
+| Handjet               | 0.41    | 0.18     | separate elements, like a dot or LED matrix        | passes                  |
+| Micro 5               | 0.364   | 0.28     | 5-pixel grid; very coarse at MFD sizes             | passes                  |
+| Tiny5                 | 0.50    | 0.19     | 5-pixel grid, wider; friendly                      | passes                  |
+| Doto                  | 0.60    | 0.15     | dot matrix (a VFD or LED rather than a CRT)        | passes                  |
+| Bitcount Grid Double  | 0.60    | 0.26     | modern pixel type, variable                        | passes                  |
+| Sixtyfour             | 1.00    | 0.13     | home-computer pixels; very wide, so labels are cut | passes                  |
+| Press Start 2P        | 1.00    | 0.00     | arcade 8-bit; very wide, reads as a game           | passes                  |
+| Silkscreen            |         |          |                                                    | out: digits not tabular |
+| Pixelify Sans         |         |          |                                                    | out: digits not tabular |
+| Geist Pixel           |         |          |                                                    | out: digits not tabular |
+| Departure Mono        | 0.636   |          |                                                    | out: basic Latin only   |
+| Workbench             | 0.50    |          | has a scanline axis                                | out: basic Latin only   |
+| Sixtyfour Convergence | 1.00    |          |                                                    | out: colour fringes     |
 
-- **Out, digits not tabular:** Rajdhani, Chakra Petch, Quicksand, Big Shoulders Stencil, and **Michroma**: measured again, its 4, 7 and 9 are wider than its other digits, even with tabular figures asked for.
-- **Out, basic Latin only:** B612, B612 Mono, Share Tech Mono.
-- **Out, nearly tabular:** Exo 2, whose 4 is 0.5 % narrower than its other digits (0.005 em): a 4 shifts the digits beside it by a fraction of a pixel. Choosing suitable fonts beats code to hide it.
-- **Out, by the maintainer's choice:** Recursive.
-- Everything left covers Latin Extended, and does text and numbers.
-- **Measured widths** that differ from the table above: Saira 0.62 at its normal width (0.482 at 75 %), Barlow Condensed 0.434 (0.457 at weight 500), Jost Light 0.568, Space Mono 0.612, Oxanium 0.578. Martian Mono is 0.70 at its normal width, 0.65 at the MFD's 87.5 %.
+VT323's capitals are 0.56 em tall, against 0.69 (Saira) to 0.80 (Martian Mono at 87.5%) for the other
+bundled fonts, so its labels came out much smaller. At 125% its capitals are 0.70 em, and it measures
+again at **advance 0.50, baseline 0.13**, the values `fonts.ts` records.
 
-## Pairings
+## Pairings tried
 
-Each manufacturer theme with a font for labels and one for numbers, in `Exploration/Fonts` → All Pairings; a theme's width and weight apply to both. Where the first round's pairing used a font that's now out, the last column says what it replaces.
+A font for labels and one for numbers per theme, from an exploration of a theme per ship manufacturer
+(since removed). They show the range the bundled fonts give, and starting points for a theme's
+character. A theme's width and weight apply to both fonts.
 
-| Theme                | Labels                      | Numbers                     | Replaces                     |
-| -------------------- | --------------------------- | --------------------------- | ---------------------------- |
-| Aegis Dynamics       | Saira (112.5 % width)       | Oxanium                     | Chakra Petch labels          |
-| Anvil Aerospace      | Barlow Condensed (600)      | JetBrains Mono (600)        | Big Shoulders Stencil labels |
-| AopoA                | Jost                        | Jost                        | Quicksand and Recursive      |
-| ARGO Astronautics    | Barlow Condensed (500)      | Barlow Condensed (500)      |                              |
-| Banu                 | Space Grotesk               | Space Grotesk               | Recursive                    |
-| Consolidated Outland | Space Grotesk               | Space Mono                  |                              |
-| Crusader Industries  | Saira                       | IBM Plex Mono               | B612 and B612 Mono           |
-| Drake Interplanetary | Barlow Condensed (700)      | Space Mono (700)            | Rajdhani and Share Tech Mono |
-| Esperia              | Saira                       | Saira                       | Exo 2                        |
-| Gatac Manufacture    | Jost                        | Azeret Mono                 | Quicksand labels             |
-| Greycat Industrial   | Saira (75 % width)          | Saira (75 % width)          |                              |
-| Kruger Intergalactic | Azeret Mono                 | IBM Plex Mono               | Michroma labels              |
-| MISC                 | Saira                       | Azeret Mono                 |                              |
-| Mirai                | Oxanium                     | Oxanium                     |                              |
-| Origin Jumpworks     | Jost (300)                  | Jost (300)                  |                              |
-| RSI                  | Martian Mono (87.5 % width) | Martian Mono (87.5 % width) |                              |
-| Tumbril Land Systems | Saira (125 % width)         | JetBrains Mono              | Share Tech Mono numbers      |
+| Character aimed for  | Labels                     | Numbers                    |
+| -------------------- | -------------------------- | -------------------------- |
+| Aegis Dynamics       | Saira (112.5% width)       | Oxanium                    |
+| Anvil Aerospace      | Barlow Condensed (600)     | JetBrains Mono (600)       |
+| AopoA                | Jost                       | Jost                       |
+| ARGO Astronautics    | Barlow Condensed (500)     | Barlow Condensed (500)     |
+| Banu                 | Space Grotesk              | Space Grotesk              |
+| Consolidated Outland | Space Grotesk              | Space Mono                 |
+| Crusader Industries  | Saira                      | IBM Plex Mono              |
+| Drake Interplanetary | Barlow Condensed (700)     | Space Mono (700)           |
+| Esperia              | Saira                      | Saira                      |
+| Gatac Manufacture    | Jost                       | Azeret Mono                |
+| Greycat Industrial   | Saira (75% width)          | Saira (75% width)          |
+| Kruger Intergalactic | Azeret Mono                | IBM Plex Mono              |
+| MISC                 | Saira                      | Azeret Mono                |
+| Mirai                | Oxanium                    | Oxanium                    |
+| Origin Jumpworks     | Jost (300)                 | Jost (300)                 |
+| RSI                  | Martian Mono (87.5% width) | Martian Mono (87.5% width) |
+| Tumbril Land Systems | Saira (125% width)         | JetBrains Mono             |
 
-## Pixel fonts for the CRT themes (2026-12-07)
-
-For the CRT themes, made monochrome on 2026-12-07 (0020), the maintainer wanted a pixel font. Every candidate is OFL-1.1 on Fontsource; measured in Chromium from its files, at `font-variant-numeric: tabular-nums`. Baseline as above: how far the digits' baseline sits above the bottom of a line set solid, as a share of the size.
-
-| Font                  | Advance | Tabular | Latin Extended | Baseline | Character                                          |
-| --------------------- | ------- | ------- | -------------- | -------- | -------------------------------------------------- |
-| **VT323**             | 0.40    | yes     | yes            | 0.20     | DEC VT320 terminal; narrow; **chosen**             |
-| Jersey 10             | 0.375   | yes     | yes            | 0.24     | condensed scoreboard pixels                        |
-| Jersey 15             | 0.407   | yes     | yes            | 0.22     | Jersey 10 on a finer grid; runner-up               |
-| Handjet               | 0.41    | yes     | yes            | 0.18     | separate elements, like a dot or LED matrix        |
-| Micro 5               | 0.364   | yes     | yes            | 0.28     | 5-pixel grid; very coarse at MFD sizes             |
-| Tiny5                 | 0.50    | yes     | yes            | 0.19     | 5-pixel grid, wider; friendly                      |
-| DotGothic16           | 0.50    | yes     | yes            | 0.07     | clean 16-pixel bitmap sans; runner-up              |
-| Doto                  | 0.60    | yes     | yes            | 0.15     | dot matrix (VFD or LED rather than CRT)            |
-| Bitcount Grid Double  | 0.60    | yes     | yes            | 0.26     | modern pixel type, variable                        |
-| Sixtyfour             | 1.00    | yes     | yes            | 0.13     | home-computer pixels; very wide, so labels are cut |
-| Press Start 2P        | 1.00    | yes     | yes            | 0.00     | arcade 8-bit; very wide, reads as a game           |
-| Silkscreen            | —       | **no**  | yes            |          | out: digits not tabular                            |
-| Pixelify Sans         | —       | **no**  | yes            |          | out: digits not tabular                            |
-| Geist Pixel           | —       | **no**  | yes            |          | out: digits not tabular                            |
-| Departure Mono        | 0.636   | yes     | **no**         |          | out: basic Latin only                              |
-| Workbench             | 0.50    | yes     | **no**         |          | out: basic Latin only (has a scanline axis)        |
-| Sixtyfour Convergence | 1.00    | yes     | yes            |          | out: colour fringes, not monochrome                |
-
-**VT323's letters are small for its size**: its capitals are 0.56 em tall, against 0.69 (Saira) to 0.80 (Martian Mono at 87.5 %) for the other bundled fonts, so labels in it came out much smaller. It's drawn at 125 % (`size-adjust`), capitals 0.70 em, and measured again at that size: **advance 0.50, baseline 0.13**. Fontsource's faces can't be resized, so VT323's files are bundled in instruments (`src/theme/fonts/`, with its licence) and declared in `theme/fonts.css.ts`; the drum blur generator draws it at the same size.
-
-## Open questions
-
-- Which fonts to ship. The pairings use nine fonts beside Martian Mono; Saira, Jost, JetBrains Mono and Space Grotesk each carry several themes.
-- Whether a font's width (Saira's) and weight are offered as separate bundled fonts ("Saira Condensed") or as theme tokens of their own; the exploration sets them per theme, for labels and numbers alike.
-- A Light whose label doesn't fit is cut off (G-SAFE in wide fonts); Lights have no marquee yet.
+Saira, Jost, JetBrains Mono and Space Grotesk each carry several; a stencil for a military maker, a
+wide face for a precise one and a rounded face for an alien one changed a theme's character more than
+any colour did.
