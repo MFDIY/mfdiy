@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Check a change before committing: which checks to run for which change (types, lint, tests, story screenshots, the context check), and how to look at UI, motion and hover yourself. Use before every commit and to see a component's state. Opening the PR afterwards: `create-pull-request`.
+description: Check a change before committing: which checks to run for which change (types, lint, tests, screenshots, context), and how to look at UI, motion and hover yourself. Use before every commit and to see a component's state. A kind of work's own checks: its skill; the PR: `create-pull-request`.
 ---
 
 # Verify a change

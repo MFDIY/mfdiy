@@ -14,8 +14,8 @@ paths:
 - Describe what an MFD does (alerts, history, pressing to act, pages, fitting any screen), never which
   widget types exist today: more are coming.
 - The privacy page names MFDIY and `privacy@mfdiy.app`, never a person.
-- After changing the social card (`site/social/index.html`, `src/social`), run
-  `npm run social-card -w @mfdiy/site` and commit `site/public/social.png`.
+- After changing the social card (`site/social/index.html`, `src/social`) or anything it draws, retake
+  `site/public/social.png` with the `update-social-card` skill.
 - `.github/workflows/pages.yml` builds the site on changes to `site/`, `packages/` or the lockfile and
   deploys it to GitHub Pages at https://mfdiy.app (the custom domain is set in the repository's
   settings, not by a `CNAME` file).

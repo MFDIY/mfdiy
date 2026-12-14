@@ -28,8 +28,11 @@ the `widgets` and `instruments` rules load with the files.
 `packages/instruments/src/primitives/<Type>.tsx` and `<Type>.css.ts`, modelled on the closest
 primitive (`Light.tsx` is the smallest).
 
-- Built on `Frame` and `CornerBox`, sized in the cell's units, never pixels (the `instruments` rule,
-  ADR-0018).
+- Built on `Frame`, sized in the cell's units, never pixels (the `instruments` rule, ADR-0018). The
+  widget wraps it in a `CornerBox` or a `Pressable` (`pressable(…)` in `widgets.tsx`), not the
+  primitive.
+- Exported from `packages/instruments/src/index.ts` with its props type, as the theme editor's
+  specimens import it from there.
 - Its looks from `token()` only; pressable parts through `pressHandlers` (the `instruments` rule).
 - It meets the widget types page's "What every widget does": nothing drawn past its border, the
   shared blink while critical, its corner box as wide as its outline.
@@ -70,7 +73,8 @@ another package seems to need code for this type, the manifest is missing someth
 - Add it to `Instruments/Showcase` (`packages/instruments/src/Instruments.stories.tsx`) and to
   `AllWidgets` in `Pressable.stories.tsx`.
 - In the builder: a story of its properties in `packages/builder/src/properties/PropertiesPanel.stories.tsx`,
-  and cases for swapping to and from it in `properties/editing.test.ts`.
+  and, where swapping to or from it keeps or drops something the others don't, a case in
+  `properties/editing.test.ts`.
 - Its preview in the widget library shows it **when it matters**, never idle (the widget types page):
   set `previewAlerting` or `previewShrunk` in the manifest if it needs them.
 
@@ -82,7 +86,9 @@ npm run test:stories
 ```
 
 `instruments` is shared, so run every story; read every new and changed baseline (`verify`,
-section 2), and check its motion in your own Storybook (`verify`, section 4).
+section 2), and check its motion in your own Storybook (`verify`, section 4). Every builder story
+that shows the widget library moves, as it lists one more type: `PageEditor`, `ProfileEditor` and
+the properties panel's `Picking Type`.
 
 ## 6. Where players meet it
 

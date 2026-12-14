@@ -84,7 +84,9 @@ characters it says:
 ## 5. Scripts and references
 
 - **A script for every mechanical step** (numbering, templates, listing, checking), in `scripts/`,
-  in TypeScript that Node runs as is: `node .claude/skills/<skill>/scripts/<name>.ts`. It finds the
+  in TypeScript that Node runs as is: `node .claude/skills/<skill>/scripts/<name>.ts`; one that
+  imports a workspace package runs with `npx tsx`, as Node can't load their TypeScript
+  (`add-signal`'s `check-hello.ts`). It finds the
   repository with `git rev-parse --show-toplevel`, starts with a comment giving its usage, prints
   what it did, and exits with 1 on failure. It passes `npx eslint <script>` and a strict type
   check:

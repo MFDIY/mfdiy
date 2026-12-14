@@ -40,7 +40,8 @@ manifest's `default`: nothing checks it. `readOption` checks only the value's `t
 `choice` to its values before using it (`orientation` in `BarWidget` does).
 
 Pass it to the primitive as a prop, sorted among the others (the `code` rule), and draw it in
-`primitives/<Type>.tsx` and its `.css.ts`. Add a story, or args on an existing one, for each value in
+`primitives/<Type>.tsx` and its `.css.ts`, with the widget's own tokens: a colour or size it needs
+that no token gives is a new token (`add-theme-token`). Add a story, or args on an existing one, for each value in
 `primitives/<Type>.stories.tsx`.
 
 ## 3. The properties panel
@@ -66,8 +67,8 @@ npm test -w @mfdiy/instruments -w @mfdiy/builder
 npm run test:stories:changed
 ```
 
-The widget's properties panel stories in the builder change: read each new baseline (`verify`,
-section 2). Past options to copy: `git show 6fbc2ad` (the Readout's Boxed, a switch),
+The widget's properties panel stories in the builder change, and so does any editor story with
+that widget selected (`PageEditor`'s): read each new baseline (`verify`, section 2). Past options to copy: `git show 6fbc2ad` (the Readout's Boxed, a switch),
 `git show 3463f2d` (the Label's alignment, a choice that applies only without an action).
 
 ## Before committing

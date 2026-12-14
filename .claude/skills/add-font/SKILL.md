@@ -15,10 +15,19 @@ strip of digits of its own. What a font must do, and what bundling one takes, is
 
 ## 1. Does it qualify?
 
-Check each of the page's rules in "What a font must do" before installing anything: the SIL Open Font
-License, digits exactly tabular, Latin Extended. Measure it as the research note's "Measuring a font"
-says, and add a row to its "Candidates" table, passed or not, so nobody measures it again. A font that
-fails one rule is left out, not made to fit.
+Check each of the page's rules in "What a font must do" before bundling it: the SIL Open Font
+License, digits exactly tabular, Latin Extended. The licence and scripts are in the package's
+`package.json` and `unicode.json`; install it (section 2) to measure it as the research note's
+"Measuring a font" says. The script does the drawing, and prints the digits' widths, whether they're
+tabular, the advance and the baseline:
+
+```sh
+node .claude/skills/add-font/scripts/measure-font.ts node_modules/@fontsource-variable/<slug>/files/<slug>-latin-wght-normal.woff2
+```
+
+`--weight <n>` and `--width <percent>` measure it as a theme would draw it (a width needs the
+`-standard-` file, which has that axis). Add a row to the note's "Candidates" table, passed or not,
+so nobody measures it again. A font that fails one rule is left out, not made to fit: uninstall it.
 
 ## 2. Install it
 
@@ -53,7 +62,9 @@ npm run drum-blur -w @mfdiy/instruments
 ```
 
 It draws every font's strip in Chromium, writing `src/primitives/drumBlur/<slug>.png` and rewriting
-`src/primitives/drumBlurMasks.ts`. Read the new PNG: ten digits, blurred only vertically. Other fonts'
+`src/primitives/drumBlurMasks.ts` and `drumBlur.ts`, unformatted (Prettier, run on commit, wraps them
+back). Read the new PNG over black, as it's a white mask that reads blank on a light viewer: ten
+digits, blurred only vertically. Other fonts'
 PNGs should come out unchanged; if they don't, say why in the commit. (`git show 1fda11e` bundled nine
 fonts this way.)
 

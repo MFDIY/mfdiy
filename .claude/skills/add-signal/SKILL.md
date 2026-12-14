@@ -65,15 +65,17 @@ npm test -w @mfdiy/adapter-star-citizen -w @mfdiy/bridge -w @mfdiy/site
 ```
 
 **No test checks the catalogue against its schema.** A bad id, or a label over 64 characters, makes
-the app drop the bridge's first message whole, and every device stays on "connecting". So see it
-arrive:
+the app drop the bridge's first message whole, and every device stays on "connecting". So check that
+it arrives: the script starts the bridge on a free port, parses its `hello` as a device does, and
+looks for the ids you give.
 
 ```sh
-npm run dev
+npx tsx .claude/skills/add-signal/scripts/check-hello.ts <signal or action id> …
 ```
 
-Open http://localhost:4000, edit a profile, and pick the signal in a widget's Signal row: it's under
-its group, drifting. An action: give a widget the action and press it on the MFD.
+A person can also see it in the builder: `npm run dev`, then http://localhost:4000, edit a profile,
+and pick the signal in a widget's Signal row, under its group, drifting; or give a widget the action
+and press it on the MFD.
 
 ## 5. Record it
 
@@ -87,4 +89,4 @@ the research note's list of what the catalogue lacks.
 - [ ] Its id follows the schema and won't need to change; its label and group use the glossary.
 - [ ] An action is in `actions`, so the bridge allows it.
 - [ ] Typecheck and tests pass in the adapter, the bridge and the site.
-- [ ] Seen in the builder's signal picker on `npm run dev`, drifting.
+- [ ] `check-hello.ts` finds every new id in a `hello` that parses.

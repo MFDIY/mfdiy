@@ -19,3 +19,5 @@ paths:
 - A standard theme takes every colour from its palette: hex only on the palette's steps, and any other
   colour names a step (`themes.test.ts`, ADR-0013).
 - Every theme is whole: it sets every primitive itself, never built on another theme (ADR-0014).
+- A new token: the `add-theme-token` skill; a new standard theme: `create-standard-theme`; a font:
+  `add-font`.

@@ -71,15 +71,17 @@ npm test -w @mfdiy/schema -w @mfdiy/bridge -w @mfdiy/app
 
 **No test covers the hub**, or that the bridge and the app agree. Add a unit test beside the code you
 change where it's logic (`DocumentStore.test.ts` drives the store with a fake connection), and see it
-work end to end:
+work end to end on a bridge of your own, on a spare port with a scratch data folder, as 8420 may be
+someone's `npm run dev`:
 
 ```sh
-npm run dev
+npm exec -w @mfdiy/bridge -- tsx src/main.ts --port <port> --no-static --data <scratch folder>
 ```
 
-The app on http://localhost:4000 proxies its WebSocket to the bridge on 8420. A script can talk to
-`ws://localhost:8420/ws` too: Node's own `WebSocket` sends no `Origin`, which the bridge allows, as
-it's not a browser page.
+Talk to `ws://localhost:<port>/ws` from a short script: Node's own `WebSocket` sends no `Origin`,
+which the bridge allows, as it's not a browser page. Stop the bridge by its own process when done
+(`add-signal`'s `check-hello.ts` does all this for `hello`). A person can also try it in the app:
+`npm run dev`, then http://localhost:4000, which proxies its WebSocket to the bridge on 8420.
 
 ## 6. Record it
 
@@ -93,5 +95,5 @@ versions are handled), and `security.md` if a guard changes (`write-knowledge-pa
       misread it.
 - [ ] The hub has a `case` for a new request; the stores handle a new message.
 - [ ] The origin check, rate limit and revisions untouched, or the change agreed.
-- [ ] Typecheck and tests pass in the schema, the bridge and the app; seen working on `npm run dev`.
+- [ ] Typecheck and tests pass in the schema, the bridge and the app; seen working end to end.
 - [ ] The protocol page says what's agreed.

@@ -44,8 +44,8 @@ In `packages/ui/src/components/<Name>/`:
   (`Button/props/Variant.ts`), re-exported from `<Name>.tsx`, so the story's control is built from it.
 - **`<Name>.css.ts`** only for what style props can't say (the `styling` rule): `data-*` states, Base UI's
   CSS variables, pseudo-elements.
-- Anything another component will share goes in `src/contexts` or `src/hooks`, never in this folder
-  (the `ui` rule).
+- Anything another component will share goes in `src/contexts` or `src/hooks`, and styles in
+  `src/styles` (`switch.ts`, shared by `Switch` and `Field`), never in this folder (the `ui` rule).
 
 ## 3. Wire it in
 

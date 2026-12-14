@@ -28,7 +28,7 @@ In `packages/instruments/src/theme/themes.ts`, after the others, copying the sha
 
 ```ts
 /** <What it's after, in a sentence.> */
-export const <camelName>: Theme = { name: '<Theme name>', schema: THEME_SCHEMA_VERSION, tokens: { … } };
+export const <camelName>: Theme = { schema: THEME_SCHEMA_VERSION, name: '<Theme name>', tokens: { … } };
 ```
 
 - **The palette**: the four scales `neutral`, `accent`, `warning` and `critical`, steps `.1` to `.9`,

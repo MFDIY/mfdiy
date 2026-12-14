@@ -55,8 +55,8 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S7      | Knowledge: bridge, app and display                | Done   |
 | S8      | Knowledge: product, beta and site                 | Done   |
 | S9      | Trim the knowledge pages                          | Done   |
-| S10     | Domain skills                                     | Next   |
-| S11     | Ready for contributors                            |        |
+| S10     | Domain skills                                     | Done   |
+| S11     | Ready for contributors                            | Next   |
 | S12     | Sessions without memory                           |        |
 | S13     | Update citations and remove redirects             |        |
 
@@ -155,30 +155,15 @@ with mechanism, which drifts.
 
 ### S10. Domain skills
 
-- [ ] Skills for work that keeps coming back, written with `write-skill`, each pointing at pages and
+- [x] Skills for work that keeps coming back, written with `write-skill`, each pointing at pages and
       code rather than restating them, and each tried once on a real or throwaway task: `create-ui-component`, `create-widget`,
       `add-widget-option`, `add-theme-token`, `create-standard-theme`, `add-signal`, `add-font`,
       `change-bridge-protocol`, `update-social-card`.
-
-**In progress** (branch `worktree-ai-first-s10`): all nine skills are drafted, from the code and past
-commits, their key claims checked in the code, and `check:context` passes. Left to do:
-
-- [ ] Try each skill once, as written, on a throwaway task in a worktree of its own, and fix what
-      went wrong (`write-skill`, section 6). None tried yet. `update-social-card`'s script ran with
-      `--out` to a scratch file; the picture wasn't read or compared with `site/public/social.png`,
-      which may be stale (widgets and themes changed after it was taken).
-- [ ] Point at the skills from the rules that should send work to them: `site` (the social card line)
-      → `update-social-card`; `ui` (the icon line) → `create-ui-component`; `widgets` →
-      `create-widget`, `add-widget-option`; `themes` → `add-theme-token`, `create-standard-theme`,
-      `add-font`; `bridge` → `add-signal`, `change-bridge-protocol`. Name them in sibling skills'
-      descriptions where they could be confused (`compare-looks`, `verify`).
-- [ ] Raise in the pull request what the research found unguarded, as candidate issues
-      (`track-work`, once a code owner agrees): no test checks the catalogue against
-      `HelloMessageSchema` (a bad id or long label leaves every device on "connecting"); no test
-      covers the bridge's hub; nothing checks a widget's `readOption` fallback against its manifest's
-      default; a theme left out of `themes.test.ts`'s map skips its contrast checks; nothing keeps
-      the social card current.
-- [ ] Then tick S10, mark S11 Next and add the log line.
+- [x] Each tried as written on a throwaway task in a scratch worktree, and fixed with what went wrong;
+      `add-font` and `add-signal` gained scripts for the steps a session had to improvise.
+- [x] The rules that should send work to them point at them (`site`, `ui`, `widgets`, `themes`,
+      `bridge`), and `compare-looks` and `verify` name them where they could be confused.
+- [x] What the research found unguarded raised in the pull request as candidate issues.
 
 ### S11. Ready for contributors
 
@@ -308,3 +293,15 @@ commits, their key claims checked in the code, and `check:context` passes. Left 
   mechanism left over; all fixed, or raised in the pull request where the code may be what's wrong.
   Learned: trim with the anchors in view, as other pages and redirects link to sections, and audit
   the claims that survive a trim, not only what was cut.
+- **S10** (2026-12-14): nine domain skills (`create-ui-component`, `create-widget`, `add-widget-option`,
+  `add-theme-token`, `create-standard-theme`, `add-signal`, `add-font`, `change-bridge-protocol`,
+  `update-social-card`), drafted from the code and past commits in one session and tried in the next,
+  each on a throwaway task in a scratch worktree. The tries found two or three misses in most: a
+  primitive isn't wrapped in `CornerBox` itself, a new primitive must be exported for the theme
+  editor's specimen, which baselines move, shared styles in ui's `src/styles` (the `ui` rule too),
+  and a session can't look at `npm run dev`'s page, whose ports may be someone's own. `add-font` gained
+  `measure-font.ts` (it reproduces the recorded measurements), `add-signal` gained `check-hello.ts`,
+  which starts a bridge of its own and parses its `hello` as a device does, and `write-skill` now
+  allows `npx tsx` for a script that imports a workspace package. The social card turned out
+  current. Five rules point at the skills. Learned: a skill drafted without trying it reads right but
+  leaves out what only doing the work shows, so try each before the pull request, not after.

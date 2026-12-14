@@ -26,7 +26,7 @@ paths:
   square button behind a hairline that inherits the box's border colour. A group of options
   (SegmentedControl) keeps a fixed frame instead.
 - Form components are controlled: the page owns the value.
-- Put new shared pieces in `src/contexts` or `src/hooks`, never in a component's folder: components
-  already import each other across folders, which risks circular imports.
-- For a new icon, add its Material Symbols name to `scripts/generate-icons.ts` and run
-  `npm run icons -w @mfdiy/ui` (weight 300).
+- Put new shared pieces in `src/contexts` or `src/hooks`, and shared styles in `src/styles`, never in
+  a component's folder: components already import each other across folders, which risks circular
+  imports.
+- A new component, or a new icon: the `create-ui-component` skill.

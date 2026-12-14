@@ -8,7 +8,8 @@ adding a font, or narrowing the set on trial. The values MFDIY draws with are th
 ## Measuring a font
 
 Measure in Chromium, from the Fontsource files the app would load (`@fontsource` or
-`@fontsource-variable`), at `font-variant-numeric: tabular-nums`:
+`@fontsource-variable`), at `font-variant-numeric: tabular-nums`. The `add-font` skill's
+`measure-font.ts` does steps 2 to 4:
 
 1. **Licence**: SIL Open Font License, read from the font's npm package.
 2. **Tabular**: draw each digit, 0 to 9, and compare their widths. Every one must match exactly; a

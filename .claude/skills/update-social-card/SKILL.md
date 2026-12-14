@@ -41,7 +41,7 @@ npm run social-card -w @mfdiy/site
 `site/scripts/social-card.ts` serves the site with Vite, opens `/social/` in Playwright's Chromium
 at 600 × 315 at twice the density, with reduced motion so no digit is caught rolling, and writes
 `site/public/social.png` at 1200 × 630. `--theme <id>` tries another standard theme, `--out <path>`
-writes elsewhere (use `$CLAUDE_JOB_DIR/tmp` or a scratch folder for trials, never `public/`). On a
+writes elsewhere (a scratch folder outside the repository for trials, never `public/`). On a
 machine without Playwright's Chromium (story tests install the same one):
 `npx playwright install chromium`.
 
@@ -50,7 +50,8 @@ when nothing else has: commit it only when what it shows changed.
 
 ## 4. Read it, then describe it
 
-- Read the PNG. Check the edges (the MFD runs to them), that every widget is in a state that tells
+- Read the PNG. To tell whether the committed picture is stale, take one with `--out` and read the
+  two side by side. Check the edges (the MFD runs to them), that every widget is in a state that tells
   what it is, and that no text is cut.
 - If what it shows changed, rewrite the `og:image:alt` text, which names the widgets. It's in three
   pages, kept the same: `site/index.html`, `site/try/index.html`, `site/privacy/index.html`.
