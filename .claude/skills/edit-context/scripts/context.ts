@@ -101,11 +101,12 @@ const descriptionOf = (text: string) =>
     ?.trim()
     .replace(/^(['"])(.*)\1$/, '$2') ?? '';
 
+/** Words after the front matter: runs with a letter or digit, so a table's pipes and a list's dashes don't count. */
 const words = (text: string) =>
   text
     .replace(/^---\n[\s\S]*?\n---/, '')
     .split(/\s+/)
-    .filter(Boolean).length;
+    .filter(word => /[\p{L}\p{N}]/u.test(word)).length;
 
 const knowledgePages = () =>
   listFiles(join(root, 'docs', 'knowledge')).filter(file => !/(^|\/)(README|_inbox)\.md$/.test(file));
