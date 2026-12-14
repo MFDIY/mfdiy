@@ -1,6 +1,6 @@
 ---
 name: compare-looks
-description: Show options for a look, motion or interaction side by side for a code owner to choose: a temporary prop, a Compare story, a draft pull request; then keep the chosen one and remove the rest. Use whenever options differ by eye or feel. Layout sketches stay in chat; checks are `verify`.
+description: Show a code owner options for a look, motion or interaction side by side: a temporary prop, a Compare story, a draft PR; then keep the chosen one, drop the rest. Use when options differ by eye or feel; sketch layouts in chat. Building it: `create-widget`, `create-ui-component`; checks: `verify`.
 argument-hint: '[<component> <what differs>]'
 ---
 

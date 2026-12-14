@@ -15,3 +15,4 @@ paths:
   its own.
 - Any widget without a touch interaction of its own can take an action; there is no Button widget
   (ADR-0016).
+- A new widget type: the `create-widget` skill; a new option on one: `add-widget-option`.

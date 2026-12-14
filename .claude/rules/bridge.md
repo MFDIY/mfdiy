@@ -8,6 +8,8 @@ paths:
 
 - What's agreed about the bridge is in `docs/knowledge/bridge/`: read the page for what you change, and
   update it in the same pull request when the agreed behaviour changes.
+- A signal or action in the game's catalogue: the `add-signal` skill; a message between the bridge and
+  the app: `change-bridge-protocol`.
 - Take WebSockets only from the bridge's own pages at a local address (ADR-0042), and check every
   message against the protocol's schema.
 - The game's telemetry server has **no authentication**: keep it bound to localhost. The bridge decides
