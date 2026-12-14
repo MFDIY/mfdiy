@@ -67,6 +67,12 @@ characters it says:
   `write-knowledge-page`". When you add a skill, add it to the description of each sibling it could be
   mistaken for, too.
 
+Every session lists every skill's name and description, within a budget a share of the context window
+wide. Over it, Claude Code drops the descriptions of the skills used least, and those skills are then
+picked by name alone. `npm run check:context` fails when the repository's skills would take more than
+their share (`edit-context`, section 4): if a description runs long, shorten it; if not, a code owner
+raises `skillListingBudgetFraction` in `.claude/settings.json`, and the pull request says so.
+
 ## 4. The steps
 
 - **Commands that run as written** from the repository root, in `sh` blocks, with placeholders in
@@ -119,6 +125,7 @@ on, and what wasn't tried and why.
 - [ ] Rules or skills that should send work here point at it (the `workflow` rule names
       `start-work`, say).
 - [ ] The skill was tried once, and fixed with what went wrong.
-- [ ] `npm run check:context` passes: it also checks that `name` matches the folder and that every
-      script and reference is named in `SKILL.md`.
+- [ ] `npm run check:context` passes: it also checks that `name` matches the folder, that every
+      script and reference is named in `SKILL.md`, and that every skill's description still fits the
+      listing's budget.
 - [ ] `npx prettier --write` on the files you wrote.

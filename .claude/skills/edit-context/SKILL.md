@@ -86,18 +86,26 @@ area's rule or skill.
 
 ## 4. Budgets and the context check
 
-| What                                                           | Budget               |
-| -------------------------------------------------------------- | -------------------- |
-| `CLAUDE.md`                                                    | under 5 KB           |
-| Loaded in every session: `CLAUDE.md` and rules with no `paths` | under 10 KB          |
-| One scoped rule                                                | about 3 KB at most   |
-| A skill's `SKILL.md`                                           | about 10 KB at most  |
-| A skill's description                                          | about 300 characters |
-| A knowledge page                                               | about 800 words      |
+| What                                                           | Budget                   |
+| -------------------------------------------------------------- | ------------------------ |
+| `CLAUDE.md`                                                    | under 5 KB               |
+| Loaded in every session: `CLAUDE.md` and rules with no `paths` | under 10 KB              |
+| One scoped rule                                                | about 3 KB at most       |
+| A skill's `SKILL.md`                                           | about 10 KB at most      |
+| A skill's description                                          | about 300 characters     |
+| Every skill's name and description together                    | a quarter of the listing |
+| A knowledge page                                               | about 800 words          |
 
-The first two are hard: they hold what every session pays for, so the check fails over them. The
-rest are soft: the check warns, and a warning is a prompt to look for detail in the wrong layer,
-not to trim words.
+The first two and the listing are hard: they hold what every session pays for, so the check fails
+over them. The rest are soft: the check warns, and a warning is a prompt to look for detail in the
+wrong layer, not to trim words.
+
+**The listing.** Every session lists each skill's name and description, capped at
+`skillListingBudgetFraction` of the context window (`.claude/settings.json`). Over the cap, the skills
+used least lose their descriptions, and a newcomer has used none. So the repository's skills take at
+most a quarter of the cap on a 200k-token window, the smallest one likely; the rest is for Claude
+Code's skills and each contributor's. A session pays only for what it lists. Over it, a code owner
+raises the fraction.
 
 `npm run check:context` checks the budgets and everything else mechanical (links and the
 headings they name, paths in backticks, globs, citations, the ADR index; the script's header lists them), and runs on every

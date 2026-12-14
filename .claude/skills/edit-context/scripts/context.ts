@@ -19,7 +19,11 @@
  * - code in backticks split over two lines (outside ADRs), which hides its paths from this check;
  * - a skill whose `name` isn't its folder's, or whose `SKILL.md` never names one of its scripts or
  *   references;
- * - `CLAUDE.md` over 5 KB, or everything loaded in every session over 10 KB (ADR-0001's hard budgets).
+ * - `CLAUDE.md` over 5 KB, or everything loaded in every session over 10 KB (ADR-0001's hard budgets);
+ * - the skills' listing (each `- <name>: <description>` line) over a quarter of the listing budget that
+ *   `skillListingBudgetFraction` in `.claude/settings.json` gives a 200k-token window, at about 4
+ *   characters a token (Claude Code's 8,000-character fallback is 1% of that window): the rest is for
+ *   Claude Code's own skills and each contributor's.
  *
  * It warns on citations of superseded records outside `docs/adrs/`, and on the soft budgets: a
  * scoped rule, a skill, a skill's description or a knowledge page over its "about" size. In Markdown, code (fenced or in
@@ -27,7 +31,7 @@
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, matchesGlob, normalize, relative, resolve } from 'node:path';
+import { basename, dirname, join, matchesGlob, normalize, relative, resolve } from 'node:path';
 
 const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
 const rulesDir = join(root, '.claude', 'rules');
@@ -40,6 +44,10 @@ const SCOPED_RULE_BUDGET = 3 * KB;
 const SKILL_BUDGET = 10 * KB;
 const SKILL_DESCRIPTION_BUDGET = 300;
 const KNOWLEDGE_PAGE_WORDS = 800;
+const SMALLEST_CONTEXT_WINDOW = 200_000;
+const CHARACTERS_PER_TOKEN = 4;
+const DEFAULT_LISTING_FRACTION = 0.01;
+const REPOSITORY_LISTING_SHARE = 0.25;
 
 type Rule = { file: string; paths: string[]; size: number };
 
@@ -108,6 +116,15 @@ const words = (text: string) =>
     .split(/\s+/)
     .filter(word => /[\p{L}\p{N}]/u.test(word)).length;
 
+const listingFraction = () => {
+  const settings = join(root, '.claude', 'settings.json');
+  if (!existsSync(settings)) return DEFAULT_LISTING_FRACTION;
+  const { skillListingBudgetFraction } = JSON.parse(readFileSync(settings, 'utf8')) as {
+    skillListingBudgetFraction?: unknown;
+  };
+  return typeof skillListingBudgetFraction === 'number' ? skillListingBudgetFraction : DEFAULT_LISTING_FRACTION;
+};
+
 const knowledgePages = () =>
   listFiles(join(root, 'docs', 'knowledge')).filter(file => !/(^|\/)(README|_inbox)\.md$/.test(file));
 
@@ -137,6 +154,17 @@ const budget = (exit = true): Over => {
     if (description === '') over.failed.push(`${file}: no description, so Claude can't pick the skill`);
     row(over, `${file} description`, [...description].length, SKILL_DESCRIPTION_BUDGET, false, count);
   }
+
+  const listing = skillFiles().reduce((sum, skill) => {
+    const name = basename(dirname(skill));
+    return sum + [...`- ${name}: ${descriptionOf(readFileSync(skill, 'utf8'))}\n`].length;
+  }, 0);
+  const fraction = listingFraction();
+  const listingBudget = Math.floor(
+    SMALLEST_CONTEXT_WINDOW * CHARACTERS_PER_TOKEN * fraction * REPOSITORY_LISTING_SHARE
+  );
+  console.log(`\nThe skills' listing, in characters (hard: ✗ fails), at skillListingBudgetFraction ${fraction}`);
+  row(over, 'Every skill, on a 200k-token window', listing, listingBudget, true, count);
 
   const pages = knowledgePages();
   if (pages.length > 0) console.log('\nKnowledge pages, in words');
