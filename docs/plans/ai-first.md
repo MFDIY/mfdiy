@@ -160,6 +160,26 @@ with mechanism, which drifts.
       `add-widget-option`, `add-theme-token`, `create-standard-theme`, `add-signal`, `add-font`,
       `change-bridge-protocol`, `update-social-card`.
 
+**In progress** (branch `worktree-ai-first-s10`): all nine skills are drafted, from the code and past
+commits, their key claims checked in the code, and `check:context` passes. Left to do:
+
+- [ ] Try each skill once, as written, on a throwaway task in a worktree of its own, and fix what
+      went wrong (`write-skill`, section 6). None tried yet. `update-social-card`'s script ran with
+      `--out` to a scratch file; the picture wasn't read or compared with `site/public/social.png`,
+      which may be stale (widgets and themes changed after it was taken).
+- [ ] Point at the skills from the rules that should send work to them: `site` (the social card line)
+      → `update-social-card`; `ui` (the icon line) → `create-ui-component`; `widgets` →
+      `create-widget`, `add-widget-option`; `themes` → `add-theme-token`, `create-standard-theme`,
+      `add-font`; `bridge` → `add-signal`, `change-bridge-protocol`. Name them in sibling skills'
+      descriptions where they could be confused (`compare-looks`, `verify`).
+- [ ] Raise in the pull request what the research found unguarded, as candidate issues
+      (`track-work`, once a code owner agrees): no test checks the catalogue against
+      `HelloMessageSchema` (a bad id or long label leaves every device on "connecting"); no test
+      covers the bridge's hub; nothing checks a widget's `readOption` fallback against its manifest's
+      default; a theme left out of `themes.test.ts`'s map skips its contrast checks; nothing keeps
+      the social card current.
+- [ ] Then tick S10, mark S11 Next and add the log line.
+
 ### S11. Ready for contributors
 
 - [ ] CI runs lint, types, unit tests and `check:context` on every pull request; story screenshots too,
