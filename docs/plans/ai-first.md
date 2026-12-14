@@ -293,7 +293,7 @@ with mechanism, which drifts.
   mechanism left over; all fixed, or raised in the pull request where the code may be what's wrong.
   Learned: trim with the anchors in view, as other pages and redirects link to sections, and audit
   the claims that survive a trim, not only what was cut.
-- **S10** (2026-12-14): nine domain skills (`create-ui-component`, `create-widget`, `add-widget-option`,
+- **S10** (2026-12-14, PR #99): nine domain skills (`create-ui-component`, `create-widget`, `add-widget-option`,
   `add-theme-token`, `create-standard-theme`, `add-signal`, `add-font`, `change-bridge-protocol`,
   `update-social-card`), drafted from the code and past commits in one session and tried in the next,
   each on a throwaway task in a scratch worktree. The tries found two or three misses in most: a
