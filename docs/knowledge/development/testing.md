@@ -59,4 +59,4 @@ migrations, never by editing versions by hand (the `verify` skill's
 - **Accessibility**: only ui's stories are checked, and a failure is reported, not failed. A comment in
   `packages/config/vitest.ts` says every story is checked.
 - **Type checks** are slow wherever ui changes, as every package checks ui's source; building ui to
-  declaration files would end that.
+  declaration files would end that (issue [#126](https://github.com/MFDIY/mfdiy/issues/126)).

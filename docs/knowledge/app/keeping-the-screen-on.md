@@ -58,7 +58,7 @@ stays mounted. It's hidden before a tap, and in fullscreen with the rest of the 
 - **Any tap in the app engaging it**, so a profile opened from the home page skips Tap to engage.
 - **On iOS**, not tried yet: over the local network, on an iPhone and an iPad, does the screen stay on
   past auto-lock, and come back after switching apps? On Android it did, with Wake Lock on `localhost`
-  and the video over the network. iOS has changed inline video before: try again on each major release.
+  and the video over the network. iOS has changed inline video before: try again on each major release (issue [#118](https://github.com/MFDIY/mfdiy/issues/118)).
 
 ## Open
 

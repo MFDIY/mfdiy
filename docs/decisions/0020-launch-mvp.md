@@ -7,13 +7,13 @@
 
 Code may still cite this number until the citations are updated. Every part of this record now lives in the place named beside it:
 
-| Was                             | Now                                                                                                                                               |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Context                         | [the roadmap → The first public beta](../roadmap.md#the-first-public-beta)                                                                        |
-| Decision                        | [the roadmap → The first public beta](../roadmap.md#the-first-public-beta)                                                                        |
-| ↳ Must have                     | [the roadmap → The first public beta](../roadmap.md#the-first-public-beta); the themes: [Standard themes](../knowledge/themes/standard-themes.md) |
-| ↳ If time allows, in this order | [the roadmap → The first public beta](../roadmap.md#the-first-public-beta)                                                                        |
-| ↳ After the beta                | [the roadmap → The first public beta](../roadmap.md#the-first-public-beta)                                                                        |
-| ↳ Order and gates               | [the roadmap → Order and gates](../roadmap.md#order-and-gates)                                                                                    |
-| Why                             | [the roadmap → The first public beta](../roadmap.md#the-first-public-beta)                                                                        |
-| Open questions                  | [the roadmap → Waiting on the maintainer](../roadmap.md#waiting-on-the-maintainer)                                                                |
+| Was                             | Now                                                                                                                                              |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Context                         | [the First release milestone](https://github.com/MFDIY/mfdiy/milestone/1)                                                                        |
+| Decision                        | [the First release milestone](https://github.com/MFDIY/mfdiy/milestone/1)                                                                        |
+| ↳ Must have                     | [the First release milestone](https://github.com/MFDIY/mfdiy/milestone/1); the themes: [Standard themes](../knowledge/themes/standard-themes.md) |
+| ↳ If time allows, in this order | [the First release milestone](https://github.com/MFDIY/mfdiy/milestone/1)                                                                        |
+| ↳ After the beta                | [the First release milestone](https://github.com/MFDIY/mfdiy/milestone/1)                                                                        |
+| ↳ Order and gates               | [the First release milestone](https://github.com/MFDIY/mfdiy/milestone/1), issue [#107](https://github.com/MFDIY/mfdiy/issues/107)               |
+| Why                             | [the First release milestone](https://github.com/MFDIY/mfdiy/milestone/1)                                                                        |
+| Open questions                  | Issues [#117](https://github.com/MFDIY/mfdiy/issues/117) to [#119](https://github.com/MFDIY/mfdiy/issues/119)                                    |

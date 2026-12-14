@@ -19,8 +19,6 @@ knowledge pages, rules).
 - **Not an issue:** a decision (`write-adr`), what's agreed about how something works (`write-knowledge-page`), a must
   for every session (`edit-context`). A knowledge page's **Open** section may list what's undecided,
   and links the issue when there is one.
-- Until `docs/roadmap.md` has moved to GitHub (`docs/plans/ai-first.md`), new work goes to issues, not
-  to the roadmap.
 
 ## 2. Search first
 
@@ -66,10 +64,11 @@ problem behind it (the Y) needs something else.
 
 Every issue gets one kind and one area:
 
-- **Kind**, from GitHub's labels: `enhancement` (a want), `bug`, `documentation`, `accessibility`;
-  add `question` while it isn't designed or decided.
+- **Kind**: `enhancement` (a want), `bug`, `documentation`, `accessibility`, or `tech debt`
+  (something that works but costs us: outdated, slow, flaky or extra). Add `question` while it isn't
+  designed or decided, or when the work is a check a person owes (a device to try, terms to read).
 - **Area**: `area: <folder>`, named after the `docs/knowledge/` folder its pages live in, such as
-  `area: widgets`. An area with no folder yet takes the name the plan gives it.
+  `area: widgets`, or `area: design` for `packages/ui`.
 
 ```sh
 gh label list --search "area:"
@@ -77,6 +76,14 @@ gh label create "area: <folder>" --color c5def5 --description "<what the area co
 ```
 
 Create an area label only when the area has no label yet.
+
+**Milestone**: each release is a milestone, and the issues it must hold are in it. Put an issue in
+one only when a code owner says so; otherwise leave it out, to be planned.
+
+```sh
+gh api repos/MFDIY/mfdiy/milestones --jq '.[] | "\(.title): \(.description)"'
+gh issue edit <n> --milestone "<title>"
+```
 
 ## 5. File it
 

@@ -66,7 +66,7 @@ section(
 );
 section(
   'Context: say which correction or convention each carries',
-  listed(path => path === 'CLAUDE.md' || path.startsWith('.claude/') || path === 'docs/roadmap.md')
+  listed(path => path === 'CLAUDE.md' || path.startsWith('.claude/'))
 );
 section(
   'Stories',

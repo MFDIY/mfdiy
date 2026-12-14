@@ -7,7 +7,7 @@ argument-hint: '[where "<convention or correction>" | rule <topic> | budget]'
 # Edit the project's context
 
 Everything a Claude session knows about MFDIY comes from the repository's context: `CLAUDE.md`, rules,
-skills, knowledge pages, ADRs and the roadmap. This skill decides where a piece of context belongs and
+skills, knowledge pages and ADRs; work to do is in GitHub issues (`track-work`). This skill decides where a piece of context belongs and
 how to write a rule. The layers and their budgets are recorded in ADR-0001.
 
 **A wrong output is a context bug.** When Claude gets something wrong, or someone corrects it,
@@ -32,7 +32,7 @@ Ask these in order and stop at the first yes.
 
 - **One home per fact.** Elsewhere, link to it. A rule may name the knowledge page, ADR, constant or
   story that holds the detail; it never copies it.
-- **No status anywhere but the roadmap and knowledge pages.** What was built when, and by which pull
+- **No status anywhere but issues and knowledge pages.** What was built when, and by which pull
   request, is in git. `CLAUDE.md` and rules never say "built", "done" or "on trial".
 - **A test, lint rule or type beats a sentence.** If code can enforce it, enforce it there and let the
   rule point at the check (as `tokenGraph.test.ts` does for tokens), or drop the rule.
