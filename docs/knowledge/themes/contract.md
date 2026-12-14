@@ -114,4 +114,5 @@ showing a page's colour).
 
 - Whether a theme should hold layout-level choices, such as a widget's frame style, or only its look.
 - Raw custom CSS in themes: issue #69.
-- Editing the profile's, a page's and a widget's overrides in the builder.
+- Editing the profile's, a page's and a widget's overrides in the builder (issue
+  [#98](https://github.com/MFDIY/mfdiy/issues/98)).

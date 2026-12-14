@@ -24,7 +24,11 @@ vocabulary as MFD themes, but a player's theme never reaches it
 
 ### One vocabulary, two scopes
 
-- **Shared with MFD themes:** the names. Where the chrome uses something an MFD theme names (`surface`, `text.dim`, `accent`, `status.warning`, the colour scales, the text font), it uses that name ([Theme contract](../themes/contract.md)). One set of names to learn, document and build the theme editor for.
+- **Choosing a theme never changes the chrome**, unless designed to, as the logomark takes the theme's
+  accent. The chrome borrows the names MFD themes use for what it shares with them (`surface`,
+  `text.dim`, `accent`, `status.warning`, the colour scales, the text font;
+  [Theme contract](../themes/contract.md)), so there's one set of names to learn, document and build the
+  theme editor for, never a promise that the two look alike.
 - **Not shared:** spacing and sizing. An MFD's sizes scale with its cell and the screen; the chrome's
   are in pixels and rem, with touch-sized targets.
 - **The brand theme, `mfdiy`**, sets the shared primitives. It's dark only, with no light and dark

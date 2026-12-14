@@ -80,4 +80,4 @@ changing what it means, bumps it, with a migration in `packages/schema/src/migra
 ## Open
 
 - Theme files aren't migrated yet: the migrations exist, but nothing reads a theme through them, so an
-  older theme file is refused as not a theme.
+  older theme file is refused as not a theme (issue [#97](https://github.com/MFDIY/mfdiy/issues/97)).
