@@ -12,7 +12,7 @@ decisions:
 # The theme editor
 
 Where a player makes and changes their own theme, without writing a theme file. It starts at
-`packages/builder/src/themeEditor` (`Builder/ThemeEditor` in Storybook); how themes are made, kept and
+`packages/builder/src/themeEditor` (`Builder / ThemeEditor` in Storybook); how themes are made, kept and
 saved is in [Theme library](theme-library.md).
 
 ## How it works

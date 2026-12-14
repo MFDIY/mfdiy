@@ -59,9 +59,7 @@ catch the eye from the side.
 - **Turning critical always shows at once:** a wink that would start too soon after is skipped whole, so
   there's never a sliver of a wink.
 - **A fade, for a CRT's look:** after its steps on, critical fades into the wink, then is filled again at
-  once on the beat, like a phosphor's decay; no fade cuts at once. On and fade together never exceed the
-  beat, so critical always lasts its steps on; a fade too long for what's left is cut short. Only the
-  wink fades.
+  once on the beat, like a phosphor's decay; no fade cuts at once. Critical always lasts its steps on; only the wink fades.
 - **No steps on never lights up; a whole beat never blinks:** on for no steps, a critical widget shows
   only the wink, with reduced motion too; on for all, it stays filled. A theme changed while critical
   takes over on the next beat.
@@ -69,8 +67,7 @@ catch the eye from the side.
   ([Connecting data and alerts](../builder/connecting-data.md#hold-alert-for)), a critical alert that
   clears stays until its next wink after the hold, in step with every blinking widget rather than
   mid-blink. A warning, which doesn't blink, and an alert without a hold clear when they're due.
-- In the theme editor, both are steppers counting steps of the beat; the fade is held within what the
-  steps on leave ([The theme editor](../themes/theme-editor.md)).
+
 - Story tests run with reduced motion, so check the blink in a browser (the `verify` skill): in step,
   ending on the beat, a wink skipped when a widget turns critical inside one.
 

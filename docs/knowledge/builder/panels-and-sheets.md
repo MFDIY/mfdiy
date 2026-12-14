@@ -25,7 +25,7 @@ How the profile editor fits the widget library and the properties panel around t
 On a phone, everything but the canvas and the header lives in sheets, **one at a time**, and the canvas
 takes almost the whole screen.
 
-- **The properties sheet never fully closes.** Closed, it **peeks** at the bottom with its handle and title (the widget's name, or "Page", "Shared subgrid" or "Profile"), clear of the phone's swipe-up zone, and the canvas stops above it. Pressing or dragging it up opens it, like a map's sheet.
+- **The properties sheet never fully closes.** Closed, it **peeks** at the bottom with its handle and a title naming what's selected, clear of the phone's swipe-up zone, and the canvas stops above it. Pressing or dragging it up opens it, like a map's sheet.
 - **Selecting a widget opens it half-way**; swiping it down, or Escape, lets it peek again without
   deselecting, so the page's properties are always within reach.
 - **Tapping an empty cell opens the library in a bottom sheet**, half open so the marked cell stays visible above it. Unlike the properties sheet, it closes fully, as it's only needed after tapping a cell.

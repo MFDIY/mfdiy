@@ -47,7 +47,7 @@ widgets cope. How the display does it is in [Showing a profile](../app/showing-a
 
 A **label above the page's top-left corner**, like an artboard's name, shows the profile and page, then
 the shape and grid: "Fighter · Flight", then "16:10 · 24 × 15". Pressing it shows the **profile's
-settings** in the properties panel: its name, its shape, and **Other screens**: Keep shape or Stretch.
+settings** in the properties panel: its name, its shape, its theme, and **Other screens**: Keep shape or Stretch.
 Selecting a widget or tapping an empty cell lets go of it, as of a selection.
 
 ### A grid per page
@@ -68,7 +68,7 @@ Selecting a widget or tapping an empty cell lets go of it, as of a selection.
 
 ### One layout per page
 
-A page's widgets (type, options, bindings, action, theme overrides) are kept apart from their placement.
+A page's widgets are kept apart from their placement.
 Placement is the page's **layout**: a grid and an area per widget. A page has **one layout for every
 orientation**: a profile is made for one screen's shape, and stretching covers other screens. Nobody
 turns a mounted MFD mid-flight.

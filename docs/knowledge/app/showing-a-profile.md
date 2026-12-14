@@ -32,8 +32,7 @@ On a profile it holds only:
 
 - the **logomark** on the left, which leads to the home page;
 - **Edit** (a pencil) and **Fullscreen** icon buttons on the right;
-- once the screen is engaged, whether it stays on ("Screen stays on" or "Screen may turn off"), in a
-  toggletip.
+- once the screen is engaged, whether it stays on, in a toggletip.
 
 Until a tap engages it, the MFD waits behind a screen asking for one, which keeps the screen on ([Keeping the screen on](keeping-the-screen-on.md)).
 
@@ -73,9 +72,13 @@ scrolling, pull-to-refresh or the browser's back swipe.
 - **Keep shape** (the default): the page as large as fits, centred, with bars in the theme's background ([ADR-0023](../../adrs/ADR-0023-give-a-profile-the-shape-of-its-screen.md)).
 - **Stretch**: the page fills the whole space; cells become rectangles on a screen of another shape, and widgets cope.
 
-A widget with more content than fits, such as a list, pages through it with previous and next
-controls inside the widget, never by scrolling (issue [#75](https://github.com/MFDIY/mfdiy/issues/75)).
 When a page gets crowded, the author adds a page or uses a finer grid.
 
 The display never pans or zooms. Widgets stack as in the editor: later ones on top, shared subgrids above
 the page's widgets, and the top one takes the touches ([Shapes and grids](../builder/shapes-and-grids.md)).
+
+## Open
+
+- A widget with more content than fits, such as a list, would page through it with previous and next
+  controls inside the widget, never by scrolling; no such widget exists yet (issue
+  [#75](https://github.com/MFDIY/mfdiy/issues/75)).

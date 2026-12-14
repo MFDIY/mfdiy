@@ -58,7 +58,7 @@ story draws a widget as the theme editor and the app do, and comparisons take th
 
 ### A short horizontal Bar gives way in steps
 
-Each step only when the one before isn't enough:
+Each step only when the one before isn't enough (`barFit.ts`):
 
 1. The value moves onto the top line, after the label and before the unit, at the label's size, once it
    would be smaller than the label under it.

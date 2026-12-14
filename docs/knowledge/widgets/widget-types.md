@@ -21,8 +21,7 @@ game's data on the MFD; each type must show it in a way clearly better than a pl
 
 - **A primitive** draws: a Light, a Readout, a Bar. It's pure: it takes values and options and knows
   nothing of signals.
-- **A widget** connects a primitive to signals and actions through its **manifest**: the signals it
-  takes, its options, whether it can take an action, its sizes, and the theme tokens it reads.
+- **A widget** connects a primitive to signals and actions through its **manifest** (`manifest.ts`).
 - **Inputs** carry what describes the signal rather than the widget, set per input in the properties
   panel: [alerts](../builder/connecting-data.md), [steady numbers](steady-numbers.md) and
   [history](history.md).
@@ -53,7 +52,7 @@ A new type meets the same contract as the four built:
   own tokens ([How widgets show alerts](alerts.md), [Sizing and fitting](sizing.md)).
 - Its corner box is as wide as its own outline, so a press's ripple stays inside it
   ([Pressing a widget](pressing.md)).
-- Its manifest names every token it reads, as the theme editor and the overrides offer those.
+
 - An unset option takes the manifest's default, and a stored value of the wrong kind is ignored.
 
 ### In the widget library

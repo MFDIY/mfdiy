@@ -13,8 +13,7 @@ The conventions every component in `packages/ui/src/components` follows, each ag
 
 - **One control size.** Buttons, fields and every other control share one height, so they always line
   up, larger on touch screens than with a mouse. A button has no size of its own.
-- **Variants only when a screen needs them**: a button is outlined, primary (solid, inverted), quiet or
-  danger. Text variants set type only; colour is a separate choice.
+- **Variants only when a screen needs them.** Text variants set type only; colour is a separate choice.
 
 ### States
 

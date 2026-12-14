@@ -50,8 +50,7 @@ candidate measured.
 ### What bundling a font takes
 
 - **Its digits measured.** Values are sized to fill their width for the most characters they can show,
-  and smaller decimals sit on the whole digits' baseline, so every font records its digits' width and
-  baseline beside it (how to measure them is in the research note).
+  and smaller decimals sit on the whole digits' baseline, so every font records its digits' width and baseline beside it in `fonts.ts` (how to measure them is in the research note).
 - **Its own blur.** A drum rolling fast shows a blurred strip of digits drawn in the font it rolls in
   ([Digits](../widgets/digits.md#motion-blur)), so a new font needs its strip generated
   (`npm run drum-blur -w @mfdiy/instruments`).

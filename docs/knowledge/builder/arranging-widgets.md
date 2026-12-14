@@ -7,7 +7,7 @@ code:
   - packages/schema/src/layoutEditing.ts
 decisions:
   - ADR-0021
-  - ADR-0024
+
   - ADR-0025
 ---
 
@@ -47,8 +47,7 @@ There's no automatic placement.
 - **Mark a cell, then pick.** Tapping or clicking an empty cell marks the spot; picking in the library
   adds the widget there. With touch only, this is the way: tapping the cell opens the library's sheet.
 - **Drag from the library**, as a sidebar, onto the canvas.
-- **Clicking rows without a mark does nothing**; after a few such clicks, a toast explains: "Tap a cell,
-  or drag a widget onto the page."
+- **Clicking rows without a mark does nothing**; after a few such clicks, a toast explains how to add one.
 
 ### Where a new widget goes
 

@@ -26,7 +26,7 @@ Readout draws a trace behind its value; a Bar, a recent range beside it ([The Ba
 **History**, an option per input, in the History section of the input's tab in the properties panel:
 Off, or one of a few fixed windows, each answering its own question: what's happening now (G-force and
 speed while manoeuvring), a short trend (shields recharging), one engagement or approach, slow drift
-(quantum fuel, coolers). Nothing past five minutes: that needs older data kept at a lower resolution.
+(quantum fuel, coolers).
 
 A new Readout shows no history; picking a window turns it on, and Reset turns it off. A new Bar shows
 its recent range from the start, and Reset brings it back.
@@ -77,4 +77,4 @@ changes. Two dozen Readouts with a history each must hold the frame rate they ha
 ## Open
 
 - Keeping history on the bridge, so a device that reconnects starts full.
-- Windows past five minutes, with older data at a lower resolution.
+- Longer windows, which need older data kept at a lower resolution.

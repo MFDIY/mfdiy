@@ -18,7 +18,7 @@ Which theme an MFD wears. A profile never holds or points at a theme: every choi
 player's, kept with their library on the bridge, so a profile shared with another player wears that
 player's themes and never depends on themes they don't have
 ([ADR-0012](../../adrs/ADR-0012-keep-players-theme-choices-in-their-library-on-the-bridge.md)). See
-`Theme/ThemePreview`, and the profile editor's properties panel in `Builder/ProfileEditor`, in Storybook.
+`Theme / ThemePreview`, and the profile editor's properties panel in `Builder/ProfileEditor`, in Storybook.
 
 ## How it works
 

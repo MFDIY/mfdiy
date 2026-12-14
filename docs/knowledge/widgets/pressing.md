@@ -60,8 +60,7 @@ All within the corner box, with nothing solid beyond it (only glows):
 - **Waiting** for the game: the corner box becomes a rim with two lights chasing around it, shown only
   after a moment, so the usual quick answer doesn't flash.
 - **Accepted:** the rim turns solid and fades out.
-- **Refused:** the rim turns solid in its own colour and pulses three times in the time accepted takes
-  to fade.
+- **Refused:** the rim turns solid in its own colour and pulses a few times in the time accepted takes to fade.
 - The answer shows for a moment, then the rim fades out as the corners fade back in. The corners hide
   while any rim shows.
 - **Unavailable** (not connected, an unknown action, a deleted page): the corners hide, and the data
@@ -90,8 +89,7 @@ provides start with `mfd.`, which game adapters don't use.
 ## Open
 
 - **Held actions**: a game action that needs its key held would be held by the bridge for a set time,
-  so a single touch still does it. Agreed, not built: neither a profile's action nor a press carries a
-  hold yet ([Connecting data](../builder/connecting-data.md)).
+  so a single touch still does it. Agreed, not built: a press can carry a hold, but a profile's action can't set one yet ([Connecting data](../builder/connecting-data.md)).
 - **Guarded actions**, for dangerous ones: agreed, not built (issue
   [#87](https://github.com/MFDIY/mfdiy/issues/87)).
 - **Feeling a press**, not only seeing it (issue [#86](https://github.com/MFDIY/mfdiy/issues/86)).

@@ -14,7 +14,7 @@ decisions:
 
 What a token's value may be. Each token in the [theme contract](contract.md) has a type, and the schema
 accepts nothing else for it, so a shared theme can't bring in a value the MFD can't draw. The types are
-`tokenTypes` in `packages/schema/src/tokens.ts`; see them drawn in `Theme/ThemePreview` in the
+`tokenTypes` in `packages/schema/src/tokens.ts`; see them drawn in `Theme / ThemePreview` in the
 instruments' Storybook.
 
 ## How it works
@@ -54,14 +54,12 @@ on a large screen, and on the canvas at any zoom.
 
 ### The other types
 
-- **`tracking`**: letter spacing, in `em` (`label.tracking`).
-- **`cells`**: a share of the page's cell (`padding`, the space inside a widget's box), so it keeps its
-  proportion to the widget's labels, which measure the cell too. The theme editor shows it in %.
-- **`percentage`**: how much of one colour mixes into another (`bar.track.tint`).
-- **`keyword`**: one of a fixed list. `label.case` turns uppercase labels off, for players who read
-  mixed case more easily; `light.fill` and `warning.fill` fill what's lit or what warns.
-- **`font`**: the name of a bundled font, never a font stack ([Fonts](fonts.md)).
-- **`steps`**: the blink's timing, in whole steps of one beat shared by every MFD
+Each type is described beside `tokenTypes`. Three choices are worth knowing:
+
+- **Uppercase labels can be turned off** (`label.case`), for players who read mixed case more easily.
+- **Padding is a share of the page's cell**, not units, so it keeps its proportion to the widget's
+  labels, which measure the cell too.
+- **The blink is in whole steps of one beat shared by every MFD**
   ([ADR-0010](../../adrs/ADR-0010-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)).
   `blink.on` is how long critical stays lit and `blink.fade` how long it fades into its wink; together
   they never exceed the beat, so whatever a theme or a widget picks still winks in step with every other
@@ -77,5 +75,9 @@ Only the blink is themable.
 ### Versions
 
 A theme file carries its schema version. Adding a token keeps the version; renaming or removing one, or
-changing what it means, bumps it, with a migration in `packages/schema/src/migrations.ts` that brings
-older themes and profiles up to date as they're read.
+changing what it means, bumps it, with a migration in `packages/schema/src/migrations.ts` that brings older profiles up to date as they're read, and themes too once that's built (below).
+
+## Open
+
+- Theme files aren't migrated yet: the migrations exist, but nothing reads a theme through them, so an
+  older theme file is refused as not a theme.

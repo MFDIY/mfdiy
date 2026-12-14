@@ -24,9 +24,7 @@ vocabulary as MFD themes, but a player's theme never reaches it
 
 ### One vocabulary, two scopes
 
-- **Shared with MFD themes:** the semantic names (`surface`, `text.dim`, `accent`, `status.warning`)
-  and the colour scales ([Theme contract](../themes/contract.md)), typography, borders, radius and glow.
-  One set of names to learn, document and build the theme editor for.
+- **Shared with MFD themes:** the names. Where the chrome uses something an MFD theme names (`surface`, `text.dim`, `accent`, `status.warning`, the colour scales, the text font), it uses that name ([Theme contract](../themes/contract.md)). One set of names to learn, document and build the theme editor for.
 - **Not shared:** spacing and sizing. An MFD's sizes scale with its cell and the screen; the chrome's
   are in pixels and rem, with touch-sized targets.
 - **The brand theme, `mfdiy`**, sets the shared primitives. It's dark only, with no light and dark
@@ -35,9 +33,7 @@ vocabulary as MFD themes, but a player's theme never reaches it
   can't reach it, not even the editing controls drawn over an MFD.
 - **Plain values.** As `mfdiy` never changes, the chrome gets each shared token's value directly, never
   through a chain of fallbacks.
-- **Private chrome tokens** sit in the same namespace, never in the theme contract: interaction states,
-  stronger lines for emphasis and hover, danger tints, the canvas's editing overlay, spacing, sizes, a
-  hairline, and square corners. Style props expose them by role (the `ui` rule).
+- **Private chrome tokens** sit in the same namespace, never in the theme contract. Style props expose them by role (the `ui` rule).
 
 ### Panel white
 
@@ -59,8 +55,7 @@ vocabulary as MFD themes, but a player's theme never reaches it
 - **Martian Mono, condensed**, mono, bundled like every font ([Fonts](../themes/fonts.md)).
 - **Uppercase only for short labels and buttons**; names, values, descriptions and headings in mixed
   case, for readability.
-- **A few sizes**: label, body, value and heading (bold), and the landing page's headline, the one text
-  larger than a heading.
+- **A few sizes**; only the landing page's headline is larger than a heading.
 - **No italics anywhere.** Martian Mono has none, so nothing a browser would italicise is.
 
 ### Icons
@@ -90,6 +85,4 @@ With vanilla-extract, and every screen from `Box` with style props
 components are MFDIY's own, on Base UI
 ([ADR-0033](../../adrs/ADR-0033-build-interactive-components-on-base-ui-wrapped-in-packages.md), [Controls](controls.md),
 the `ui` and `styling` rules). Its looks come only from the shared semantic tokens and the `mfdiy` theme:
-no component tokens and no colour schemes of its own. Style props multiply only what's used: layout props
-respond to container widths, colour and interaction props to the pointer and the element's state, and
-type to nothing.
+no component tokens and no colour schemes of its own. Style props multiply only what's used.

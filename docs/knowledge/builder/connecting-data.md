@@ -29,11 +29,9 @@ a tab **named after the slot, never after the signal in it** ("Value", "Lit by",
 says where in the widget a signal goes, exists before anything is connected, and doesn't change with the
 signal.
 
-The tab holds its **Signal** `›` first. Once a number signal is connected, an accordion of three sections
-follows, then **Reset**; an empty slot, or an on/off, choice or text signal, has the Signal row only:
+The tab holds its **Signal** `›` first. Once a number signal is connected, an accordion of sections follows, then **Reset**; an empty slot, or an on/off, choice or text signal, has the Signal row only:
 
-- **Alerts**: "When high" and "When low", in that order, each a group of a **Warning** and a **Critical**
-  level, then **Hold alert for** (below).
+- **Alerts**: a high and a low side, each with a **Warning** and a **Critical** level, then **Hold alert for** (below).
 - **History**, on widgets that show one ([History](../widgets/history.md)).
 - **Steady numbers**, with a note that alerts never wait for them
   ([Steady numbers](../widgets/steady-numbers.md)).
@@ -52,8 +50,7 @@ action is always optional, so "No action" is no error.
 ### Which signals suit which widgets
 
 Picking a signal lists only those that suit the slot: a **Bar** only offers signals whose range means
-something (hull and fuel, not a balance or a ship's speed), since a gauge of a guessed range misleads; a
-Light takes any on/off or number signal, and a Readout any signal. The profile's pages are signals too
+something (hull and fuel, not a balance or a ship's speed), since a gauge of a guessed range misleads. The profile's pages are signals too
 ([Pressing a widget → Page buttons](../widgets/pressing.md#page-buttons)).
 
 ### Alerts belong to a binding

@@ -24,7 +24,7 @@ line up by place value. Text stays left-aligned. In the chrome this covers numbe
 ### Leading zeros
 
 A number on the MFD can be padded with zeros to a fixed number of digits (`0999`), so even its left
-edge stays still. Each widget that shows a number has a **Pad to digits** option, off by default, so the profile's author decides how many, rather than MFDIY guessing from a signal's range, which is
+edge stays still. Each widget that shows a number has a **Pad to digits** option, so the profile's author decides how many, rather than MFDIY guessing from a signal's range, which is
 often only a guess. The sign comes before the zeros.
 
 The zeros are drawn dimmer than the digits that count. When a value turns warning or critical, its zeros take that colour too, dimmer.

@@ -54,8 +54,8 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S6      | Knowledge: the builder                            | Done   |
 | S7      | Knowledge: bridge, app and display                | Done   |
 | S8      | Knowledge: product, beta and site                 | Done   |
-| S9      | Trim the knowledge pages                          | Next   |
-| S10     | Domain skills                                     |        |
+| S9      | Trim the knowledge pages                          | Done   |
+| S10     | Domain skills                                     | Next   |
 | S11     | Ready for contributors                            |        |
 | S12     | Sessions without memory                           |        |
 | S13     | Update citations and remove redirects             |        |
@@ -143,14 +143,15 @@ Pages hold only what the code can't say
 ([ADR-0044](../adrs/ADR-0044-keep-knowledge-pages-to-what-the-code-can-t-say.md)); S4 to S6 wrote theirs
 with mechanism, which drifts.
 
-- [ ] Every page in `docs/knowledge/themes/`, `widgets/`, `builder/` and `design/`, and
+- [x] Every page in `docs/knowledge/themes/`, `widgets/`, `builder/` and `design/`, and
       `app/showing-a-profile.md`, rewritten with `write-knowledge-page`: agreed behaviour, guards,
       design and status, no mechanism.
-- [ ] `npm run check:context` warns about no page's length.
-- [ ] Mechanism that guards something worth keeping becomes a test or a comment beside the code,
+- [x] `npm run check:context` warns about no page's length.
+- [x] Mechanism that guards something worth keeping becomes a test or a comment beside the code,
       listed in the pull request; nothing settled is dropped silently.
-- [ ] Every redirect row that links a page's section still resolves.
-- [ ] `detect-drift` on `knowledge` reports no mechanism.
+- [x] Every redirect row that links a page's section still resolves, which the context check now
+      checks.
+- [x] `detect-drift` on `knowledge` reports no mechanism.
 
 ### S10. Domain skills
 
@@ -276,3 +277,14 @@ with mechanism, which drifts.
   played editor shows with reduced motion, and "nothing is kept" before confirming, when Resend logs the
   emails it sends. Learned: keep personal details (where the maintainer lives) out of records, even
   when the legacy text had them, and don't invent On trial items or reasons the sources don't give.
+- **S9** (2026-12-14): the 32 knowledge pages in `themes/`, `widgets/`, `builder/` and `design/`, and
+  showing a profile, trimmed to what the code can't say, every one under 800 words. The context check
+  now fails on a link to a heading that doesn't exist, legacy redirects included (it caught three
+  redirect rows a trimmed section had left behind), and counts a page's words without a table's pipes
+  or a list's dashes; `write-knowledge-page` says renaming a heading means fixing its links. Nearly
+  all the mechanism cut was already in the code or its comments; the marquee's `clip-path` guard moved
+  into `Marquee`'s doc comment. A `detect-drift` audit by three subagents found nine claims the code contradicts, all from before the trim (among them manifests' `tokens` read by nothing, a press that
+  can already carry a hold, and theme files never migrated), missing ADR backlinks and some
+  mechanism left over; all fixed, or raised in the pull request where the code may be what's wrong.
+  Learned: trim with the anchors in view, as other pages and redirects link to sections, and audit
+  the claims that survive a trim, not only what was cut.

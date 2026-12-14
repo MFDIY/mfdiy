@@ -15,8 +15,7 @@ Storybook.
 
 ### What it's for
 
-As on real MFDs: the legend of a button with no state to show, like the words beside an MFD's bezel
-buttons (the starter profile's Lights and Doors, toggles the game doesn't report), and a caption. A
+As on real MFDs: the legend of a button with no state to show, like the words beside an MFD's bezel buttons, and a caption. A
 stateless action can't be a Light: unbound, it would always look unlit, and a dim legend says
 "inactive".
 

@@ -37,7 +37,7 @@ The display never pans or zooms: it always shows the whole page.
   again.
 - A second finger landing before the first has started moving a widget turns the press into a pinch.
   Once a widget is being dragged, a second finger does nothing.
-- **One finger** is for widgets and cells ([Adding and arranging widgets](arranging-widgets.md)), so the two never compete. Dragging one across the page's empty cells shows a toast: "Use two fingers to move or zoom the page." Around the page, one finger pans.
+- **One finger** is for widgets and cells ([Adding and arranging widgets](arranging-widgets.md)), so the two never compete. Dragging one across the page's empty cells shows a toast saying two fingers move the page. Around the page, one finger pans.
 - No double tap to zoom: it would make every tap on a cell wait for a possible second tap.
 
 ### Mouse, pen and trackpad

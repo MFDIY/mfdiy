@@ -43,10 +43,10 @@ One row exactly a control high, edge to edge, over a hairline across the whole s
 - the **page tabs**, ending in **"+"**;
 - **undo** and **redo**, **Save**, the **menu (☰)** and the **exit (×)**, side by side with no gaps.
 
-The profile's name isn't shown; the library shows it. The header always spans the page, so it and its
+The header doesn't show the profile's name; the canvas's label does. The header always spans the page, so it and its
 menu answer to the page's width together (the `layout` rule).
 
-**☰** holds every other profile action, each with its keys shown: Copy and Paste, the zooms, and the host's own items, such as Save as new.
+**☰** holds every other profile action, the host's own included, each with its keys shown.
 
 **On a phone** the logomark gives way first, and undo and redo move to the top of ☰, so the tabs have
 the row. Save stays beside ☰, so pending changes always show. Tabs that don't fit go behind one icon

@@ -1,7 +1,7 @@
 # ADR-0014: Make every theme set every primitive itself
 
 Date: 2026-12-11
-Knowledge: [Standard themes](../knowledge/themes/standard-themes.md), [The theme library](../knowledge/themes/theme-library.md)
+Knowledge: [Standard themes](../knowledge/themes/standard-themes.md), [The theme library](../knowledge/themes/theme-library.md), [The theme contract](../knowledge/themes/contract.md)
 
 ## Status
 

@@ -16,7 +16,7 @@ decisions:
 The themes MFDIY ships, so the theming shows from the first launch and every player has a look to start
 from. Each is in `packages/instruments/src/theme/themes.ts`, with a doc comment saying what it's after,
 listed in the order players see them. Storybook's theme toolbars offer them all; see
-`Theme/ThemePreview` for each at a glance.
+`Theme / ThemePreview` for each at a glance.
 
 ## How it works
 
