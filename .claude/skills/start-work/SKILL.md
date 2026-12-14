@@ -9,7 +9,8 @@ argument-hint: '[<short-name>]'
 Every change lands through a pull request from a branch made from a freshly fetched `main`
 (ADR-0003, the `workflow` rule). This skill gets a session there and loads what the task needs to
 know. The SessionStart hook (`.claude/hooks/session-start.mjs`) already warns about the wrong Node
-version, a stale install or a checkout behind `main`; this is the rest.
+version, a stale install or a checkout behind `main`, and `.claude/hooks/model-window.mjs` about a
+model with less than a 1M-token context window; this is the rest.
 
 ## 1. Where you are
 

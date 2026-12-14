@@ -103,8 +103,8 @@ wrong layer, not to trim words.
 **The listing.** Every session lists each skill's name and description, capped at
 `skillListingBudgetFraction` of the context window (`.claude/settings.json`). Over the cap, the skills
 used least lose their descriptions, and a newcomer has used none. So the repository's skills take at
-most a quarter of the cap on a 200k-token window, the smallest one likely; the rest is for Claude
-Code's skills and each contributor's. A session pays only for what it lists. Over it, a code owner
+most a quarter of the cap on a 1M-token window, the smallest MFDIY supports (the session hooks warn on
+smaller); the rest is for Claude Code's skills and each contributor's. A session pays only for what it lists. Over it, a code owner
 raises the fraction.
 
 `npm run check:context` checks the budgets and everything else mechanical (links and the

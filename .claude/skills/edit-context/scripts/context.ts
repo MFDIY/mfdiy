@@ -22,7 +22,7 @@
  * - `CLAUDE.md` over 5 KB, or everything loaded in every session over 10 KB (ADR-0001's hard budgets);
  * - the skills' listing (each `- <name>: <description>` line, at about 3 characters a token, as `/context`
  *   counts these descriptions) over a quarter of the tokens that `skillListingBudgetFraction` in
- *   `.claude/settings.json` gives a 200k-token window: the rest is for Claude Code's own skills and each
+ *   `.claude/settings.json` gives a 1M-token window, the smallest MFDIY's context is sized for: the rest is for Claude Code's own skills and each
  *   contributor's.
  *
  * It warns on citations of superseded records outside `docs/adrs/`, and on the soft budgets: a
@@ -44,7 +44,7 @@ const SCOPED_RULE_BUDGET = 3 * KB;
 const SKILL_BUDGET = 10 * KB;
 const SKILL_DESCRIPTION_BUDGET = 300;
 const KNOWLEDGE_PAGE_WORDS = 800;
-const SMALLEST_CONTEXT_WINDOW = 200_000;
+const SMALLEST_CONTEXT_WINDOW = 1_000_000;
 const CHARACTERS_PER_TOKEN = 3;
 const DEFAULT_LISTING_FRACTION = 0.01;
 const REPOSITORY_LISTING_SHARE = 0.25;
@@ -163,7 +163,7 @@ const budget = (exit = true): Over => {
   const fraction = listingFraction();
   const listingBudget = Math.floor(SMALLEST_CONTEXT_WINDOW * fraction * REPOSITORY_LISTING_SHARE);
   console.log(`\nThe skills' listing, in tokens (hard: ✗ fails), at skillListingBudgetFraction ${fraction}`);
-  row(over, 'Every skill, on a 200k-token window', listing, listingBudget, true, count);
+  row(over, 'Every skill, on a 1M-token window', listing, listingBudget, true, count);
 
   const pages = knowledgePages();
   if (pages.length > 0) console.log('\nKnowledge pages, in words');
