@@ -75,7 +75,8 @@ is in `.tool-versions`; if another one is running, ask the person to switch befo
 - The knowledge pages for the area (`docs/knowledge/README.md`) and the ADRs they cite. A legacy
   number cited in code (`0018`) leads to a redirect in `docs/decisions/`, which says where each part
   went.
-- `docs/roadmap.md`, if the task is an item there: what's agreed, what's on trial, what's waiting.
+- The issue, if the task is one (`gh issue view <n> --comments`): the problem, what success looks
+  like, and ideas for a fix in its comments.
 - A task that contradicts a decision is raised before building, not worked around (the
   `contributing` rule). A change to how something looks or feels: `compare-looks`.
 

@@ -83,11 +83,11 @@ how it's laid out, on the reference screen. Pressing a widget closes the sheet a
 ## Open
 
 - **Agreed, not built:** seeding again from inside the theme editor, which regenerates what the seed
-  sets, as one step that can be undone ([Theme library](theme-library.md)); live contrast checks as
+  sets, as one step that can be undone ([Theme library](theme-library.md), issue [#111](https://github.com/MFDIY/mfdiy/issues/111)); live contrast checks as
   values change, the ones the standard themes are held to ([Standard themes](standard-themes.md)), and
-  steps distinct from their neighbours; clicking a part of the preview (a Bar's track, a Light's rim) to
-  open its token.
+  steps distinct from their neighbours (issue [#112](https://github.com/MFDIY/mfdiy/issues/112)); clicking a part of the preview (a Bar's track, a Light's rim) to
+  open its token (issue [#113](https://github.com/MFDIY/mfdiy/issues/113)).
 - **A palette generator**: a few swatches become each scale, to hand-edit step by step, flagging a
   swatch so close to an edge that its steps would clip. `scales.ts` holds a first sketch.
-- Which sections get a drawing after the box model (the Bar's and the Light's are next).
-- The words fields are labelled with, in place of token names ([The glossary](../design/glossary.md)).
+- Which sections get a drawing after the box model (the Bar's and the Light's are next; issue [#115](https://github.com/MFDIY/mfdiy/issues/115)).
+- The words fields are labelled with, in place of token names ([The glossary](../design/glossary.md), issue [#114](https://github.com/MFDIY/mfdiy/issues/114)).

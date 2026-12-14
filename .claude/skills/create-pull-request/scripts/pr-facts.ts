@@ -44,7 +44,7 @@ const titleOf = (path: string) => {
   return existsSync(file) ? (/^# (.+)$/m.exec(readFileSync(file, 'utf8'))?.[1] ?? path) : path;
 };
 
-/** `…/__screenshots__/Bar.stories.tsx/Compare-Segment-Gaps-1-chromium-darwin.png` → `Bar: Compare Segment Gaps`. */
+/** `…/__screenshots__/Bar.stories.tsx/Compare-Segment-Gaps-1-chromium-linux.png` → `Bar: Compare Segment Gaps`. */
 const storyOf = (path: string) => {
   const match = /__screenshots__\/(.+?)\.stories\.tsx\/(.+?)-\d+-[a-z]+-[a-z0-9]+\.png$/.exec(path);
   return match ? `${match[1]}: ${match[2]!.replace(/-/g, ' ')}` : path;
@@ -66,7 +66,7 @@ section(
 );
 section(
   'Context: say which correction or convention each carries',
-  listed(path => path === 'CLAUDE.md' || path.startsWith('.claude/') || path === 'docs/roadmap.md')
+  listed(path => path === 'CLAUDE.md' || path.startsWith('.claude/'))
 );
 section(
   'Stories',

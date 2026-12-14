@@ -2,6 +2,7 @@
 code:
   - packages/config/vitest.ts
   - packages/config/storybook.setup.ts
+  - .github/workflows/ci.yml
 decisions:
   - ADR-0043
 ---
@@ -19,8 +20,8 @@ checks to run for a change, and how, is the `verify` skill's; the shared setup i
 
 - **Components stay "stupid"**: driven by props, with few smarts inside, so every state worth checking
   can be a story (the `stories` rule).
-- **Every story is a test**, in ui, instruments and the builder: it renders in a real browser and is
-  compared with its screenshot.
+- **Every story is a test**, in ui, instruments and the builder: it renders in a real browser, and in CI
+  is compared with its screenshot.
 - **Storybook shows the chrome as the app does**, popups and sheets included, so a screenshot shows
   what a player sees.
 - **A state worth checking that nobody needs to browse** gets a test story, hidden from Storybook's
@@ -38,7 +39,13 @@ checks to run for a change, and how, is the `verify` skill's; the shared setup i
   and its diff, with no service in between.
 - **No pixel may differ.** Changing a baseline is a deliberate step, and the commit says which stories
   changed and why.
-- **A baseline holds only on the platform that made it**, macOS today.
+- **A baseline holds only where it was made**, so CI makes them all, on x64 in the Playwright
+  container matching the installed version, and only CI compares them. An ARM machine draws stories
+  differently even in that container, so no other machine can make them. A run anywhere else saves
+  each story's screenshot to look at, and compares nothing.
+- **CI checks every pull request's screenshots.** A new or changed one fails the run until it's
+  committed to the branch, so a reviewer sees old and new side by side in the pull request, and
+  approving it accepts them.
 
 ### Storybook is updated through Storybook
 
@@ -48,9 +55,8 @@ migrations, never by editing versions by hand (the `verify` skill's
 
 ## Open
 
-- **Screenshots in CI**, on Linux, need baselines of their own, made in a pinned container (the plan's
-  S11).
+- **Removed stories leave their baselines behind**: nothing deletes them.
 - **Accessibility**: only ui's stories are checked, and a failure is reported, not failed. A comment in
   `packages/config/vitest.ts` says every story is checked.
 - **Type checks** are slow wherever ui changes, as every package checks ui's source; building ui to
-  declaration files would end that.
+  declaration files would end that (issue [#126](https://github.com/MFDIY/mfdiy/issues/126)).

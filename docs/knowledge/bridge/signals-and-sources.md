@@ -66,4 +66,4 @@ never copy the community's files, which are GPL or unlicensed, into the MIT core
   the signals waits for a real frame ([the research](../../research/star-citizen-telemetry.md)).
 - **Signals the game has and the catalogue lacks** ([the research](../../research/star-citizen-telemetry.md)).
 - **Lights on on/off signals as warning or critical** (a missile lock): only numbers have alerts today
-  ([the roadmap](../../roadmap.md)).
+  (issue [#120](https://github.com/MFDIY/mfdiy/issues/120)).

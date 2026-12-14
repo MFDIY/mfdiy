@@ -19,8 +19,6 @@ knowledge pages, rules).
 - **Not an issue:** a decision (`write-adr`), what's agreed about how something works (`write-knowledge-page`), a must
   for every session (`edit-context`). A knowledge page's **Open** section may list what's undecided,
   and links the issue when there is one.
-- Until `docs/roadmap.md` has moved to GitHub (`docs/plans/ai-first.md`), new work goes to issues, not
-  to the roadmap.
 
 ## 2. Search first
 
@@ -41,20 +39,8 @@ problem behind it (the Y) needs something else.
 - **Title:** the problem, as the person who has it would say it, in sentence case, with no prefix or
   tag, and no fix in it: "A bright MFD spoils night vision in a dark sim room", never "Add a night
   mode".
-- **Body:** two sections, always:
-
-  ```markdown
-  ## Problem
-
-  <What's wrong, who it hurts and when, from a player's side where there is one. What bounds any
-  fix: constraints and decisions already made (ADRs and pages, linked, not copied). What isn't known
-  yet about the problem itself. Last, where it came from, in one line.>
-
-  ## What success looks like
-
-  - [ ] <The problem gone, seen from where it hurt, checkable by anyone: what a player can now do or
-        no longer suffers, on a named device, page or story.>
-  ```
+- **Body:** the two sections of `.github/ISSUE_TEMPLATE/problem.md`, always: Problem, then What
+  success looks like as boxes to tick. Its comments say what each holds; leave them out of the body.
 
 - **Asked for a solution?** Find the problem behind it before filing: ask what it's for, or read
   where it came from. When nobody knows yet, say so in the Problem section ("what a player can't do
@@ -78,10 +64,11 @@ problem behind it (the Y) needs something else.
 
 Every issue gets one kind and one area:
 
-- **Kind**, from GitHub's labels: `enhancement` (a want), `bug`, `documentation`, `accessibility`;
-  add `question` while it isn't designed or decided.
+- **Kind**: `enhancement` (a want), `bug`, `documentation`, `accessibility`, or `tech debt`
+  (something that works but costs us: outdated, slow, flaky or extra). Add `question` while it isn't
+  designed or decided, or when the work is a check a person owes (a device to try, terms to read).
 - **Area**: `area: <folder>`, named after the `docs/knowledge/` folder its pages live in, such as
-  `area: widgets`. An area with no folder yet takes the name the plan gives it.
+  `area: widgets`, or `area: design` for `packages/ui`.
 
 ```sh
 gh label list --search "area:"
@@ -89,6 +76,14 @@ gh label create "area: <folder>" --color c5def5 --description "<what the area co
 ```
 
 Create an area label only when the area has no label yet.
+
+**Milestone**: each release is a milestone, and the issues it must hold are in it. Put an issue in
+one only when a code owner says so; otherwise leave it out, to be planned.
+
+```sh
+gh api repos/MFDIY/mfdiy/milestones --jq '.[] | "\(.title): \(.description)"'
+gh issue edit <n> --milestone "<title>"
+```
 
 ## 5. File it
 

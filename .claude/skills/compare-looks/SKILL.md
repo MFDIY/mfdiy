@@ -57,9 +57,9 @@ export const Compare<What>: Story = {
   `StatesFilled` in `Light.stories.tsx` passes its tokens).
 - **Motion and interaction:** the story has to run them: live values, or a button that sets them
   off again (a critical alert, a press).
-- **Its screenshot is committed** with the draft: it's how you look at the options yourself (the
-  first run writes it; read it, as `verify`'s section 2 says), and it shows them in the pull
-  request's files to anyone who doesn't run Storybook. It goes with the story.
+- **Its screenshot is committed** with the draft, from CI (`verify`, section 2): it shows the
+  options in the pull request's files to anyone who doesn't run Storybook. Look at them yourself in
+  the story's local screenshot first. It goes with the story.
 
 Look at each option before showing them (motion in your own Storybook: `verify`, section 4), and
 measure what can be measured (a gap in pixels on a phone, a fade in milliseconds).
@@ -67,8 +67,9 @@ measure what can be measured (a gap in pixels on a phone, a fade in milliseconds
 ## 4. A draft pull request
 
 Open it as a draft with `create-pull-request`: its title says what's compared ("Bar: compare
-segment gaps, twice the outline or a share of the cell"), and its description names the options,
-your recommendation, the measurements, and in **To try** the command and the story
+segment gaps, twice the outline or a share of the cell"), and its description names the options
+and the measurements under Changes, your recommendation under Considerations, and where to try them:
+the command and the story
 (`npm run dev -w @mfdiy/instruments`, Primitives/Bar → Compare Segment Gaps), or the page and the
 device. Then wait for the choice: don't build further on any option.
 

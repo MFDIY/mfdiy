@@ -34,19 +34,15 @@ npm run build
 npm start       # prints the addresses to open on other devices
 ```
 
-The bridge currently runs a **simulator** that generates plausible telemetry; connecting to the game itself is next. See [`CLAUDE.md`](CLAUDE.md) for the repository layout and [`docs/decisions/`](docs/decisions/) for design decisions.
+The bridge currently runs a **simulator** that generates plausible telemetry; connecting to the game itself is next. See [`CLAUDE.md`](CLAUDE.md) for the repository layout, [`docs/adrs/`](docs/adrs/README.md) for decisions and [`docs/knowledge/`](docs/knowledge/README.md) for how each part works.
 
 ## Status
 
-- [x] Monorepo scaffold, schemas, theme contract
-- [x] Bridge with telemetry simulator
-- [x] Display rendering a demo layout, with per-page theming and actions
-- [ ] Connect the bridge to the game's telemetry
-- [x] Saving profiles on the bridge, shared by every device
-- [x] Building pages: add, move, resize and remove widgets, with undo
-- [ ] Rest of the builder: widget properties, pages, grid size
-- [ ] Tap-to-engage, keep-awake, `mfdiy.local` and QR code (decisions 0004, 0005)
-- [ ] Shareable layouts and themes
+What's next is in the [issues](https://github.com/MFDIY/mfdiy/issues), and what the first release needs is in its [milestone](https://github.com/MFDIY/mfdiy/milestone/1). The bridge runs on simulated telemetry until the game's telemetry feed returns.
+
+## Contributing
+
+Contributions are welcome, with or without [Claude Code](https://claude.com/claude-code): the repository carries the context a session needs. Pick an [issue](https://github.com/MFDIY/mfdiy/issues), then read [`CONTRIBUTING.md`](CONTRIBUTING.md) for setting up, making a change and proposing a design.
 
 ## Disclaimer
 

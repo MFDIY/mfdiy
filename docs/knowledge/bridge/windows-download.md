@@ -50,7 +50,7 @@ launcher's ([Signals and sources](signals-and-sources.md#sources)).
 
 - **Not yet tried on Windows**, only from the extracted zip on Linux: SmartScreen and the firewall
   prompt, whether it gets port 80, the console's QR code, connecting a phone and a tablet, and profiles
-  surviving a newer zip.
+  surviving a newer zip (issue [#117](https://github.com/MFDIY/mfdiy/issues/117)).
 
 ## Open
 

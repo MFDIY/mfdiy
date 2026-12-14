@@ -39,54 +39,30 @@ node .claude/skills/create-pull-request/scripts/pr-facts.ts
 ```
 
 It lists the branch's commits and its files by kind against `main`: records added or changed,
-knowledge pages, context (rules, skills, `CLAUDE.md`, the roadmap), stories, baselines by story
+knowledge pages, context (rules, skills, `CLAUDE.md`), stories, baselines by story
 name, `package.json` files, and anything not yet committed. Every line it prints belongs in the
 description.
 
 ## 4. The description
 
-Write it to a file outside the repository (a temporary folder), in this shape. Leave out any
-section with nothing in it.
-
-```markdown
-<One paragraph: what changes and why, for a reader who hasn't seen the conversation. Closes #N, or
-"Completes S3 of the AI-first plan", if it does.>
-
-## What's in it
-
-- <One bullet per part: what it does now, naming the files, exports or stories.>
-
-## Records
-
-Approving this pull request accepts ADR-NNNN (<title>)<, superseding ADR-NNNN>. Knowledge pages
-changed: <page>, <what changed in it>.
-
-## To try
-
-- <Storybook: `npm run dev -w @mfdiy/<workspace>`, then <Group/Component> → <Story>: what to look
-  for. Or the page or device, and what to do there.>
-
-## Baselines
-
-- <Story>: <added | changed | removed>, because <why>.
-
-## Context
-
-- <Rule, skill or page>: <the correction or convention it carries>.
-
-## Checked
-
-- <What ran, and the result. Anything skipped, and why.>
-
-<The attribution line Claude Code gives the session.>
-```
+Write it to a file outside the repository (a temporary folder), in the shape of
+`.github/pull_request_template.md`: Context, Changes, Considerations. Its comments say what each
+holds, and stay out of the description. Leave Considerations out when nothing else was weighed, and
+end with the attribution line Claude Code gives the session.
 
 - **Title:** like a commit subject; for a session of a plan, name it (`AI-first S3: …`).
-- **To try** is required for any change to a look, motion or feel (the `contributing` rule):
-  reviewers judge those by trying them.
-- **Records** are required when the branch adds an ADR, since approving the pull request accepts it
-  (ADR-0002).
-- Point at the diff rather than retelling it; the description says what the diff can't.
+- **Context:** a paragraph or two, bullets if it helps.
+- **Changes, a bullet each,** short: point at the diff rather than retelling it, and say what the
+  diff can't. An issue or pull request on a bullet of its own (`- #NN`) shows its title on GitHub,
+  so list related ones that way. Every group `pr-facts.ts` printed is covered:
+  - an ADR it adds: "Approving this accepts ADR-NNNN (<title>)", since it does (ADR-0002);
+  - the knowledge pages and context it changes, and the correction or convention each carries;
+  - baselines added, changed or removed, by story, and why;
+  - for a look, motion or feel, where to try it, the story or page and the device, as reviewers
+    judge those by trying them (the `contributing` rule);
+  - what ran to check it, and anything skipped, with why.
+- **Considerations:** the other ways to solve it that were weighed, and why this one won, so a
+  reviewer can tell a choice from an accident.
 
 ## 5. Open it
 
@@ -113,7 +89,8 @@ gh pr create --repo MFDIY/mfdiy --title "<title>" --body-file <file>   # from a 
 
 ## Before handing over
 
-- [ ] The description has every line `pr-facts.ts` printed, and leaves out empty sections.
+- [ ] Changes covers every group `pr-facts.ts` printed, and Considerations is there when something
+      else was weighed.
 - [ ] It's a draft if it waits on a choice or isn't finished, and says on what.
 - [ ] The person has the link, what to look at first, and what approving it accepts.
 - [ ] Nothing was merged without being asked.

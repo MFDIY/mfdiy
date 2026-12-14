@@ -65,4 +65,4 @@ contrast check holds them to it ([Standard themes](../themes/standard-themes.md)
 ## Open
 
 - Lights on on/off signals that mean warning or critical (a missile lock, a fire): today only a number's
-  alerts turn a Light to warning or critical (`docs/roadmap.md`, Wants).
+  alerts turn a Light to warning or critical (issue [#120](https://github.com/MFDIY/mfdiy/issues/120)).

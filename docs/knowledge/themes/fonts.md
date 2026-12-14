@@ -62,7 +62,7 @@ narrowed before the beta. The maintainer confirms which ship by trying them in t
 
 ## Open
 
-- Which fonts ship.
+- Which fonts ship (issue [#110](https://github.com/MFDIY/mfdiy/issues/110)).
 - Whether a font's width and weight (Saira condensed, Barlow at 600) are offered as fonts of their own,
   or as theme tokens.
 - A Light whose label doesn't fit is cut off in wide fonts; Lights have no marquee yet.

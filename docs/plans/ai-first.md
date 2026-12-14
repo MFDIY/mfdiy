@@ -56,8 +56,8 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S8      | Knowledge: product, beta and site                 | Done   |
 | S9      | Trim the knowledge pages                          | Done   |
 | S10     | Domain skills                                     | Done   |
-| S11     | Ready for contributors                            | Next   |
-| S12     | Sessions without memory                           |        |
+| S11     | Ready for contributors                            | Done   |
+| S12     | Sessions without memory                           | Next   |
 | S13     | Update citations and remove redirects             |        |
 
 ### S1. The writing skills, then the first records
@@ -92,7 +92,7 @@ maintainer's own Claude Code**, as it reads their personal memory.
 - [x] `CLAUDE.md`'s Current state moves word for word into an inbox in `docs/knowledge/` (not loaded),
       to be spread over pages in S4–S8. From then on, new status goes to its new home, not to
       `CLAUDE.md`.
-- [x] "Next" and "Waiting on the maintainer" move to `docs/roadmap.md`, and to GitHub issues once the
+- [x] "Next" and "Waiting on the maintainer" move to a roadmap file (until S11), and to GitHub issues once the
       maintainer agrees to creating them.
 - [x] `CLAUDE.md` under 5 KB; everything loaded in every session under 10 KB.
 - [x] The pull request maps every paragraph of the old `CLAUDE.md` to its new home.
@@ -167,15 +167,16 @@ with mechanism, which drifts.
 
 ### S11. Ready for contributors
 
-- [ ] CI runs lint, types, unit tests and `check:context` on every pull request; story screenshots too,
-      if their baselines can be made the same across platforms (legacy 0021).
-- [ ] With `check:context` in CI, decide whether it still runs on every commit (lint-staged) or only
-      when context files change, leaving code renames to CI and `detect-drift`.
-- [ ] `docs/roadmap.md` moves to GitHub (ADR-0015): its items become issues (`track-work`), with
-      milestones or a Project where they help, and the file goes.
-- [ ] `CONTRIBUTING.md` (fork, `start-work`, `verify`, `create-pull-request`, how designs are proposed),
+- [x] CI runs lint, formatting, types, unit tests and `check:context` on every pull request, and every
+      story's screenshot against Linux baselines only CI makes (legacy 0021): baselines can't match
+      across platforms, not even x64 and ARM in one container, so runs elsewhere compare nothing.
+- [x] `check:context` stays on every commit (0.6 s), with CI behind it; lint-staged now gives ESLint
+      only the staged files, not the whole repository, and Prettier formats what CI checks.
+- [x] The roadmap file moved to GitHub (ADR-0015): its items are issues (`track-work`), the first
+      release's in a milestone, and the file is gone.
+- [x] `CONTRIBUTING.md` (fork, `start-work`, `verify`, `create-pull-request`, how designs are proposed),
       pull request and issue templates, a contributing section in the README.
-- [ ] No rule or skill relies on a personal path, alias or memory (`detect-drift` checks).
+- [x] No rule or skill relies on a personal path, alias or memory (`detect-drift` checks).
 
 ### S12. Sessions without memory
 
@@ -199,7 +200,7 @@ with mechanism, which drifts.
   `edit-context` to the start of S2.
 - **S2** (2026-12-11, PR #62): `edit-context` (with `scripts/context.ts`: budgets, which rules a file loads,
   globs that match nothing), 3 always-loaded and 14 path-scoped rules, `.github/CODEOWNERS`, `CLAUDE.md`
-  from 59 KB to 4 KB (6.6 KB loaded in every session), the inbox in `docs/knowledge/`, `docs/roadmap.md`,
+  from 59 KB to 4 KB (6.6 KB loaded in every session), the inbox in `docs/knowledge/`, a roadmap file,
   `docs/decisions/README.md` and the SessionStart hook. Learned: check every name a rule cites (one
   was wrong) and fix links in moved text (both added to the skill). Claude may not write
   `.claude/settings.json` itself, as it allows commands and runs a hook; the maintainer added it.
@@ -244,7 +245,7 @@ with mechanism, which drifts.
   the `track-work` skill, tried by labelling #65 to #69 `area: themes` and filing #71 to #75; it
   learned that issue links must be full addresses. In review, the maintainer set the issue format:
   the problem, then what success looks like, checkable by anyone, with no fix in either, to avoid the
-  X/Y problem; ideas for a fix are comments. All ten issues were rewritten to it. Moving `docs/roadmap.md` to GitHub joins S11.
+  X/Y problem; ideas for a fix are comments. All ten issues were rewritten to it. Moving the roadmap file to GitHub joins S11.
 - **S6** (2026-12-11): the builder. Eight knowledge pages in `docs/knowledge/builder/` and the first in
   `docs/knowledge/app/` (showing a profile, which S7's area joins), ADR-0021 to ADR-0030, legacy 0001,
   0006, 0007, 0008, 0009, 0023, 0024 and 0026 as redirects, issues #77 to #81 under a new
@@ -305,3 +306,19 @@ with mechanism, which drifts.
   allows `npx tsx` for a script that imports a workspace package. The social card turned out
   current. Five rules point at the skills. Learned: a skill drafted without trying it reads right but
   leaves out what only doing the work shows, so try each before the pull request, not after.
+- **S11** (2026-12-14, PR #106): CI on every pull request, story screenshots included. An experiment in
+  CI showed baselines can't match across platforms, not even x64 and ARM in the same pinned container
+  (89 stories differ), so each story has a Linux baseline that only CI makes, on x64, and only CI compares
+  (the maintainer dropped the macOS set, which only a Mac could keep up to date; runs elsewhere save
+  each story's screenshot to look at): CI runs the stories with `--update`, fails on any screenshot it writes, and
+  `npm run screenshots:linux` brings them into the branch to commit, so the pull request shows old and
+  new. `check:context` stays on every commit; lint-staged had passed ESLint `.` since the scaffold, so
+  every commit linted the whole repository, and its Prettier pattern left Markdown in `docs/` and
+  `.claude/` unformatted, which CI's check would fail. The roadmap became issues #107 to #128 and a "First
+  release" milestone; the maintainer wanted no page saying what the first release is, as its name and
+  scope are open now the game's feed is gone. `CONTRIBUTING.md`, an issue template and a pull request
+  template, which `track-work` and `create-pull-request` now point at rather than copy. The maintainer found the first pull request template too long for people, so it became three
+  sections: Context, Changes as bullets (so GitHub titles the issues they mention), and Considerations
+  (the approaches weighed). Learned: check a roadmap item against the code before filing it (a "full undo history" was
+  already built, with 100 steps), and that nothing removes a deleted story's baselines (one was
+  orphaned).

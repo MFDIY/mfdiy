@@ -28,7 +28,7 @@ standard themes, then the player's own by name, as cards, each its preview over 
 and **New**, and a filter: **All**, **Standard** or **Custom** (the player's own).
 
 - A card of the player's opens the theme in the theme editor, and has "…" with **Rename**,
-  **Duplicate**, **Export** and **Delete**, as a profile's card has.
+  **Duplicate**, **Export** and **Delete**.
 - **Standard themes can't be changed**, so there's always a safe one to fall back to. Choosing one says
   so and offers to **Duplicate** it as a starting point or start a **New theme**. A standard theme's
   address leads to Themes.

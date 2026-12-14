@@ -86,6 +86,6 @@ All agreed, none designed or built; each waits until after the beta.
 - **Which plan holds what**, and prices, are decided when plans are packaged.
 - **One relay** serves the viewer page, caster dashboards and fleet view, designed once.
 - **Before charging for anything**, the game developer's terms and fan-content rules for commercial
-  tools are checked (on [the roadmap](../../roadmap.md#waiting-on-the-maintainer)), and Stripe's
+  tools are checked (issue [#119](https://github.com/MFDIY/mfdiy/issues/119)), and Stripe's
   coverage list.
 - **The add-ons' licence**, closed or source-available, is chosen with the first add-on.

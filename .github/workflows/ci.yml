@@ -1,0 +1,110 @@
+name: CI
+
+# The checks every pull request must pass (the verify skill says which to run locally, and when):
+# lint, formatting, types, unit tests and the context check, and every story's screenshot. Each
+# check runs even when one before it fails, so a run reports every problem at once.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+      - id: install
+        run: npm ci
+      - name: Context
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run check:context
+      - name: Lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npx eslint .
+      - name: Formatting
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npx prettier --check .
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm test
+      - name: Types
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run typecheck
+
+  playwright:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: package-lock.json
+          sparse-checkout-cone-mode: false
+      - id: read
+        run: echo "version=$(jq -r '.packages["node_modules/playwright"].version' package-lock.json)" >> "$GITHUB_OUTPUT"
+
+  # Story screenshots against the Linux baselines (`*-chromium-linux.png`), which only this job
+  # makes: a baseline holds only where it was made, and an ARM runner draws stories differently
+  # from x64 even in the same container (ADR-0043). Stories run with --update, so any screenshot
+  # written is new or changed: the job lists them and uploads them, and
+  # `npm run screenshots:linux` brings them into the branch to read and commit.
+  screenshots:
+    needs: playwright
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v${{ needs.playwright.outputs.version }}-noble
+    env:
+      HOME: /root
+      # Only CI compares screenshots (packages/config/vitest.ts); runs elsewhere save them.
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+      - id: install
+        run: npm ci
+      - name: Stories
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          find packages -path '*/node_modules' -prune -o -name '*-chromium-linux.png' -print | sort > "$RUNNER_TEMP/before.txt"
+          npm run test:stories --workspaces --if-present -- --update
+      - name: Screenshots to accept
+        id: written
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          find packages -path '*/node_modules' -prune -o -name '*-chromium-linux.png' -newer "$RUNNER_TEMP/before.txt" -print | sort > written.txt
+          if [ ! -s written.txt ]; then echo "Every screenshot matches its baseline."; exit 0; fi
+          {
+            echo "## Screenshots to accept"
+            echo
+            echo "Read them, then \`npm run screenshots:linux\` puts them in the branch to commit."
+            echo
+            while read -r file; do
+              if grep -qxF "$file" "$RUNNER_TEMP/before.txt"; then echo "- changed: \`$file\`"; else echo "- new: \`$file\`"; fi
+            done < written.txt
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          tar -czf linux-screenshots.tgz -T written.txt
+          echo "count=$(wc -l < written.txt)" >> "$GITHUB_OUTPUT"
+      - if: ${{ !cancelled() && steps.written.outputs.count }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-screenshots
+          path: linux-screenshots.tgz
+          retention-days: 14
+      - if: ${{ !cancelled() && steps.written.outputs.count }}
+        run: |
+          echo "::error::${{ steps.written.outputs.count }} screenshots differ from their baselines or have none: see the run's summary."
+          exit 1

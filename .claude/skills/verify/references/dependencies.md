@@ -11,7 +11,7 @@ A workspace's `peerDependencies` count as production dependencies in the lockfil
 `devDependencies` for tooling, including in `@mfdiy/config`.
 
 Never run `npm audit fix --force`: it makes breaking version changes. The advisories `npm audit`
-reports are known tech debt ([the roadmap](../../../../docs/roadmap.md)).
+reports are known tech debt (issue [#124](https://github.com/MFDIY/mfdiy/issues/124)).
 
 ## Storybook
 

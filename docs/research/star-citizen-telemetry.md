@@ -8,7 +8,7 @@ bridge to the game, or changing the catalogue. Collected from community sources 
 by the community, and changes between patches: update this note as soon as real frames are captured.
 
 The game's telemetry feed was removed in a patch on 27 November 2026, and the community expects it back;
-until then, MFDIY runs on the simulator only, and the beta waits ([the roadmap](../roadmap.md)).
+until then, MFDIY runs on the simulator only, and the first release waits (issue [#107](https://github.com/MFDIY/mfdiy/issues/107)).
 
 ## Enabling it
 
