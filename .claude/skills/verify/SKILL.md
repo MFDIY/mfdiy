@@ -9,7 +9,8 @@ Run only what the change can break, scoped to the workspaces it touches. Don't w
 scripts or install tools: everything needed is in the repository. The one exception is driving your
 own Storybook with a real mouse or in full motion (section 4). If something is missing, say so
 instead of working around it. Background: ADR-0043 and the testing page (`docs/knowledge/development/testing.md`). A new worktree needs `npm ci` first
-(`start-work`).
+(`start-work`). CI (`.github/workflows/ci.yml`) runs every check below on each pull request, every
+story's screenshot included; these runs are how you find a problem before it does.
 
 | The change touches                         | Run                                                      |
 | ------------------------------------------ | -------------------------------------------------------- |
@@ -56,6 +57,13 @@ or write a story for it, never a script that clicks through the app.
   named after the story), so don't treat them as breakage or rerun the suite hoping they pass. Read
   each new baseline, then run those stories again: they pass against what was written. Always read
   a new baseline before committing it: it's what every future run is held to.
+- **Two baselines per story**: `-chromium-darwin` ones made here on macOS, and `-chromium-linux`
+  ones that only CI makes ([Testing](../../../docs/knowledge/development/testing.md#screenshots)).
+  When CI's `screenshots` job fails, its summary lists the screenshots that are new or differ;
+  `npm run screenshots:linux` (`scripts/linux-screenshots.ts`) brings them into the branch. Read each one as you would a local one,
+  and commit those you accept beside their macOS ones. Not on macOS: there are no baselines for
+  your platform (Windows ones are ignored by git), so CI's are the check, and the pull request says
+  the macOS ones still need a code owner's Mac.
 - **Looking at something yourself**: write or pick the story, run it, and read its baseline or
   `actual` image. Reviewers check the look in Storybook (`npm run dev -w <workspace>`), so name
   the story to open.

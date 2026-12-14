@@ -52,10 +52,12 @@ allow them in your own `.claude/settings.local.json` (it isn't committed), or wi
 
 ### What CI checks
 
-Every pull request runs lint, formatting, types, unit tests and the context check
-(`.github/workflows/ci.yml`). The commit hook runs some of them as you commit. Story screenshots
-don't run in CI: their baselines are made on macOS, and a screenshot holds only on the platform that
-made it ([Testing](docs/knowledge/development/testing.md#screenshots)).
+Every pull request runs lint, formatting, types, unit tests, the context check and every story's
+screenshot (`.github/workflows/ci.yml`); the commit hook runs some of them as you commit. Screenshots
+have two sets of baselines, one made on macOS and one only CI makes on Linux, as a screenshot holds
+only where it was made ([Testing](docs/knowledge/development/testing.md#screenshots)). When CI finds
+new or changed screenshots, its summary lists them, and `npm run screenshots:linux` brings them into
+your branch to read and commit (the `verify` skill).
 
 ### Context changes with the code
 

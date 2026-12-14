@@ -2,6 +2,7 @@
 code:
   - packages/config/vitest.ts
   - packages/config/storybook.setup.ts
+  - .github/workflows/ci.yml
 decisions:
   - ADR-0043
 ---
@@ -38,7 +39,12 @@ checks to run for a change, and how, is the `verify` skill's; the shared setup i
   and its diff, with no service in between.
 - **No pixel may differ.** Changing a baseline is a deliberate step, and the commit says which stories
   changed and why.
-- **A baseline holds only on the platform that made it**, macOS today.
+- **A baseline holds only where it was made.** Each story has two: macOS ones made locally, and Linux
+  ones that only CI makes, on x64 in the Playwright container matching the installed version. An ARM
+  machine draws stories differently even in that container, so Docker on a Mac can't make them.
+- **CI checks every pull request's screenshots** against the Linux baselines. A new or changed one
+  fails the run until it's committed to the branch, so a reviewer sees old and new side by side in
+  the pull request, and approving it accepts them.
 
 ### Storybook is updated through Storybook
 
@@ -48,8 +54,8 @@ migrations, never by editing versions by hand (the `verify` skill's
 
 ## Open
 
-- **Screenshots in CI**, on Linux, need baselines of their own, made in a pinned container (the plan's
-  S11).
+- **The macOS baselines of a contributor without a Mac** go stale when their change moves a look;
+  who brings them up to date isn't settled.
 - **Accessibility**: only ui's stories are checked, and a failure is reported, not failed. A comment in
   `packages/config/vitest.ts` says every story is checked.
 - **Type checks** are slow wherever ui changes, as every package checks ui's source; building ui to

@@ -28,6 +28,7 @@
     "lint": "eslint --cache --cache-location ./node_modules/.cache/eslint . --fix",
     "package:windows": "npm run build && npm run package:windows -w @mfdiy/bridge",
     "prepare": "husky",
+    "screenshots:linux": "node .claude/skills/verify/scripts/linux-screenshots.ts",
     "start": "npm run start -w @mfdiy/bridge --",
     "test": "npm test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
