@@ -163,7 +163,7 @@ with mechanism, which drifts.
       `add-font` and `add-signal` gained scripts for the steps a session had to improvise.
 - [x] The rules that should send work to them point at them (`site`, `ui`, `widgets`, `themes`,
       `bridge`), and `compare-looks` and `verify` name them where they could be confused.
-- [x] What the research found unguarded raised in the pull request as candidate issues.
+- [x] What the research found unguarded filed as issues #100 to #104 (`track-work`).
 
 ### S11. Ready for contributors
 
