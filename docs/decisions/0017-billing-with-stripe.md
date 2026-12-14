@@ -1,26 +1,15 @@
 # 0017: Billing with Stripe
 
-- **Status:** Accepted
-- **Date:** 2026-11-25
+<!-- legacy-redirect -->
 
-## Decision
+- **Status:** Superseded while the records move to `docs/adrs/` (ADR-0002)
+- **Full text:** [as of 999e8b7](https://github.com/MFDIY/mfdiy/blob/999e8b749c0260963ff026ea240f3b0dadd5fdc3/docs/decisions/0017-billing-with-stripe.md)
 
-All paid offerings (the Creator subscription in 0014, business offerings in 0015, the co-pilot in 0016) are billed through **Stripe**: Stripe Checkout for purchases and Stripe Billing for subscriptions, with the Stripe customer portal for managing them.
+Code may still cite this number until the citations are updated. Every part of this record now lives in the place named beside it:
 
-### Stripe Managed Payments as merchant of record
-
-MFDIY sells through **Stripe Managed Payments**, so **Stripe is the merchant of record**. Stripe handles indirect tax (sales tax, VAT, GST: calculation, collection, filing and remittance) in the jurisdictions it supports, as well as fraud prevention, disputes and transaction-level customer support.
-
-## Why
-
-- Stripe is a mature, widely documented platform that covers subscriptions, one-off payments and self-service management.
-- The maintainer (based in Australia) wants zero hassle with global tax compliance and payment disputes, and is happy to pay for it. Stripe's fees are a percentage of each sale, so they are absorbed into the subscription prices.
-
-## Consequences
-
-- Purchases go through Stripe Checkout sessions or payment links with Managed Payments enabled.
-- Prices are set with Managed Payments fees in mind.
-- Entitlements are checked server-side by the MFDIY service (0016). Clients never decide on their own whether a user has paid.
-- Paid features need accounts that link a user to their Stripe customer.
-- Sales outside the jurisdictions Managed Payments covers, and a few documented exceptions, remain the maintainer's tax responsibility; check Stripe's coverage list before launch.
-- Product support, pricing and refund policy remain MFDIY's responsibility.
+| Was                                             | Now                                                                                                                                                           |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Decision                                        | [ADR-0047](../adrs/ADR-0047-bill-through-stripe-managed-payments-with-stripe-as-merchant.md)                                                                  |
+| ↳ Stripe Managed Payments as merchant of record | [ADR-0047](../adrs/ADR-0047-bill-through-stripe-managed-payments-with-stripe-as-merchant.md)                                                                  |
+| Why                                             | [ADR-0047](../adrs/ADR-0047-bill-through-stripe-managed-payments-with-stripe-as-merchant.md)                                                                  |
+| Consequences                                    | [ADR-0047](../adrs/ADR-0047-bill-through-stripe-managed-payments-with-stripe-as-merchant.md), [Paid offerings](../knowledge/product/paid-offerings.md) (Open) |

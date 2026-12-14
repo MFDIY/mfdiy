@@ -85,8 +85,8 @@ stilled. A root taking `stillRoot` doesn't transition either. `held={false}` let
   G-force and temperature read quickly enough mid-flight (#71), a weak shield face not standing out
   (#72), a mode showing only its current state (#73), what words alone may not show well (#74), and
   data that comes as a list (#75).
-- Sliders, knobs and XY pads, which have a touch interaction of their own, wait on the virtual input
-  device (legacy 0011).
+- Sliders, knobs and XY pads, which have a touch interaction of their own, wait on a way to send the game
+  analogue input (issue [#91](https://github.com/MFDIY/mfdiy/issues/91)).
 - **Group**, a titled frame around several widgets, was explored and set aside: a hairline frame had
   nowhere good to go (in the gap, neighbouring groups merge; on the cells' edge, it runs through a
   pressable widget's corners), and it didn't make a page clearer than the widgets' own layout.

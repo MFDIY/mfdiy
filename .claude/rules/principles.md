@@ -12,6 +12,6 @@
   on an MFD comes from its theme (ADR-0004).
 - The repository is public: never commit private notes, people's names or email addresses, or personal
   paths.
-- The core is MIT: paid add-ons live in separately licensed packages, never in an MIT one (legacy 0013).
+- The core is MIT: paid add-ons live in separately licensed packages, never in an MIT one (ADR-0046).
 - Never use the game's trademarks ("Star Citizen", "RSI", "Verse") in MFDIY's name or branding: it's an
   unofficial fan project, made to support other games later.

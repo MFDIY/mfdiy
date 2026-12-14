@@ -59,7 +59,7 @@ The schema doesn't have to wait for a captured frame: the game contains its prot
 - **Every signal in `packages/adapter-star-citizen` has a counterpart**, vehicle, flight and player alike.
 - **Values that differ from our catalogue:** fuel, boost, shields and hull are 0–1, not 0–100 (ranges come from that author's comments, not the game, so **unverified**); health and oxygen are a `Gauge` (`current`, `max`); flight-assist settings are an `Availability` (`enabled`, `active`), and the game reports _coupled_ where we have _decoupled_; gear is a deployment state (retracted, deploying, deployed, retracting), not a flag; doors have an open state and a lock state; power is one flag per system.
 - **Master mode has a third value, `STEALTH`**, which our catalogue lacks.
-- **Useful signals we lack:** ten annunciators (`pwr`, `wpn`, `thr`, `shld`, `cool`, `qdrv`, `radr`, `prox`, `hit`, `misl`; nominal, off, or minor / major, flashing / on), countermeasures (decoy, noise), heading, vertical speed, radar altitude, power per system, landed, and ship name, class and manufacturer (the latter for automatic profiles, legacy 0012).
+- **Useful signals we lack:** ten annunciators (`pwr`, `wpn`, `thr`, `shld`, `cool`, `qdrv`, `radr`, `prox`, `hit`, `misl`; nominal, off, or minor / major, flashing / on), countermeasures (decoy, noise), heading, vertical speed, radar altitude, power per system, landed, and ship name, class and manufacturer (the latter for automatic profiles, issue [#93](https://github.com/MFDIY/mfdiy/issues/93)).
 - Shield faces are an unnamed list; the order isn't in the schema.
 - **Versions:** LIVE 4.10.3 is reported as display only, with fewer fields (no shields or hull); actions need 5.0. On 2026-11-25, 5.0 was on PTU with no confirmed LIVE date.
 

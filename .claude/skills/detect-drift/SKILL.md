@@ -28,8 +28,8 @@ From the argument, or ask:
   `code` covers it, the ADRs those pages cite, and the skills that name it
   (`git grep -l <path> -- .claude`).
 
-Out of scope until their area moves (`docs/plans/ai-first.md`): the legacy records in
-`docs/decisions/` and `docs/knowledge/_inbox.md`, which are being rewritten, not kept up.
+Out of scope: the legacy records in `docs/decisions/`, which are redirects kept only until code stops
+citing them (`docs/plans/ai-first.md`).
 
 For more than a handful of files, give each layer to its own subagent (general-purpose), asking for
 findings in the shape of section 4 and nothing else, so the reading stays out of this context.

@@ -7,8 +7,7 @@ updated in a later session.
 
 ## Order of work for an area
 
-1. **Read every legacy record in the area in full**, and the knowledge already gathered for it in
-   `docs/knowledge/_inbox.md` if that file exists.
+1. **Read every legacy record in the area in full.**
 2. **Propose the new set to the maintainer before writing anything:** which ADRs (one decision each),
    which knowledge pages, and which old sections go where. Records that overlap may merge into one;
    a record holding several decisions splits. Ideas never decided go to an issue (`track-work`) or a page's **Open**
@@ -23,7 +22,8 @@ updated in a later session.
    the pages. Fix them before the redirect, as its rows link to the pages' sections.
 5. **Check every settled point** of the old text against its new home, in a checklist in the PR
    description. Nothing settled may be dropped silently; if something is deliberately left out (it no
-   longer holds, it was never built), say so in the checklist.
+   longer holds, it was never built), say so in the checklist. Personal details in the old text (where
+   someone lives, what they've done before) don't carry over: the repository is public.
 6. **Turn each old record into a redirect** (below).
 7. Don't change code citations in these sessions; that is a session of its own.
 

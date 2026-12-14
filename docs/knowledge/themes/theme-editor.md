@@ -15,7 +15,7 @@ Where a player makes and changes their own theme, without writing a theme file: 
 each the tokens of one thing, headed by the widget they change. It lives in
 `packages/builder/src/themeEditor` (`Builder/ThemeEditor` in Storybook) and opens at `/theme/<id>`;
 where it opens from, and how themes are made, kept and saved, is in
-[Theme library](theme-library.md). "Editor" never stands alone in the interface (legacy 0025).
+[Theme library](theme-library.md). "Editor" never stands alone in the interface ([The glossary](../design/glossary.md)).
 
 ## How it works
 
@@ -110,4 +110,4 @@ segmented; the Readout small and wide). Pressing a widget closes the sheet and g
   hand-edit step by step, flagging a swatch so close to an edge that its steps would clip (`#f1f1f1`).
   `scales.ts` holds a first sketch.
 - Which sections get a drawing after the box model (the Bar's and the Light's are next).
-- The words fields are labelled with, in place of token names (legacy 0025).
+- The words fields are labelled with, in place of token names ([The glossary](../design/glossary.md)).

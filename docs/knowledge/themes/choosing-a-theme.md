@@ -85,6 +85,8 @@ cells tall, the theme's lengths in proportion to that cell as on the reference s
 - **Clearing a profile's theme** back to the default: it can only be changed for now, which waits for
   the default to be the player's choice.
 - **Automatic choices**: a rules engine choosing profiles and themes from the game's context, such as
-  the vehicle's manufacturer (legacy 0012), and how its choices rank against a theme the player picked.
-- "Default theme", "on foot" and "in a vehicle" need words in the glossary (legacy 0025) before they
+  the vehicle's manufacturer (issues [#93](https://github.com/MFDIY/mfdiy/issues/93) and
+  [#94](https://github.com/MFDIY/mfdiy/issues/94)), and how its choices rank against a theme the player
+  picked.
+- "Default theme", "on foot" and "in a vehicle" need words in [the glossary](../design/glossary.md) before they
   reach the interface.

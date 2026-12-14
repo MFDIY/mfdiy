@@ -36,7 +36,9 @@ under. Storybook's theme toolbars offer them all (`@mfdiy/instruments/storybook`
   after the livery of the game's idol cat's ship, though never named after her. In Jost, the roundest
   theme; lit Lights fill pink, labels show as typed, critical pulses.
 
-Naming a new one follows the `themes` rule. Which themes the beta ships is legacy 0020's.
+Naming a new one follows the `themes` rule. A theme may take its colours from a manufacturer in the
+game, but never its name, logo, artwork or fonts, and is never promoted as that manufacturer's theme:
+it gets a name of its own, as Kitty Cat does. Players may match themes to manufacturers themselves.
 
 ### Monochrome themes
 

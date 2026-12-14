@@ -36,8 +36,8 @@ Ask these in order and stop at the first yes.
   request, is in git. `CLAUDE.md` and rules never say "built", "done" or "on trial".
 - **A test, lint rule or type beats a sentence.** If code can enforce it, enforce it there and let the
   rule point at the check (as `tokenGraph.test.ts` does for tokens), or drop the rule.
-- During the migration (`docs/plans/ai-first.md`), the legacy records in `docs/decisions/` and
-  `docs/knowledge/_inbox.md` are still sources: cite them by number until their area moves.
+- The legacy records in `docs/decisions/` are redirects to the ADRs and pages that took them over:
+  cite those, never a legacy number (code still cites them until `docs/plans/ai-first.md` updates it).
 
 ## 2. Writing a rule
 
@@ -68,13 +68,13 @@ paths:
   hold in every case it covers, the code owner's own pull requests included: GitHub doesn't let
   anyone approve their own pull request.
 - **Point, don't copy.** Name the file, export, story or record that holds a value or a list
-  (`properties.ts`, `withUnit`, `Primitives/Bar`, legacy 0025). A copied value goes stale silently.
+  (`properties.ts`, `withUnit`, `Primitives/Bar`, the glossary). A copied value goes stale silently.
 - **Timeless and impersonal.** No dates, pull requests or "on 26 November the maintainer said". Rules
   load for everyone who runs Claude Code here, maintainer and contributors alike, and nothing tells
   Claude who that is: write them so they hold for anyone. Where a role is the rule (approving, choosing
   looks), name the role, "a code owner" (`.github/CODEOWNERS`), never a person. No names, emails or
   personal paths.
-- **Players' words** for anything a player reads, per the glossary (legacy 0025), in British English.
+- **Players' words** for anything a player reads, per the glossary (`docs/knowledge/design/glossary.md`), in British English.
 - **Group by heading** only when a rule file holds clearly separate parts; most need none.
 
 ## 3. `CLAUDE.md`
