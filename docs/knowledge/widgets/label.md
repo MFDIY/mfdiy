@@ -22,24 +22,21 @@ stateless action can't be a Light: unbound, it would always look unlit, and a di
 
 ### With an action, a key
 
-- A key in a Light's box: `label.key.surface` (falling back to `surface`, as `light.off.surface`
-  does) and `label.key.line` (falling back to `line`), its legend in `label.key.text`, falling back to
-  `text`.
+- A key in a Light's box, with tokens of its own.
 - Its legend is in the text colour and never lights, so it sits among Lights as one more key and still
   can't be taken for one, whose legend is dim when off and glows when lit.
 - Always centred. Pressing it works as on any widget ([Pressing a widget](pressing.md)); with a page
   action it's a page button that doesn't mark the page shown.
-- Not a faint fill, which looks heavier than a lit Light, and not bare text with only the press
-  corners, which reads as less pressable.
+- Not a faint fill, which looks heavier than a lit Light, and not bare text with only the press corners,
+  which reads as less pressable.
 
 ### Without an action, a bare legend
 
-- The legend in `label.text` (falling back to `text`), with no box. A bare Label keeps the room a
-  key's outline would take, so its legend sits where a key's would.
-- An **Alignment** option (Left, Centre, Right; Centre by default), offered only while it has no action
-  (`withoutAction`).
+- The legend with no box. A bare Label keeps the room a key's outline would take, so its legend sits
+  where a key's would.
+- An **Alignment** option (Left, Centre, Right), offered only while it has no action.
 
 ### Its text
 
-A `Legend`, shared with the Light: as large as the cell allows, on two lines, then smaller until its
-widest word fits ([Labels and legends](labels-and-legends.md)).
+The Light's legend: as large as the cell allows, on two lines, then smaller until its widest word fits
+([Labels and legends](labels-and-legends.md)).
