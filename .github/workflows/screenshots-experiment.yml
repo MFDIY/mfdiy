@@ -1,0 +1,55 @@
+name: Screenshots experiment
+
+# Temporary (S11): can Linux baselines made in a pinned container hold on other runners?
+# Removed before the pull request leaves draft.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.65.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+      - run: npm ci
+      - run: npm run test:stories --workspaces --if-present -- --update
+        env:
+          HOME: /root
+      - run: find packages -path '*/node_modules' -prune -o -name '*-chromium-linux.png' -print | tar -czf linux-baselines.tgz -T -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-baselines
+          path: linux-baselines.tgz
+
+  compare:
+    needs: generate
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    container: mcr.microsoft.com/playwright:v1.65.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-baselines
+      - run: tar -xzf linux-baselines.tgz && find packages -name '*-chromium-linux.png' | wc -l
+      - run: npm run test:stories --workspaces --if-present
+        env:
+          HOME: /root
+      - if: failure()
+        run: find packages -path '*/node_modules' -prune -o -path '*__screenshots__*' -name '*diff*' -print | head -50

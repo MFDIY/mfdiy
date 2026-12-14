@@ -1,0 +1,45 @@
+name: CI
+
+# The checks every pull request must pass (the verify skill says which to run locally, and when):
+# lint, formatting, types, unit tests and the context check. Each runs even when one before it
+# fails, so a run reports every problem at once. Story screenshots aren't run here, as their
+# baselines hold only on the platform that made them (ADR-0043).
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+      - id: install
+        run: npm ci
+      - name: Context
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run check:context
+      - name: Lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npx eslint .
+      - name: Formatting
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npx prettier --check .
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm test
+      - name: Types
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run typecheck
