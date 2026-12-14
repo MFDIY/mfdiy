@@ -54,7 +54,8 @@ export type MarqueeProps = Omit<BoxProps<'div'>, 'children' | 'ref'> & {
  * scrolls until its end and the unit are in view; after another, the unit stays in its place while
  * the text scrolls back behind it, and rests cut. Once each time it appears, never continuously, as
  * motion on an MFD should mean something changed; never with reduced motion or in a `Still` MFD, where it stays cut.
- * Takes the line's layout as props.
+ * Clipped by `clip-path` while it runs, never by switching `overflow`, which shifts the widget below
+ * by a fraction of a pixel. Takes the line's layout as props.
  */
 export function Marquee({ children, className, labelClassName, unit, unitClassName, ...lineProps }: MarqueeProps) {
   const line = useRef<HTMLDivElement>(null);

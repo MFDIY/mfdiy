@@ -80,7 +80,8 @@ One paragraph: what it is, what it's for, and where to see it (`Primitives/Bar` 
 - **`decisions`**: the ADRs behind the page.
 - **How it works**: the agreed behaviour, its guards and its design, never mechanism (above).
   Everything here is settled: it changes only with a code owner, in a PR that updates this page. Group
-  it under `###` headings by sub-topic.
+  it under `###` headings by sub-topic. Other pages and the legacy redirects link to these headings:
+  renaming or removing one means fixing every link to it (`npm run check:context` lists them).
 - **On trial**: built, but not yet confirmed by the maintainer (on a real device, by feel). Say what
   would confirm it. List only what a source says is waiting; never add a check of your own.
 - **Open**: what isn't decided: questions, and wants agreed but not yet designed. Link an issue when

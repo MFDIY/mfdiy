@@ -21,23 +21,20 @@ MFD is drawn by `MfdRenderer` in `apps/app/src/mfd`.
 
 ### One address per profile
 
-A profile lives at `/profile/<id>`, with the page shown in `?page=` (a theme has one too, `/theme/<id>`)
-([ADR-0026](../../adrs/ADR-0026-show-and-edit-a-profile-at-one-address-with-one-editor.md)). Opening it
+A profile has an address of its own, which names the page shown too ([ADR-0026](../../adrs/ADR-0026-show-and-edit-a-profile-at-one-address-with-one-editor.md)). Opening it
 shows the profile, working. **Editing is a mode of the same address**, not an address of its own, so a
 refresh or a bookmark shows the profile.
 
 ### The header strip
 
 The app has one header strip throughout, the same one-row strip over a hairline as the editor's header.
-On a profile (`AppHeader`) it holds only:
+On a profile it holds only:
 
 - the **logomark** on the left, which leads to the home page;
 - **Edit** (a pencil) and **Fullscreen** icon buttons on the right;
-- once the screen is engaged, whether it stays on ("Screen stays on" or "Screen may turn off"), in a
-  toggletip.
+- once the screen is engaged, whether it stays on, in a toggletip.
 
-Until a tap engages it, the MFD waits behind a screen asking for one (`EngageScreen`), which keeps the
-screen on ([Keeping the screen on](keeping-the-screen-on.md)).
+Until a tap engages it, the MFD waits behind a screen asking for one, which keeps the screen on ([Keeping the screen on](keeping-the-screen-on.md)).
 
 On the home page the strip holds the logomark, then the **Profiles** and **Themes** tabs behind a
 divider, as the editor's page tabs are, and **Connect a device**. Outside fullscreen, the header takes a row from the screen, and the MFD is fitted
@@ -45,7 +42,7 @@ under it.
 
 ### Fullscreen
 
-**Fullscreen is the browser's own** (the Fullscreen API, `fullscreen.ts`): it hides the header, so only
+**Fullscreen is the browser's own**: it hides the header, so only
 the MFD is on the screen. It's left the way the device leaves fullscreen (Esc on a desktop, the back
 gesture on Android, the system's own control on an iPad), and the header comes back. Where a browser
 can't go fullscreen (Safari on an iPhone), the button isn't shown.
@@ -69,18 +66,19 @@ no tabs of its own.
 ### Fitting the screen
 
 An MFD page always fills its space exactly and never scrolls
-([ADR-0022](../../adrs/ADR-0022-fit-every-mfd-page-to-its-screen-and-page-what-doesn-t-fit.md)). It owns
-every touch gesture (`touch-action: none`, `overscroll-behavior: none`), so presses never compete with
+([ADR-0022](../../adrs/ADR-0022-fit-every-mfd-page-to-its-screen-and-page-what-doesn-t-fit.md)). It owns every touch gesture, so presses never compete with
 scrolling, pull-to-refresh or the browser's back swipe.
 
-- **Keep shape** (the default): the page as large as fits, centred, with bars in the theme's background
-  (`ScreenShape`) ([ADR-0023](../../adrs/ADR-0023-give-a-profile-the-shape-of-its-screen.md)).
-- **Stretch**: the page fills the whole space; cells become rectangles on a screen of another shape, and
-  widgets cope through container queries.
+- **Keep shape** (the default): the page as large as fits, centred, with bars in the theme's background ([ADR-0023](../../adrs/ADR-0023-give-a-profile-the-shape-of-its-screen.md)).
+- **Stretch**: the page fills the whole space; cells become rectangles on a screen of another shape, and widgets cope.
 
-A widget with more content than fits, such as a list, pages through it with previous and next
-controls inside the widget, never by scrolling (issue [#75](https://github.com/MFDIY/mfdiy/issues/75)).
 When a page gets crowded, the author adds a page or uses a finer grid.
 
 The display never pans or zooms. Widgets stack as in the editor: later ones on top, shared subgrids above
 the page's widgets, and the top one takes the touches ([Shapes and grids](../builder/shapes-and-grids.md)).
+
+## Open
+
+- A widget with more content than fits, such as a list, would page through it with previous and next
+  controls inside the widget, never by scrolling; no such widget exists yet (issue
+  [#75](https://github.com/MFDIY/mfdiy/issues/75)).

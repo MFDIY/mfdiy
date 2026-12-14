@@ -8,8 +8,9 @@
  *
  * `check`, `budget` and `unmatched` exit with 1 when something fails. `check` runs them all and fails on:
  *
- * - a relative link that doesn't resolve, in the context's Markdown (not legacy records, the inbox or
- *   research notes, which aren't context yet);
+ * - a relative link that doesn't resolve, or whose `#anchor` names no heading of its target, in the
+ *   context's Markdown (legacy redirects included; not the inbox or research notes, which aren't context
+ *   yet);
  * - a path in backticks that doesn't exist, from the repository root or the file's own folder (not in
  *   ADRs, which are snapshots and never change, nor paths git ignores);
  * - a rule's `paths` or a knowledge page's `code` that matches nothing;
@@ -100,11 +101,12 @@ const descriptionOf = (text: string) =>
     ?.trim()
     .replace(/^(['"])(.*)\1$/, '$2') ?? '';
 
+/** Words after the front matter: runs with a letter or digit, so a table's pipes and a list's dashes don't count. */
 const words = (text: string) =>
   text
     .replace(/^---\n[\s\S]*?\n---/, '')
     .split(/\s+/)
-    .filter(Boolean).length;
+    .filter(word => /[\p{L}\p{N}]/u.test(word)).length;
 
 const knowledgePages = () =>
   listFiles(join(root, 'docs', 'knowledge')).filter(file => !/(^|\/)(README|_inbox)\.md$/.test(file));
@@ -182,7 +184,6 @@ const contextFiles = (files: string[]) =>
         file.startsWith('.claude/') ||
         file.startsWith('docs/') ||
         file.startsWith('.github/')) &&
-      !/^docs\/decisions\/\d{4}-/.test(file) &&
       !file.startsWith('docs/research/') &&
       file !== 'docs/knowledge/_inbox.md'
   );
@@ -198,6 +199,29 @@ const prose = (text: string, keepInlineCode: boolean) => {
     if (fenced) return '';
     return keepInlineCode ? line : line.replace(/`[^`]*`/g, match => ' '.repeat(match.length));
   });
+};
+
+/** GitHub's anchor for a heading: its text, lower case, without punctuation, spaces as hyphens. */
+const slug = (heading: string) =>
+  heading
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+    .replace(/\s/g, '-');
+
+/** The anchors of a Markdown file's headings, numbered as GitHub numbers repeats. */
+const anchors = (text: string) => {
+  const found = new Set<string>();
+  for (const line of prose(text, true)) {
+    const heading = /^#{1,6}\s+(.*?)\s*#*\s*$/.exec(line)?.[1];
+    if (heading === undefined) continue;
+    const base = slug(heading);
+    let anchor = base;
+    for (let n = 1; found.has(anchor); n++) anchor = `${base}-${n}`;
+    found.add(anchor);
+  }
+  return found;
 };
 
 const GLOB = /[*?{[]/;
@@ -247,6 +271,11 @@ const check = () => {
     }
     return entryCache.get(dir)!;
   };
+  const anchorCache = new Map<string, Set<string>>();
+  const anchorsOf = (path: string) => {
+    if (!anchorCache.has(path)) anchorCache.set(path, anchors(readFileSync(join(root, path), 'utf8')));
+    return anchorCache.get(path)!;
+  };
   const failures: string[] = [];
   const warnings: string[] = [];
   const missingPaths: { at: string; path: string; word: string }[] = [];
@@ -258,9 +287,13 @@ const check = () => {
 
     prose(text, false).forEach((line, index) => {
       for (const [, target] of line.matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
-        if (/^([a-z]+:|#)/i.test(target!)) continue;
-        const path = normalize(join(fileDir, decodeURI(target!.split('#')[0]!))).replace(/\/$/, '');
+        if (/^[a-z]+:/i.test(target!)) continue;
+        const [pathPart, anchor] = decodeURI(target!).split('#') as [string, string | undefined];
+        const path = pathPart === '' ? file : normalize(join(fileDir, pathPart)).replace(/\/$/, '');
         if (!exists(path)) failures.push(`${file}:${index + 1}: link to ${target}, which doesn't exist`);
+        else if (anchor && path.endsWith('.md') && !anchorsOf(path).has(anchor)) {
+          failures.push(`${file}:${index + 1}: link to ${target}, whose heading doesn't exist`);
+        }
       }
     });
 

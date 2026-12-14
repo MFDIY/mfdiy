@@ -1,7 +1,7 @@
 # ADR-0016: Let any widget take an action
 
 Date: 2026-12-11
-Knowledge: [Pressing a widget](../knowledge/widgets/pressing.md), [Widget types](../knowledge/widgets/widget-types.md)
+Knowledge: [Pressing a widget](../knowledge/widgets/pressing.md), [Widget types](../knowledge/widgets/widget-types.md), [The Light](../knowledge/widgets/light.md), [The Label](../knowledge/widgets/label.md)
 
 ## Status
 
