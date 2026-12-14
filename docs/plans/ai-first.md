@@ -315,6 +315,7 @@ with mechanism, which drifts.
   every commit linted the whole repository. The roadmap became issues #107 to #128 and a "First
   release" milestone; the maintainer wanted no page saying what the first release is, as its name and
   scope are open now the game's feed is gone. `CONTRIBUTING.md`, an issue template and a pull request
-  template, which `track-work` and `create-pull-request` now point at rather than copy. Learned: check a roadmap item against the code before filing it (a "full undo history" was
+  template, which `track-work` and `create-pull-request` now point at rather than copy. The maintainer found the first pull request template too long for people, so it became three
+  sections: Context, Changes in prose, and Considerations (the approaches weighed). Learned: check a roadmap item against the code before filing it (a "full undo history" was
   already built, with 100 steps), and that nothing removes a deleted story's baselines (one was
   orphaned).

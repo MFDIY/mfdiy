@@ -46,16 +46,21 @@ description.
 ## 4. The description
 
 Write it to a file outside the repository (a temporary folder), in the shape of
-`.github/pull_request_template.md`: its comments say what each section holds, and stay out of the
-description. Leave out any section with nothing in it, and end with the attribution line Claude Code
-gives the session.
+`.github/pull_request_template.md`: Context, Changes, Considerations. Its comments say what each
+holds, and stay out of the description. Leave Considerations out when nothing else was weighed, and
+end with the attribution line Claude Code gives the session.
 
 - **Title:** like a commit subject; for a session of a plan, name it (`AI-first S3: …`).
-- **To try** is required for any change to a look, motion or feel (the `contributing` rule):
-  reviewers judge those by trying them.
-- **Records** are required when the branch adds an ADR, since approving the pull request accepts it
-  (ADR-0002).
-- Point at the diff rather than retelling it; the description says what the diff can't.
+- **Changes, in prose,** and short: point at the diff rather than retelling it, and say what the diff
+  can't. Every group `pr-facts.ts` printed is covered, in a sentence each:
+  - an ADR it adds: "Approving this accepts ADR-NNNN (<title>)", since it does (ADR-0002);
+  - the knowledge pages and context it changes, and the correction or convention each carries;
+  - baselines added, changed or removed, by story, and why;
+  - for a look, motion or feel, where to try it, the story or page and the device, as reviewers
+    judge those by trying them (the `contributing` rule);
+  - what ran to check it, and anything skipped, with why.
+- **Considerations:** the other ways to solve it that were weighed, and why this one won, so a
+  reviewer can tell a choice from an accident.
 
 ## 5. Open it
 
@@ -82,7 +87,8 @@ gh pr create --repo MFDIY/mfdiy --title "<title>" --body-file <file>   # from a 
 
 ## Before handing over
 
-- [ ] The description has every line `pr-facts.ts` printed, and leaves out empty sections.
+- [ ] Changes covers every group `pr-facts.ts` printed, and Considerations is there when something
+      else was weighed.
 - [ ] It's a draft if it waits on a choice or isn't finished, and says on what.
 - [ ] The person has the link, what to look at first, and what approving it accepts.
 - [ ] Nothing was merged without being asked.

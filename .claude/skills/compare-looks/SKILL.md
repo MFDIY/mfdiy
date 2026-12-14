@@ -67,8 +67,9 @@ measure what can be measured (a gap in pixels on a phone, a fade in milliseconds
 ## 4. A draft pull request
 
 Open it as a draft with `create-pull-request`: its title says what's compared ("Bar: compare
-segment gaps, twice the outline or a share of the cell"), and its description names the options,
-your recommendation, the measurements, and in **To try** the command and the story
+segment gaps, twice the outline or a share of the cell"), and its description names the options
+and the measurements under Changes, your recommendation under Considerations, and where to try them:
+the command and the story
 (`npm run dev -w @mfdiy/instruments`, Primitives/Bar → Compare Segment Gaps), or the page and the
 device. Then wait for the choice: don't build further on any option.
 
