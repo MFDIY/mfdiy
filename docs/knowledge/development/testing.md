@@ -20,8 +20,8 @@ checks to run for a change, and how, is the `verify` skill's; the shared setup i
 
 - **Components stay "stupid"**: driven by props, with few smarts inside, so every state worth checking
   can be a story (the `stories` rule).
-- **Every story is a test**, in ui, instruments and the builder: it renders in a real browser and is
-  compared with its screenshot.
+- **Every story is a test**, in ui, instruments and the builder: it renders in a real browser, and in CI
+  is compared with its screenshot.
 - **Storybook shows the chrome as the app does**, popups and sheets included, so a screenshot shows
   what a player sees.
 - **A state worth checking that nobody needs to browse** gets a test story, hidden from Storybook's
@@ -39,12 +39,13 @@ checks to run for a change, and how, is the `verify` skill's; the shared setup i
   and its diff, with no service in between.
 - **No pixel may differ.** Changing a baseline is a deliberate step, and the commit says which stories
   changed and why.
-- **A baseline holds only where it was made.** Each story has two: macOS ones made locally, and Linux
-  ones that only CI makes, on x64 in the Playwright container matching the installed version. An ARM
-  machine draws stories differently even in that container, so Docker on a Mac can't make them.
-- **CI checks every pull request's screenshots** against the Linux baselines. A new or changed one
-  fails the run until it's committed to the branch, so a reviewer sees old and new side by side in
-  the pull request, and approving it accepts them.
+- **A baseline holds only where it was made**, so CI makes them all, on x64 in the Playwright
+  container matching the installed version, and only CI compares them. An ARM machine draws stories
+  differently even in that container, so no other machine can make them. A run anywhere else saves
+  each story's screenshot to look at, and compares nothing.
+- **CI checks every pull request's screenshots.** A new or changed one fails the run until it's
+  committed to the branch, so a reviewer sees old and new side by side in the pull request, and
+  approving it accepts them.
 
 ### Storybook is updated through Storybook
 
@@ -54,8 +55,7 @@ migrations, never by editing versions by hand (the `verify` skill's
 
 ## Open
 
-- **The macOS baselines of a contributor without a Mac** go stale when their change moves a look;
-  who brings them up to date isn't settled.
+- **Removed stories leave their baselines behind**: nothing deletes them.
 - **Accessibility**: only ui's stories are checked, and a failure is reported, not failed. A comment in
   `packages/config/vitest.ts` says every story is checked.
 - **Type checks** are slow wherever ui changes, as every package checks ui's source; building ui to

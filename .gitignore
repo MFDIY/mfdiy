@@ -11,5 +11,6 @@ storybook-static/
 .vitest/
 .claude/worktrees/
 .claude/settings.local.json
-# Story baselines from Windows: only macOS (locally) and Linux (from CI) are kept.
+# Story baselines are Linux ones that CI makes; any other platform's would never be checked.
+*-chromium-darwin.png
 *-chromium-win32.png

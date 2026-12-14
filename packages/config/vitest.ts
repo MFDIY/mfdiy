@@ -9,7 +9,8 @@ import { join } from 'node:path';
  *
  * - `unit`: `*.test.ts(x)` files, in Node.
  * - `storybook`: every story as a test in Chromium. It renders, runs its `play` function and a11y
- *   checks, and is compared with its screenshot (see `storybook.setup.ts`).
+ *   checks, and is screenshotted (see `storybook.setup.ts`): compared with its Linux baseline in
+ *   CI, saved to `.vitest/screenshots/` elsewhere.
  *
  * Use as `test: { projects: storybookPackageProjects(import.meta.dirname) }` in `vite.config.ts`.
  */
@@ -52,6 +53,7 @@ export function storybookPackageProjects(packageDir: string): TestProjectInlineC
       },
       test: {
         name: 'storybook',
+        provide: { screenshots: process.env.CI ? 'compare' : join(packageDir, '.vitest', 'screenshots') },
         fsModuleCache: false,
         setupFiles: [join(import.meta.dirname, 'storybook.setup.ts')],
         browser: {
@@ -63,7 +65,7 @@ export function storybookPackageProjects(packageDir: string): TestProjectInlineC
           expect: {
             toMatchScreenshot: {
               comparatorName: 'pixelmatch',
-              // Baselines are made on the same machine, so every pixel must match exactly.
+              // Baselines are made by CI on the runner that checks them, so every pixel must match.
               comparatorOptions: { threshold: 0 }
             }
           }
@@ -71,4 +73,11 @@ export function storybookPackageProjects(packageDir: string): TestProjectInlineC
       }
     }
   ];
+}
+
+declare module 'vitest' {
+  export interface ProvidedContext {
+    /** `compare` in CI; elsewhere, the folder a story's screenshot is saved to. */
+    screenshots: string;
+  }
 }

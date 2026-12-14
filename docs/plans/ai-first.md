@@ -169,9 +169,9 @@ with mechanism, which drifts.
 
 - [x] CI runs lint, formatting, types, unit tests and `check:context` on every pull request, and every
       story's screenshot against Linux baselines only CI makes (legacy 0021): baselines can't match
-      across platforms, not even x64 and ARM in one container.
+      across platforms, not even x64 and ARM in one container, so runs elsewhere compare nothing.
 - [x] `check:context` stays on every commit (0.6 s), with CI behind it; lint-staged now gives ESLint
-      only the staged files, not the whole repository.
+      only the staged files, not the whole repository, and Prettier formats what CI checks.
 - [x] The roadmap file moved to GitHub (ADR-0015): its items are issues (`track-work`), the first
       release's in a milestone, and the file is gone.
 - [x] `CONTRIBUTING.md` (fork, `start-work`, `verify`, `create-pull-request`, how designs are proposed),
@@ -308,11 +308,13 @@ with mechanism, which drifts.
   leaves out what only doing the work shows, so try each before the pull request, not after.
 - **S11** (2026-12-14, PR #106): CI on every pull request, story screenshots included. An experiment in
   CI showed baselines can't match across platforms, not even x64 and ARM in the same pinned container
-  (89 stories differ), so each story keeps a macOS baseline made locally and a Linux one only CI makes,
-  on x64: CI runs the stories with `--update`, fails on any screenshot it writes, and
+  (89 stories differ), so each story has a Linux baseline that only CI makes, on x64, and only CI compares
+  (the maintainer dropped the macOS set, which only a Mac could keep up to date; runs elsewhere save
+  each story's screenshot to look at): CI runs the stories with `--update`, fails on any screenshot it writes, and
   `npm run screenshots:linux` brings them into the branch to commit, so the pull request shows old and
   new. `check:context` stays on every commit; lint-staged had passed ESLint `.` since the scaffold, so
-  every commit linted the whole repository. The roadmap became issues #107 to #128 and a "First
+  every commit linted the whole repository, and its Prettier pattern left Markdown in `docs/` and
+  `.claude/` unformatted, which CI's check would fail. The roadmap became issues #107 to #128 and a "First
   release" milestone; the maintainer wanted no page saying what the first release is, as its name and
   scope are open now the game's feed is gone. `CONTRIBUTING.md`, an issue template and a pull request
   template, which `track-work` and `create-pull-request` now point at rather than copy. The maintainer found the first pull request template too long for people, so it became three

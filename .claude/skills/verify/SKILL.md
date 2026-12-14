@@ -40,32 +40,23 @@ or write a story for it, never a script that clicks through the app.
   state through args where possible; use a `play` function only for what props can't express
   (focus, hover, an open popover, typing).
 - **What they do**: every story renders, runs its `play` function and a11y checks, and is
-  compared **exactly** with its baseline in `__screenshots__/` next to the story file.
+  screenshotted. Only CI compares the screenshots, exactly, with the Linux baselines beside the story
+  (`__screenshots__/<file>/<story>-1-chromium-linux.png`), as a baseline holds only where it was made
+  ([Testing](../../../docs/knowledge/development/testing.md#screenshots)). Run here, each story's screenshot is saved to
+  `<workspace>/.vitest/screenshots/<file>/<story>.png` instead, to look at.
 - **Run only what's needed** (see "Choosing what runs" below). By default, while working:
   `npm run test:stories:changed`. Before committing a change to a shared package (`ui`,
   `instruments`, `schema`), run everything: `npm run test:stories`.
 - **Opt out** of the screenshot, per story or per file (`meta`), with the `!visual` tag, for
   anything that can't render the same twice. Still tested otherwise.
-- **A failing comparison** reports how many pixels differ and writes the new screenshot and a diff
-  image (red: changed pixels) to `<workspace>/.vitest/attachments/`; the failure output names
-  them. Read both. Unintended: fix the code. Intended: accept with
-  `npm run test:stories -w <workspace> -- <path> --update`, then read the new baseline, and list
-  in the commit message which stories changed and why.
-- **New stories fail their first run**, by design: with no baseline, the comparison writes one to
-  `__screenshots__/` and fails with "No existing reference screenshot found; a new one was
-  created". Expect one such failure per new visual story (and per story renamed, since the file is
-  named after the story), so don't treat them as breakage or rerun the suite hoping they pass. Read
-  each new baseline, then run those stories again: they pass against what was written. Always read
-  a new baseline before committing it: it's what every future run is held to.
-- **Two baselines per story**: `-chromium-darwin` ones made here on macOS, and `-chromium-linux`
-  ones that only CI makes ([Testing](../../../docs/knowledge/development/testing.md#screenshots)).
-  When CI's `screenshots` job fails, its summary lists the screenshots that are new or differ;
-  `npm run screenshots:linux` (`scripts/linux-screenshots.ts`) brings them into the branch. Read each one as you would a local one,
-  and commit those you accept beside their macOS ones. Not on macOS: there are no baselines for
-  your platform (Windows ones are ignored by git), so CI's are the check, and the pull request says
-  the macOS ones still need a code owner's Mac.
-- **Looking at something yourself**: write or pick the story, run it, and read its baseline or
-  `actual` image. Reviewers check the look in Storybook (`npm run dev -w <workspace>`), so name
+- **New and changed screenshots** fail CI's `screenshots` job, which lists them in its summary.
+  `npm run screenshots:linux` (`scripts/linux-screenshots.ts`) brings them into the branch; read
+  each one. Unintended: fix the code and push again. Intended: commit them, and list in the commit
+  message which stories changed and why. A new story, or a renamed one (the file is named after the
+  story), always comes in this way. Read a baseline before committing it: it's what every later run
+  is held to.
+- **Looking at something yourself**: write or pick the story, run it, and read its screenshot in
+  `.vitest/screenshots/`. Reviewers check the look in Storybook (`npm run dev -w <workspace>`), so name
   the story to open.
 
 Before writing a `play` function, or when a story fails in a way the code doesn't explain, read
@@ -91,8 +82,6 @@ Vitest.
   use it too. Changes to `package.json`, the lockfile or a Vitest config make it run everything.
 - `-t` matches the full test name, `<file> > <story name>`, so a story name (spaced words, as
   `vitest list` shows it) matches on its own.
-- `--update` can be combined with any of these, after them, to accept only the baselines you meant
-  to change.
 
 ## 3. The context
 

@@ -72,8 +72,8 @@ exported lists with `createArgTypeFromConditionalStyleProp` (`packages/ui/.story
 
 - A story for each state worth checking: disabled, invalid, long text, narrow, open. Hidden test
   stories are tagged `!dev` (`verify`, section 2).
-- Run them; the first run writes a baseline per story and fails by design. Read every new PNG in
-  `<Name>/__screenshots__/`, then run again:
+- Run them, and read each story's screenshot in `packages/ui/.vitest/screenshots/`; CI makes their
+  baselines (`verify`, section 2):
 
   ```sh
   npm run test:stories -w @mfdiy/ui -- src/components/<Name>
