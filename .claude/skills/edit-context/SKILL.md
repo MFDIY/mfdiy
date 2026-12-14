@@ -99,8 +99,8 @@ The first two are hard: they hold what every session pays for, so the check fail
 rest are soft: the check warns, and a warning is a prompt to look for detail in the wrong layer,
 not to trim words.
 
-`npm run check:context` checks the budgets and everything else mechanical (links, paths in
-backticks, globs, citations, the ADR index; the script's header lists them), and runs on every
+`npm run check:context` checks the budgets and everything else mechanical (links and the
+headings they name, paths in backticks, globs, citations, the ADR index; the script's header lists them), and runs on every
 commit. In Markdown it reads code, fenced or in backticks, as an example and skips its links and
 citations: cite records and link pages as plain text, and put made-up ones in code.
 
