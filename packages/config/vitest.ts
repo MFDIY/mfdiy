@@ -53,7 +53,7 @@ export function storybookPackageProjects(packageDir: string): TestProjectInlineC
       },
       test: {
         name: 'storybook',
-        provide: { screenshots: process.env.CI ? 'compare' : join(packageDir, '.vitest', 'screenshots') },
+        provide: { screenshots: process.env['CI'] ? 'compare' : join(packageDir, '.vitest', 'screenshots') },
         fsModuleCache: false,
         setupFiles: [join(import.meta.dirname, 'storybook.setup.ts')],
         browser: {
