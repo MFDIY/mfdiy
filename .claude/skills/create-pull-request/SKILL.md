@@ -45,41 +45,10 @@ description.
 
 ## 4. The description
 
-Write it to a file outside the repository (a temporary folder), in this shape. Leave out any
-section with nothing in it.
-
-```markdown
-<One paragraph: what changes and why, for a reader who hasn't seen the conversation. Closes #N, or
-"Completes S3 of the AI-first plan", if it does.>
-
-## What's in it
-
-- <One bullet per part: what it does now, naming the files, exports or stories.>
-
-## Records
-
-Approving this pull request accepts ADR-NNNN (<title>)<, superseding ADR-NNNN>. Knowledge pages
-changed: <page>, <what changed in it>.
-
-## To try
-
-- <Storybook: `npm run dev -w @mfdiy/<workspace>`, then <Group/Component> → <Story>: what to look
-  for. Or the page or device, and what to do there.>
-
-## Baselines
-
-- <Story>: <added | changed | removed>, because <why>.
-
-## Context
-
-- <Rule, skill or page>: <the correction or convention it carries>.
-
-## Checked
-
-- <What ran, and the result. Anything skipped, and why.>
-
-<The attribution line Claude Code gives the session.>
-```
+Write it to a file outside the repository (a temporary folder), in the shape of
+`.github/pull_request_template.md`: its comments say what each section holds, and stay out of the
+description. Leave out any section with nothing in it, and end with the attribution line Claude Code
+gives the session.
 
 - **Title:** like a commit subject; for a session of a plan, name it (`AI-first S3: …`).
 - **To try** is required for any change to a look, motion or feel (the `contributing` rule):

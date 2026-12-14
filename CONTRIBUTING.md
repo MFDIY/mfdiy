@@ -1,0 +1,94 @@
+# Contributing to MFDIY
+
+Thanks for helping. MFDIY is built by directing [Claude Code](https://claude.com/claude-code), and the
+repository carries everything a session needs to know: [`CLAUDE.md`](CLAUDE.md) is the map, rules in
+`.claude/rules/` load for the files you touch, and skills in `.claude/skills/` walk through each kind
+of work. You can contribute without Claude Code too: the skills are plain Markdown, and the steps
+they give are the same for everyone.
+
+## Find something to work on
+
+Work is tracked in [GitHub issues](https://github.com/MFDIY/mfdiy/issues), nowhere else
+([ADR-0015](docs/adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)). Each describes a problem and
+what success looks like, not a fix. An issue labelled `question` isn't designed or decided yet, so
+talk it through on the issue before building.
+
+Say on the issue that you're taking it, so nobody else starts the same work. Found a problem with no
+issue? File one first (the `track-work` skill, or the issue form), and wait for a code owner to agree
+it's wanted before building anything large.
+
+## Set up
+
+1. Fork the repository, clone your fork, and add the original as `upstream`:
+
+   ```sh
+   git remote add upstream https://github.com/MFDIY/mfdiy.git
+   ```
+
+2. Use the Node version in [`.tool-versions`](.tool-versions), then `npm ci`.
+3. `npm run dev` runs the bridge on simulated telemetry and the app on http://localhost:4000. The rest
+   of the commands are in [`CLAUDE.md`](CLAUDE.md#commands).
+
+You don't need the game: the bridge's simulator stands in for it.
+
+## Make a change
+
+Every change lands through a pull request from a branch of its own
+([ADR-0003](docs/adrs/ADR-0003-land-every-change-through-a-pull-request.md)). Three skills cover the
+way there; in Claude Code, ask for them by name or let the session pick them:
+
+| Step                    | Skill                                                                |
+| ----------------------- | -------------------------------------------------------------------- |
+| Branch from `upstream`  | [`start-work`](.claude/skills/start-work/SKILL.md)                   |
+| Check before committing | [`verify`](.claude/skills/verify/SKILL.md)                           |
+| Commit and open the PR  | [`create-pull-request`](.claude/skills/create-pull-request/SKILL.md) |
+
+Other skills cover the work that keeps coming back: a widget, a theme token, a `packages/ui`
+component, a signal from the game. Each skill's description says when to use it.
+
+A few scripts in the skills ask permission each time Claude Code runs them. To stop the prompts,
+allow them in your own `.claude/settings.local.json` (it isn't committed), or with `/permissions`.
+`.claude/settings.json` is shared and only a code owner changes it.
+
+### What CI checks
+
+Every pull request runs lint, formatting, types, unit tests and the context check
+(`.github/workflows/ci.yml`). The commit hook runs some of them as you commit. Story screenshots
+don't run in CI: their baselines are made on macOS, and a screenshot holds only on the platform that
+made it ([Testing](docs/knowledge/development/testing.md#screenshots)).
+
+### Context changes with the code
+
+A wrong answer from Claude is a gap in the context. When a session gets something wrong, fix the
+rule, skill or knowledge page that should have prevented it, in the same pull request
+([ADR-0001](docs/adrs/ADR-0001-keep-shared-context-in-the-repository-and-load-it.md), the
+`edit-context` skill).
+
+## Looks, feel and decisions
+
+- **Code owners choose looks and interactions** ([`.github/CODEOWNERS`](.github/CODEOWNERS)). Build
+  the options side by side, in a Compare story on a draft pull request, and say which you'd pick (the
+  `compare-looks` skill). Motion and feel are judged by trying them, so name the story or page to try.
+- **Change only what the task asks.** Sizes, type, spacing and colours beyond it are proposed, not
+  changed.
+- **Every look on an MFD comes from its theme**, and everything works on phones, tablets and desktops,
+  the builder included.
+- **Decisions are ADRs** in [`docs/adrs/`](docs/adrs/README.md). Write the one your change needs as
+  the decision you propose (the `write-adr` skill); approving the pull request accepts it. Build on
+  accepted decisions rather than reopening them; a change of mind is a new record.
+
+## Reviews and merging
+
+A code owner reviews every pull request, and it merges once one approves it, with a merge commit.
+Keep the description true as the change moves on, and answer review comments with new commits
+rather than force-pushing. Mention the issue it finishes (`Closes #NN`).
+
+## Keep it public
+
+The repository is public: no private notes, people's names, email addresses or personal paths in
+code, commits or pull requests. MFDIY is an unofficial fan project, so never use a game's trademarks
+in its name or branding.
+
+## License
+
+MFDIY's core is [MIT](LICENSE), and contributions to it are under the same licence.

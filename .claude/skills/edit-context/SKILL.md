@@ -133,8 +133,8 @@ Personal memory loads only on one machine, so a contributor's session never sees
 must stay private, and one person's way of working (how they like to decide, review or be shown
 things): it isn't a convention for everyone, and a rule would impose it on every contributor. When a
 memory turns out to be a shared convention, write it as a rule (or put it in its home from section
-1), then tell the maintainer which memory it replaces so they can delete it once the change has
-merged.
+1), then tell the person whose memory it is which one it replaces, so they can delete it once the
+change has merged.
 
 ## After editing
 
