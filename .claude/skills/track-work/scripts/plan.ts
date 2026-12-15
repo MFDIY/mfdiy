@@ -2,7 +2,7 @@
  * Sets an issue's status, priority and effort on GitHub, which `gh issue` can't yet (the track-work
  * skill, section 4). Run from anywhere in the repository; leave out what shouldn't change:
  *
- *   node .claude/skills/track-work/scripts/plan.ts <n> [--status Todo] [--priority High] [--effort Low]
+ *   node .claude/skills/track-work/scripts/plan.ts <n> [--status Todo] [--priority Normal] [--effort Small]
  *
  * The names are GitHub's own; a wrong one is refused with the ones there are. Needs push access. In a
  * fork, the issue is the original repository's (the `upstream` remote).

@@ -87,7 +87,7 @@ Create an area label only when the area has no label yet.
 **Status, priority and effort** are set with a script, as `gh issue` can't yet:
 
 ```sh
-node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Medium --effort Low
+node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Normal --effort Small
 ```
 
 - **Status**: `Todo` when someone could start today and tell when it's finished; `Backlog` while it waits.
@@ -100,17 +100,20 @@ node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Medi
     starting "Blocked:" that says what.
   - **A decision:** the `question` label, when something isn't designed or decided, looks and words
     included.
-- **`needs person`**, in any status: finishing it takes a person with something a session hasn't got: a
-  device, a Windows PC, the game, an account, terms to read.
+- **`needs hardware`**, a label, in any status: someone must try it on a real device or a Windows PC, or with
+  the game running, before it's finished. Anyone who has that can, contributors included.
+- **Assignee**: whoever has taken it. An issue in `Todo` with no assignee is free to take, so assign it when
+  work starts (`start-work`, section 5) and unassign it if they stop. What only one person can do, such as
+  opening an account or agreeing to terms, is assigned to them from the start.
 - **Priority** is how much the problem hurts as it is today, never how much a fix is wanted:
-  - `Urgent`: it's harming players now, so other work stops.
-  - `High`: people lose data, are exposed, or can't use or change MFDIY; or a milestone rests on it.
-  - `Medium`: something many people do is hard or goes wrong, or a mistake can ship unnoticed.
-  - `Low`: few people meet it, it's a nicety, or it costs only us. Also when what's missing isn't
+  - `Urgent`: other work waits for it. People are losing data, exposed or locked out now, or a whole
+    milestone is stuck on it.
+  - `Normal`: something people do is hard or goes wrong, or a mistake can ship unnoticed.
+  - `Wishlist`: few people meet it, it's a nicety, or it costs only us. Also when what's missing isn't
     established yet.
-- **Effort** is a guess from what's known. `Low`: one sitting, in one area. `Medium`: one pull request over
-  several parts, or with options to choose between. `High`: several pull requests, or a design of its
-  own first.
+- **Effort** is a guess from what's known. `Small`: one sitting, in one area. `Medium`: one pull request
+  over several parts, or with options to choose between. `Large`: several pull requests, or a design of
+  its own first.
 
 Change a mark when it stops being true: once nothing holds an issue back, its `question` label or
 "Blocked:" line goes and its status becomes `Todo`. `help wanted` and `good first issue` invite people
@@ -140,7 +143,7 @@ side effect.
 
 ```sh
 gh issue create --title "<title>" --body-file <file> --type Feature --label "area: <folder>"
-node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Low --effort Low
+node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Wishlist --effort Small
 ```
 
 Then link it where the work was noted: the page's **Open** item ("issue #NN"), or the pull request that

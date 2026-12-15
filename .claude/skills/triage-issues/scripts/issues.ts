@@ -5,8 +5,8 @@
  *   node .claude/skills/triage-issues/scripts/issues.ts list            milestones, every issue, and the marks to fix
  *   node .claude/skills/triage-issues/scripts/issues.ts read [<n>…]     bodies and comments, all or the ones given
  *
- * `list` goes by the marks alone (the track-work skill, section 4): what's in Todo, then what's under
- * way, then what waits, each by priority, then effort. An issue edited or commented on after its marks
+ * `list` goes by the marks alone (the track-work skill, section 4): what's free in Todo, then what's
+ * taken there, then what's under way, then what waits, each by priority, then effort. An issue edited or commented on after its marks
  * were last set is listed as one to read again. Priority and effort show only to those who may see the
  * organization's fields. In a fork, the issues are the original repository's (the `upstream` remote).
  */
@@ -14,6 +14,7 @@ import { execFileSync } from 'node:child_process';
 
 type Comment = { author: { login: string } | null; authorAssociation: string; body: string; createdAt: string };
 type Issue = {
+  assignees: { nodes: { login: string }[] };
   author: { login: string } | null;
   authorAssociation: string;
   blockedBy: { nodes: { number: number; state: string }[] };
@@ -62,6 +63,7 @@ const QUERY = `query($owner: String!, $name: String!, $endCursor: String) {
         milestone { title }
         labels(first: 20) { nodes { name } }
         status { name }
+        assignees(first: 10) { nodes { login } }
         issueType { name }
         issueFieldValues(first: 10) {
           nodes { ... on IssueFieldSingleSelectValue { name field { ... on IssueFieldSingleSelect { name } } } }
@@ -84,6 +86,17 @@ const QUERY = `query($owner: String!, $name: String!, $endCursor: String) {
   }
 }`;
 
+/** The names a field offers, in GitHub's order, so renaming one there changes nothing here. */
+const optionsOf = (field: string): string[] => {
+  const query = `{ repository(owner: "${owner}", name: "${name}") { issueFields(first: 25) { nodes {
+    ... on IssueFieldSingleSelect { name options { name } } } } } }`;
+  const answer = JSON.parse(run('gh', ['api', 'graphql', '-f', `query=${query}`])) as {
+    data: { repository: { issueFields: { nodes: { name?: string; options?: { name: string }[] }[] } } };
+  };
+  const found = answer.data.repository.issueFields.nodes.find(node => node.name === field);
+  return (found?.options ?? []).map(option => option.name);
+};
+
 const fetchIssues = (): Issue[] => {
   const args = ['api', 'graphql', '--paginate', '--slurp', '-f', `query=${QUERY}`];
   const pages = JSON.parse(run('gh', [...args, '-F', `owner=${owner}`, '-F', `name=${name}`])) as {
@@ -93,12 +106,11 @@ const fetchIssues = (): Issue[] => {
 };
 
 const labelsOf = (issue: Issue) => issue.labels.nodes.map(label => label.name);
+const takenBy = (issue: Issue) => issue.assignees.nodes.map(assignee => assignee.login);
 const openBlockers = (issue: Issue) => issue.blockedBy.nodes.filter(blocker => blocker.state === 'OPEN');
 
 /** In the order `list` shows them. */
 const STATUSES = ['Todo', 'In progress', 'In review', 'Backlog'];
-const PRIORITIES = ['Urgent', 'High', 'Medium', 'Low'];
-const EFFORTS = ['Low', 'Medium', 'High'];
 
 const statusOf = (issue: Issue) => issue.status?.name ?? '-';
 const fieldOf = (issue: Issue, field: string) =>
@@ -118,7 +130,7 @@ const waitsOf = (issue: Issue): string[] => {
 };
 
 const stateOf = (issue: Issue): string => {
-  const notes = [...waitsOf(issue), ...(labelsOf(issue).includes('needs person') ? ['needs person'] : [])];
+  const notes = [...waitsOf(issue), ...(labelsOf(issue).includes('needs hardware') ? ['needs hardware'] : [])];
   return notes.length > 0 ? `${statusOf(issue)} (${notes.join(', ')})` : statusOf(issue);
 };
 
@@ -148,6 +160,7 @@ const problemsOf = (issue: Issue): string[] => {
   if (status !== 'Todo' && (labels.includes('help wanted') || labels.includes('good first issue'))) {
     problems.push('invites people, but is not in Todo');
   }
+  if (status.startsWith('In ') && takenBy(issue).length === 0) problems.push(`${status}, but nobody is assigned`);
 
   const marked = issue.timelineItems.nodes.at(-1)?.createdAt ?? issue.createdAt;
   const touched = [issue.lastEditedAt ?? '', issue.comments.nodes.at(-1)?.createdAt ?? ''].sort().at(-1)!;
@@ -168,16 +181,20 @@ const list = () => {
     console.log(`  ${milestone.description ?? 'no description'}`);
   }
 
+  const priorities = optionsOf('Priority');
+  // GitHub lists the largest effort first; the least work goes first here.
+  const efforts = optionsOf('Effort').reverse();
   const issues = fetchIssues().sort(
     (a, b) =>
       rank(STATUSES, statusOf(a)) - rank(STATUSES, statusOf(b)) ||
-      rank(PRIORITIES, fieldOf(a, 'Priority')) - rank(PRIORITIES, fieldOf(b, 'Priority')) ||
-      rank(EFFORTS, fieldOf(a, 'Effort')) - rank(EFFORTS, fieldOf(b, 'Effort')) ||
+      Number(takenBy(a).length > 0) - Number(takenBy(b).length > 0) ||
+      rank(priorities, fieldOf(a, 'Priority')) - rank(priorities, fieldOf(b, 'Priority')) ||
+      rank(efforts, fieldOf(a, 'Effort')) - rank(efforts, fieldOf(b, 'Effort')) ||
       a.number - b.number
   );
-  const shown = ['needs person', 'question'];
+  const shown = ['needs hardware', 'question'];
   console.log(
-    `\n${issues.length} open issues: number | type | status | priority | effort | milestone | labels | title`
+    `\n${issues.length} open issues: number | type | status | assignee | priority | effort | milestone | labels | title`
   );
   for (const issue of issues) {
     const pulls = issue.closedByPullRequestsReferences.nodes.map(pull => ` [pull request #${pull.number}]`).join('');
@@ -185,6 +202,7 @@ const list = () => {
       `#${issue.number}`,
       issue.issueType?.name ?? '-',
       stateOf(issue),
+      takenBy(issue).join(', ') || '-',
       fieldOf(issue, 'Priority'),
       fieldOf(issue, 'Effort'),
       issue.milestone?.title ?? '-',

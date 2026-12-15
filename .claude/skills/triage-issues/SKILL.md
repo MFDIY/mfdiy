@@ -83,8 +83,8 @@ that tie, or to move one up, take the first of these that tells them apart:
 - **Group** issues that touch the same files, or whose fixes are the same kind, into one sitting.
 - **Check what you rank first.** Issues are written from what was known then. Reproduce the problem, or
   read the code it names on `<main>`, and say which you did and what you couldn't.
-- **List apart what only a person can do** (devices, accounts, terms to read), those that unlock
-  the most first.
+- **Leave out what's assigned:** it's taken. List apart what waits for its assignee, and what
+  `needs hardware`, those that unlock the most first.
 
 ## 6. Look for what's missing
 
@@ -101,7 +101,7 @@ One message, short enough to decide on:
 - **The order,** as a table: the work, and its issue or "new".
 - **Changes to milestones and marks,** each with its reason. Say how many issues stay as they are, rather
   than listing them.
-- **What only a person can do.**
+- **What waits for someone:** an assignee, or anyone with the hardware.
 - **What you checked,** and what you took from an issue's word.
 - **Gaps in the context:** what you had to guess because no rule, skill or page says it
   (`edit-context`).

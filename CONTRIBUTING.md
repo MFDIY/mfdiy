@@ -16,9 +16,11 @@ another issue, which it links to, or labelled `question`: not designed or decide
 through on the issue before building.
 Priority says how much the problem hurts, and effort how big the work looks.
 
-Say on the issue that you're taking it, so nobody else starts the same work. Found a problem with no
-issue? File one first (the `track-work` skill, or the issue form), and wait for a code owner to agree
-it's wanted before building anything large.
+An issue with nobody assigned is free to take. Say on it that you're taking it, and a code owner
+assigns it to you, so nobody else starts the same work. One labelled `needs hardware` has to be
+tried on a real device or a Windows PC, or with the game running, before it's finished. Found a
+problem with no issue? File one first (the `track-work` skill, or the issue form), and wait for a
+code owner to agree it's wanted before building anything large.
 
 A vulnerability is the exception: report it privately, as [`SECURITY.md`](SECURITY.md) says, never in an
 issue.
