@@ -149,6 +149,12 @@ export const tokens = {
     description:
       "Bar: how much of its alert's colour tints its empty tracks at warning and while critical winks, mixed into the surface."
   },
+  'history.fill.tint': {
+    tier: 'primitive',
+    type: 'percentage',
+    description:
+      "How strongly the area under a history's line is filled, where it's filled: 0% leaves only the line, 100% is as strong as the line."
+  },
   'light.fill': {
     tier: 'primitive',
     type: 'keyword',

@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { historyWindows, thresholdState, type HistoryWindow, type Thresholds } from '@mfdiy/schema';
 import { Box } from '@mfdiy/ui/components';
 import { useEffect, useRef, useState } from 'react';
+import { expect } from 'storybook/test';
 
 import { referenceTheme } from '../layout/referenceScreen.js';
 import { root } from '../theme/root.css.js';
@@ -237,6 +238,60 @@ export const States: Story = {
       themeName={String(context.globals['theme'] ?? '')}
     />
   )
+};
+
+const strengths = [
+  { name: 'none', opacity: '0', state: 'normal', tint: '0%', warningFill: 'off' },
+  { name: 'strong', opacity: '0.8', state: 'normal', tint: '80%', warningFill: 'off' },
+  { name: 'warning', opacity: '0.8', state: 'warning', tint: '80%', warningFill: 'off' },
+  { name: 'warning filled', opacity: '0', state: 'warning', tint: '80%', warningFill: 'on' }
+] as const;
+
+/**
+ * The area is as strong as the theme's `history.fill.tint`, at warning too, unless warning fills the
+ * Readout, which leaves only the line.
+ */
+export const FillStrengths: Story = {
+  tags: ['!autodocs', '!dev'],
+  parameters: { mfdFrame: false },
+  render: (_args, context) => {
+    const theme = findStorybookTheme(context.globals['theme']);
+
+    return (
+      <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+        {strengths.map(({ name, state, tint, warningFill }) => (
+          <Box
+            className={root}
+            cssVariables={referenceTheme({ ...theme?.tokens, 'history.fill.tint': tint, 'warning.fill': warningFill })}
+            data-testid={name}
+            key={name}
+            padding='4x'
+          >
+            <div style={{ height: '160px', width: '220px' }}>
+              <CornerBox>
+                <Readout
+                  boxed
+                  label={name}
+                  state={state}
+                  surface={<Trace fill max={100} min={0} points={fixed('temperature', 60).points} />}
+                  unit='°C'
+                  value={formatted(signals.temperature, 64)}
+                />
+              </CornerBox>
+            </div>
+          </Box>
+        ))}
+      </div>
+    );
+  },
+  play: async ({ canvas }) => {
+    for (const { name, opacity } of strengths) {
+      // The area is the path that isn't the line.
+      const area = canvas.getByTestId(name).querySelector('g > path:not([vector-effect])');
+
+      await expect(area && getComputedStyle(area).opacity).toBe(opacity);
+    }
+  }
 };
 
 const shapes = [

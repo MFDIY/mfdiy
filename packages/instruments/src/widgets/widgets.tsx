@@ -326,6 +326,7 @@ export const readoutManifest: WidgetManifest = {
     'readout.warning',
     'readout.critical',
     'readout.history',
+    'history.fill.tint',
     'readout.glow',
     'readout.zeros',
     'status.warning',
