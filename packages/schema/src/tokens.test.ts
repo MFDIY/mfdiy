@@ -23,8 +23,10 @@ describe('isValidTokenValue', () => {
     ['radius', '0'],
     ['glow', '1.5cqmin'],
     ['border.width', '.13cqmin'],
+    ['border.width', '1.cqmin'],
     ['label.tracking', '0.12em'],
     ['label.tracking', '-0.02em'],
+    ['label.tracking', '1.em'],
     ['font.text', 'Martian Mono'],
     ['font.numeric', 'JetBrains Mono'],
     ['label.case', 'uppercase'],
@@ -82,6 +84,11 @@ describe('units', () => {
     ['1px', undefined]
   ] as const)('reads %s as %s units', (value, units) => {
     expect(lengthToUnits(value)).toBe(units);
+  });
+
+  // Takes many seconds, and times out, if the pattern can split a run of digits in more than one way.
+  it('turns down a very long run of digits without slowing down', () => {
+    expect(lengthToUnits('9'.repeat(200_000))).toBeUndefined();
   });
 
   it.each([

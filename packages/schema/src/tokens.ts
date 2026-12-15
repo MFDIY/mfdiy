@@ -686,7 +686,7 @@ export function fontFamily(name: FontTokenName): string {
  */
 const UNSAFE_VALUE = /url\(|image\(|image-set\(|src\(|var\(|env\(|attr\(|expression\(|[;{}<>\\@]|\/\*|\*\//i;
 
-const NUMBER = String.raw`-?(?:\d+\.?\d*|\.\d+)`;
+const NUMBER = String.raw`-?(?:\d+(?:\.\d*)?|\.\d+)`;
 
 /**
  * Hex (themes/values.md): `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`. A colour other than the
@@ -695,7 +695,7 @@ const NUMBER = String.raw`-?(?:\d+\.?\d*|\.\d+)`;
 const HEX_COLOR_PATTERN = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
 /** Units only, never negative (ADR-0009): `0`, or `cqmin` measured against the screen. */
-const LENGTH_PATTERN = /^(?:0|(?:\d+\.?\d*|\.\d+)cqmin)$/;
+const LENGTH_PATTERN = /^(?:0|(?:\d+(?:\.\d*)?|\.\d+)cqmin)$/;
 
 /**
  * A length as the theme editor shows it: a plain number of units (themes/values.md), with no CSS
