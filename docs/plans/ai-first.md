@@ -331,8 +331,8 @@ with mechanism, which drifts.
   stopped at the look of its mark, as the `contributing` rule asks, with both options in a Compare
   story, its page waiting on the choice. Their
   diffs and transcripts were read against the rules and skills and nothing needed correcting, so no
-  task ran twice. One question the context can't answer: which browsers MFDIY supports, raised by the
-  bug's session. How they ran: an empty `CLAUDE_CONFIG_DIR` isn't signed in, so instead
+  task ran twice. One question the context can't answer, raised by the bug's session: which browsers
+  MFDIY supports (issue #132). How they ran: an empty `CLAUDE_CONFIG_DIR` isn't signed in, so instead
   `claude -p --setting-sources project --strict-mcp-config` with `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`
   (a first session listed what it had loaded, to check), in clones outside any folder with a
   `CLAUDE.md` above it, of a local bare repository standing in for GitHub, so nothing could be pushed.
