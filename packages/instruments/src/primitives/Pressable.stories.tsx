@@ -40,7 +40,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A label with an action: a button (0018). */
+/** A label with an action: a button (widgets/label.md). */
 export const Default = {} satisfies Story;
 
 /** A light with an action: a lit push-button, like in a cockpit. */
@@ -51,8 +51,8 @@ export const LitButton = {
 const speed = { digits: '212', fraction: '', sign: '', value: 212, zeros: '0' };
 
 /**
- * Every widget keeps a corner box, so one with an action lines up with one without (0018): the
- * first row has no actions.
+ * Every widget keeps a corner box, so one with an action lines up with one without
+ * (widgets/pressing.md): the first row has no actions.
  */
 export const AllWidgets: Story = {
   tags: ['!autodocs'],
@@ -149,7 +149,8 @@ const heldStates: { name: string; props: Partial<PressableProps> }[] = [
 
 /**
  * Every state held still (`frozen`, and a `ripple` held partway spread), as a specimen shows them
- * in the theme editor (0028): the answers and the waiting lights paused as they first appear.
+ * in the theme editor (themes/theme-editor.md): the answers and the waiting lights paused as they
+ * first appear.
  */
 export const Held: Story = {
   tags: ['!autodocs'],

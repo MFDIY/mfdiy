@@ -8,12 +8,12 @@ import { cherenkov } from '../theme/themes.js';
 import { cellVariables } from './cellVariables.js';
 
 /*
- * The screen widgets are shown on outside a page, in the theme editor (0028) and in the stories
- * (0021): the same everywhere, so a widget looks the same while a theme is made on a phone or a PC,
- * and in Storybook as in the theme editor. 40 px is about what a cell comes out as on average when a
- * new profile is seeded with roughly square cells, whatever the screen (0006): a 16:10 screen of
- * 1024 × 640 px with the default 24 × 16 grid; a unit, a thousandth of its shorter side (0022), is
- * 0.64 px.
+ * The screen widgets are shown on outside a page, in the theme editor (themes/theme-editor.md) and in
+ * the stories (widgets/sizing.md): the same everywhere, so a widget looks the same while a theme is
+ * made on a phone or a PC, and in Storybook as in the theme editor. 40 px is about what a cell comes
+ * out as on average when a new profile is seeded with roughly square cells, whatever the screen
+ * (builder/shapes-and-grids.md): a 16:10 screen of 1024 × 640 px with the default 24 × 16 grid; a
+ * unit, a thousandth of its shorter side (ADR-0009), is 0.64 px.
  */
 
 /** A cell of the reference screen's page, in pixels. */

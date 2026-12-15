@@ -5,9 +5,12 @@ import { ChoiceCards } from '@mfdiy/ui/components';
 import { useMemo } from 'react';
 
 export type ThemeFieldProps = {
-  /** A hint in a toggletip by the label (0022). */
+  /** A hint in a toggletip by the label (design/controls.md). */
   description?: string | undefined;
-  /** The theme worn while none is chosen here, e.g. the profile's on a page: its card is dashed (0027). */
+  /**
+   * The theme worn while none is chosen here, e.g. the profile's on a page: its card is dashed
+   * (themes/choosing-a-theme.md).
+   */
   impliedId?: string | undefined;
   /** A line under the label, such as where the theme comes from. */
   note?: ReactNode;
@@ -17,8 +20,8 @@ export type ThemeFieldProps = {
 };
 
 /**
- * A choice of theme, each shown by its preview (0027): for a profile, a page, or a new profile.
- * Offers every theme the player has, built-in ones first (`useThemeOptions`, 0028).
+ * A choice of theme, each shown by its preview (themes/choosing-a-theme.md): for a profile, a page,
+ * or a new profile. Offers every theme the player has, built-in ones first (`useThemeOptions`).
  */
 export function ThemeField({ description, impliedId, note, onChange, value }: ThemeFieldProps) {
   const options = useThemeOptions();

@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react';
 import { isSteadied, nextSteady, steadyWakeAt, type SteadyOptions, type SteadyState } from './steady.js';
 
 /**
- * The number to show for a fast-changing value, steadied as `options` ask (0018). With neither
- * setting on, it's the value itself. Thresholds are never judged on what this returns, only on the value.
+ * The number to show for a fast-changing value, steadied as `options` ask
+ * (widgets/steady-numbers.md). With neither setting on, it's the value itself. Thresholds are never
+ * judged on what this returns, only on the value.
  */
 export function useSteadyNumber(value: number | null, options: SteadyOptions): number | null {
   const { limit, perSecond, step } = options;

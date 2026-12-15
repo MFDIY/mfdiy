@@ -11,4 +11,7 @@ paths:
   where possible, with decision references; nothing else does. No comments on constants, refs, state,
   local functions or internal types, none explaining a small detail, and never one per tweak: put the
   reasoning in the commit message.
+- Cite the record that holds the decision (`ADR-0016`), or for what's agreed on a knowledge page, its
+  path in `docs/knowledge/` (`widgets/bar.md`), once per comment and without the heading, which may be
+  renamed. `npm run check:context` checks both.
 - `useEffect` is for synchronising with external systems only; derive values during render.

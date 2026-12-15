@@ -81,9 +81,9 @@ function useFittedLegend(text: string) {
 }
 
 /**
- * A widget's legend, such as a Light's (0018): as large as its frame allows, on two lines, then
- * smaller until its widest word fits. Fills a frame padded by `legendFramePadding`, and takes its
- * colour from it.
+ * A widget's legend, such as a Light's (widgets/labels-and-legends.md): as large as its frame allows,
+ * on two lines, then smaller until its widest word fits. Fills a frame padded by
+ * `legendFramePadding`, and takes its colour from it.
  */
 export function Legend({ align = 'center', text }: LegendProps) {
   const { area, legend, words } = useFittedLegend(text);

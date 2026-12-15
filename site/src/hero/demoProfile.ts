@@ -5,15 +5,15 @@ import { DEFAULT_SHAPE, DOCUMENT_SCHEMA_VERSION, pageSignalId, withDefaultThresh
 
 const recent = { seconds: 10 } as const;
 
-/** Steady numbers on every number, as a player would set them against the game's jitter (0018). */
+/** Steady numbers on every number, as a player would set them against the game's jitter (widgets/steady-numbers.md). */
 function steady(signal: string, steadyUpTo: number, rest: Omit<Binding, 'signal' | 'steadyUpTo'> = {}): Binding {
   return { signal, steadyUpTo, updatesPerSecond: 10, ...rest };
 }
 
 /**
- * The keys that show each page: a shared subgrid (0026), the same in the same place on every page,
- * a row across the bottom, each lit while its page is shown. Placed on the portrait grid's last
- * row, it covers the landscape grid's last row too.
+ * The keys that show each page: a shared subgrid (builder/shared-subgrids.md), the same in the same
+ * place on every page, a row across the bottom, each lit while its page is shown. Placed on the
+ * portrait grid's last row, it covers the landscape grid's last row too.
  */
 const pageKeys: SharedSubgrid = {
   id: 'page-keys',

@@ -36,8 +36,6 @@ Ask these in order and stop at the first yes.
   request, is in git. `CLAUDE.md` and rules never say "built", "done" or "on trial".
 - **A test, lint rule or type beats a sentence.** If code can enforce it, enforce it there and let the
   rule point at the check (as `tokenGraph.test.ts` does for tokens), or drop the rule.
-- The legacy records in `docs/decisions/` are redirects to the ADRs and pages that took them over:
-  cite those, never a legacy number (code still cites them until `docs/plans/ai-first.md` updates it).
 
 ## 2. Writing a rule
 

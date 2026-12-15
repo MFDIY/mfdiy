@@ -8,10 +8,12 @@ session, ours or a contributor's, starts aligned and needs less correcting. The 
 [ADR-0002](../adrs/ADR-0002-record-decisions-as-adrs-that-never-change-and-move-the.md) and
 [ADR-0003](../adrs/ADR-0003-land-every-change-through-a-pull-request.md).
 
+**Every session is done.** What's left is everyday work: issues on GitHub (ADR-0015), and the skills.
+
 ## Resuming
 
-Start a session with: **"Continue the AI-first plan in `docs/plans/ai-first.md`: start S*n*."** (the
-first session not done in the table below). The session then:
+How each session was run. Start one with: **"Continue the AI-first plan in `docs/plans/ai-first.md`:
+start S*n*."** (the first session not done in the table below). The session then:
 
 1. Fetches `origin/main` and works in a worktree (ADR-0003); one pull request per session.
 2. Reads this file, ADR-0001 to ADR-0003, and the skills the session uses.
@@ -58,7 +60,7 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S10     | Domain skills                                     | Done   |
 | S11     | Ready for contributors                            | Done   |
 | S12     | Sessions without memory                           | Done   |
-| S13     | Update citations and remove redirects             | Next   |
+| S13     | Update citations and remove redirects             | Done   |
 
 ### S1. The writing skills, then the first records
 
@@ -188,11 +190,11 @@ with mechanism, which drifts.
 
 ### S13. Update citations and remove redirects
 
-- [ ] A script lists every citation of a legacy record and suggests its target from the redirect
+- [x] A script lists every citation of a legacy record and suggests its target from the redirect
       tables and the file's area; Claude settles the ambiguous ones by reading the code.
-- [ ] No code or doc cites a legacy record; `check:context` now fails on one.
-- [ ] The redirects are deleted (git keeps them).
-- [ ] `docs/decisions/` and the legacy notes in the skills, `CLAUDE.md` and the indexes are gone.
+- [x] No code or doc cites a legacy record; `check:context` now fails on one.
+- [x] The redirects are deleted (git keeps them).
+- [x] `docs/decisions/` and the legacy notes in the skills, `CLAUDE.md` and the indexes are gone.
 
 ## Log
 
@@ -336,3 +338,14 @@ with mechanism, which drifts.
   `claude -p --setting-sources project --strict-mcp-config` with `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`
   (a first session listed what it had loaded, to check), in clones outside any folder with a
   `CLAUDE.md` above it, of a local bare repository standing in for GitHub, so nothing could be pushed.
+- **S13** (2026-12-15): a throwaway script listed 776 legacy citations in 258 files, each with its sentence
+  and the redirect row that fitted it best; its guess was wrong often enough for short sentences that
+  every target was settled by reading the sentence, the page and, where unclear, the code. A citation is
+  now the ADR that holds the decision, else the knowledge page by its path in `docs/knowledge/`
+  (`widgets/bar.md`), once per comment (the `code` rule): the full path turned twice as many one-line
+  comments into blocks. Comparing every changed file without its comments showed no code changed, only
+  test names and lint messages. `check:context` fails on a legacy number and on a cited page that
+  doesn't exist, but not in ADRs, which never change (three cite a legacy record), nor in plans. What a
+  legacy number became is in
+  [the redirects as they last stood](https://github.com/MFDIY/mfdiy/tree/45c9712/docs/decisions), each
+  linking its full text.

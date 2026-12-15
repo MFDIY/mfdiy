@@ -23,7 +23,7 @@ const sides = ['low', 'high'] as const;
 
 const levels = ['warning', 'critical'] as const;
 
-/** The levels of a binding's alerts that are switched on, as a widget gets them (0023). */
+/** The levels of a binding's alerts that are switched on, as a widget gets them (builder/connecting-data.md). */
 export function activeThresholds(settings: ThresholdSettings | undefined): Thresholds | undefined {
   const active: Thresholds = {};
 
@@ -46,7 +46,7 @@ export function activeThresholds(settings: ThresholdSettings | undefined): Thres
   return Object.keys(active).length > 0 ? active : undefined;
 }
 
-/** Alerts with these levels switched on, such as a signal's defaults (0023). */
+/** Alerts with these levels switched on, such as a signal's defaults (builder/connecting-data.md). */
 export function thresholdSettings(thresholds: Thresholds): ThresholdSettings {
   const settings: ThresholdSettings = {};
 
@@ -63,7 +63,7 @@ export function thresholdSettings(thresholds: Thresholds): ThresholdSettings {
   return settings;
 }
 
-/** A binding to a signal, starting from the signal's default alerts, switched on (0023). */
+/** A binding to a signal, starting from the signal's default alerts, switched on (builder/connecting-data.md). */
 export function bindingFor(signal: SignalDefinition): Binding {
   return signal.kind === 'number' && signal.thresholds
     ? { signal: signal.id, thresholds: thresholdSettings(signal.thresholds) }

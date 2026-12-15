@@ -17,16 +17,12 @@ out over WebSocket and forwards presses to the game as actions.
 | ------------------------------------------------------------- | ------------------------------------------------------ |
 | Musts and nevers, loaded for the files you touch              | `.claude/rules/`                                       |
 | Workflows: checking, recording, editing the context           | `.claude/skills/`                                      |
-| What's agreed about each part, which the code can't say       | [`docs/knowledge/`](docs/knowledge/README.md)          |
+| What's agreed, which code can't say: cited `widgets/bar.md`   | [`docs/knowledge/`](docs/knowledge/README.md)          |
 | Why: decisions, cited `ADR-0001`                              | [`docs/adrs/`](docs/adrs/README.md)                    |
-| Legacy decisions, cited `0018`: redirects to their new homes  | [`docs/decisions/`](docs/decisions/README.md)          |
 | What's next and what's waiting: issues, in release milestones | [GitHub issues](https://github.com/MFDIY/mfdiy/issues) |
 
 Read the decisions a task touches before designing or building. When Claude gets something wrong, fix
 the context that should have prevented it (the `edit-context` skill).
-
-The context is moving out of a much larger `CLAUDE.md` over the sessions planned in
-[`docs/plans/ai-first.md`](docs/plans/ai-first.md); to continue it, follow its "Resuming" section.
 
 ## Layout
 

@@ -27,8 +27,8 @@ One switch selects the option, and every other story and screen keeps what's bui
   segment gaps were compared this way, with `segmentGapLooks` and `SegmentGapLook` in `Bar.tsx` and
   a `styleVariants` in `Bar.css.ts`, all removed once one was chosen (`git show f23abf1`). The
   default is what's built now, or, for something new, your recommendation, so no baseline changes.
-- Mark each part temporary in its doc comment, with what it chooses and the record it concerns:
-  "How wide the gap between segments is, to compare (temporary, 0018)".
+- Mark each part temporary in its doc comment, with what it chooses and the page it concerns:
+  "How wide the gap between segments is, to compare (temporary, widgets/bar.md)".
 - **On an MFD, a look that is only a different value of a theme token needs no prop:** give each
   option its token values instead (every look on an MFD comes from its theme: the `principles`
   rule).

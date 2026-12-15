@@ -3,7 +3,8 @@ import { scaleSteps, type ScaleName, type ScaleTokenName } from '@mfdiy/schema';
 /*
  * Colour maths in OKLCH: the contrast and distance the built-in themes are checked against, and a
  * first sketch of the theme editor's seeding, which builds a scale from one pinned colour so
- * neighbouring steps stay clearly distinct (0022, 0028). Not part of the contract.
+ * neighbouring steps stay clearly distinct (themes/standard-themes.md, themes/theme-editor.md). Not
+ * part of the contract.
  */
 
 type Oklch = { c: number; h: number; l: number };

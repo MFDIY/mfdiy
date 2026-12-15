@@ -45,19 +45,19 @@ export type WidgetPropertiesProps = {
   /** Fires with a slot's section opened or closed; see `section`. */
   onSectionChange: (section: string | null) => void;
   onSelect: (id: string | null) => void;
-  /** Fires with the tab picked, which the editor keeps across selections (0023). */
+  /** Fires with the tab picked, which the editor keeps across selections (builder/properties-panel.md). */
   onTabChange: (tab: string) => void;
   page: Page;
-  /** The profile's pages, which a page button can show (0018). */
+  /** The profile's pages, which a page button can show (widgets/pressing.md). */
   pages: readonly PageChoice[];
-  /** A slot's open section, which the editor keeps across selections, as the tab (0023). */
+  /** A slot's open section, which the editor keeps across selections, as the tab (builder/connecting-data.md). */
   section: string | null;
-  /** The open tab; one the widget doesn't have opens Widget instead (0023). */
+  /** The open tab; one the widget doesn't have opens Widget instead (builder/properties-panel.md). */
   tab: string;
   widget: WidgetInstance;
 };
 
-/** A side task that replaces the properties for a moment (0008). */
+/** A side task that replaces the properties for a moment (builder/panels-and-sheets.md). */
 type Picking = { kind: 'action' } | { kind: 'signal'; input: string } | { kind: 'type' };
 
 const manifests = Object.values(widgetManifests).sort((a, b) => a.label.localeCompare(b.label));
@@ -66,7 +66,7 @@ const NO_ACTION = 'none';
 
 const PAGE_PREFIX = 'page:';
 
-/** The properties of one widget (0023), generated from its manifest. Key it by the widget's id. */
+/** The properties of one widget (ADR-0028), generated from its manifest. Key it by the widget's id. */
 export function WidgetProperties({
   catalogue,
   documentTokens,

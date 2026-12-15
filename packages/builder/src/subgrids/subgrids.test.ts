@@ -27,7 +27,7 @@ const corner: SharedSubgrid = {
   place: { area: { column: 21, row: 1, columnSpan: 4, rowSpan: 2 }, grid: { columns: 24, rows: 15 } }
 };
 
-describe('shared subgrids on the page (0026)', () => {
+describe('shared subgrids on the page (ADR-0030)', () => {
   const combined = withSubgridsOnPage(page, layout, [strip, corner]);
   const [combinedLayout] = combined.page.layouts;
 

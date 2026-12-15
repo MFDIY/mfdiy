@@ -8,8 +8,8 @@ export const DEFAULT_SOURCE: BridgeSource = 'simulator';
 
 /**
  * Starts the chosen telemetry source, or returns why it can't. The launcher in the Windows
- * download (0020) passes no `--source`, so the default can move to the game once its connection
- * exists, without a new launcher.
+ * download (bridge/windows-download.md) passes no `--source`, so the default can move to the game
+ * once its connection exists, without a new launcher.
  */
 export function createSource(
   kind: BridgeSource,

@@ -30,7 +30,7 @@ export type PaletteGroup = {
 export type PaletteFieldProps = {
   /** Shows a button that empties the field while it has a colour, e.g. to follow another again. */
   clearable?: boolean | undefined;
-  /** Explains the field: a hint in a toggletip by the label (0022). */
+  /** Explains the field: a hint in a toggletip by the label (design/controls.md). */
   description?: string | undefined;
   disabled?: boolean | undefined;
   /** The colours to pick from, in groups, such as a theme's scales. */
@@ -68,7 +68,7 @@ const triggerClass = designSystem({
   paddingRight: '2x'
 });
 
-/** A floating layer, so on the raised surface (0022), with the palette inset from its edge. */
+/** A floating layer, so on the raised surface (design/brand.md), with the palette inset from its edge. */
 const popupClass = [
   designSystem({
     backgroundColor: 'surface.raised',
@@ -86,11 +86,11 @@ const popupClass = [
 const OFFSET = 5;
 
 /**
- * A labelled colour picked from a palette, built on Base UI's Select (0003, 0028): no colour of its
- * own can be typed. Closed, it shows the colour and its name, or, while empty, what it would have
- * without one; open, the palette drops below it as a grid, the steps numbered across and a row per
- * group, the picked colour marked (the maintainer, 2026-12-03). Arrow keys move, typing
- * a name jumps to it. Clearable, a button beside it empties it. Controlled: the page owns the value.
+ * A labelled colour picked from a palette, built on Base UI's Select (ADR-0033, ADR-0013): no colour
+ * of its own can be typed. Closed, it shows the colour and its name, or, while empty, what it would
+ * have without one; open, the palette drops below it as a grid, the steps numbered across and a row
+ * per group, the picked colour marked (the maintainer, 2026-12-03). Arrow keys move, typing a name
+ * jumps to it. Clearable, a button beside it empties it. Controlled: the page owns the value.
  */
 export function PaletteField({
   clearable = false,

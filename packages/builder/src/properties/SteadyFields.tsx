@@ -26,9 +26,10 @@ function without(binding: Binding, key: 'steadyUpTo' | 'updatesPerSecond'): Bind
 }
 
 /**
- * A number binding's steady numbers and updates per second (0018): "Reduce jitter by" and "Max updates
- * per second", each a number with a switch in its label row, off until switched on and greyed out
- * while off. Reduce jitter by starts at the signal's own limit, or one step.
+ * A number binding's steady numbers and updates per second (widgets/steady-numbers.md): "Reduce
+ * jitter by" and "Max updates per second", each a number with a switch in its label row, off until
+ * switched on and greyed out while off. Reduce jitter by starts at the signal's own limit, or one
+ * step.
  */
 export function SteadyFields({ binding, input, merge, onBlur, onChange, signal }: SteadyFieldsProps) {
   const step = signal.max - signal.min <= 10 ? 0.1 : 1;

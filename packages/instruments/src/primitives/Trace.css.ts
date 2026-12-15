@@ -26,7 +26,7 @@ export const fill = style({
 
 /**
  * A colour a widget can ink a history's threshold bands in, with how much of it (0 to 1), so they
- * still show on a fill of their own colour: on a filled warning, the text on it (0018).
+ * still show on a fill of their own colour: on a filled warning, the text on it (widgets/history.md).
  */
 export const bandInk = createVar();
 

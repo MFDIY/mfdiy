@@ -1,8 +1,8 @@
 import type { PrimitiveTokenName } from '@mfdiy/schema';
 
 /**
- * `mfdiy`: the project's own theme, used by the builder interface and the marketing pages (0022).
- * It is the brand, so it never changes with the user's MFD theme. Dark only.
+ * `mfdiy`: the project's own theme, used by the builder interface and the marketing pages
+ * (design/brand.md). It is the brand, so it never changes with the user's MFD theme. Dark only.
  *
  * Panel white: the interface has no hue of its own. Warm white on near-black, and selection and
  * the primary action invert to solid white. Colour is kept for meaning (warning, critical) and for
@@ -61,7 +61,7 @@ export const mfdiy: Record<PrimitiveTokenName, string> = {
   'history.fill.tint': '35%',
   'light.fill': 'off',
   'warning.fill': 'off',
-  // MFD lengths, in units (0022); the interface has its own sizes, in pixels.
+  // MFD lengths, in units (ADR-0009); the interface has its own sizes, in pixels.
   gap: '1.5cqmin',
   padding: '0.12',
   radius: '0',

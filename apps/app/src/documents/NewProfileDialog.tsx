@@ -13,14 +13,15 @@ type NewProfileDialogProps = {
   onClose: () => void;
   /** Fires once the bridge has created the profile, with its id. */
   onDone: (id: string) => void;
-  /** Creates the profile in this shape, wearing this theme, or the default without one (0027). */
+  /** Creates the profile in this shape, wearing this theme, or the default without one (themes/choosing-a-theme.md). */
   onSubmit: (shape: Shape, theme: string | undefined) => Promise<DocumentOutcome>;
 };
 
 /**
- * Starts a new profile in two steps: its shape (0006), then its theme (0027), which can be skipped,
- * so players find themes from the start. Everything else, its name too, is set on the canvas
- * afterwards. Stays open with an explanation if the bridge refuses.
+ * Starts a new profile in two steps: its shape (ADR-0023), then its theme
+ * (themes/choosing-a-theme.md), which can be skipped, so players find themes from the start.
+ * Everything else, its name too, is set on the canvas afterwards. Stays open with an explanation if
+ * the bridge refuses.
  */
 export function NewProfileDialog({ onClose, onDone, onSubmit }: NewProfileDialogProps) {
   const [step, setStep] = useState<'shape' | 'theme'>('shape');

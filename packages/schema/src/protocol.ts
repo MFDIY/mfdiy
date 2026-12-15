@@ -52,8 +52,8 @@ export const HelloMessageSchema = v.object({
   protocol: v.number(),
   /**
    * Where other devices on the network can open the app, such as `http://192.168.1.20`, the
-   * likeliest first (0004). Empty when the gaming PC isn't on a network. Optional, so a bridge
-   * that doesn't send it still reaches the protocol check.
+   * likeliest first (bridge/running-the-bridge.md). Empty when the gaming PC isn't on a network.
+   * Optional, so a bridge that doesn't send it still reaches the protocol check.
    */
   addresses: v.optional(v.pipe(v.array(v.pipe(v.string(), v.url())), v.maxLength(16)), []),
   game: GameInfoSchema,
@@ -105,7 +105,7 @@ export const DocumentMissingMessageSchema = v.object({
 
 /**
  * Every theme of the player's own, in full, as every device needs them to show the profiles that
- * wear them (0027, 0028). Sent on connect and whenever any of them changes.
+ * wear them (themes/theme-library.md). Sent on connect and whenever any of them changes.
  */
 export const ThemesMessageSchema = v.object({
   type: v.literal('themes'),
@@ -160,7 +160,7 @@ export const CreateDocumentMessageSchema = v.object({
   type: v.literal('document-create'),
   requestId: RequestIdSchema,
   document: MfdDocumentSchema,
-  /** The player's themes for it (0027). */
+  /** The player's themes for it (ADR-0012). */
   themes: v.optional(ProfileThemesSchema)
 });
 
@@ -171,7 +171,7 @@ export const SaveDocumentMessageSchema = v.object({
   /** The revision the changes were made to. */
   revision: RevisionSchema,
   document: MfdDocumentSchema,
-  /** The player's themes for it, saved with it (0027); none if left out. */
+  /** The player's themes for it, saved with it (ADR-0012); none if left out. */
   themes: v.optional(ProfileThemesSchema)
 });
 
@@ -232,7 +232,7 @@ export const DeleteThemeMessageSchema = v.object({
   revision: RevisionSchema
 });
 
-/** Requests about the player's own themes (0028). Duplicating one is creating a copy. */
+/** Requests about the player's own themes (themes/theme-library.md). Duplicating one is creating a copy. */
 export const ThemeRequestSchema = v.variant('type', [
   CreateThemeMessageSchema,
   SaveThemeMessageSchema,

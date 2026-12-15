@@ -9,7 +9,7 @@ import { Typing, useTyping } from './fields.js';
 export type SubgridPropertiesProps = {
   entered: boolean;
   onChange: (subgrid: SharedSubgrid, merge?: string) => void;
-  /** Adds a copy of it beside it, as a widget's Duplicate does (0023). */
+  /** Adds a copy of it beside it, as a widget's Duplicate does (builder/arranging-widgets.md). */
   onDuplicate?: (() => void) | undefined;
   onEnter?: (() => void) | undefined;
   onExit?: (() => void) | undefined;
@@ -18,9 +18,9 @@ export type SubgridPropertiesProps = {
 };
 
 /**
- * A shared subgrid's properties (0026): Duplicate and Remove in the header, as a widget's (0023), its
- * columns × rows, and Edit subgrid to enter it, or Exit subgrid while it's entered and nothing in it
- * is selected.
+ * A shared subgrid's properties (builder/shared-subgrids.md): Duplicate and Remove in the header, as
+ * a widget's (builder/properties-panel.md), its columns × rows, and Edit subgrid to enter it, or Exit
+ * subgrid while it's entered and nothing in it is selected.
  */
 export function SubgridProperties({
   entered,

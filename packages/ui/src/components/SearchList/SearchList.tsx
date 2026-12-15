@@ -79,8 +79,8 @@ const QUERY_REASONS = new Set(['input-change', 'input-clear', 'clear-press', 'es
 
 /**
  * A search field over a list it controls with the arrow keys and Enter: an always-open list, not a
- * popup. Built on Base UI's Autocomplete (0003). It never filters by itself; the owner searches and
- * passes in what to show, so one search can cover several kinds of things.
+ * popup. Built on Base UI's Autocomplete (ADR-0033). It never filters by itself; the owner searches
+ * and passes in what to show, so one search can cover several kinds of things.
  */
 export function SearchList({
   back,

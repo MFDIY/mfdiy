@@ -8,18 +8,18 @@ import { pressHandlers } from './pressHandlers.js';
 
 export const pressStatuses = ['idle', 'pending', 'ok', 'failed'] as const;
 
-/** Where the last press stands: waiting for the game, accepted, or refused (0018). */
+/** Where the last press stands: waiting for the game, accepted, or refused (widgets/pressing.md). */
 export type PressStatus = (typeof pressStatuses)[number];
 
 export type PressableProps = {
   children: ReactNode;
-  /** Announces a widget whose page is shown; it looks no different, as that's a signal of its own (0018). */
+  /** Announces a widget whose page is shown; it looks no different, as that's a signal of its own (ADR-0017). */
   current?: boolean | undefined;
   /** The action can't be used: its corners hide, and pressing it shows it refused, without sending it. */
   disabled?: boolean | undefined;
   /**
    * Holds what it shows still, the game's answer and the waiting lights paused at their start, so a
-   * specimen shows each state as it first appears (the theme editor, 0028).
+   * specimen shows each state as it first appears (the theme editor, themes/theme-editor.md).
    */
   frozen?: boolean | undefined;
   /** Names it for assistive technology, where its content doesn't, such as a Light's legend (its `role="status"` hides it). */
@@ -27,8 +27,8 @@ export type PressableProps = {
   onPress: () => void;
   /**
    * A tap's ripple held still, partway spread, from this point: shares of the widget's width and
-   * height from its top left corner. For a specimen (the theme editor, 0028); shown with reduced
-   * motion too, as it doesn't move.
+   * height from its top left corner. For a specimen (the theme editor, themes/theme-editor.md); shown
+   * with reduced motion too, as it doesn't move.
    */
   ripple?: { x: number; y: number } | undefined;
   status?: PressStatus | undefined;
@@ -37,10 +37,10 @@ export type PressableProps = {
 const rims = { failed: 'refused', idle: undefined, ok: 'accepted', pending: 'pending' } as const;
 
 /**
- * Makes any widget pressable: it fires on touch (0010) and shows, with corners in the corner box
- * around the widget, that it can be pressed (0018). A tap ripples from the touch point, inside the
- * widget (0022); a rim in the corner box then shows the game's answer. It has no hover or pressed
- * look, since the MFD is used by touch. Widgets without an action keep the same room in a
+ * Makes any widget pressable: it fires on touch (ADR-0039) and shows, with corners in the corner box
+ * around the widget, that it can be pressed (widgets/pressing.md). A tap ripples from the touch
+ * point, inside the widget; a rim in the corner box then shows the game's answer. It has no hover or
+ * pressed look, since the MFD is used by touch. Widgets without an action keep the same room in a
  * `CornerBox`, so the two line up.
  */
 export function Pressable({

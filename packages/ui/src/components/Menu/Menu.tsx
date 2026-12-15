@@ -13,7 +13,7 @@ import { Text } from '../Text/Text.js';
 
 import * as styles from './Menu.css.js';
 
-/** A floating layer, so on the raised surface (0022). */
+/** A floating layer, so on the raised surface (design/brand.md). */
 const popupClass = designSystem({
   backgroundColor: 'surface.raised',
   borderColor: 'line.strong',
@@ -62,7 +62,7 @@ export type MenuProps = {
 };
 
 /**
- * A list of actions that opens from a control, built on Base UI's Menu (0003): arrow keys move,
+ * A list of actions that opens from a control, built on Base UI's Menu (ADR-0033): arrow keys move,
  * Enter chooses, typing jumps to an item, Escape closes. A menu longer than the room beside its
  * trigger scrolls inside itself, so the page never does.
  */

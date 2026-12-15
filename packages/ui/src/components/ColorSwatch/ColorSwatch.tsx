@@ -54,13 +54,14 @@ export type ColorSwatchProps = {
   label: string;
   /** Fires with the picked colour, as `#rrggbb`, keeping the alpha the value had. */
   onChange: (value: string) => void;
-  /** A hex colour (0022). Anything else shows black. */
+  /** A hex colour (themes/values.md). Anything else shows black. */
   value: string;
 };
 
 /**
- * A square of a colour that opens the browser's colour picker (0028). The picker has no alpha, so a
- * colour with one keeps it. Fills the width it's given, at the control height, unless `attached`.
+ * A square of a colour that opens the browser's colour picker (themes/theme-editor.md). The picker
+ * has no alpha, so a colour with one keeps it. Fills the width it's given, at the control height,
+ * unless `attached`.
  */
 export function ColorSwatch({ attached = false, disabled = false, label, onChange, value }: ColorSwatchProps) {
   function handleChange(event: ChangeEvent<HTMLInputElement>) {

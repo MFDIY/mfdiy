@@ -11,10 +11,13 @@ import { bloom, cells, critical, glow, transition, warned } from './styleHelpers
 /** How many characters the value is sized for, so it fills the width without changing size as it changes. */
 export const characters = createVar();
 
-/** The colour at warning of the value, zeros, label, unit and outline: `readout.warning`, or `readout.critical` while it winks (0018). */
+/**
+ * The colour at warning of the value, zeros, label, unit and outline: `readout.warning`, or
+ * `readout.critical` while it winks (widgets/alerts.md).
+ */
 const alarm = createVar();
 
-/** How much the readout fills at warning: by `warning.fill`, and never while critical winks (0018). */
+/** How much the readout fills at warning: by `warning.fill`, and never while critical winks (widgets/alerts.md). */
 const fillShare = createVar();
 
 const filled = `calc(${fillShare} * 100%)`;
@@ -130,7 +133,10 @@ globalStyle(`${readout}[data-state="warning"] ${surface} .${traceFill}`, {
 /** On a critical readout's red, the whole surface takes the readout's text colour, as red on red can't be seen. */
 globalStyle(`${readout}${critical} ${surface} *`, { color: 'inherit' });
 
-/** A critical readout shows only its history's line, never an area that would dim its red (0018); it fades, as a wink can. */
+/**
+ * A critical readout shows only its history's line, never an area that would dim its red
+ * (widgets/history.md); it fades, as a wink can.
+ */
 globalStyle(`${readout}${critical} ${surface} .${traceFill}`, { opacity: 0 });
 
 export const label = style({
@@ -175,7 +181,7 @@ export const value = style({
   }
 });
 
-/** Under warning and critical, leading zeros take the value's colour, dimmed (0022). */
+/** Under warning and critical, leading zeros take the value's colour, dimmed (design/numbers.md). */
 globalStyle(`${readout}:is([data-state="warning"], [data-state="critical"]) ${zeros}`, {
   color: 'inherit',
   opacity: 0.5

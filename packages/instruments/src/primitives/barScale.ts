@@ -9,7 +9,7 @@ export type BarZone = { from: number; state: 'critical' | 'warning'; to: number 
 
 /**
  * Where a value falls along a bar, from 0 (where it starts: bottom or left) to 1 (top or right); values
- * beyond the scale stay at its ends. A reversed bar runs its scale the other way (0018).
+ * beyond the scale stay at its ends. A reversed bar runs its scale the other way (widgets/bar.md).
  */
 export function barScale(min: number, max: number, reversed = false): (value: number) => number {
   const span = max - min || 1;

@@ -43,7 +43,7 @@ export type ChoiceCardsItem = {
 };
 
 export type ChoiceCardsProps = {
-  /** Explains the field: a hint in a toggletip by the label (0022). */
+  /** Explains the field: a hint in a toggletip by the label (design/controls.md). */
   description?: string | undefined;
   /** The choice in effect while none is made, such as one inherited from elsewhere: its card is dashed. */
   impliedValue?: string | undefined;
@@ -59,7 +59,7 @@ export type ChoiceCardsProps = {
 
 /**
  * A labelled choice of one from options that are best seen, such as themes: a card each, showing
- * its preview over its name, as many to a row as fit. Built on Base UI's RadioGroup (0003), so
+ * its preview over its name, as many to a row as fit. Built on Base UI's RadioGroup (ADR-0033), so
  * arrow keys move the choice. Controlled: the page owns the value.
  */
 export function ChoiceCards({ description, impliedValue, items, label, note, onChange, value }: ChoiceCardsProps) {

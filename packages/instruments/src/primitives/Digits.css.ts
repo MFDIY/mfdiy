@@ -10,7 +10,7 @@ import { TRANSITION } from './styleHelpers.js';
 /** The colour of leading zeros, set by the widget showing the digits (`readout.zeros`, `bar.zeros`). */
 export const zerosColor = createVar();
 
-/** Leading zeros, dimmer than the digits that count (0022). */
+/** Leading zeros, dimmer than the digits that count (design/numbers.md). */
 export const zeros = style({
   color: fallbackVar(zerosColor, token('zeros'))
 });
@@ -88,9 +88,10 @@ const blurOpacity = (opacities: Record<0 | BlurLevel, number>) =>
 export const blurredOpacity = blurOpacity({ 0: 0, 1: 0.5, 2: 0.8, 3: 1 });
 
 /**
- * A number's decimals, in place of a decimal separator (0018): smaller, by `FRACTION_SCALE`, on the
- * whole digits' baseline. Lines set solid align at the bottom, where a smaller digit's baseline sits
- * lower, so they're lifted by the difference, from the numbers font's baseline depth.
+ * A number's decimals, in place of a decimal separator (widgets/digits.md): smaller, by
+ * `FRACTION_SCALE`, on the whole digits' baseline. Lines set solid align at the bottom, where a
+ * smaller digit's baseline sits lower, so they're lifted by the difference, from the numbers font's
+ * baseline depth.
  */
 export const fraction = style({
   alignSelf: 'flex-end',

@@ -59,7 +59,10 @@ const pageWithUnknown: Page = blankLayout
   ? addWidget(blankPage, blankLayout, { id: 'radar', type: 'radar' }, { column: 3, row: 3, columnSpan: 6, rowSpan: 4 })
   : blankPage;
 
-/** A strip along the bottom of the page with two page buttons, as starter profiles have (0026). */
+/**
+ * A strip along the bottom of the page with two page buttons, as starter profiles have
+ * (builder/shared-subgrids.md).
+ */
 const strip: SharedSubgrid = {
   areas: {
     'show-flight': { column: 1, row: 1, columnSpan: 4, rowSpan: 2 },
@@ -74,7 +77,7 @@ const strip: SharedSubgrid = {
   ]
 };
 
-/** A page whose bar reaches under the strip: overlap, in red (0026). */
+/** A page whose bar reaches under the strip: overlap, in red (builder/shared-subgrids.md). */
 const pageUnderStrip: Page = blankLayout
   ? addWidget(
       blankPage,
@@ -84,7 +87,7 @@ const pageUnderStrip: Page = blankLayout
     )
   : blankPage;
 
-/** A fuel bar copied from a page of 12 × 8 cells, to paste on a page of another size (0006). */
+/** A fuel bar copied from a page of 12 × 8 cells, to paste on a page of another size (builder/arranging-widgets.md). */
 const copiedBar: CopiedWidget = {
   area: { column: 2, row: 2, columnSpan: 3, rowSpan: 2 },
   grid: { columns: 12, rows: 8 },
@@ -101,16 +104,16 @@ function shortcut(key: string) {
 
 type DemoProps = {
   catalogue: Catalogue;
-  /** The widget or shared subgrid copied before the story starts (0006). */
+  /** The widget or shared subgrid copied before the story starts (builder/arranging-widgets.md). */
   copied?: Copied | null | undefined;
-  /** The shared subgrid entered, if any (0026). */
+  /** The shared subgrid entered, if any (builder/shared-subgrids.md). */
   enteredSubgridId?: string | null | undefined;
   focusPageName?: boolean | undefined;
   page?: Page | undefined;
-  /** At a phone's width, where the panels are sheets (0008). */
+  /** At a phone's width, where the panels are sheets (builder/panels-and-sheets.md). */
   phone?: boolean | undefined;
   selectedId?: string | null | undefined;
-  /** The profile's shared subgrids (0026). */
+  /** The profile's shared subgrids (ADR-0030). */
   subgrids?: SharedSubgrid[] | undefined;
   themeName: string;
 };
@@ -225,8 +228,8 @@ async function gridOf(canvasElement: HTMLElement) {
 }
 
 /**
- * Every widget starts at the same size (0006), so the spot marked for the new widget doesn't grow
- * while one is highlighted in the library.
+ * Every widget starts at the same size (builder/arranging-widgets.md), so the spot marked for the new
+ * widget doesn't grow while one is highlighted in the library.
  */
 export const MarkedCellWithBarHighlighted: Story = {
   tags: ['!dev'],
@@ -240,7 +243,10 @@ export const MarkedCellWithBarHighlighted: Story = {
   }
 };
 
-/** Mark a cell and pick a widget: it's added there, opens on Widget, and its slot's tab asks what it shows (0023). */
+/**
+ * Mark a cell and pick a widget: it's added there, opens on Widget, and its slot's tab asks what it
+ * shows (builder/connecting-data.md).
+ */
 export const AddByMarkingACell: Story = {
   tags: ['!dev', '!visual'],
   play: async ({ canvasElement, userEvent }) => {
@@ -302,7 +308,10 @@ export const SearchFindsWidgets: Story = {
   }
 };
 
-/** Clicking the white space around the page lets go of the selected widget, as anywhere else (0024). */
+/**
+ * Clicking the white space around the page lets go of the selected widget, as anywhere else
+ * (builder/pan-and-zoom.md).
+ */
 export const DeselectingOutsideThePage: Story = {
   tags: ['!dev', '!visual'],
   args: { page: pageWithBar, selectedId: 'fuel' },
@@ -330,7 +339,10 @@ export const DeselectingOutsideThePage: Story = {
   }
 };
 
-/** On a phone, the properties sheet never leaves: with nothing to edit, it peeks with its title (0008). */
+/**
+ * On a phone, the properties sheet never leaves: with nothing to edit, it peeks with its title
+ * (builder/panels-and-sheets.md).
+ */
 export const PhonePeeking: Story = {
   args: { page: pageWithBar, phone: true }
 };
@@ -361,7 +373,7 @@ export const PhoneEditing: Story = {
   }
 };
 
-/** Choosing a widget's data on a phone stacks a modal sheet on the properties (0008). */
+/** Choosing a widget's data on a phone stacks a modal sheet on the properties (builder/panels-and-sheets.md). */
 export const PhonePickingData: Story = {
   args: { page: pageWithBar, phone: true, selectedId: 'fuel' },
   play: async ({ userEvent }) => {
@@ -377,7 +389,10 @@ export const PhonePickingData: Story = {
   }
 };
 
-/** A page just duplicated, on a phone: its properties open half-way, with the name ready to rename (0023). */
+/**
+ * A page just duplicated, on a phone: its properties open half-way, with the name ready to rename
+ * (builder/properties-panel.md).
+ */
 export const PhonePageJustDuplicated: Story = {
   args: { focusPageName: true, page: { ...pageWithBar, name: 'Page 1 (clone)' }, phone: true },
   play: async () => {
@@ -392,7 +407,10 @@ function blurActive() {
   }
 }
 
-/** Pressing the label above the page shows the profile's settings: its name, its shape, and what displays do with it (0006). */
+/**
+ * Pressing the label above the page shows the profile's settings: its name, its shape, and what
+ * displays do with it (builder/shapes-and-grids.md).
+ */
 export const ShowingProfileSettings: Story = {
   play: async ({ canvasElement, userEvent }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: /^Demo · Page 1/ }));
@@ -401,7 +419,7 @@ export const ShowingProfileSettings: Story = {
   }
 };
 
-/** A new shape reshapes the page, and its grid stays as it is: the cells stretch (0006). */
+/** A new shape reshapes the page, and its grid stays as it is: the cells stretch (builder/shapes-and-grids.md). */
 export const ReshapingTheProfile: Story = {
   tags: ['!dev'],
   play: async ({ canvasElement, userEvent }) => {
@@ -441,28 +459,31 @@ function coverOf(canvasElement: HTMLElement) {
   return { cover, coords: { clientX: left + 20, clientY: top + 20 } };
 }
 
-/** A shared subgrid on the page: one widget, its contents under a neutral hatching (0026). */
+/** A shared subgrid on the page: one widget, its contents under a neutral hatching (builder/shared-subgrids.md). */
 export const SharedSubgridOnThePage: Story = { args: { page: pageWithBar, subgrids: [strip] } };
 
-/** A page's widget under a shared subgrid is overlap, in red, as between widgets (0026). */
+/** A page's widget under a shared subgrid is overlap, in red, as between widgets (builder/shared-subgrids.md). */
 export const SharedSubgridOverlap: Story = { args: { page: pageUnderStrip, subgrids: [strip] } };
 
-/** Selected, its properties show its columns × rows and Edit subgrid (0026). */
+/** Selected, its properties show its columns × rows and Edit subgrid (builder/shared-subgrids.md). */
 export const SharedSubgridSelected: Story = {
   args: { page: pageWithBar, selectedId: 'shared-subgrid:subgrid-1', subgrids: [strip] }
 };
 
-/** Entered: the hatching covers the page with the subgrid cut out, and its widgets can be edited (0026). */
+/**
+ * Entered: the hatching covers the page with the subgrid cut out, and its widgets can be edited
+ * (builder/shared-subgrids.md).
+ */
 export const InsideASharedSubgrid: Story = {
   args: { enteredSubgridId: 'subgrid-1', page: pageUnderStrip, subgrids: [strip] }
 };
 
-/** Inside, a widget's properties are as on a page; the panel follows one level down (0026). */
+/** Inside, a widget's properties are as on a page; the panel follows one level down (builder/shared-subgrids.md). */
 export const InsideASharedSubgridEditingAWidget: Story = {
   args: { enteredSubgridId: 'subgrid-1', page: pageWithBar, selectedId: 'show-combat', subgrids: [strip] }
 };
 
-/** Added from the library like any widget: empty, and selected (0026). */
+/** Added from the library like any widget: empty, and selected (builder/shared-subgrids.md). */
 export const AddingASharedSubgrid: Story = {
   tags: ['!dev', '!visual'],
   args: { page: pageWithBar },
@@ -489,7 +510,7 @@ function doublePress(target: HTMLElement, coords: { clientX: number; clientY: nu
   ];
 }
 
-/** Double-tapping a shared subgrid enters it (0026). */
+/** Double-tapping a shared subgrid enters it (builder/shared-subgrids.md). */
 export const DoubleTapToEnter: Story = {
   tags: ['!dev', '!visual'],
   args: { page: pageWithBar, subgrids: [strip] },
@@ -502,7 +523,7 @@ export const DoubleTapToEnter: Story = {
   }
 };
 
-/** Inside, a single tap on the hatching stays inside; a double tap leaves (0026). */
+/** Inside, a single tap on the hatching stays inside; a double tap leaves (builder/shared-subgrids.md). */
 export const DoubleTapToLeave: Story = {
   tags: ['!dev', '!visual'],
   args: { page: pageWithBar, selectedId: 'shared-subgrid:subgrid-1', subgrids: [strip] },
@@ -524,7 +545,10 @@ export const DoubleTapToLeave: Story = {
   }
 };
 
-/** Inside, the first press on the hatching only lets go of the selected widget; Escape leaves (0026). */
+/**
+ * Inside, the first press on the hatching only lets go of the selected widget; Escape leaves
+ * (builder/shared-subgrids.md).
+ */
 export const LeavingWithASelection: Story = {
   tags: ['!dev', '!visual'],
   args: { enteredSubgridId: 'subgrid-1', page: pageWithBar, selectedId: 'show-combat', subgrids: [strip] },
@@ -543,7 +567,10 @@ export const LeavingWithASelection: Story = {
   }
 };
 
-/** Pasted on a grid of another size, a copy covers the same share of it, and is selected (0006). */
+/**
+ * Pasted on a grid of another size, a copy covers the same share of it, and is selected
+ * (builder/arranging-widgets.md).
+ */
 export const PastedOntoAnotherGrid: Story = {
   tags: ['!dev'],
   args: { copied: copiedBar },
@@ -556,7 +583,10 @@ export const PastedOntoAnotherGrid: Story = {
   }
 };
 
-/** Copying the selected widget and pasting it puts a copy on top of it, in the same cells (0006). */
+/**
+ * Copying the selected widget and pasting it puts a copy on top of it, in the same cells
+ * (builder/arranging-widgets.md).
+ */
 export const CopyAndPaste: Story = {
   tags: ['!dev', '!visual'],
   args: { page: pageWithBar, selectedId: 'fuel' },
@@ -575,7 +605,10 @@ export const CopyAndPaste: Story = {
   }
 };
 
-/** A shared subgrid is copied too, with its widgets, and pasted on top of itself: on every page, where it was (0006). */
+/**
+ * A shared subgrid is copied too, with its widgets, and pasted on top of itself: on every page, where
+ * it was (builder/arranging-widgets.md).
+ */
 export const CopyAndPasteASharedSubgrid: Story = {
   tags: ['!dev', '!visual'],
   args: { page: pageWithBar, selectedId: 'shared-subgrid:subgrid-1', subgrids: [strip] },
@@ -591,7 +624,7 @@ export const CopyAndPasteASharedSubgrid: Story = {
   }
 };
 
-/** Shared subgrids don't nest: inside one, a shared subgrid isn't pasted (0026). */
+/** Shared subgrids don't nest: inside one, a shared subgrid isn't pasted (ADR-0030). */
 export const NoSharedSubgridInsideAnother: Story = {
   tags: ['!dev', '!visual'],
   args: {
@@ -609,7 +642,10 @@ export const NoSharedSubgridInsideAnother: Story = {
   }
 };
 
-/** Duplicate, in its properties as a widget's (0023), adds a copy in the nearest free spot, selected. */
+/**
+ * Duplicate, in its properties as a widget's (builder/arranging-widgets.md), adds a copy in the
+ * nearest free spot, selected.
+ */
 export const DuplicatingASharedSubgrid: Story = {
   tags: ['!dev'],
   args: { page: pageWithBar, selectedId: 'shared-subgrid:subgrid-1', subgrids: [strip] },
@@ -623,7 +659,10 @@ export const DuplicatingASharedSubgrid: Story = {
   }
 };
 
-/** Inside a shared subgrid, Paste adds the copy to the subgrid, not to the page around it (0006, 0026). */
+/**
+ * Inside a shared subgrid, Paste adds the copy to the subgrid, not to the page around it
+ * (builder/arranging-widgets.md).
+ */
 export const PastedIntoASharedSubgrid: Story = {
   tags: ['!dev', '!visual'],
   args: { copied: copiedBar, enteredSubgridId: 'subgrid-1', page: pageWithBar, subgrids: [strip] },
@@ -650,7 +689,7 @@ export const ShortcutsLeaveTextFieldsAlone: Story = {
   }
 };
 
-/** A widget of an unknown type has properties too, so it can be removed (0023). */
+/** A widget of an unknown type has properties too, so it can be removed (builder/properties-panel.md). */
 export const UnknownWidgetSelected: Story = { args: { page: pageWithUnknown, selectedId: 'radar' } };
 
 /** Delete removes the selected widget, as its properties' Remove does. */
@@ -664,7 +703,7 @@ export const DeleteRemovesTheSelection: Story = {
   }
 };
 
-/** Backspace does the same, also for a shared subgrid (0026). */
+/** Backspace does the same, also for a shared subgrid (builder/arranging-widgets.md). */
 export const BackspaceRemovesASharedSubgrid: Story = {
   tags: ['!dev', '!visual'],
   args: { page: pageWithBar, selectedId: 'shared-subgrid:subgrid-1', subgrids: [strip] },

@@ -34,7 +34,10 @@ function byGroup(items: readonly PickItem[]): SearchListGroup[] {
   return [...groups].map(([label, inGroup]) => ({ label, items: inGroup }));
 }
 
-/** A searchable list for a side task in the panel (0008), with Back to return to the properties. */
+/**
+ * A searchable list for a side task in the panel (builder/panels-and-sheets.md), with Back to return
+ * to the properties.
+ */
 export function PickList({ back, emptyText, items, label, onBack, onPick }: PickListProps) {
   const [query, setQuery] = useState('');
   const sidebar = usePanelForm() === 'sidebars';

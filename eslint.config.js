@@ -84,7 +84,7 @@ export default [
             {
               group: ['@base-ui/*', 'sonner'],
               message:
-                'Only packages/ui uses Base UI and sonner, wrapped in its own components. Use those from @mfdiy/ui (0003).'
+                'Only packages/ui uses Base UI and sonner, wrapped in its own components. Use those from @mfdiy/ui (ADR-0033).'
             }
           ]
         }
@@ -183,7 +183,7 @@ export default [
   },
 
   {
-    name: 'Base UI lives behind packages/ui (0003)',
+    name: 'Base UI lives behind packages/ui (ADR-0033)',
     files: ['packages/ui/**'],
     rules: {
       'no-restricted-imports': ['error', { patterns: [{ group: ['**/index.js'] }] }]

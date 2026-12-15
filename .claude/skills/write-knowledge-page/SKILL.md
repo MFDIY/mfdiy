@@ -49,8 +49,6 @@ to the code, or turn it into a test or a code comment beside it.
   decided (a new option, a fixed edge case) only updates the page.
 - **Read the code the page covers**, so it describes what is built rather than what was planned. When
   the two disagree, say so to the person instead of picking one.
-- A legacy record in `docs/decisions/` is a redirect: its full text, one link away, is a source for
-  what was settled; `write-adr`'s `references/legacy-redirect.md` says how a record was moved.
 
 ## 4. The shape
 
@@ -80,8 +78,8 @@ One paragraph: what it is, what it's for, and where to see it (`Primitives/Bar` 
 - **`decisions`**: the ADRs behind the page.
 - **How it works**: the agreed behaviour, its guards and its design, never mechanism (above).
   Everything here is settled: it changes only with a code owner, in a PR that updates this page. Group
-  it under `###` headings by sub-topic. Other pages and the legacy redirects link to these headings:
-  renaming or removing one means fixing every link to it (`npm run check:context` lists them).
+  it under `###` headings by sub-topic. Other pages link to these headings, and code cites the page by its path:
+  renaming or removing either means fixing every link and citation (`npm run check:context` lists them).
 - **On trial**: built, but not yet confirmed by the maintainer (on a real device, by feel). Say what
   would confirm it. List only what a source says is waiting; never add a check of your own.
 - **Open**: what isn't decided: questions, and wants agreed but not yet designed. Link an issue when

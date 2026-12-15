@@ -10,14 +10,14 @@ export type BuiltInThemeDialogProps = {
   onClose: () => void;
   /** Starts a theme of the player's own as a copy of this one. */
   onDuplicate: () => void;
-  /** Starts a new theme from a seed instead (0028). */
+  /** Starts a new theme from a seed instead (themes/theme-library.md). */
   onNew: () => void;
 };
 
 /**
- * What choosing a standard theme leads to (0028, 0025): standard themes can't be changed, so there's
- * always one to fall back to; it can be duplicated as a starting point instead, or a new theme
- * started.
+ * What choosing a standard theme leads to (themes/theme-library.md): standard themes can't be
+ * changed, so there's always one to fall back to; it can be duplicated as a starting point instead,
+ * or a new theme started.
  */
 export function BuiltInThemeDialog({
   busy = false,

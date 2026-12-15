@@ -39,10 +39,10 @@ function tick() {
 
 /**
  * Blinks a critical widget on the clock every blinking widget shares, from now until the returned
- * function stops it, by setting `data-wink` on it while it winks (0018). How it blinks comes from
- * the element's `blinkOn` and `blinkFade`, read again at every change, so a new theme takes over.
- * `still`, with reduced motion, it never blinks: it stays red, or shows the wink if it's on for no
- * steps, as it then never lights up.
+ * function stops it, by setting `data-wink` on it while it winks (widgets/alerts.md). How it blinks
+ * comes from the element's `blinkOn` and `blinkFade`, read again at every change, so a new theme
+ * takes over. `still`, with reduced motion, it never blinks: it stays red, or shows the wink if it's
+ * on for no steps, as it then never lights up.
  */
 export function joinBlink(element: HTMLElement, still = false): () => void {
   const blinker = { element, since: performance.now(), still };

@@ -6,11 +6,12 @@ import { TokenValuesSchema } from './tokens.js';
 
 /**
  * An MFD document: what the builder edits and the display renders. This is a first draft;
- * expect it to grow (transforms, groups, the edge-button rail). Layout rules: docs/decisions/0006.
+ * expect it to grow (transforms, groups, the edge-button rail). Layout rules:
+ * builder/shapes-and-grids.md.
  */
 export const DOCUMENT_SCHEMA_VERSION = 3;
 
-/** Placement on the page grid, in cells. Relative units only (see docs/decisions/0001). */
+/** Placement on the page grid, in cells. Relative units only (ADR-0021). */
 export const AreaSchema = v.object({
   column: v.pipe(v.number(), v.integer(), v.minValue(1)),
   row: v.pipe(v.number(), v.integer(), v.minValue(1)),
@@ -20,15 +21,15 @@ export const AreaSchema = v.object({
 
 export type Area = v.InferOutput<typeof AreaSchema>;
 
-/** How far back a widget can show a number's history, in seconds: 10 s, 30 s, 1 min or 5 min (0018). */
+/** How far back a widget can show a number's history, in seconds: 10 s, 30 s, 1 min or 5 min (widgets/history.md). */
 export const historyWindows = [10, 30, 60, 300] as const;
 
 export type HistoryWindow = (typeof historyWindows)[number];
 
 /**
- * A number's recent history, drawn under a widget's value (0018): how far back, whether the area
- * under its line is filled, and the values at the bottom and top, each left out for the signal's own
- * range.
+ * A number's recent history, drawn under a widget's value (widgets/history.md): how far back, whether
+ * the area under its line is filled, and the values at the bottom and top, each left out for the
+ * signal's own range.
  */
 export const HistorySchema = v.pipe(
   v.object({
@@ -46,7 +47,10 @@ export const HistorySchema = v.pipe(
 
 export type History = v.InferOutput<typeof HistorySchema>;
 
-/** One alert level as the player set it: its value, kept while the level is switched off (0023). */
+/**
+ * One alert level as the player set it: its value, kept while the level is switched off
+ * (builder/connecting-data.md).
+ */
 export const ThresholdSettingSchema = v.object({
   on: v.boolean(),
   value: v.number()
@@ -63,8 +67,8 @@ export const ThresholdSideSettingsSchema = v.object({
 export type ThresholdSideSettings = v.InferOutput<typeof ThresholdSideSettingsSchema>;
 
 /**
- * A binding's alerts (0023): when low and when high, each with a warning and a critical level that
- * are switched on and off separately. Only the levels that are on count; see `activeThresholds`.
+ * A binding's alerts (ADR-0029): when low and when high, each with a warning and a critical level
+ * that are switched on and off separately. Only the levels that are on count; see `activeThresholds`.
  */
 export const ThresholdSettingsSchema = v.object({
   high: v.optional(ThresholdSideSettingsSchema),
@@ -73,23 +77,29 @@ export const ThresholdSettingsSchema = v.object({
 
 export type ThresholdSettings = v.InferOutput<typeof ThresholdSettingsSchema>;
 
-/** Connects a widget input to a signal, with its own thresholds (0023), steadying and history (0018). */
+/**
+ * Connects a widget input to a signal, with its own thresholds (ADR-0029), steadying and history
+ * (ADR-0019, ADR-0020).
+ */
 export const BindingSchema = v.object({
-  /** The value's recent history under the widget's value; left out, off (0018). */
+  /** The value's recent history under the widget's value; left out, off (ADR-0020). */
   history: v.optional(HistorySchema),
-  /** How long a state is held after the value is back before it falls, in seconds (0023). */
+  /** How long a state is held after the value is back before it falls, in seconds (builder/connecting-data.md). */
   holdSeconds: v.optional(v.pipe(v.number(), v.minValue(0), v.maxValue(60))),
   signal: IdSchema,
-  /** Steady numbers: the furthest a number shown may be from the value, in the signal's unit; left out, off (0018). */
+  /**
+   * Steady numbers: the furthest a number shown may be from the value, in the signal's unit; left
+   * out, off (ADR-0019).
+   */
   steadyUpTo: v.optional(v.pipe(v.number(), v.gtValue(0))),
   thresholds: v.optional(ThresholdSettingsSchema),
-  /** Shows a new number at most this many times a second; left out, every value as it comes (0018). */
+  /** Shows a new number at most this many times a second; left out, every value as it comes (ADR-0019). */
   updatesPerSecond: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(20)))
 });
 
 export type Binding = v.InferOutput<typeof BindingSchema>;
 
-/** Shaped like a signal id, and short enough to be part of one: each page has a signal of its own (0018). */
+/** Shaped like a signal id, and short enough to be part of one: each page has a signal of its own (ADR-0017). */
 export const PageIdSchema = v.pipe(IdSchema, v.maxLength(48));
 
 export const WidgetActionSchema = v.union([IdSchema, v.object({ page: PageIdSchema })]);
@@ -103,7 +113,7 @@ export const WidgetInstanceSchema = v.object({
   /** Static, non-bound options declared by the widget manifest (e.g. its label). */
   options: v.optional(v.record(v.string(), v.union([v.string(), v.number(), v.boolean()]))),
   bindings: v.optional(v.record(v.string(), BindingSchema)),
-  /** What pressing the widget does: a game action, or showing a page (0018). */
+  /** What pressing the widget does: a game action, or showing a page (ADR-0016). */
   action: v.optional(WidgetActionSchema),
   /** Per-widget theme overrides. */
   tokens: v.optional(TokenValuesSchema)
@@ -116,7 +126,7 @@ export function gameActionOf(widget: WidgetInstance): string | undefined {
   return typeof widget.action === 'string' ? widget.action : undefined;
 }
 
-/** The page a page button shows, if that's what it does (0018). */
+/** The page a page button shows, if that's what it does (widgets/pressing.md). */
 export function pageActionOf(widget: WidgetInstance): string | undefined {
   return typeof widget.action === 'object' ? widget.action.page : undefined;
 }
@@ -154,7 +164,7 @@ export const PageSchema = v.pipe(
     id: PageIdSchema,
     name: v.pipe(v.string(), v.minLength(1), v.maxLength(MAX_PAGE_NAME_LENGTH)),
     widgets: v.array(WidgetInstanceSchema),
-    /** Version 1 uses exactly one layout; orientation variants come later (0006). */
+    /** Version 1 uses exactly one layout; orientation variants come later (builder/shapes-and-grids.md). */
     layouts: v.pipe(v.array(LayoutSchema), v.minLength(1), v.maxLength(3)),
     /** Per-page theme overrides. */
     tokens: v.optional(TokenValuesSchema)
@@ -172,7 +182,7 @@ export const PageSchema = v.pipe(
 
 export type Page = v.InferOutput<typeof PageSchema>;
 
-/** Where a shared subgrid sits: the cells it covered on the page it was placed on (0026). */
+/** Where a shared subgrid sits: the cells it covered on the page it was placed on (ADR-0030). */
 export const SubgridPlaceSchema = v.pipe(
   v.object({ area: AreaSchema, grid: GridSchema }),
   v.check(
@@ -185,7 +195,7 @@ export const SubgridPlaceSchema = v.pipe(
 
 export type SubgridPlace = v.InferOutput<typeof SubgridPlaceSchema>;
 
-/** Placed once, shown on every page in the same place, above the page's widgets (0026). */
+/** Placed once, shown on every page in the same place, above the page's widgets (ADR-0030). */
 export const SharedSubgridSchema = v.pipe(
   v.object({
     /** Area per widget id, on its own grid. */
@@ -212,7 +222,7 @@ export const MAX_DOCUMENT_NAME_LENGTH = 64;
 
 /**
  * The shape of the screen a profile is made for, as a ratio of width to height: 16:10, or
- * 1920:1080. Only the ratio matters (0006).
+ * 1920:1080. Only the ratio matters (ADR-0023).
  */
 export const ShapeSchema = v.object({
   height: v.pipe(v.number(), v.gtValue(0), v.maxValue(100_000)),
@@ -221,21 +231,21 @@ export const ShapeSchema = v.object({
 
 export type Shape = v.InferOutput<typeof ShapeSchema>;
 
-/** Close to most tablets: Android's 16:10, between it and an iPad's 4.3:3 (0006). */
+/** Close to most tablets: Android's 16:10, between it and an iPad's 4.3:3 (builder/shapes-and-grids.md). */
 export const DEFAULT_SHAPE: Shape = { height: 10, width: 16 };
 
 export const screenFits = ['contain', 'stretch'] as const;
 
 /**
  * What a display does on a screen of another shape: keep the profile's shape, with bars beside or
- * above it, or stretch the pages to fill the screen (0006).
+ * above it, or stretch the pages to fill the screen (ADR-0023).
  */
 export type ScreenFit = (typeof screenFits)[number];
 
 export const MfdDocumentSchema = v.object({
   schema: v.literal(DOCUMENT_SCHEMA_VERSION),
   name: v.pipe(v.string(), v.minLength(1), v.maxLength(MAX_DOCUMENT_NAME_LENGTH)),
-  /** What a display does on a screen of another shape (0006). */
+  /** What a display does on a screen of another shape (ADR-0023). */
   fit: v.optional(v.picklist(screenFits), 'contain'),
   /** The game whose signals and actions this document binds to. */
   game: IdSchema,
@@ -244,9 +254,9 @@ export const MfdDocumentSchema = v.object({
     v.minLength(1),
     v.check(pages => new Set(pages.map(page => page.id)).size === pages.length, 'Page ids must be unique.')
   ),
-  /** The shape the builder shows its pages in, and displays keep unless told to stretch (0006). */
+  /** The shape the builder shows its pages in, and displays keep unless told to stretch (ADR-0023). */
   shape: v.optional(ShapeSchema, DEFAULT_SHAPE),
-  /** Shown on every page, above its widgets; later ones on top (0026). */
+  /** Shown on every page, above its widgets; later ones on top (ADR-0030). */
   subgrids: v.optional(
     v.pipe(
       v.array(SharedSubgridSchema),

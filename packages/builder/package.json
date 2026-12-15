@@ -2,7 +2,7 @@
   "name": "@mfdiy/builder",
   "version": "0.0.0",
   "private": true,
-  "description": "The builder's canvas and palette, independent of the page that hosts them (see docs/decisions/0008).",
+  "description": "The builder's canvas and palette, independent of the page that hosts them (ADR-0027).",
   "type": "module",
   "sideEffects": [
     "**/*.css.ts"

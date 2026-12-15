@@ -105,7 +105,10 @@ export const WithError = {
 
 export const Disabled = { args: { disabled: true, label: 'Warning below', unit: '%', value: 25 } } satisfies Story;
 
-/** A level that can be switched off, such as an alert's (0023): the switch sits in the label row, which names both. */
+/**
+ * A level that can be switched off, such as an alert's (builder/connecting-data.md): the switch sits
+ * in the label row, which names both.
+ */
 export const Switchable = {
   args: { label: 'Warning', max: 100, min: 0, onDisabledChange: () => undefined, unit: '%', value: 25 }
 } satisfies Story;

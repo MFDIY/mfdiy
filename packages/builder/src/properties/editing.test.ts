@@ -92,7 +92,7 @@ describe('resizeGrid', () => {
 });
 
 describe('withAction', () => {
-  it('sets a game action, a page to show, or none (0018)', () => {
+  it('sets a game action, a page to show, or none (ADR-0016)', () => {
     const widget: WidgetInstance = { id: 'button-1', type: 'label', action: 'lights-toggle' };
 
     expect(withAction(widget, { page: 'combat' }).action).toEqual({ page: 'combat' });

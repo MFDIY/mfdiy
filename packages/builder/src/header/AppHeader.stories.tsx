@@ -45,7 +45,10 @@ type Story = StoryObj<typeof meta>;
 /** Only the logomark. */
 export const Default = {} satisfies Story;
 
-/** On the home page: the logomark, which is already home, the Profiles and Themes tabs, and the way to connect a phone or tablet (0004). */
+/**
+ * On the home page: the logomark, which is already home, the Profiles and Themes tabs, and the way to
+ * connect a phone or tablet (app/connecting-a-device.md).
+ */
 export const Home = {
   args: { onConnect: fn(), tabs: { items: homeTabs, label: 'Home', onValueChange: fn(), value: 'profiles' } }
 } satisfies Story;
@@ -65,7 +68,7 @@ export const ProfileAmber = {
   args: { accent: accents['Amber CRT'], onEdit: fn(), onFullscreen: fn(), onHome: fn() }
 } satisfies Story;
 
-/** Once engaged, how the screen is kept on, with a hint behind it (0005). */
+/** Once engaged, how the screen is kept on, with a hint behind it (app/keeping-the-screen-on.md). */
 export const KeptAwake = {
   args: { accent: accents.Cherenkov, keepAwake: 'video', onEdit: fn(), onFullscreen: fn(), onHome: fn() }
 } satisfies Story;

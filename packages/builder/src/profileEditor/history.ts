@@ -5,7 +5,7 @@ const MAX_UNDO_STEPS = 100;
 
 /**
  * What the profile editor changes: the document, and the player's themes for it, which are kept
- * with it but aren't part of it (0027).
+ * with it but aren't part of it (ADR-0012).
  */
 export type ProfileSnapshot = {
   document: MfdDocument;
@@ -13,12 +13,12 @@ export type ProfileSnapshot = {
 };
 
 /**
- * A profile being edited, with its undo history (0008). A host can keep more on it, such as the
- * saved version the changes were made to; every step keeps it.
+ * A profile being edited, with its undo history (builder/profile-editor.md). A host can keep more on
+ * it, such as the saved version the changes were made to; every step keeps it.
  */
 export type ProfileHistory = ProfileSnapshot & {
   future: readonly ProfileSnapshot[];
-  /** Names the run of typing the last change belonged to, if any (0023). */
+  /** Names the run of typing the last change belonged to, if any (builder/profile-editor.md). */
   merge?: string | undefined;
   past: readonly ProfileSnapshot[];
 };
@@ -28,12 +28,15 @@ export function startProfileHistory({ document, themes }: ProfileSnapshot): Prof
   return { document, future: [], past: [], themes };
 }
 
-/** A change to the document; one with the same `merge` as the last is part of the same undo step (0023). */
+/**
+ * A change to the document; one with the same `merge` as the last is part of the same undo step
+ * (builder/profile-editor.md).
+ */
 export function changeProfile<H extends ProfileHistory>(history: H, document: MfdDocument, merge?: string): H {
   return step(history, { document, themes: history.themes }, merge);
 }
 
-/** A change of theme for the profile or a page (0027): an undo step of its own. */
+/** A change of theme for the profile or a page (themes/choosing-a-theme.md): an undo step of its own. */
 export function changeProfileThemes<H extends ProfileHistory>(history: H, themes: ProfileThemes | undefined): H {
   return step(history, { document: history.document, themes });
 }

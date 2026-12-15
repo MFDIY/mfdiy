@@ -36,13 +36,13 @@ export type ProfileEditorProps<H extends ProfileHistory> = {
   catalogue: Catalogue;
   /** There are changes to save: Save turns to the accent and can be pressed. */
   dirty?: boolean | undefined;
-  /** Names the exit after where it goes, e.g. "Back to Fighter" (0008). */
+  /** Names the exit after where it goes, e.g. "Back to Fighter" (builder/profile-editor.md). */
   exitLabel?: string | undefined;
   /** The profile being edited, and its undo history. */
   history: H;
-  /** The host's own profile actions, as `MenuItem`s, at the end of ☰, e.g. Save as new (0008). */
+  /** The host's own profile actions, as `MenuItem`s, at the end of ☰, e.g. Save as new (builder/profile-editor.md). */
   menu?: ReactNode;
-  /** Leaves the editor, from the page shown (0009). */
+  /** Leaves the editor, from the page shown (builder/profile-editor.md). */
   onExit: (pageId: string) => void;
   /**
    * Changes the history, as `setState` does: the update is given the latest history, so an Undo
@@ -60,11 +60,11 @@ export type ProfileEditorProps<H extends ProfileHistory> = {
 };
 
 /**
- * The profile editor (0008): its header over the page being edited, with everything between them.
- * It adds, duplicates and deletes pages, enters shared subgrids (0026), copies and pastes (0006),
- * keeps the player's theme choices (0027) and undoes and redoes. A host brings the rest: the
- * profile and where it's saved, what widgets show, and where the exit leads. It fills what it's
- * placed in; it needs a `ToastProvider` around it.
+ * The profile editor (builder/profile-editor.md): its header over the page being edited, with
+ * everything between them. It adds, duplicates and deletes pages, enters shared subgrids, copies and
+ * pastes, keeps the player's theme choices and undoes and redoes. A host brings the rest: the profile
+ * and where it's saved, what widgets show, and where the exit leads. It fills what it's placed in; it
+ * needs a `ToastProvider` around it.
  */
 export function ProfileEditor<H extends ProfileHistory>({
   catalogue,
@@ -85,9 +85,12 @@ export function ProfileEditor<H extends ProfileHistory>({
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [subgridId, setSubgridId] = useState<string | null>(null);
-  /** A page just duplicated, whose name is focused when it's shown (0023). */
+  /** A page just duplicated, whose name is focused when it's shown (builder/properties-panel.md). */
   const [focusNameOf, setFocusNameOf] = useState<string | null>(null);
-  /** The widget or shared subgrid last copied, to paste on any page or shared subgrid of the profile (0006). */
+  /**
+   * The widget or shared subgrid last copied, to paste on any page or shared subgrid of the profile
+   * (builder/arranging-widgets.md).
+   */
   const [copied, setCopied] = useState<Copied | null>(null);
 
   const viewRef = useRef<CanvasView>(null);
@@ -95,7 +98,7 @@ export function ProfileEditor<H extends ProfileHistory>({
 
   const { document, themes } = history;
   const page = document.pages.find(candidate => candidate.id === pageId) ?? document.pages[0];
-  // Version 1 has exactly one layout per page (0006).
+  // Version 1 has exactly one layout per page (ADR-0023).
   const layout = page?.layouts[0];
   const subgrids = document.subgrids ?? [];
   const entered = subgrids.find(subgrid => subgrid.id === subgridId);
@@ -103,9 +106,9 @@ export function ProfileEditor<H extends ProfileHistory>({
     ? entered.widgets.map(widget => widget.id)
     : [...(page?.widgets.map(widget => widget.id) ?? []), ...subgrids.map(subgrid => subgridWidgetId(subgrid.id))];
   const selected = selectedId !== null && selectable.includes(selectedId) ? selectedId : null;
-  // Shared subgrids don't nest (0026).
+  // Shared subgrids don't nest (ADR-0030).
   const pastable = copied !== null && (copied.kind === 'widget' || !entered);
-  /** The page in the theme it wears (0027), under the document's own overrides. */
+  /** The page in the theme it wears (themes/choosing-a-theme.md), under the document's own overrides. */
   const documentTokens: TokenValues = {
     ...(page && shownTheme(themes, page.id, options).theme.tokens),
     ...document.tokens
@@ -133,7 +136,10 @@ export function ProfileEditor<H extends ProfileHistory>({
     onPageChange(changedPageId(history, next) ?? pageId);
   }
 
-  /** Ctrl/⌘+Z undoes and Shift+Ctrl/⌘+Z redoes, as in the theme editor (0028), except in text fields, which undo typing. */
+  /**
+   * Ctrl/⌘+Z undoes and Shift+Ctrl/⌘+Z redoes, as in the theme editor (themes/theme-library.md),
+   * except in text fields, which undo typing.
+   */
   const handleKey = useEffectEvent((event: KeyboardEvent) => {
     const shortcut = undoShortcut(event);
     const target = event.target instanceof Element ? event.target : null;
@@ -170,7 +176,10 @@ export function ProfileEditor<H extends ProfileHistory>({
     showPage(added.id);
   }
 
-  /** A copy of a page wears the same theme as the page (0027), and its name is focused to rename it (0023). */
+  /**
+   * A copy of a page wears the same theme as the page (themes/choosing-a-theme.md), and its name is
+   * focused to rename it (builder/properties-panel.md).
+   */
   function handleDuplicatePage(id: string) {
     const duplicated = duplicatePage(document, id);
     const ownTheme = themes?.pages?.[id];
@@ -184,7 +193,7 @@ export function ProfileEditor<H extends ProfileHistory>({
     setFocusNameOf(duplicated.id);
   }
 
-  /** Deletes at once, with Undo in a toast rather than a question first (0023). */
+  /** Deletes at once, with Undo in a toast rather than a question first (builder/profile-editor.md). */
   function handleDeletePage(deleted: Page) {
     const removed = removePage(document, deleted.id);
     const after = removed.document;

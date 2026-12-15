@@ -11,7 +11,7 @@ import {
   type WidgetInstance
 } from './document.js';
 
-describe('history (0018)', () => {
+describe('history (ADR-0020)', () => {
   const valid = (history: unknown) => v.safeParse(BindingSchema, { signal: 'speed', history }).success;
 
   it('takes one of the windows, with or without a range', () => {
@@ -27,7 +27,7 @@ describe('history (0018)', () => {
   });
 });
 
-describe('widget actions (0018)', () => {
+describe('widget actions (ADR-0016)', () => {
   const button = (action: unknown) => v.safeParse(WidgetInstanceSchema, { id: 'button-1', type: 'label', action });
 
   it('accepts a game action or a page to show', () => {

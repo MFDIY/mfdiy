@@ -12,7 +12,7 @@ export type PageNavigation = {
 
 const PageNavigationContext = createContext<PageNavigation>({ pageId: '', pages: [], showPage: () => undefined });
 
-/** What page buttons (0018) switch between, given by whatever shows the MFD. */
+/** What page buttons (widgets/pressing.md) switch between, given by whatever shows the MFD. */
 export const PageNavigationProvider = PageNavigationContext.Provider;
 
 export function usePageNavigation(): PageNavigation {

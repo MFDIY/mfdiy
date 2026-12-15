@@ -24,7 +24,7 @@ without having seen the conversation, so it has to stand on its own.
 
 - **Subject:** what changes, led by the area: `Bar: segment gaps and zero's cut, 0.04 of a cell`,
   `Themes: Safelight joins the standard themes`. Plain words, British spelling, about 72 characters
-  at most. Cite the records it follows in brackets at the end: `(ADR-0003)`, or legacy `(0018)`.
+  at most. Cite the records it follows in brackets at the end: `(ADR-0003)`.
 - **Body:** why, and what someone checking it should know: measurements, what was chosen over what,
   the story to open. Baselines that changed, and why (`verify`, section 2). Wrap at about 72.
 - **Attribution:** end the message with the lines Claude Code gives the session for it.

@@ -3,13 +3,16 @@ import { isScaleTokenName, type TokenValues } from '@mfdiy/schema';
 import { colourScale, hexToOklch, neutralScale, oklchToHex, scaleTokens } from './scales.js';
 import { cherenkov } from './themes.js';
 
-/** What a new theme starts from (0028): its core colours, one per scale, and whether it's dark or light. */
+/**
+ * What a new theme starts from (themes/theme-library.md): its core colours, one per scale, and
+ * whether it's dark or light.
+ */
 export type ThemeSeed = {
   /** The accent: what's lit, selected and on. Pinned as the scale's solid step, 8. */
   accent: string;
   /** Leave it out for a red that suits a dark or a light theme. */
   critical?: string | undefined;
-  /** A light theme: its scales run dark from a light background (0022). */
+  /** A light theme: its scales run dark from a light background (themes/contract.md). */
   light?: boolean | undefined;
   /** Tints the greys; only its hue and strength count. Leave it out for a grey tinted towards the accent. */
   neutral?: string | undefined;
@@ -19,7 +22,8 @@ export type ThemeSeed = {
 
 /**
  * The warning and critical colours a seed takes when it leaves them out, for a dark and a light
- * theme: Cherenkov's gold and red on a dark one, as in the flagship theme (0020).
+ * theme: Cherenkov's gold and red on a dark one, as in the flagship theme
+ * (themes/standard-themes.md).
  */
 export const seedDefaults = {
   dark: { critical: cherenkov['critical.8'], warning: cherenkov['warning.8'] },
@@ -44,11 +48,11 @@ export function defaultNeutral(accent: string | undefined, light = false): strin
 }
 
 /**
- * A theme's palette from its seed (0028): the nine steps of each of the four scales, built in
- * OKLCH so neighbouring steps stay distinct. The accent, warning and critical are pinned at step
- * 8; the neutral runs from background to text in the neutral's hue, at its strength up to a
- * strongly tinted grey. Every colour in the theme follows the palette. The other primitives are
- * copied from Cherenkov's, so a new theme is whole and never changes when Cherenkov does (0028).
+ * A theme's palette from its seed (themes/theme-library.md): the nine steps of each of the four
+ * scales, built in OKLCH so neighbouring steps stay distinct. The accent, warning and critical are
+ * pinned at step 8; the neutral runs from background to text in the neutral's hue, at its strength up
+ * to a strongly tinted grey. Every colour in the theme follows the palette. The other primitives are
+ * copied from Cherenkov's, so a new theme is whole and never changes when Cherenkov does (ADR-0014).
  */
 export function seedTokens(seed: ThemeSeed): TokenValues {
   const light = seed.light === true;

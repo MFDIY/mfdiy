@@ -28,7 +28,7 @@ export type ThresholdLevels = v.InferOutput<typeof ThresholdLevelsSchema>;
 
 /**
  * When a number needs attention: below the `low` levels, above the `high` ones, or both, as
- * G-force does. A side that's left out is off (0023).
+ * G-force does. A side that's left out is off (builder/connecting-data.md).
  */
 export const ThresholdsSchema = v.object({
   high: v.optional(ThresholdLevelsSchema),
@@ -43,18 +43,21 @@ export const NumberSignalSchema = v.object({
   min: v.number(),
   max: v.number(),
   unit: v.optional(v.pipe(v.string(), v.maxLength(16))),
-  /** Where steady numbers start when a player switches them on, roughly how far the value jitters (0018). */
+  /**
+   * Where steady numbers start when a player switches them on, roughly how far the value jitters
+   * (widgets/steady-numbers.md).
+   */
   steadyUpTo: v.optional(v.pipe(v.number(), v.gtValue(0))),
   /**
    * Counts whole things, such as missiles or countermeasures, from `min` to `max` in whole numbers, so
-   * a Bar shows a segment for each (0018).
+   * a Bar shows a segment for each (widgets/bar.md).
    */
   counts: v.optional(v.boolean()),
   /** Copied into a binding when the signal is picked, so a new widget warns without setting up. */
   thresholds: v.optional(ThresholdsSchema),
   /**
    * The range is only a guess, e.g. a balance or a ship's speed, so a gauge of it would mislead;
-   * left out, `min` to `max` means something, like 0–100 % (0023).
+   * left out, `min` to `max` means something, like 0–100 % (builder/connecting-data.md).
    */
   unbounded: v.optional(v.boolean())
 });

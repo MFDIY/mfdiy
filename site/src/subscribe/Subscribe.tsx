@@ -9,9 +9,9 @@ import { useTurnstile } from './turnstile.js';
 export type SubscribeConfig = { siteKey: string; url: string };
 
 /**
- * The deployed Worker and its Turnstile site key (0029). Both are public. A local build can point the
- * form elsewhere with `VITE_SUBSCRIBE_URL` and `VITE_TURNSTILE_SITE_KEY`, such as at `wrangler dev`
- * with Cloudflare's testing site key (`apps/subscribe/README.md`).
+ * The deployed Worker and its Turnstile site key (ADR-0049). Both are public. A local build can point
+ * the form elsewhere with `VITE_SUBSCRIBE_URL` and `VITE_TURNSTILE_SITE_KEY`, such as at `wrangler
+ * dev` with Cloudflare's testing site key (`apps/subscribe/README.md`).
  */
 export const subscribeConfig: SubscribeConfig = {
   siteKey: import.meta.env.VITE_TURNSTILE_SITE_KEY ?? '0x4AAAAAAGkJ7ATttAWPT8kZ',

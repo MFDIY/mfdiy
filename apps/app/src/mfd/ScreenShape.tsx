@@ -8,12 +8,12 @@ import { Box } from '@mfdiy/ui/components';
 type ScreenShapeProps = {
   children: ReactNode;
   document: MfdDocument;
-  /** The theme the page shown wears, with the document's overrides over it (0027). */
+  /** The theme the page shown wears, with the document's overrides over it (themes/choosing-a-theme.md). */
   tokens: TokenValues;
 };
 
 /**
- * The profile's shape on the screen (0006): as large as fits, centred, with bars in the theme's
+ * The profile's shape on the screen (ADR-0023): as large as fits, centred, with bars in the theme's
  * background around it; or the whole screen, if the profile stretches. Its content is a size
  * container either way, as the page is in the builder, so it sizes itself the same.
  */

@@ -8,9 +8,10 @@ const VIRTUAL_ADAPTER =
   /vethernet|hyper-v|wsl|virtualbox|vmware|vmnet|vbox|docker|br-|tailscale|zerotier|vpn|tun|tap|utun/i;
 
 /**
- * The addresses other devices on the network can open the app at, the likeliest first (0004): a
- * home network's ranges before others, and real adapters before virtual ones. Loopback and
- * self-assigned (169.254.x.x) addresses are left out, since no other device can use them.
+ * The addresses other devices on the network can open the app at, the likeliest first
+ * (bridge/running-the-bridge.md): a home network's ranges before others, and real adapters before
+ * virtual ones. Loopback and self-assigned (169.254.x.x) addresses are left out, since no other
+ * device can use them.
  */
 export function lanAddresses(interfaces: NodeJS.Dict<NetworkInterfaceInfo[]>, port: number): string[] {
   const suffix = port === 80 ? '' : `:${port}`;

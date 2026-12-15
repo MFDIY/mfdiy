@@ -3,7 +3,7 @@ import type { Area, Grid, Layout, MfdDocument, Page, SharedSubgrid, SubgridPlace
 import { intersectAreas, type Overlap } from './layout.js';
 import { moveArea, nearestFreeArea, type CopiedWidget } from './layoutEditing.js';
 
-/* Shared subgrids (0026): geometry and edits, shared by the builder and the MFD. */
+/* Shared subgrids (ADR-0030): geometry and edits, shared by the builder and the MFD. */
 
 function coverAxis(start: number, span: number, placedOn: number, cells: number) {
   const first = Math.floor(((start - 1) * cells) / placedOn);
@@ -12,7 +12,10 @@ function coverAxis(start: number, span: number, placedOn: number, cells: number)
   return { start: first + 1, span: Math.max(last - first, 1) };
 }
 
-/** The cells a shared subgrid covers on a page's grid: every one it touches, even partly (0026). */
+/**
+ * The cells a shared subgrid covers on a page's grid: every one it touches, even partly
+ * (builder/shared-subgrids.md).
+ */
 export function subgridArea({ area, grid: placedOn }: SubgridPlace, grid: Grid): Area {
   const column = coverAxis(area.column, area.columnSpan, placedOn.columns, grid.columns);
   const row = coverAxis(area.row, area.rowSpan, placedOn.rows, grid.rows);
@@ -32,7 +35,7 @@ export function newSubgridId(subgrids: readonly SharedSubgrid[]): string {
   return `subgrid-${number}`;
 }
 
-/** Adds an empty shared subgrid on top, with one cell per page cell it covers (0026). */
+/** Adds an empty shared subgrid on top, with one cell per page cell it covers (builder/shared-subgrids.md). */
 export function addSubgrid(
   subgrids: readonly SharedSubgrid[],
   area: Area,
@@ -49,13 +52,13 @@ export function addSubgrid(
   return { id: subgrid.id, subgrids: [...subgrids, subgrid] };
 }
 
-/** A shared subgrid as it was copied, with its widgets (0006, 0026). */
+/** A shared subgrid as it was copied, with its widgets (builder/arranging-widgets.md). */
 export type CopiedSubgrid = {
   kind: 'subgrid';
   subgrid: SharedSubgrid;
 };
 
-/** What Copy takes: a widget, from a page or a shared subgrid, or a shared subgrid (0006). */
+/** What Copy takes: a widget, from a page or a shared subgrid, or a shared subgrid (builder/arranging-widgets.md). */
 export type Copied = CopiedWidget | CopiedSubgrid;
 
 /** A copy of a shared subgrid, to paste later; `undefined` if there's no such subgrid. */
@@ -66,8 +69,9 @@ export function copySubgrid(subgrids: readonly SharedSubgrid[], id: string): Cop
 }
 
 /**
- * The shared subgrids with a copied one pasted on top, exactly where it was (0006): on every page,
- * over the one it was copied from, if that's still there, as overlap.
+ * The shared subgrids with a copied one pasted on top, exactly where it was
+ * (builder/arranging-widgets.md): on every page, over the one it was copied from, if that's still
+ * there, as overlap.
  */
 export function pasteSubgrid(
   subgrids: readonly SharedSubgrid[],
@@ -80,7 +84,8 @@ export function pasteSubgrid(
 
 /**
  * The shared subgrids with a copy of one on top, at the same size in the nearest spot that's free
- * on the page shown (0023), as a widget's Duplicate does. It keeps its own grid and widgets.
+ * on the page shown (builder/arranging-widgets.md), as a widget's Duplicate does. It keeps its own
+ * grid and widgets.
  */
 export function duplicateSubgrid(
   subgrids: readonly SharedSubgrid[],
@@ -128,7 +133,7 @@ export function pageToSubgrid(subgrid: SharedSubgrid, page: Page): SharedSubgrid
   return layout ? { ...subgrid, areas: layout.areas, grid: layout.grid, widgets: page.widgets } : subgrid;
 }
 
-/** Where shared subgrids overlap a page's widgets or each other (0026). */
+/** Where shared subgrids overlap a page's widgets or each other (builder/shared-subgrids.md). */
 export function findSubgridOverlaps(layout: Layout, subgrids: readonly SharedSubgrid[]): Overlap[] {
   const covered = subgrids.map(subgrid => [subgrid.id, subgridArea(subgrid.place, layout.grid)] as const);
 
@@ -146,7 +151,7 @@ export function findSubgridOverlaps(layout: Layout, subgrids: readonly SharedSub
   ]);
 }
 
-/** The pages where shared subgrids overlap something (0026). */
+/** The pages where shared subgrids overlap something (builder/shared-subgrids.md). */
 export function pagesWithSubgridOverlap(document: MfdDocument): Set<string> {
   const subgrids = document.subgrids ?? [];
 

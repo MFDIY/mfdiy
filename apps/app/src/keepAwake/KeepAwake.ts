@@ -1,9 +1,9 @@
 import videoUrl from './keepAwake.mp4?url';
 
 /**
- * How the screen is kept on (0005): not yet (`off`, until a tap engages it; `starting` just after), by the Wake Lock API
- * (`wake-lock`, secure contexts only), by a silent looping video (`video`), or not at all
- * (`unavailable`), when the browser refused both.
+ * How the screen is kept on (ADR-0038): not yet (`off`, until a tap engages it; `starting` just
+ * after), by the Wake Lock API (`wake-lock`, secure contexts only), by a silent looping video
+ * (`video`), or not at all (`unavailable`), when the browser refused both.
  */
 export type KeepAwakeMethod = 'off' | 'starting' | 'unavailable' | 'video' | 'wake-lock';
 

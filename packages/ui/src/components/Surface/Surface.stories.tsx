@@ -23,7 +23,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A background for a group of things. Flat (0022): elevation is only a step in tone. */
+/** A background for a group of things. Flat (design/brand.md): elevation is only a step in tone. */
 export const Default = {} satisfies Story;
 
 export const Raised = { args: { elevation: 'raised' } } satisfies Story;

@@ -23,16 +23,16 @@ const SAVE_FAILED_TOAST = 'save-failed';
 
 export type EditorProps = {
   id: string;
-  /** The page shown when the editor opened (0009). */
+  /** The page shown when the editor opened (builder/profile-editor.md). */
   initialPageId: string;
-  /** Leaves the editor for the profile, on the page being edited (0009). */
+  /** Leaves the editor for the profile, on the page being edited (builder/profile-editor.md). */
   onLeave: (pageId: string) => void;
 };
 
 /**
- * Edits one profile in the profile editor (0008), saved on the bridge. Changes stay in the builder
- * until saved; without any, it follows what other devices save. Back leaves it for the profile,
- * asking first if anything is unsaved (0009).
+ * Edits one profile in the profile editor (builder/profile-editor.md), saved on the bridge. Changes
+ * stay in the builder until saved; without any, it follows what other devices save. Back leaves it
+ * for the profile, asking first if anything is unsaved.
  */
 export function Editor({ id, initialPageId, onLeave }: EditorProps) {
   const watched = useWatchedDocument(id);

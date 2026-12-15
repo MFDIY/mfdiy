@@ -165,7 +165,7 @@ const page: PageData = {
   ]
 };
 
-/** The profile's pages, for page buttons (0018). */
+/** The profile's pages, for page buttons (widgets/pressing.md). */
 const pages = [page, { id: 'combat', name: 'Combat' }];
 
 type DemoProps = {
@@ -173,7 +173,7 @@ type DemoProps = {
   focusPageName: boolean;
   /** The profile's only page, which can't be deleted. */
   onlyPage: boolean;
-  /** Shows the profile's settings, as after pressing the canvas's label (0006). */
+  /** Shows the profile's settings, as after pressing the canvas's label (builder/shapes-and-grids.md). */
   profile: boolean;
   /** A slot's section open at first. */
   section: string | null;
@@ -181,9 +181,9 @@ type DemoProps = {
   /** The tab open at first. */
   tab: string;
   themeName: string;
-  /** The player's themes for the profile and its pages at first (0027). */
+  /** The player's themes for the profile and its pages at first (ADR-0012). */
   themes: ProfileThemes | undefined;
-  /** No page button leads to the page (0026). */
+  /** No page button leads to the page (builder/shared-subgrids.md). */
   unreachable: boolean;
 };
 
@@ -290,25 +290,31 @@ type Story = StoryObj<typeof meta>;
 /** With nothing selected, the panel shows the page: its name and grid, with Duplicate and Delete. */
 export const Page: Story = {};
 
-/** No page button shows this page, so the MFD can't get to it; the editor says so (0026). */
+/** No page button shows this page, so the MFD can't get to it; the editor says so (builder/shared-subgrids.md). */
 export const UnreachablePage: Story = { args: { unreachable: true } };
 
 /** A profile always has a page, so its only one can't be deleted. */
 export const OnlyPage: Story = { args: { onlyPage: true } };
 
-/** After pressing the canvas's label: the profile's name and shape, and what displays do on a screen of another shape (0006). */
+/**
+ * After pressing the canvas's label: the profile's name and shape, and what displays do on a screen
+ * of another shape (builder/shapes-and-grids.md).
+ */
 export const Profile: Story = { args: { profile: true } };
 
-/** The profile's theme chosen: every page wears it, unless the page overrides it (0027). */
+/** The profile's theme chosen: every page wears it, unless the page overrides it (themes/choosing-a-theme.md). */
 export const ProfileTheme: Story = { args: { profile: true, themes: { profile: 'amber-crt' } } };
 
-/** A page without a theme of its own wears the profile's, whose card is dashed; the note links to the profile (0027). */
+/**
+ * A page without a theme of its own wears the profile's, whose card is dashed; the note links to the
+ * profile (themes/choosing-a-theme.md).
+ */
 export const PageWearsProfileTheme: Story = { args: { themes: { profile: 'amber-crt' } } };
 
-/** A page overriding the profile's theme, with Reset to wear the profile's again (0027). */
+/** A page overriding the profile's theme, with Reset to wear the profile's again (themes/choosing-a-theme.md). */
 export const PageOverridesTheme: Story = { args: { themes: { pages: { flight: 'paper' }, profile: 'amber-crt' } } };
 
-/** Reset clears the page's own theme, so it wears the profile's again (0027). */
+/** Reset clears the page's own theme, so it wears the profile's again (themes/choosing-a-theme.md). */
 export const ResettingPageTheme: Story = {
   tags: ['!dev', '!visual'],
   args: { themes: { pages: { flight: 'paper' }, profile: 'amber-crt' } },
@@ -322,7 +328,10 @@ export const ResettingPageTheme: Story = {
   }
 };
 
-/** Choosing the profile's own theme on a page is the same as Reset: the page follows the profile (0027). */
+/**
+ * Choosing the profile's own theme on a page is the same as Reset: the page follows the profile
+ * (themes/choosing-a-theme.md).
+ */
 export const ChoosingProfileThemeOnPage: Story = {
   tags: ['!dev', '!visual'],
   args: { themes: { pages: { flight: 'paper' }, profile: 'amber-crt' } },
@@ -335,7 +344,7 @@ export const ChoosingProfileThemeOnPage: Story = {
   }
 };
 
-/** The note's link shows the profile's properties, where its theme is chosen (0027). */
+/** The note's link shows the profile's properties, where its theme is chosen (themes/choosing-a-theme.md). */
 export const PageThemeLinksToProfile: Story = {
   tags: ['!dev', '!visual'],
   play: async ({ canvasElement }) => {
@@ -346,7 +355,7 @@ export const PageThemeLinksToProfile: Story = {
   }
 };
 
-/** A page just duplicated: its name is focused and selected, ready to rename (0023). */
+/** A page just duplicated: its name is focused and selected, ready to rename (builder/properties-panel.md). */
 export const PageJustDuplicated: Story = {
   args: { focusPageName: true },
   play: async ({ canvasElement }) => {
@@ -363,7 +372,10 @@ export const BarWarningBothWays: Story = { args: { section: ALERTS_SECTION, tab:
 /** A readout of a number with no default thresholds; both sides are off. */
 export const Readout: Story = { args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'speed' } };
 
-/** A readout with Reduce jitter by and Max updates per second on, and a note that alerts don't wait for them (0018). */
+/**
+ * A readout with Reduce jitter by and Max updates per second on, and a note that alerts don't wait
+ * for them (widgets/steady-numbers.md).
+ */
 export const ReadoutSteadied: Story = { args: { section: STEADY_SECTION, tab: VALUE_TAB, selectedId: 'steady-speed' } };
 
 /** Off, Reduce jitter by shows greyed out at the signal's own limit; switched on, it starts there. Reset turns both off again. */
@@ -385,7 +397,7 @@ export const SwitchingOnSteadyNumbers: Story = {
   }
 };
 
-/** A readout with a minute of history, its top set to 400 m/s and its bottom the signal's own (0018). */
+/** A readout with a minute of history, its top set to 400 m/s and its bottom the signal's own (widgets/history.md). */
 export const ReadoutWithHistory: Story = {
   args: { section: HISTORY_SECTION, tab: VALUE_TAB, selectedId: 'speed-history' }
 };
@@ -410,11 +422,11 @@ export const PickingHistory: Story = {
 
 /**
  * A horizontal Bar with words at its ends: Orientation is a choice of two, all in view; its History
- * is a recent range, so it has only a window, no Fill, Top or Bottom (0018).
+ * is a recent range, so it has only a window, no Fill, Top or Bottom (widgets/bar.md).
  */
 export const BarAcross: Story = { args: { selectedId: 'fuel-across' } };
 
-/** A Bar's History starts at 10 s, and Reset goes back to that rather than Off (0018). */
+/** A Bar's History starts at 10 s, and Reset goes back to that rather than Off (widgets/bar.md). */
 export const BarHistoryDefault: Story = {
   tags: ['!dev', '!visual'],
   args: { section: HISTORY_SECTION, tab: VALUE_TAB, selectedId: 'empty' },
@@ -442,7 +454,7 @@ export const LightWithAction: Story = { args: { tab: ACTION_TAB, selectedId: 'ge
 /** A light on a number: off while normal, amber and red as it crosses its thresholds. */
 export const LightOnANumber: Story = { args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'low-fuel' } };
 
-/** A label with an action is a button: no data, only an action, and always centred (0018). */
+/** A label with an action is a button: no data, only an action, and always centred (widgets/label.md). */
 export const LabelWithAction: Story = {
   args: { selectedId: 'lights' },
   play: async ({ canvasElement }) => {
@@ -450,7 +462,7 @@ export const LabelWithAction: Story = {
   }
 };
 
-/** A label without an action is a caption, aligned as its author chooses (0018). */
+/** A label without an action is a caption, aligned as its author chooses (widgets/label.md). */
 export const Caption: Story = {
   args: { selectedId: 'caption' },
   play: async ({ canvasElement }) => {
@@ -458,10 +470,10 @@ export const Caption: Story = {
   }
 };
 
-/** A page button: a widget whose action shows a page (0018). */
+/** A page button: a widget whose action shows a page (widgets/pressing.md). */
 export const PageButton: Story = { args: { tab: ACTION_TAB, selectedId: 'to-combat' } };
 
-/** A widget's action is a game action, or showing one of the profile's pages (0018). */
+/** A widget's action is a game action, or showing one of the profile's pages (ADR-0016). */
 export const PickingAction: Story = {
   args: { tab: ACTION_TAB, selectedId: 'lights' },
   play: async ({ canvasElement, userEvent }) => {
@@ -476,7 +488,7 @@ export const PickingAction: Story = {
 
 /**
  * A light given a page action while it has no data yet is lit by that page: it's on while the page
- * is shown, like a page button in a cockpit (0018).
+ * is shown, like a page button in a cockpit (widgets/pressing.md).
  */
 export const PageActionLightsALight: Story = {
   tags: ['!dev'],
@@ -494,8 +506,8 @@ export const PageActionLightsALight: Story = {
 };
 
 /**
- * Just added from the library, it opens on Widget (0023); its Value tab is marked, as it isn't
- * connected to anything yet (0006).
+ * Just added from the library, it opens on Widget (builder/properties-panel.md); its Value tab is
+ * marked, as it isn't connected to anything yet (builder/connecting-data.md).
  */
 export const NotConnected: Story = {
   args: { selectedId: 'empty' },
@@ -504,10 +516,10 @@ export const NotConnected: Story = {
   }
 };
 
-/** A slot's tab, not connected yet: the Signal row says so in the critical colour (0023). */
+/** A slot's tab, not connected yet: the Signal row says so in the critical colour (builder/connecting-data.md). */
 export const NotConnectedValue: Story = { args: { tab: VALUE_TAB, selectedId: 'empty' } };
 
-/** Each tab shows its own part: the widget, a slot's data, or the action (0023). */
+/** Each tab shows its own part: the widget, a slot's data, or the action (builder/properties-panel.md). */
 export const SwitchingTabs: Story = {
   tags: ['!dev', '!visual'],
   args: { selectedId: 'gear' },
@@ -531,7 +543,7 @@ export const TabItDoesNotHave: Story = {
   }
 };
 
-/** Choosing a widget's data replaces the panel, with a way back (0008). */
+/** Choosing a widget's data replaces the panel, with a way back (builder/panels-and-sheets.md). */
 export const PickingData: Story = {
   args: { tab: VALUE_TAB, selectedId: 'fuel' },
   play: async ({ canvasElement, userEvent }) => {
@@ -563,7 +575,7 @@ export const PickingType: Story = {
   }
 };
 
-/** Changing to a type that can't keep everything asks first, and says what would go (0023). */
+/** Changing to a type that can't keep everything asks first, and says what would go (builder/properties-panel.md). */
 export const SwapAsksFirst: Story = {
   args: { selectedId: 'gear' },
   play: async ({ canvasElement, userEvent }) => {
@@ -575,7 +587,7 @@ export const SwapAsksFirst: Story = {
   }
 };
 
-/** Picking data copies the signal's default thresholds (0023). */
+/** Picking data copies the signal's default thresholds (builder/connecting-data.md). */
 export const PickingDataCopiesDefaults: Story = {
   tags: ['!dev', '!visual'],
   args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'empty' },
@@ -596,7 +608,7 @@ export const PickingDataCopiesDefaults: Story = {
 
 /**
  * Each level is switched on and off by itself. Off, it's greyed out but shows where it would start;
- * switched off again, it keeps the value it was given (0023).
+ * switched off again, it keeps the value it was given (builder/connecting-data.md).
  */
 export const SwitchingALevel: Story = {
   tags: ['!dev', '!visual'],
@@ -621,7 +633,10 @@ export const SwitchingALevel: Story = {
   }
 };
 
-/** A light that only turns red: its warning is switched off but keeps the 30 % it was set to (0023). */
+/**
+ * A light that only turns red: its warning is switched off but keeps the 30 % it was set to
+ * (builder/connecting-data.md).
+ */
 export const AlertSwitchedOff: Story = {
   args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'fuel-critical' }
 };

@@ -12,7 +12,7 @@ import { MfdRenderer } from '../mfd/MfdRenderer.js';
 import { ScreenShape } from '../mfd/ScreenShape.js';
 import { canFullscreen, enterFullscreen, useFullscreen } from '../mfd/fullscreen.js';
 
-/** Navigation state that opens a profile in the editor, e.g. one just created (0019). */
+/** Navigation state that opens a profile in the editor, e.g. one just created (app/saving-profiles.md). */
 export type ProfileState = { edit: true };
 
 export default function Profile() {
@@ -22,10 +22,10 @@ export default function Profile() {
 }
 
 /**
- * One address per profile (0009): `/profile/<id>`, with the page shown in `?page=`. It shows the MFD,
- * working and following every save, under a header with Edit and Fullscreen. Editing is a mode of
- * the same address, so a refresh or a bookmark shows the profile. Until a tap keeps the screen on,
- * the MFD waits behind "Tap to engage" (0005).
+ * One address per profile (ADR-0026): `/profile/<id>`, with the page shown in `?page=`. It shows the
+ * MFD, working and following every save, under a header with Edit and Fullscreen. Editing is a mode
+ * of the same address, so a refresh or a bookmark shows the profile. Until a tap keeps the screen on,
+ * the MFD waits behind "Tap to engage" (app/keeping-the-screen-on.md).
  */
 function ProfileView({ id }: { id: string }) {
   const watched = useWatchedDocument(id);
@@ -65,7 +65,7 @@ function ProfileView({ id }: { id: string }) {
 
   const page = document?.pages.find(candidate => candidate.id === pageId) ?? document?.pages[0];
   const themes = watched.status === 'ready' ? watched.stored.themes : undefined;
-  /** The theme the page wears (0027), under the document's own overrides. */
+  /** The theme the page wears (themes/choosing-a-theme.md), under the document's own overrides. */
   const tokens = { ...(page && shownTheme(themes, page.id, options).theme.tokens), ...document?.tokens };
 
   return (

@@ -72,9 +72,9 @@ is in `.tool-versions`; if another one is running, ask the person to switch befo
 
 - `CLAUDE.md` is the map. Rules load by themselves as you read files: to see which ones a file
   brings, `node .claude/skills/edit-context/scripts/context.ts match <file>`.
-- The knowledge pages for the area (`docs/knowledge/README.md`) and the ADRs they cite. A legacy
-  number cited in code (`0018`) leads to a redirect in `docs/decisions/`, which says where each part
-  went.
+- The knowledge pages for the area (`docs/knowledge/README.md`) and the ADRs they cite, and what the
+  code's own comments cite: a record (`ADR-0016`), or a page by its path in `docs/knowledge/`
+  (`widgets/bar.md`).
 - The issue, if the task is one (`gh issue view <n> --comments`): the problem, what success looks
   like, and ideas for a fix in its comments.
 - A task that contradicts a decision is raised before building, not worked around (the

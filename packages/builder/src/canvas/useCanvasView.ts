@@ -168,11 +168,11 @@ export type CanvasViewOptions = {
 };
 
 /**
- * Pans and zooms the canvas (0024): with fingers, the page stays attached to them; with a mouse,
- * it's grabbed; the wheel pans and, with Ctrl or ⌘, zooms at the pointer; `+`, `−` and `0` zoom.
- * It writes the page's size and position straight to the frame, and the label above it, so moving
- * the view never renders. Fitting shows the page and its label; the view starts there, and again
- * when the shape changes.
+ * Pans and zooms the canvas (builder/pan-and-zoom.md): with fingers, the page stays attached to them;
+ * with a mouse, it's grabbed; the wheel pans and, with Ctrl or ⌘, zooms at the pointer; `+`, `−` and
+ * `0` zoom. It writes the page's size and position straight to the frame, and the label above it, so
+ * moving the view never renders. Fitting shows the page and its label; the view starts there, and
+ * again when the shape changes.
  */
 export function useCanvasView({ aspectRatio, hasTouches, still = false }: CanvasViewOptions) {
   const viewportRef = useRef<HTMLDivElement>(null);

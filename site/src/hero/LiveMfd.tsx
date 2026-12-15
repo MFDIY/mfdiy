@@ -40,8 +40,8 @@ export type LiveMfdProps = {
 /**
  * The hero's MFD: the demo profile, drawn by the same widgets as the app, on a 16:10 screen, or
  * upright in its portrait layout, that fills the width it's given, its shared subgrids above the
- * page's widgets, as the app draws them (0026). It starts on its first page; its page keys show the
- * others, and a pretend game accepts its other keys.
+ * page's widgets, as the app draws them (builder/shared-subgrids.md). It starts on its first page;
+ * its page keys show the others, and a pretend game accepts its other keys.
  */
 export function LiveMfd({ portrait, store, tokens }: LiveMfdProps) {
   const [pageId, setPageId] = useState(demoProfile.pages[0]!.id);

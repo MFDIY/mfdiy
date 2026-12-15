@@ -11,8 +11,8 @@ export type LogomarkProps = {
 };
 
 /**
- * MFDIY's name as a logomark. The one part of the Panel white chrome (0022) that may take a colour:
- * the accent of what's being built.
+ * MFDIY's name as a logomark. The one part of the Panel white chrome (design/brand.md) that may take
+ * a colour: the accent of what's being built.
  */
 export function Logomark({ color }: LogomarkProps) {
   return (

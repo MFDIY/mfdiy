@@ -10,7 +10,7 @@ const HEX = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 export type ColorFieldProps = {
   /** Shows a button that empties the field while it has a colour, e.g. to follow another again. */
   clearable?: boolean | undefined;
-  /** Explains the field: a hint in a toggletip by the label (0022). */
+  /** Explains the field: a hint in a toggletip by the label (design/controls.md). */
   description?: string | undefined;
   disabled?: boolean | undefined;
   label: string;
@@ -26,9 +26,9 @@ export type ColorFieldProps = {
 };
 
 /**
- * A labelled colour: a swatch that opens the browser's picker, and the colour in hex to type (0022,
- * 0028). What's typed is passed on only once it's a valid hex colour; until then the field shows
- * what's wrong, and leaving it goes back to the last valid colour.
+ * A labelled colour: a swatch that opens the browser's picker, and the colour in hex to type
+ * (themes/theme-editor.md). What's typed is passed on only once it's a valid hex colour; until
+ * then the field shows what's wrong, and leaving it goes back to the last valid colour.
  */
 export function ColorField({
   clearable = false,

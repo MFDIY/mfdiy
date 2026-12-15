@@ -31,10 +31,11 @@ export default function Theme() {
 }
 
 /**
- * One address per theme of the player's own, `/theme/<id>`, open in the theme editor (0028). Built
- * in themes can't be changed, so their addresses lead to Themes. Changes are saved explicitly, as a
- * profile's are (0019): with undo and redo, refused if the theme changed on another device since,
- * and asked about when leaving unsaved. Without unsaved changes, it follows saves made elsewhere.
+ * One address per theme of the player's own, `/theme/<id>`, open in the theme editor
+ * (themes/theme-library.md). Built in themes can't be changed, so their addresses lead to Themes.
+ * Changes are saved explicitly, as a profile's are (app/saving-profiles.md): with undo and redo,
+ * refused if the theme changed on another device since, and asked about when leaving unsaved. Without
+ * unsaved changes, it follows saves made elsewhere.
  */
 function ThemeView({ id }: { id: string }) {
   const themes = useThemes();

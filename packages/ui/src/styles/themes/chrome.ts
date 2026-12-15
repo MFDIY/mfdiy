@@ -3,8 +3,8 @@ import { resolveToken, type TokenName } from '@mfdiy/schema';
 import { mfdiy } from './mfdiy.js';
 
 /*
- * The builder interface's tokens (0022). Shared names (`surface`, `text.dim`, `status.critical`, …)
- * mean the same as in MFD themes and are resolved from the `mfdiy` theme along the same fallback
+ * The builder interface's tokens (ADR-0005). Shared names (`surface`, `text.dim`, `status.critical`,
+ * …) mean the same as in MFD themes and are resolved from the `mfdiy` theme along the same fallback
  * chains, once, at build time. The rest are private to the interface: interaction states, spacing,
  * sizes and the editing overlay. None of them can be changed by a user's theme.
  */
@@ -22,7 +22,7 @@ const shared = (name: TokenName): string => {
 /** Appends an alpha channel to a `#rrggbb` colour. */
 const alpha = (hex: string, amount: string) => `${hex}${amount}`;
 
-/** Editing controls look the same on every MFD theme, so they stand out from any of them (0003). */
+/** Editing controls look the same on every MFD theme, so they stand out from any of them (design/brand.md). */
 const EDIT = '#4db8ff';
 
 export const chromeTokens = {
@@ -61,7 +61,7 @@ export const chromeTokens = {
   'canvas.halo': '0 0 0 1px #000b',
   /**
    * The selection, its marching ants and its handles: light over dark, so one of them shows on any
-   * theme (0022).
+   * theme (design/brand.md).
    */
   'canvas.selection.dark': '#000000',
   'canvas.selection.light': '#ffffff',
@@ -91,14 +91,17 @@ export const chromeTokens = {
   'spacing.7x': '55px',
   'spacing.8x': '89px',
   'spacing.none': '0px',
-  /** The one height every control shares (buttons, fields, …), so they always line up (0022). */
+  /** The one height every control shares (buttons, fields, …), so they always line up (design/controls.md). */
   'size.control': '32px',
   'size.canvas.handle': '24px',
-  /** A side panel beside the canvas, such as the widget library (0008). */
+  /** A side panel beside the canvas, such as the widget library (builder/panels-and-sheets.md). */
   'size.panel': '280px',
-  /** A page in one column, padding included, as wide as the narrowest phone, so it's laid out the same on every device (0028). */
+  /**
+   * A page in one column, padding included, as wide as the narrowest phone, so it's laid out the same
+   * on every device (themes/theme-editor.md).
+   */
   'size.column': '320px',
-  /** Two such columns side by side, where they fit (0028). */
+  /** Two such columns side by side, where they fit (themes/theme-editor.md). */
   'size.columns': '640px',
   /** The widest the landing page's content gets (`site/`). */
   'size.page': '1120px',
@@ -117,7 +120,7 @@ export const chromeTokens = {
 
 export type ChromeTokenName = keyof typeof chromeTokens;
 
-/** On touch screens every control is at least a fingertip in size (0001). */
+/** On touch screens every control is at least a fingertip in size (ADR-0021). */
 export const coarsePointerTokens = {
   'size.control': '44px',
   'size.canvas.handle': '44px'

@@ -15,7 +15,7 @@ const above = 'var(--nested-drawers, 0)';
 /** How far a sheet rises for the first sheet stacked on it; each further level rises half as much again. */
 const step = uiVars['spacing.4x'];
 
-/** Where the top sheet of a stack is, copied onto the sheets under it, which follow it (0008). */
+/** Where the top sheet of a stack is, copied onto the sheets under it, which follow it (design/controls.md). */
 export const frontOffset = createVar();
 
 export const popup = style({

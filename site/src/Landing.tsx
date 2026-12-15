@@ -78,8 +78,8 @@ const questions = [
 ];
 
 /**
- * mfdiy.app: what MFDIY is, shown on a live MFD, in the brand's Panel white (0022). The logomark
- * takes the accent of the theme the MFD wears, as it does in the app, and so do the page's
+ * mfdiy.app: what MFDIY is, shown on a live MFD, in the brand's Panel white (design/brand.md). The
+ * logomark takes the accent of the theme the MFD wears, as it does in the app, and so do the page's
  * primary calls to action: the brand's accent, which the primary button is drawn in, becomes the
  * theme's there, with its brighter and dimmer steps for hover and press.
  */

@@ -2,7 +2,7 @@
   "name": "@mfdiy/ui",
   "version": "0.0.0",
   "private": true,
-  "description": "Design system for the MFDIY builder interface. Forked from Bonsai (manage.vet); drift is accepted (see docs/decisions/0003).",
+  "description": "Design system for the MFDIY builder interface. Forked from Bonsai (manage.vet); drift is accepted (ADR-0033).",
   "type": "module",
   "sideEffects": [
     "**/*.css.ts",

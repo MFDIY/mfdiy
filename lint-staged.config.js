@@ -1,7 +1,7 @@
 /**
  * Runs on staged files before each commit (`.husky/pre-commit`).
  *
- * The token graph check (`packages/instruments/src/theme/tokenGraph.test.ts`, 0022) runs whenever
+ * The token graph check (`packages/instruments/src/theme/tokenGraph.test.ts`, ADR-0006) runs whenever
  * the contract or code that reads tokens changes. It's a function, so lint-staged doesn't append
  * the staged files, which Vitest would take as filters. The context check (the edit-context skill)
  * runs on every commit, as renaming code can break a path a rule or page names; CI runs it again

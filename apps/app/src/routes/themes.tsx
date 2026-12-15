@@ -36,11 +36,11 @@ const themeFilters = [
 type ThemeFilter = (typeof themeFilters)[number]['value'];
 
 /**
- * The home page's Themes tab, at `/themes` (0028): the standard themes, which can't be changed, so
- * choosing one offers to duplicate it or start a new theme, then the player's own, kept on the
- * bridge, each opening in the theme editor, with Rename, Duplicate, Export and Delete behind "…".
- * New starts a theme from a seed; Import makes one from a file. A filter under the heading shows all
- * of them, only the standard themes (Standard) or only the player's own (Custom).
+ * The home page's Themes tab, at `/themes` (themes/theme-library.md): the standard themes, which
+ * can't be changed, so choosing one offers to duplicate it or start a new theme, then the player's
+ * own, kept on the bridge, each opening in the theme editor, with Rename, Duplicate, Export and
+ * Delete behind "…". New starts a theme from a seed; Import makes one from a file. A filter under the
+ * heading shows all of them, only the standard themes (Standard) or only the player's own (Custom).
  */
 export default function Themes() {
   const { status } = useConnection();

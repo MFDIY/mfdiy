@@ -1,8 +1,9 @@
 import { BAR_GAP, BAR_ROW_GAP, END_SCALE, LABEL, LABEL_IN_SMALL, LABEL_LINE, LANE, THIN_LANE } from './sizes.js';
 
 /**
- * How a horizontal Bar fits a height (0018), from the roomiest: its value under the top line; the
- * value on the top line; without end labels; with thinner lanes; the top line over the track.
+ * How a horizontal Bar fits a height (widgets/sizing.md), from the roomiest: its value under the top
+ * line; the value on the top line; without end labels; with thinner lanes; the top line over the
+ * track.
  */
 export const barFits = ['below', 'line', 'noEnds', 'thin', 'single'] as const;
 
@@ -24,10 +25,10 @@ export type BarRoom = {
 };
 
 /**
- * The roomiest way a horizontal Bar fits its height (0018). The value stays under the top line while
- * it would be at least as large as the label; each step after that comes in once the track would be
- * thinner than two lanes. Worked out in the page's cells, so a bar takes the same step at any size,
- * on the canvas as on the MFD.
+ * The roomiest way a horizontal Bar fits its height (widgets/sizing.md). The value stays under the
+ * top line while it would be at least as large as the label; each step after that comes in once the
+ * track would be thinner than two lanes. Worked out in the page's cells, so a bar takes the same step
+ * at any size, on the canvas as on the MFD.
  */
 export function fitHorizontalBar({ band, columns, ends, padding, rail, rows }: BarRoom): BarFit {
   const label = Math.min(LABEL, LABEL_IN_SMALL * Math.min(columns, rows));
@@ -56,16 +57,16 @@ export function fitHorizontalBar({ band, columns, ends, padding, rail, rows }: B
 }
 
 /**
- * How a vertical Bar fits its width (0018): `upright`, its own layout; or narrower, a horizontal bar
- * turned a quarter, its text along its length, taking the step a horizontal bar as tall as this one
- * is wide would take.
+ * How a vertical Bar fits its width (widgets/sizing.md): `upright`, its own layout; or narrower, a
+ * horizontal bar turned a quarter, its text along its length, taking the step a horizontal bar as
+ * tall as this one is wide would take.
  */
 export type VerticalBarFit = 'upright' | Exclude<BarFit, 'below'>;
 
 /**
- * The roomiest way a vertical Bar fits its width (0018). It stays upright while a horizontal bar as
- * tall as it is wide would show everything; narrower, it turns a quarter and gives way as that bar
- * does (`fitHorizontalBar`).
+ * The roomiest way a vertical Bar fits its width (widgets/sizing.md). It stays upright while a
+ * horizontal bar as tall as it is wide would show everything; narrower, it turns a quarter and gives
+ * way as that bar does (`fitHorizontalBar`).
  */
 export function fitVerticalBar({ columns, rows, ...room }: BarRoom): VerticalBarFit {
   const fit = fitHorizontalBar({ ...room, columns: rows, rows: columns });

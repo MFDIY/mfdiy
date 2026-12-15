@@ -4,7 +4,7 @@ type Roles = readonly [string, string, string, string, string, string, string, s
 
 /**
  * What each step of each scale is generally for on an MFD, briefly, as the palette's tooltips say it
- * (0028): from step 1, the darkest, to step 9, the brightest.
+ * (themes/theme-editor.md): from step 1, the darkest, to step 9, the brightest.
  */
 const roles: Record<ScaleName, Roles> = {
   neutral: [

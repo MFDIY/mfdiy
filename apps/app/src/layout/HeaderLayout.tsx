@@ -11,7 +11,7 @@ export type HeaderLayoutProps = {
 
 /**
  * The app's own pages (the home page, Connect a device): a header that stays put over content that
- * scrolls in a container of its own, since the app itself never scrolls (0007).
+ * scrolls in a container of its own, since the app itself never scrolls (ADR-0022).
  */
 export function HeaderLayout({ children, header }: HeaderLayoutProps) {
   return (

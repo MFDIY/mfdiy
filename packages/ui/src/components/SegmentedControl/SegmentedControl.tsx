@@ -60,7 +60,7 @@ export type SegmentedControlItem = {
 };
 
 export type SegmentedControlProps = {
-  /** Explains the field: a hint in a toggletip by the label (0022). */
+  /** Explains the field: a hint in a toggletip by the label (design/controls.md). */
   description?: string | undefined;
   disabled?: boolean | undefined;
   /** Explains what's wrong with the choice. Shown under the field, which turns red. */
@@ -77,9 +77,9 @@ export type SegmentedControlProps = {
 };
 
 /**
- * A labelled choice of one from a few options, all in view, built on Base UI's RadioGroup (0003):
+ * A labelled choice of one from a few options, all in view, built on Base UI's RadioGroup (ADR-0033):
  * arrow keys move the choice. Segments share one fixed hairline frame and the field's width equally;
- * the chosen one is tinted (0022).
+ * the chosen one is tinted (design/controls.md).
  * Controlled: the page owns the value.
  */
 export function SegmentedControl({

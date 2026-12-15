@@ -37,7 +37,7 @@ function Cell({ area, children }: { area: Area; children: ReactNode }) {
   );
 }
 
-/** A 16:10 page of widgets of many sizes, in a 24 × 15 grid as a new page gets (0006). */
+/** A 16:10 page of widgets of many sizes, in a 24 × 15 grid as a new page gets (builder/shapes-and-grids.md). */
 function Page({ measuresCell, theme, title }: { measuresCell: boolean; theme: Theme | undefined; title: string }) {
   return (
     <Box
@@ -116,7 +116,7 @@ export default {
 /**
  * The same page twice: on the left, each widget sizes its padding, gaps and labels by its own size,
  * so a big bar's insides sit further in than a small one's under it; on the right, by the page's
- * cell, so they line up on every widget, and labels are one size (0018).
+ * cell, so they line up on every widget, and labels are one size (ADR-0018).
  */
 export const Comparison: StoryObj = {
   render: (_, context) => {

@@ -2,7 +2,7 @@ import * as v from 'valibot';
 
 /**
  * The theme tokens: MFDIY's public theming API and the vocabulary its own interface is built
- * from (see docs/decisions/0002, 0003 and 0022).
+ * from (ADR-0004, ADR-0005).
  *
  * Shared themes depend on these names. Renaming or removing a token is a breaking change that
  * requires a `THEME_SCHEMA_VERSION` bump and a migration (`migrations.ts`). Adding one is not, so the
@@ -23,15 +23,15 @@ export const THEME_SCHEMA_VERSION = 3;
 
 /**
  * What a token's value is. A `length` is in units, thousandths of the screen's shorter side, written
- * as `cqmin` (`0.1cqmin` is a unit), so everything on an MFD scales with the screen (0022);
+ * as `cqmin` (`0.1cqmin` is a unit), so everything on an MFD scales with the screen (ADR-0009);
  * `tracking` is letter spacing, in `em`; `cells` is a share of the page's cell, a plain number
  * (`0.12` is 12 % of a cell), for what keeps its proportion to the widget's labels on any grid
- * (0018); `steps` is a whole number of the blink's steps, from 0 to `BLINK_STEPS` (0018).
+ * (ADR-0018); `steps` is a whole number of the blink's steps, from 0 to `BLINK_STEPS` (ADR-0010).
  */
 export const tokenTypes = ['color', 'length', 'tracking', 'cells', 'percentage', 'font', 'keyword', 'steps'] as const;
 
 /**
- * How many steps the blink's beat, one second, is cut into (0018). Every blinking widget counts
+ * How many steps the blink's beat, one second, is cut into (ADR-0010). Every blinking widget counts
  * them on one clock, so however many steps each stays on, they wink in step.
  */
 export const BLINK_STEPS = 12;
@@ -44,7 +44,7 @@ export type TokenType = (typeof tokenTypes)[number];
  * The fonts a theme can pick from: bundled with MFDIY, so an MFD looks the same on every screen,
  * and loaded in `packages/instruments/src/theme/fonts.ts` (Martian Mono, the interface's too, in
  * `packages/ui/src/styles/fonts.css.ts`). A theme names one; it never supplies its own font stack
- * (0022). The theme editor offers them in a picker, not a text field. Martian Mono, then the
+ * (ADR-0011). The theme editor offers them in a picker, not a text field. Martian Mono, then the
  * candidates from `docs/research/mfd-fonts.md`, all on trial, to be narrowed before the beta.
  */
 export const bundledFonts = [
@@ -77,7 +77,7 @@ export type ScaleStep = (typeof scaleSteps)[number];
 
 export type ScaleTokenName = `${ScaleName}.${ScaleStep}`;
 
-/** Every step of every scale, scale by scale: the palette (0028). */
+/** Every step of every scale, scale by scale: the palette (themes/contract.md). */
 export const scaleTokenNames: readonly ScaleTokenName[] = scaleNames.flatMap(scale =>
   scaleSteps.map(step => `${scale}.${step}` as const)
 );
@@ -119,7 +119,10 @@ const scaleTokens = Object.fromEntries(
 
 /* ---------------- The contract ---------------- */
 
-/** `sharesBeatWith` names the `steps` token a fade shares the beat with: together they never exceed `BLINK_STEPS` (0018). */
+/**
+ * `sharesBeatWith` names the `steps` token a fade shares the beat with: together they never exceed
+ * `BLINK_STEPS` (themes/values.md).
+ */
 type StepsLimits = { sharesBeatWith?: string };
 
 type TokenSpec =
@@ -686,17 +689,17 @@ const UNSAFE_VALUE = /url\(|image\(|image-set\(|src\(|var\(|env\(|attr\(|express
 const NUMBER = String.raw`-?(?:\d+\.?\d*|\.\d+)`;
 
 /**
- * Hex (0022): `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`. A colour other than the palette's own steps
- * may name a step instead (`neutral.5`), and follows it (0028).
+ * Hex (themes/values.md): `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`. A colour other than the
+ * palette's own steps may name a step instead (`neutral.5`), and follows it (ADR-0013).
  */
 const HEX_COLOR_PATTERN = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
-/** Units only, never negative (0022): `0`, or `cqmin` measured against the screen. */
+/** Units only, never negative (ADR-0009): `0`, or `cqmin` measured against the screen. */
 const LENGTH_PATTERN = /^(?:0|(?:\d+\.?\d*|\.\d+)cqmin)$/;
 
 /**
- * A length as the theme editor shows it: a plain number of units (0022), with no CSS unit, which a
- * player never sees. `undefined` for a value that isn't a length.
+ * A length as the theme editor shows it: a plain number of units (themes/values.md), with no CSS
+ * unit, which a player never sees. `undefined` for a value that isn't a length.
  */
 export function lengthToUnits(value: string): number | undefined {
   const trimmed = value.trim();
@@ -708,7 +711,7 @@ export function lengthToUnits(value: string): number | undefined {
   return trimmed === '0' ? 0 : Math.round(parseFloat(trimmed) * 10 * 1000) / 1000;
 }
 
-/** A number of units, as a player types it in the theme editor, as a theme stores it (0022). */
+/** A number of units, as a player types it in the theme editor, as a theme stores it (themes/values.md). */
 export function unitsToLength(units: number): string {
   const tenths = Math.round(Math.max(0, units) * 1000) / 10000;
 

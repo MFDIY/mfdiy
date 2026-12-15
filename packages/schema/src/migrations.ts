@@ -12,7 +12,7 @@ type Json = Record<string, unknown>;
 const isObject = (value: unknown): value is Json =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-/* ---------------- Themes: version 1 → 2 (0022) ---------------- */
+/* ---------------- Themes: version 1 → 2 (themes/values.md) ---------------- */
 
 /**
  * Where each version 1 token's value goes. Primitives come first, so that a semantic or component
@@ -35,7 +35,8 @@ const tokenMoves: readonly (readonly [string, readonly TokenName[]])[] = [
   ['size.radius', ['radius']],
   ['size.border', ['border.width']],
   ['size.glow', ['glow']],
-  // Timing isn't themable any more: transitions and rolling digits take an internal 250 ms (0022).
+  // Timing isn't themable any more: transitions and rolling digits take an internal 250 ms
+  // (ADR-0010).
   ['motion.duration', []],
 
   ['surface', ['surface']],
@@ -48,7 +49,8 @@ const tokenMoves: readonly (readonly [string, readonly TokenName[]])[] = [
 
   ['light.on', ['light.on']],
   ['light.off', ['light.off.surface']],
-  // Text on every lit cap; a lit legend now glows in its light's colour, and only critical fills (0018).
+  // Text on every lit cap; a lit legend now glows in its light's colour, and only critical fills
+  // (widgets/light.md).
   ['light.text', ['light.critical.text']],
   ['bar.fill', ['bar.fill']],
   ['bar.track', ['bar.track']],
@@ -98,7 +100,7 @@ export function migrateTheme(theme: unknown): unknown {
   return migrateThemeV2(migrateThemeV1(theme));
 }
 
-/* ---------------- Documents: version 1 → 2 (0022) ---------------- */
+/* ---------------- Documents: version 1 → 2 (themes/values.md) ---------------- */
 
 const litStateMoves: Record<string, string> = { caution: 'warning', warning: 'critical' };
 
@@ -181,7 +183,7 @@ export function migrateDocument(document: unknown): unknown {
   return migrateDocumentV2(migrateDocumentV1(document));
 }
 
-/* ---------------- Themes and documents: version 2 → 3 (0018) ---------------- */
+/* ---------------- Themes and documents: version 2 → 3 (themes/values.md) ---------------- */
 
 /**
  * Tokens version 3 removed: an unlit Light's legend is now its lit colour mixed into the lens, as

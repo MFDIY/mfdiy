@@ -2,7 +2,7 @@ import { scaleSteps } from '@mfdiy/schema';
 import { uiVars } from '@mfdiy/ui';
 import { style } from '@vanilla-extract/css';
 
-/** Where a section's head moves beside its fields: two columns fit (`size.columns`, 0028). */
+/** Where a section's head moves beside its fields: two columns fit (`size.columns`, themes/theme-editor.md). */
 export const BESIDE = '700';
 
 /**

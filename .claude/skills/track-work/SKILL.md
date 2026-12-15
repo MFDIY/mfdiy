@@ -94,8 +94,8 @@ side effect.
 gh issue create --title "<title>" --body-file <file> --label "enhancement,question,area: <folder>"
 ```
 
-Then link it where the work was noted: the page's **Open** item ("issue #NN"), the redirect row of a
-legacy record ("Issue #NN"), or the pull request that raised it.
+Then link it where the work was noted: the page's **Open** item ("issue #NN"), or the pull request that
+raised it.
 
 ## 6. Finish it
 

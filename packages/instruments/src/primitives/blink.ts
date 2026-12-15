@@ -1,6 +1,6 @@
 import { BLINK_STEPS } from '@mfdiy/schema';
 
-/** The blink's beat, in milliseconds: every critical widget turns red again at its start (0018). */
+/** The blink's beat, in milliseconds: every critical widget turns red again at its start (widgets/alerts.md). */
 export const BEAT = 1000;
 
 const STEP = BEAT / BLINK_STEPS;
@@ -18,7 +18,7 @@ export type BlinkTiming = {
  * When in each beat a widget winks, in milliseconds from the beat: `data-wink` is set at `start`,
  * after its steps on, its colours fading over `out`, and taken off on the next beat, when it's red
  * again at once, like a CRT's phosphor. The steps on and fading never exceed the beat's; a fade
- * that would is cut short, so the red always lasts its steps on (0018).
+ * that would is cut short, so the red always lasts its steps on (widgets/alerts.md).
  */
 export function winkOf({ fade, on }: BlinkTiming): { out: number; start: number } {
   return { out: Math.min(fade, Math.max(BLINK_STEPS - on, 0)) * STEP, start: on * STEP };
@@ -30,7 +30,7 @@ export function winkOf({ fade, on }: BlinkTiming): { out: number; start: number 
  * again together; a wink that would start before it has been red for as long as a wink lasts is
  * skipped whole, so turning critical always shows at once. On for no steps, it never lights up and
  * always shows the wink; on for all twelve, it never blinks. Either way it looks again each beat, in
- * case the theme changes (0018).
+ * case the theme changes (widgets/alerts.md).
  */
 export function blinkAt(now: number, since: number, timing: BlinkTiming): { next: number; winking: boolean } {
   const beat = Math.floor(now / BEAT) * BEAT;

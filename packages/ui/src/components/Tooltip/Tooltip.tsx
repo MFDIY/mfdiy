@@ -6,7 +6,7 @@ import { usePopupLayer } from '../../contexts/PopupLayer/popupLayer.js';
 import { designSystem } from '../../styles/design-system.js';
 import { Text } from '../Text/Text.js';
 
-/** A floating layer, so on the raised surface (0022). */
+/** A floating layer, so on the raised surface (design/brand.md). */
 const popupClass = designSystem({
   backgroundColor: 'surface.raised',
   borderColor: 'line.strong',
@@ -30,8 +30,8 @@ export type TooltipProps = {
 
 /**
  * Names a control on hover with a mouse or pen, and on keyboard focus; never on touch. Built on
- * Base UI's Tooltip (0003). It only shows a name: give the control its own accessible name too. It
- * can't be hovered: it closes once the pointer leaves the control, so it never gets in the way of
+ * Base UI's Tooltip (ADR-0033). It only shows a name: give the control its own accessible name too.
+ * It can't be hovered: it closes once the pointer leaves the control, so it never gets in the way of
  * the control next to it.
  */
 export function Tooltip({ children, label }: TooltipProps) {
@@ -58,7 +58,7 @@ export type TooltipGroupProps = {
 
 /**
  * Groups neighbouring controls' tooltips, such as a row of tabs: once one has shown, moving to the
- * next shows its tooltip straight away. Built on Base UI's Tooltip.Provider (0003).
+ * next shows its tooltip straight away. Built on Base UI's Tooltip.Provider (ADR-0033).
  */
 export function TooltipGroup({ children }: TooltipGroupProps) {
   return <BaseTooltip.Provider>{children}</BaseTooltip.Provider>;

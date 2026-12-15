@@ -36,7 +36,7 @@ const otherLevel = (level: Level): Level => (level === 'warning' ? 'critical' : 
 /**
  * How far a level can go: within the signal's range and, while the other level is on, never past it,
  * so a value always warns before it turns critical. Limiting the field means no message has to
- * appear (0023).
+ * appear (builder/connecting-data.md).
  */
 function limits(signal: NumberSignal, side: Side, level: Level, levels: ThresholdSideSettings | undefined) {
   const other = levels?.[otherLevel(level)];
@@ -62,9 +62,9 @@ function startingValue(signal: NumberSignal, side: Side, level: Level, levels: T
 }
 
 /**
- * A binding's alerts (0023): when low and when high, each with a warning and a critical level that
- * are switched on and off separately. A level that's off still shows its number, greyed out, and keeps
- * it for when it's switched back on.
+ * A binding's alerts (builder/connecting-data.md): when low and when high, each with a warning and a
+ * critical level that are switched on and off separately. A level that's off still shows its number,
+ * greyed out, and keeps it for when it's switched back on.
  */
 export function ThresholdFields({ input, merge, onBlur, onChange, signal, thresholds }: ThresholdFieldsProps) {
   const step = signal.max - signal.min <= 10 ? 0.1 : 1;

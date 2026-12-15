@@ -35,7 +35,7 @@ export class FlightStore {
     this.#values = this.#record(START_SECONDS, now);
   }
 
-  /** The number's recorded history, for widgets that show one (0018). */
+  /** The number's recorded history, for widgets that show one (widgets/history.md). */
   history(signal: string): SignalHistory | undefined {
     return this.#histories.get(signal);
   }

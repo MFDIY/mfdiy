@@ -19,8 +19,8 @@ export type IconProps = {
 };
 
 /**
- * A Material Symbol (Sharp, weight 300), in the colour of the text around it (0022). One size, made
- * for controls. Add one with `npm run icons -w @mfdiy/ui`.
+ * A Material Symbol (Sharp, weight 300), in the colour of the text around it (design/brand.md). One
+ * size, made for controls. Add one with `npm run icons -w @mfdiy/ui`.
  */
 export function Icon({ label, name, size = 'default' }: IconProps) {
   return (

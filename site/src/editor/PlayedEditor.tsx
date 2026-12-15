@@ -83,7 +83,7 @@ const startProfile = { fit: demoProfile.fit, name: 'My profile', shape: demoProf
 const startThemes: ProfileThemes | undefined = undefined;
 const finishedThemes: ProfileThemes = { profile: 'phosphor-crt' };
 
-/** The tokens of the theme a page wears for these choices (0027). */
+/** The tokens of the theme a page wears for these choices (themes/choosing-a-theme.md). */
 function tokensOf(themes: ProfileThemes | undefined, pageId: string): TokenValues {
   return shownTheme(themes, pageId, themeOptions).theme.tokens;
 }

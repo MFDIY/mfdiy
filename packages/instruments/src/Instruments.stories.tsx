@@ -85,10 +85,13 @@ export default {
 
 export const AllPrimitives: StoryObj = {};
 
-/** Every primitive in Paper, the light theme (0020). */
+/** Every primitive in Paper, the light theme (themes/standard-themes.md). */
 export const OnPaper: StoryObj = { globals: { theme: 'Paper' } };
 
-/** Each widget's outline in a width and colour of its own (0018), measured against the screen as on a page, a ripple held inside the Label's. */
+/**
+ * Each widget's outline in a width and colour of its own (widgets/sizing.md), measured against the
+ * screen as on a page, a ripple held inside the Label's.
+ */
 export const Outlines: StoryObj = {
   tags: ['!dev'],
   render: (_args, context) => (

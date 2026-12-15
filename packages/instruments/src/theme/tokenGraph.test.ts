@@ -4,7 +4,7 @@ import { basename, join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /*
- * Keeps the theme contract's fallback graph layered (0022): each token falls back to the layer
+ * Keeps the theme contract's fallback graph layered (ADR-0006): each token falls back to the layer
  * above its own (component → semantic → primitive), never sideways into another widget's tokens,
  * and each widget reads only its own component tokens. Reads are found by their literal names in
  * the source (`token('bar.fill')`), so no token is read through a computed name outside the
@@ -18,7 +18,7 @@ const repository = join(import.meta.dirname, '../../../..');
 
 /**
  * Where the contract's tokens are read: the instruments, the app and builder that host them, and the
- * builder chrome, which resolves the shared names from its own theme (`shared('…')`, 0022).
+ * builder chrome, which resolves the shared names from its own theme (`shared('…')`, ADR-0005).
  */
 const scanned = ['packages/instruments/src', 'packages/builder/src', 'apps/app/src', 'packages/ui/src/styles/themes'];
 
@@ -36,8 +36,8 @@ const owners: Record<string, readonly string[]> = {
 
 /**
  * Semantic tokens that share a default on purpose, by that default: they mean different things that
- * only start out alike. A theme may set its background to a mid tone (0022), while text on a fill
- * needs the far end of the scale to stay readable. Decided by the maintainer on 2026-12-02.
+ * only start out alike. A theme may set its background to a mid tone (themes/contract.md), while text
+ * on a fill needs the far end of the scale to stay readable. Decided by the maintainer on 2026-12-02.
  */
 const sharedDefaults: Partial<Record<TokenName, readonly TokenName[]>> = {
   'neutral.1': ['background', 'status.critical.text', 'status.warning.text']
@@ -166,7 +166,7 @@ function unreadViolations(): string[] {
     }
   }
 
-  // All nine steps of a scale are exposed on purpose, read or not (0022).
+  // All nine steps of a scale are exposed on purpose, read or not (ADR-0007).
   return tokenNames
     .filter(name => !reached.has(name) && !isScaleStep(name))
     .map(name => `${name} is never read, directly or as a fallback`);

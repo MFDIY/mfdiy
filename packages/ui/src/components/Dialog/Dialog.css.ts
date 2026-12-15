@@ -10,7 +10,7 @@ export const dialog = style({
   width: 'min(420px, calc(100dvw - 26px))',
 
   '::backdrop': {
-    // Flat, like everything else (0022): darkened, never blurred.
+    // Flat, like everything else (design/controls.md): darkened, never blurred.
     backgroundColor: uiVars['backdrop']
   }
 });

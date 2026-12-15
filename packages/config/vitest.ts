@@ -5,7 +5,7 @@ import { playwright } from '@vitest/browser-playwright';
 import { join } from 'node:path';
 
 /**
- * Vitest projects for a package with a Storybook (0021):
+ * Vitest projects for a package with a Storybook (ADR-0043):
  *
  * - `unit`: `*.test.ts(x)` files, in Node.
  * - `storybook`: every story as a test in Chromium. It renders, runs its `play` function and a11y

@@ -44,7 +44,7 @@ const inputClass = (hasUnit: boolean) =>
 export type NumberFieldProps = {
   /** Shows a button that empties the field while it has a value, e.g. to follow another again. */
   clearable?: boolean | undefined;
-  /** Explains the field: a hint in a toggletip by the label (0022). */
+  /** Explains the field: a hint in a toggletip by the label (design/controls.md). */
   description?: string | undefined;
   /**
    * Greys the number out and stops it changing. With `onDisabledChange`, the switch in the label row
@@ -74,11 +74,11 @@ export type NumberFieldProps = {
 };
 
 /**
- * A labelled number with − and + buttons, built on Base UI's NumberField (0003): arrow keys step it,
- * and it stays between `min` and `max`. The number is right-aligned, next to its unit (0022). With
- * `onDisabledChange`, a switch in its label row turns it on and off, keeping its value. Empty, it
- * can show a placeholder and step from the number it stands for; clearable, a button empties it.
- * Controlled: the page owns the value.
+ * A labelled number with − and + buttons, built on Base UI's NumberField (ADR-0033): arrow keys step
+ * it, and it stays between `min` and `max`. The number is right-aligned, next to its unit
+ * (design/numbers.md). With `onDisabledChange`, a switch in its label row turns it on and off,
+ * keeping its value. Empty, it can show a placeholder and step from the number it stands for;
+ * clearable, a button empties it. Controlled: the page owns the value.
  */
 export function NumberField({
   clearable = false,

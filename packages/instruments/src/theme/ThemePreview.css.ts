@@ -7,7 +7,7 @@ import { glow } from '../primitives/styleHelpers.js';
 
 import { fontFamily, token } from './token.js';
 
-/** The scales a preview shows, a row of swatches each: the whole palette (0028). */
+/** The scales a preview shows, a row of swatches each: the whole palette (themes/choosing-a-theme.md). */
 export const previewScales = scaleNames;
 
 export const previewSteps = scaleSteps;
@@ -62,7 +62,10 @@ export const lights = style({
   gridTemplateRows: 'repeat(3, minmax(0, 1fr))'
 });
 
-/** A Light's lens: off, its legend tinted in; lit, a rim and legend in `light.on`; critical, filled red (0018). */
+/**
+ * A Light's lens: off, its legend tinted in; lit, a rim and legend in `light.on`; critical, filled
+ * red (widgets/light.md).
+ */
 export const light = style({
   backgroundColor: token('light.off.surface'),
   border: `${token('border.width')} solid ${token('line')}`,
@@ -110,8 +113,9 @@ export const digits = style({
 export const zeros = style({ color: token('readout.zeros') });
 
 /**
- * A decimal, as a Readout draws it (0018): smaller, by `FRACTION_SCALE`, on the whole digits'
- * baseline, lifted as `Digits` lifts it, less the half-leading the specimen's tighter lines take off.
+ * A decimal, as a Readout draws it (widgets/digits.md): smaller, by `FRACTION_SCALE`, on the whole
+ * digits' baseline, lifted as `Digits` lifts it, less the half-leading the specimen's tighter lines
+ * take off.
  */
 export const fraction = style({
   fontSize: `${FRACTION_SCALE}em`,
