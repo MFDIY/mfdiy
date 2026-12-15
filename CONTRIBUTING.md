@@ -16,11 +16,16 @@ and what success looks like, not a fix. Its status says where it is: `Backlog` i
 the problem hurts, and effort how big the work looks. A `Large` one is too big for one pull request:
 take one of its sub-issues, or say on it that you'd like to help split it.
 
-One in `Backlog` with nobody assigned is free to take. Say on it that you're taking it, and a code owner
-assigns it to you, so nobody else starts the same work. One labelled `needs hardware` has to be
-tried on a real device or a Windows PC, or with the game running, before it's finished. Found a
-problem with no issue? File one first (the `write-issue` skill, or the issue form), and wait for a
-code owner to agree it's wanted before building anything large.
+Start with [the ones that suit a first change][first], or see [everything that's free to take][free]:
+ready, with nobody assigned and nothing in the way. Say on the issue that you're taking it, and a code
+owner assigns it to you, so nobody else starts the same work. One labelled `needs hardware` has to be
+tried on a real device or a Windows PC, or with the game running, before it's finished.
+
+Found a problem with no issue? File one first (the `write-issue` skill, or the issue form), and wait for
+a code owner to agree it's wanted before building anything large.
+
+[first]: https://github.com/MFDIY/mfdiy/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee
+[free]: https://github.com/MFDIY/mfdiy/issues?q=is%3Aissue+is%3Aopen+status%3ABacklog+no%3Aassignee+has%3Atype+-is%3Ablocked+-field.effort%3ALarge
 
 A vulnerability is the exception: report it privately, as [`SECURITY.md`](SECURITY.md) says, never in an
 issue.
