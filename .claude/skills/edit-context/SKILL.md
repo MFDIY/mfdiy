@@ -1,13 +1,13 @@
 ---
 name: edit-context
-description: Decide where project context goes and write it: rules, `CLAUDE.md`, budgets, the context check. Use after Claude got something wrong, or to ask "where does this go?". Decisions: `write-adr`; work: `track-work`; how a part works: `write-knowledge-page`; skills: `write-skill`.
+description: Decide where project context goes and write it: rules, `CLAUDE.md`, budgets, the context check. Use after Claude got something wrong, or to ask "where does this go?". Decisions: `write-adr`; work: `write-issue`; how a part works: `write-knowledge-page`; skills: `write-skill`.
 argument-hint: '[where "<convention or correction>" | rule <topic> | budget]'
 ---
 
 # Edit the project's context
 
 Everything a Claude session knows about MFDIY comes from the repository's context: `CLAUDE.md`, rules,
-skills, knowledge pages and ADRs; work to do is in GitHub issues (`track-work`). This skill decides where a piece of context belongs and
+skills, knowledge pages and ADRs; work to do is in GitHub issues (`write-issue`). This skill decides where a piece of context belongs and
 how to write a rule. The layers and their budgets are recorded in ADR-0001.
 
 **A wrong output is a context bug.** When Claude gets something wrong, or someone corrects it,
@@ -24,7 +24,7 @@ Ask these in order and stop at the first yes.
 | Is it architecture, or a choice a newcomer wouldn't expect, with a why?             | An ADR: `write-adr`                                  |
 | Is it how the code does something (files, steps, defaults, limits)?                 | The code: a test or a comment beside it, never prose |
 | Is it agreed behaviour, a guard, a design choice or a status the code can't say?    | A knowledge page: `write-knowledge-page`             |
-| Is it work to do, waiting on someone, or not yet decided?                           | A GitHub issue (`track-work`)                        |
+| Is it work to do, waiting on someone, or not yet decided?                           | A GitHub issue (`write-issue`)                       |
 | Is it a repeatable procedure with steps, commands or a script?                      | A skill: `write-skill`                               |
 | Is it a must or never that applies whenever certain files are touched?              | A rule scoped to those paths                         |
 | Is it a must or never that truly applies to every task, code or not?                | An always-loaded rule (rare: check the budget)       |

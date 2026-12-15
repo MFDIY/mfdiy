@@ -1,6 +1,6 @@
 ---
 name: write-knowledge-page
-description: Write or update a knowledge page in `docs/knowledge/`: what the code can't say about a part (agreed behaviour, guards, design, what's on trial or open). Use when those change, or a page holds mechanism. Why: `write-adr`; work to do: `track-work`; checking pages against code: `detect-drift`.
+description: Write or update a knowledge page in `docs/knowledge/`: what the code can't say about a part (agreed behaviour, guards, design, what's on trial or open). Use when those change, or a page holds mechanism. Why: `write-adr`; work to do: `write-issue`; checking pages against code: `detect-drift`.
 argument-hint: '[<area>/<topic> | update <page>]'
 ---
 

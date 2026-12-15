@@ -79,7 +79,7 @@ is in `.tool-versions`; if another one is running, ask the person to switch befo
   like, and ideas for a fix in its comments. Assigned to someone else: it's taken, so ask the person
   before going on. Nobody: take it for the person you're working with, as an issue with no assignee
   looks free to everyone (`gh issue edit <n> --add-assignee @me`). Without the access to, comment that
-  you're taking it.
+  you're taking it. `Large` with no sub-issues: split it first (`split-issue`).
 - A task that contradicts a decision is raised before building, not worked around (the
   `contributing` rule). A change to how something looks or feels: `compare-looks`.
 

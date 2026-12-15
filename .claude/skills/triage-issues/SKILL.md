@@ -1,15 +1,16 @@
 ---
 name: triage-issues
-description: Triage GitHub issues: sort ready from waiting, rank what's next by status, priority and effort, propose milestones, find work no issue covers. Use for "what should we work on next?", planning a milestone, or sorting new issues. Filing or finding one issue: `track-work`; starting on it: `start-work`.
+description: Check GitHub issues as a whole: marks that stopped being true, what a milestone must hold, work no issue covers, what to do next. Use for "what should we work on next?", planning a milestone, or sorting new issues. One issue: `write-issue`, `split-issue`, `close-issue`; starting on it: `start-work`.
 argument-hint: '[next | milestone "<title>" | <n>…]'
 ---
 
 # Triage the issues
 
-Triage answers what to work on next, from each issue's marks: its status, priority, effort and labels.
-It also keeps those marks true, so nobody has to read every issue to choose one. Work is
-tracked only in GitHub issues ([ADR-0015](../../../docs/adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)),
-and what each mark means is in `track-work`, section 4.
+GitHub's filters and views already show what to work on next, from each issue's marks (`write-issue`,
+section 3, and its [references/github.md](../write-issue/references/github.md)). Triage is for what a filter
+can't do: finding marks that stopped being true, deciding what a milestone must hold, and noticing work
+nobody filed. Work is tracked only in GitHub issues
+([ADR-0015](../../../docs/adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)).
 
 It ends in a proposal. A code owner decides what a milestone holds and what comes first, and changing
 issues notifies people, so nothing on GitHub changes before they agree.
@@ -48,7 +49,7 @@ when the marks turn out to be wrong often.
 
 ## 3. Mark what you read
 
-Give each issue you read the marks `track-work`, section 4, asks for, from its text and from `<main>`:
+Give each issue you read the marks `write-issue`, section 3, asks for, from its text and from `<main>`:
 
 - **Done or a duplicate?** Propose closing it, saying why. Two issues with the same idea for a fix but
   different problems aren't duplicates.
@@ -70,28 +71,20 @@ quick isn't a reason.
 - **What gets worse with time** belongs before the moment it does: an issue that only hurts once
   players have saved files is for before the first release.
 
-## 5. Rank what's ready
+## 5. Choose what's next
 
-Choose the milestone to work on first: one that can be finished now beats one waiting on something
-outside the project. Its issues in `Todo` are already in order in `list`, by priority, then effort. Between two
-that tie, or to move one up, take the first of these that tells them apart:
-
-1. **What it unlocks:** other issues, or other people, wait on it.
-2. **What gets dearer by waiting.**
-3. **What catches mistakes** in the work that comes after it.
-
-- **Group** issues that touch the same files, or whose fixes are the same kind, into one sitting.
-- **Check what you rank first.** Issues are written from what was known then. Reproduce the problem, or
-  read the code it names on `<main>`, and say which you did and what you couldn't.
-- **Leave out what's assigned:** it's taken. List apart what waits for its assignee, and what
-  `needs hardware`, those that unlock the most first.
+- **What's next** is the first of the milestone's free issues in `list`. Prefer a milestone that can be
+  finished now over one waiting on something outside the project. To choose between two that tie: what
+  unlocks others, then what gets dearer by waiting, then what catches mistakes in later work.
+- **Check what comes first.** Reproduce the problem, or read the code it names on `<main>`, and say which you
+  did and what you couldn't. If it's `Large`, what comes next is splitting it (`split-issue`).
 
 ## 6. Look for what's missing
 
 The issues hold only what someone noticed. Take the milestone's description, or the next group's goal,
 and walk through it as the person it's for, step by step, in the repository as it is: which step
 fails, or has nothing written about it? Try cheap steps for real, in a throwaway clone outside the
-repository. Each gap is an issue to propose, after a search (`track-work`, section 2).
+repository. Each gap is an issue to propose, after a search (`write-issue`, section 1).
 
 ## 7. Propose
 
@@ -109,7 +102,7 @@ One message, short enough to decide on:
 
 ## 8. Apply what's agreed
 
-Only what was agreed, with `track-work` for each new issue and for the marks. A new
+Only what was agreed, with `write-issue` for each new issue and for the marks. A new
 milestone's description says what is true once it's finished:
 
 ```sh

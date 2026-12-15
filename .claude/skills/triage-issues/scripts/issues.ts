@@ -5,7 +5,7 @@
  *   node .claude/skills/triage-issues/scripts/issues.ts list            milestones, every issue, and the marks to fix
  *   node .claude/skills/triage-issues/scripts/issues.ts read [<n>…]     bodies and comments, all or the ones given
  *
- * `list` goes by the marks alone (the track-work skill, section 4): what's free in Todo, then what's
+ * `list` goes by the marks alone (the write-issue skill, section 3): what's free in Todo, then what's
  * taken there, then what's under way, then what waits, each by priority, then effort. An issue edited or commented on after its marks
  * were last set is listed as one to read again. Priority and effort show only to those who may see the
  * organization's fields. In a fork, the issues are the original repository's (the `upstream` remote).
@@ -125,7 +125,7 @@ const waitsOf = (issue: Issue): string[] => {
   return [
     ...(blockers.length > 0 ? [`blocked by ${blockers.join(' ')}`] : []),
     ...(/^(\*\*)?Blocked:/m.test(issue.body) ? ['blocked from outside'] : []),
-    ...(labelsOf(issue).includes('question') ? ['question'] : [])
+    ...(labelsOf(issue).includes('needs decision') ? ['needs decision'] : [])
   ];
 };
 
@@ -160,7 +160,14 @@ const problemsOf = (issue: Issue): string[] => {
   if (status !== 'Todo' && (labels.includes('help wanted') || labels.includes('good first issue'))) {
     problems.push('invites people, but is not in Todo');
   }
-  if (status.startsWith('In ') && takenBy(issue).length === 0) problems.push(`${status}, but nobody is assigned`);
+
+  // A parent is worked on through its sub-issues, so it's never taken itself.
+  const { completed, total } = issue.subIssuesSummary;
+  if (status.startsWith('In ') && total === 0) {
+    if (takenBy(issue).length === 0) problems.push(`${status}, but nobody is assigned`);
+    if (fieldOf(issue, 'Effort') === 'Large') problems.push(`${status}, but Large and not split`);
+  }
+  if (total > 0 && completed === total) problems.push('every sub-issue is closed: are its own success boxes met?');
 
   const marked = issue.timelineItems.nodes.at(-1)?.createdAt ?? issue.createdAt;
   const touched = [issue.lastEditedAt ?? '', issue.comments.nodes.at(-1)?.createdAt ?? ''].sort().at(-1)!;
@@ -192,7 +199,7 @@ const list = () => {
       rank(efforts, fieldOf(a, 'Effort')) - rank(efforts, fieldOf(b, 'Effort')) ||
       a.number - b.number
   );
-  const shown = ['needs hardware', 'question'];
+  const shown = ['needs hardware', 'needs decision'];
   console.log(
     `\n${issues.length} open issues: number | type | status | assignee | priority | effort | milestone | labels | title`
   );

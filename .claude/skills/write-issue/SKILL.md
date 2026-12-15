@@ -1,40 +1,33 @@
 ---
-name: track-work
-description: File, find and mark work on GitHub: each issue a problem (a gap, a bug, poor UX, a missing feature) and what success looks like. Use to record work or find an issue. What to do next: `triage-issues`; decisions: `write-adr`; what's agreed: `write-knowledge-page`; a PR: `create-pull-request`.
-argument-hint: '[file "<title>" | find "<words>"]'
+name: write-issue
+description: Write or update a GitHub issue: the problem, what success looks like, its marks (type, status, priority, effort, what it waits on). Use to record work, find an issue, or change one that's decided or unblocked. Too big: `split-issue`; finished: `close-issue`; all of them: `triage-issues`.
+argument-hint: '[new "<title>" | find "<words>" | <n>]'
 ---
 
-# Track work
+# Write an issue
 
-Every piece of work MFDIY tracks lives on GitHub, never in another tool
-([ADR-0015](../../../docs/adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)). This skill files
-and finds it the same way every time, so a session or a contributor can see what's open, what it's
-about and where it came from. Choosing what to work on next is `triage-issues`. Issues hold work to
-do; what's settled stays in the repository (ADRs, knowledge pages, rules).
+Every piece of work MFDIY tracks is a GitHub issue, never in another tool
+([ADR-0015](../../../docs/adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)). Each is a problem one pull
+request can solve, written and marked the same way every time, so anyone can tell from a filter what it is and
+whether it's free to take. Issues hold work to do; what's settled stays in the repository (ADRs, knowledge
+pages, rules).
 
-## 1. Is it work?
+## 1. New, or a change?
 
-- **Work, so an issue:** a problem with MFDIY as it is: a gap, a bug, unpleasant UX, a missing
-  feature, tech debt, a check owed (on a device, by a person), a question that blocks something.
-- **Not an issue:** a decision (`write-adr`), what's agreed about how something works (`write-knowledge-page`), a must
-  for every session (`edit-context`). A knowledge page's **Open** section may list what's undecided,
-  and links the issue when there is one.
+- **Work, so an issue:** a problem with MFDIY as it is: a gap, a bug, unpleasant UX, a missing feature,
+  tech debt, something to try or find out, a question that blocks something.
+- **Not an issue:** a decision (`write-adr`), what's agreed about how something works
+  (`write-knowledge-page`), a must for every session (`edit-context`). A knowledge page's **Open** section
+  may list what's undecided, and links the issue when there is one.
+- **Search first:** `gh issue list --state all --search "<words> in:title,body" --json number,title,state`.
+  An open issue for it: change that one (section 5), or add a comment to it. A closed one: read why
+  before filing again, and link it.
 
-## 2. Search first
+## 2. Write it
 
-```sh
-gh issue list --state all --search "<words> in:title,body" --json number,title,state,labels
-```
-
-An open issue for it: add to it (`gh issue comment <n> --body-file <file>`) rather than filing
-another. A closed one: read why before filing again, and link it.
-
-## 3. Write it
-
-An issue describes a problem with MFDIY as it is: a gap, a bug, unpleasant UX, a missing feature. It
-says what's wrong, and how anyone, a person or a Claude Code session, can tell it's fixed. It never
-prescribes the fix: an issue that asks for a solution (the X) invites building it, even when the
-problem behind it (the Y) needs something else.
+An issue says what's wrong with MFDIY as it is, and how anyone, a person or a Claude Code session, can
+tell it's fixed. It never prescribes the fix: an issue that asks for a solution (the X) invites building
+it, even when the problem behind it (the Y) needs something else.
 
 - **Title:** the problem, as the person who has it would say it, in sentence case, with no prefix or
   tag, and no fix in it: "A bright MFD spoils night vision in a dark sim room", never "Add a night
@@ -60,10 +53,12 @@ problem behind it (the Y) needs something else.
 - Write the body to a file in a temporary folder and pass it with `--body-file`, so quotes and
   backticks survive; in a shell, a quoted heredoc (`<<'EOF'`) keeps them as written.
 
-## 4. Mark it
+## 3. Mark it
 
-An issue's marks say enough to choose what to work on without opening it. Every issue gets a type, an
-area label, a status, a priority and an effort:
+An issue's marks say enough to choose what to work on without opening it, in GitHub's filters and views.
+Every issue gets a type, an area label, a status, a priority and an effort. What GitHub offers, with each
+command and filter, is in [references/github.md](references/github.md): read it when choosing how to show
+something on an issue, or when building a filter or a view.
 
 - **Type**, what kind of work it is, one only: `gh issue edit <n> --type "Tech Debt"`.
   - `Bug`: something doesn't work as it's meant to.
@@ -75,19 +70,12 @@ area label, a status, a priority and an effort:
 - **Area**: `area: <folder>`, named after the `docs/knowledge/` folder its pages live in, such as
   `area: widgets`, or `area: design` for `packages/ui`.
 
-```sh
-gh label list --search "area:"
-gh label create "area: <folder>" --color c5def5 --description "<what the area covers>"
-```
-
-Create an area label only when the area has no label yet.
-
 `accessibility` is a label too, beside any type, as it's what an issue is about, not the kind of work.
 
 **Status, priority and effort** are set with a script, as `gh issue` can't yet:
 
 ```sh
-node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Normal --effort Small
+node .claude/skills/write-issue/scripts/plan.ts <n> --status Todo --priority Normal --effort Small
 ```
 
 - **Status**: `Todo` when someone could start today and tell when it's finished; `Backlog` while it waits.
@@ -98,7 +86,7 @@ node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Norm
     label, as the link says which issue and ends when that one closes.
   - **Something that isn't an issue** (the game, another company): a line in the Problem section
     starting "Blocked:" that says what.
-  - **A decision:** the `question` label, when something isn't designed or decided, looks and words
+  - **A decision:** the `needs decision` label, when something isn't designed or decided, looks and words
     included.
 - **`needs hardware`**, a label, in any status: someone must try it on a real device or a Windows PC, or with
   the game running, before it's finished. Anyone who has that can, contributors included.
@@ -112,48 +100,41 @@ node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Norm
   - `Wishlist`: few people meet it, it's a nicety, or it costs only us. Also when what's missing isn't
     established yet.
 - **Effort** is a guess from what's known. `Small`: one sitting, in one area. `Medium`: one pull request
-  over several parts, or with options to choose between. `Large`: several pull requests, or a design of
-  its own first.
+  over several parts, or with options to choose between. `Large`: more than one pull request, so nobody
+  takes it as it is: it's split first (`split-issue`).
 
-Change a mark when it stops being true: once nothing holds an issue back, its `question` label or
-"Blocked:" line goes and its status becomes `Todo`. `help wanted` and `good first issue` invite people
-from outside, so only a code owner puts them on, and only in `Todo`.
-
-**Sub-issues** split an issue too big for one pull request, once someone starts on it: each is a problem
-with its own success boxes, and the parent closes when its own are met. Issues that only share a subject
-share an area or a milestone, not a parent.
-
-```sh
-gh issue edit <parent> --add-sub-issue <n>,<n>
-```
+`help wanted` and `good first issue` invite people from outside, so only a code owner puts them on, and
+only in `Todo`.
 
 **Milestone**: each release is a milestone, as is any other goal worth finishing as one, and the
 issues it must hold are in it. Put an issue in one only when a code owner says so; otherwise leave it
 out, to be planned.
 
-```sh
-gh api repos/MFDIY/mfdiy/milestones --jq '.[] | "\(.title): \(.description)"'
-gh issue edit <n> --milestone "<title>"
-```
-
-## 5. File it
+## 4. File it
 
 Filing is public and notifies watchers: file when the person asked for it or agreed to it, never as a
 side effect.
 
 ```sh
 gh issue create --title "<title>" --body-file <file> --type Feature --label "area: <folder>"
-node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Wishlist --effort Small
+node .claude/skills/write-issue/scripts/plan.ts <n> --status Todo --priority Wishlist --effort Small
 ```
 
 Then link it where the work was noted: the page's **Open** item ("issue #NN"), or the pull request that
 raised it.
 
-## 6. Finish it
+## 5. Change it
 
-A pull request that finishes an issue says `Closes #NN` in its description (`create-pull-request`),
-and updates the knowledge page the work changed. Closing without a pull request (not wanted any more,
-a duplicate) takes a comment saying why: `gh issue close <n> --comment "<why>"`.
+Change an issue when what it says stops being so; a mark nobody trusts is worse than none:
+
+- **Decided:** write the decision in the issue, with a link to its record, take off `needs decision` and set
+  `Todo`.
+- **No longer waiting:** take out its "Blocked:" line, or check that its "blocked by" issue really closed
+  the gap, and set `Todo`.
+- **Bigger than it looked:** set `Large`, unassign it and split it (`split-issue`). Keep what's done as
+  the first piece.
+- **The problem is different:** edit the body, and say what changed in a comment, as an edit notifies nobody.
+- **Two problems in one:** keep one, file the other, and link them in a comment.
 
 ## Before filing
 
@@ -161,5 +142,6 @@ a duplicate) takes a comment saying why: `gh issue close <n> --comment "<why>"`.
 - [ ] The title and body name the problem, never a fix; ideas for a fix are comments.
 - [ ] The body has Problem, then What success looks like, with boxes that check the problem is gone.
 - [ ] A type, an area label, a status, a priority and an effort; in `Backlog`, what it waits on.
+- [ ] One pull request can finish it, or it's `Large`.
 - [ ] Nothing private in it.
 - [ ] The place it was noted links it.

@@ -8,7 +8,7 @@ labels: ''
 <!--
 Title: the problem as the person who has it would say it, never the fix ("A bright MFD spoils night
 vision in a dark sim room", not "Add a night mode"). Ideas for a fix go in a comment after filing.
-The track-work skill (.claude/skills/track-work/SKILL.md) says more.
+The write-issue skill (.claude/skills/write-issue/SKILL.md) says more.
 -->
 
 ## Problem
