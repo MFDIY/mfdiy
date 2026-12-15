@@ -4,8 +4,9 @@ Three sections; the create-pull-request skill (.claude/skills/create-pull-reques
 
 ## Context
 
-<!-- Why this change, in a paragraph or two (bullets if it helps): the problem it solves, or
-"Closes #NN", for a reader who hasn't seen the conversation. A draft says what it waits on. -->
+<!-- Why this change, in a paragraph or two (bullets if it helps): the problem it solves, for a
+reader who hasn't seen the conversation. Then "Closes #NN", the issue it finishes, on a line of its
+own, or why there's none. A draft says what it waits on. -->
 
 ## Changes
 

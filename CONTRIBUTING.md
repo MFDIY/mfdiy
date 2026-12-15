@@ -9,13 +9,23 @@ they give are the same for everyone.
 ## Find something to work on
 
 Work is tracked in [GitHub issues](https://github.com/MFDIY/mfdiy/issues), nowhere else
-([ADR-0015](docs/adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)). Each describes a problem and
-what success looks like, not a fix. An issue labelled `question` isn't designed or decided yet, so
-talk it through on the issue before building.
+([ADR-0015](docs/adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)). Each describes a problem
+and what success looks like, not a fix. Its status says where it is: `Backlog` is ready to be taken,
+`Draft` still needs thought or a decision (talk it through on the issue before building), and in
+`Todo` or later someone has it. A blocked one links to the issue it waits on. Priority says how much
+the problem hurts, and effort how big the work looks. A `Large` one is too big for one pull request:
+take one of its sub-issues, or say on it that you'd like to help split it.
 
-Say on the issue that you're taking it, so nobody else starts the same work. Found a problem with no
-issue? File one first (the `track-work` skill, or the issue form), and wait for a code owner to agree
-it's wanted before building anything large.
+Start with [the ones that suit a first change][first], or see [everything that's free to take][free]:
+ready, with nobody assigned and nothing in the way. Say on the issue that you're taking it, and a code
+owner assigns it to you, so nobody else starts the same work. One labelled `needs hardware` has to be
+tried on a real device or a Windows PC, or with the game running, before it's finished.
+
+Found a problem with no issue? File one first (the `write-issue` skill, or the issue form), and wait for
+a code owner to agree it's wanted before building anything large.
+
+[first]: https://github.com/MFDIY/mfdiy/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee
+[free]: https://github.com/MFDIY/mfdiy/issues?q=is%3Aissue+is%3Aopen+status%3ABacklog+no%3Aassignee+has%3Atype+-is%3Ablocked+-field.effort%3ALarge
 
 A vulnerability is the exception: report it privately, as [`SECURITY.md`](SECURITY.md) says, never in an
 issue.
@@ -86,7 +96,8 @@ rule, skill or knowledge page that should have prevented it, in the same pull re
 
 A code owner reviews every pull request, and it merges once one approves it, with a merge commit.
 Keep the description true as the change moves on, and answer review comments with new commits
-rather than force-pushing. Mention the issue it finishes (`Closes #NN`).
+rather than force-pushing. Say which issue it finishes (`Closes #NN`), so merging it closes the
+issue. One without an issue is allowed, but say why.
 
 ## Keep it public
 

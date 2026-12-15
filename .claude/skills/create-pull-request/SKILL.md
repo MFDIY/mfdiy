@@ -20,6 +20,19 @@ without having seen the conversation, so it has to stand on its own.
 - [ ] Nothing private: no personal notes, people's names, email addresses or personal paths (the
       `principles` rule). The repository is public.
 
+- [ ] You know which issue it finishes (below).
+
+**Which issue does it finish?** A pull request normally closes one, so that merging it is all it takes to
+finish the issue. Find it: the one the work started from (`start-work`), else search
+(`write-issue`, section 1). Check each box under its What success looks like against the change:
+
+- **Every box is met:** the description says `Closes #NN`. One word per issue: `Closes #12, closes #13`.
+- **Some are:** say `Part of #NN` and which boxes are left, as a closing word would close it unfinished. If
+  it can't be finished in one pull request, `split-issue`, and close the sub-issue instead.
+- **It's the last sub-issue:** check the parent's own boxes too. When they're all met, close both.
+- **There's none:** that's allowed, but not what's expected, so tell the person when you hand over (section
+  5). Don't file one only to close it.
+
 ## 2. Commit
 
 - **Subject:** what changes, led by the area: `Bar: segment gaps and zero's cut, 0.04 of a cell`,
@@ -51,7 +64,8 @@ holds, and stay out of the description. Leave Considerations out when nothing el
 end with the attribution line Claude Code gives the session.
 
 - **Title:** like a commit subject.
-- **Context:** a paragraph or two, bullets if it helps.
+- **Context:** a paragraph or two, bullets if it helps, with `Closes #NN` on a line of its own. With no
+  issue, say in a sentence why there's none.
 - **Changes, a bullet each,** short: point at the diff rather than retelling it, and say what the
   diff can't. An issue or pull request on a bullet of its own (`- #NN`) shows its title on GitHub,
   so list related ones that way. Every group `pr-facts.ts` printed is covered:
@@ -73,8 +87,13 @@ gh pr create --repo MFDIY/mfdiy --title "<title>" --body-file <file>   # from a 
 ```
 
 - **A draft** when options wait for a choice (`compare-looks`) or the work isn't finished; say
-  what it waits on in the first paragraph. Ready otherwise: it could merge as it is.
-- Give the person the link, and what to look at first.
+  what it waits on in the first paragraph. While it waits for a choice, its issue has the `needs decision`
+  label; take it off once the choice is made. Ready otherwise: it could merge as it is.
+- **Check that GitHub made the link:** `gh pr view --json closingIssuesReferences --jq '.closingIssuesReferences[].number'`
+  prints every issue that merging will close. Missing one: the word or the number is wrong. One too many: a
+  closing word before a number you only meant to mention.
+- Give the person the link, and what to look at first. **When it closes no issue, remind them:** say so in a
+  sentence, name the open issue that comes closest if there is one, and leave it to them.
 
 ## 6. After it's open
 
@@ -92,5 +111,7 @@ gh pr create --repo MFDIY/mfdiy --title "<title>" --body-file <file>   # from a 
 - [ ] Changes covers every group `pr-facts.ts` printed, and Considerations is there when something
       else was weighed.
 - [ ] It's a draft if it waits on a choice or isn't finished, and says on what.
+- [ ] `closingIssuesReferences` lists what it finishes and nothing else, or the person was told it closes
+      no issue.
 - [ ] The person has the link, what to look at first, and what approving it accepts.
 - [ ] Nothing was merged without being asked.
