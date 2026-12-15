@@ -50,7 +50,7 @@ Write it to a file outside the repository (a temporary folder), in the shape of
 holds, and stay out of the description. Leave Considerations out when nothing else was weighed, and
 end with the attribution line Claude Code gives the session.
 
-- **Title:** like a commit subject; for a session of a plan, name it (`AI-first S3: …`).
+- **Title:** like a commit subject.
 - **Context:** a paragraph or two, bullets if it helps.
 - **Changes, a bullet each,** short: point at the diff rather than retelling it, and say what the
   diff can't. An issue or pull request on a bullet of its own (`- #NN`) shows its title on GitHub,

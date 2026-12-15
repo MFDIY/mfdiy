@@ -11,15 +11,15 @@
  * - a relative link that doesn't resolve, or whose `#anchor` names no heading of its target, in the
  *   context's Markdown (not research notes, which aren't context);
  * - a path in backticks that doesn't exist, from the repository root or the file's own folder (not in
- *   ADRs, which never change, nor plans, which are history, nor paths git ignores);
+ *   ADRs, which never change, nor paths git ignores);
  * - a rule's `paths` or a knowledge page's `code` that matches nothing;
  * - an `ADR-NNNN` citation, anywhere in the repository, of a record that doesn't exist;
  * - a knowledge page cited in code by its path in `docs/knowledge/` (`widgets/bar.md`) that doesn't
  *   exist;
  * - a citation of a legacy record by its bare number (`0018`): its ADRs and pages took over (not in ADRs,
- *   which never change, nor plans, which are history);
+ *   which never change);
  * - a stale `docs/adrs/README.md` (`adr.ts index --check`);
- * - code in backticks split over two lines (outside ADRs and plans), which hides its paths from this check;
+ * - code in backticks split over two lines (outside ADRs), which hides its paths from this check;
  * - a skill whose `name` isn't its folder's, or whose `SKILL.md` never names one of its scripts or
  *   references;
  * - `CLAUDE.md` over 5 KB, or everything loaded in every session over 10 KB (ADR-0001's hard budgets);
@@ -317,7 +317,7 @@ const check = () => {
   for (const file of contextFiles(files)) {
     const text = readFileSync(join(root, file), 'utf8');
     const fileDir = file.includes('/') ? file.slice(0, file.lastIndexOf('/')) : '';
-    const isSnapshot = /^docs\/(adrs|plans)\//.test(file);
+    const isAdr = file.startsWith('docs/adrs/');
 
     prose(text, false).forEach((line, index) => {
       for (const [, target] of line.matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
@@ -331,7 +331,7 @@ const check = () => {
       }
     });
 
-    if (isSnapshot) continue;
+    if (isAdr) continue;
     prose(text, true).forEach((line, index) => {
       if ((line.replace(/\\`/g, '').match(/`/g)?.length ?? 0) % 2 === 1) {
         failures.push(`${file}:${index + 1}: code in backticks runs onto the next line; keep it on one`);
@@ -426,7 +426,7 @@ const check = () => {
         }
       }
     }
-    if (/^docs\/(adrs\/ADR-|plans\/)/.test(file!) || file === CHECK) continue;
+    if (file!.startsWith('docs/adrs/ADR-') || file === CHECK) continue;
     for (const [number] of line.matchAll(LEGACY_CITATION)) {
       failures.push(`${file}:${lineNumber}: cites legacy record ${number}; cite the ADR or page that took it over`);
     }
