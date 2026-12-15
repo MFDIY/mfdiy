@@ -1,6 +1,6 @@
 ---
 name: track-work
-description: File, find and label work on GitHub: each issue a problem (a gap, a bug, poor UX, a missing feature) and what success looks like. Use to record work or find what to pick up. Decisions: `write-adr`; what's agreed about a part: `write-knowledge-page`; opening a PR: `create-pull-request`.
+description: File, find and label work on GitHub: each issue a problem (a gap, a bug, poor UX, a missing feature) and what success looks like. Use to record work or find an issue. What to do next: `triage-issues`; decisions: `write-adr`; what's agreed: `write-knowledge-page`; a PR: `create-pull-request`.
 argument-hint: '[file "<title>" | find "<words>"]'
 ---
 
@@ -9,8 +9,8 @@ argument-hint: '[file "<title>" | find "<words>"]'
 Every piece of work MFDIY tracks lives on GitHub, never in another tool
 ([ADR-0015](../../../docs/adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)). This skill files
 and finds it the same way every time, so a session or a contributor can see what's open, what it's
-about and where it came from. Issues hold work to do; what's settled stays in the repository (ADRs,
-knowledge pages, rules).
+about and where it came from. Choosing what to work on next is `triage-issues`. Issues hold work to
+do; what's settled stays in the repository (ADRs, knowledge pages, rules).
 
 ## 1. Is it work?
 
@@ -77,8 +77,19 @@ gh label create "area: <folder>" --color c5def5 --description "<what the area co
 
 Create an area label only when the area has no label yet.
 
-**Milestone**: each release is a milestone, and the issues it must hold are in it. Put an issue in
-one only when a code owner says so; otherwise leave it out, to be planned.
+**Whether it can be started** is marked too, so nobody has to open an issue to find out. `question` is
+one such mark; the others are put on in triage (`triage-issues`, section 3), with a code owner's
+agreement:
+
+- **Blocked by another issue:** GitHub's own link, `gh issue edit <n> --add-blocked-by <other>`.
+- **Blocked by something outside the issues** (the game, another company): the `blocked` label, and a
+  line in the Problem section starting "Blocked:" that says what it waits on.
+- **Ready for anyone to take:** `help wanted`, and `good first issue` with it when it suits a first
+  change.
+
+**Milestone**: each release is a milestone, as is any other goal worth finishing as one, and the
+issues it must hold are in it. Put an issue in one only when a code owner says so; otherwise leave it
+out, to be planned.
 
 ```sh
 gh api repos/MFDIY/mfdiy/milestones --jq '.[] | "\(.title): \(.description)"'
