@@ -20,28 +20,45 @@ GitHub has before adding a label: a label is only for what nothing below can say
 `plan.ts` is `node .claude/skills/write-issue/scripts/plan.ts`. New issues take `--type`, `--parent`,
 `--blocked-by`, `--milestone` and `--label` in `gh issue create` too.
 
-What milestones are for, and a label for an area that has none yet:
+What milestones are for, what each priority and effort means, and a label for an area that has none yet:
 
 ```sh
 gh api repos/MFDIY/mfdiy/milestones --jq '.[] | "\(.title): \(.description)"'
+gh api orgs/MFDIY/issue-fields --jq '.[] | select(.options) | "\(.name):", (.options[] | "  \(.name): \(.description)")'
 gh label list --search "area:"
 gh label create "area: <folder>" --color c5def5 --description "<what the area covers>"
 ```
 
-Filters worth a view, each starting with `is:open`:
+## Views
 
-- **Free to take:** `status:Backlog no:assignee has:type -is:blocked -field.effort:Large`
-- **Needs sorting:** `no:type`, as a new issue starts in `Backlog` with nothing else set
-- **Ready to split:** `field.effort:Large -has:sub-issue -status:Draft -is:blocked`
-- **Needs a decision:** `label:"needs decision"`, with `field.priority:Normal` to leave the wishlist out
-- **Needs trying:** `label:"needs hardware"`
+The repository's shared views, in the sidebar of its Issues page. Use their names when pointing someone at
+a list. Each filter starts with `is:issue is:open`:
 
-What GitHub doesn't do, as far as we've found:
+- **Needs triage:** `no:type`, as a new issue starts in `Backlog` with nothing else set
+- **Ready to pick up:** `status:Backlog no:assignee has:type -is:blocked -field.effort:Large`
+- **Unblocks other work:** `status:Backlog no:assignee has:type has:blocking -has:blocked-by -field.effort:Large`,
+  the part of Ready to pick up to look at first. An issue that's `Large` or still a `Draft` can hold up
+  others too, and shows only with `is:blocking` alone.
+- **Needs a decision:** `label:"needs decision"`, with `-field.priority:Wishlist` to leave the wishlist out
+- **In flight:** `(status:Todo OR status:"In progress" OR status:"In review")`
+
+Filters without a view:
+
+- **Needs splitting:** `field.effort:Large -has:sub-issue -status:Draft`, as a `Draft` is decided before it's
+  split (`split-issue`)
+- **Needs trying:** `label:"needs hardware" -is:blocked`
+
+Anyone with triage access makes or changes a shared view, in the browser only, as the API doesn't offer them
+yet. Change this list with the view.
+
+## What GitHub doesn't do
+
+As far as we've found:
 
 - A parent doesn't close when its last sub-issue does.
 - "Blocked by" links only to issues, so a wait on anything else is a line in the text.
-- `gh issue` sets neither the status nor the fields, which is why `plan.ts` exists, and views are made
-  in the browser.
+- `gh issue` sets neither the status nor the fields, which is why `plan.ts` exists.
+- Views can't be sorted by what an issue blocks, so that's a view of its own.
 - Issue types, fields and their options belong to the organization, so only its owners change them.
   Read the options before relying on one: `plan.ts` names them when it refuses a wrong one.
 
