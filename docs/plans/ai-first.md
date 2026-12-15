@@ -57,8 +57,8 @@ maintainer's own Claude Code**, as it reads their personal memory.
 | S9      | Trim the knowledge pages                          | Done   |
 | S10     | Domain skills                                     | Done   |
 | S11     | Ready for contributors                            | Done   |
-| S12     | Sessions without memory                           | Next   |
-| S13     | Update citations and remove redirects             |        |
+| S12     | Sessions without memory                           | Done   |
+| S13     | Update citations and remove redirects             | Next   |
 
 ### S1. The writing skills, then the first records
 
@@ -180,10 +180,11 @@ with mechanism, which drifts.
 
 ### S12. Sessions without memory
 
-- [ ] Three typical tasks (add a theme token, add a `packages/ui` component, fix a widget bug) run in
-      Claude Code with an empty configuration directory, so no personal memory loads.
-- [ ] Every correction they need becomes a change to a rule, skill or page, and the task runs again.
-- [ ] Done when all three need no steering beyond the task itself.
+- [x] Three typical tasks (add a theme token, add a `packages/ui` component, fix a widget bug) run in
+      Claude Code with no personal settings, memory, skills or connectors loaded.
+- [x] Every correction they need becomes a change to a rule, skill or page, and the task runs again:
+      none needed one.
+- [x] Done when all three need no steering beyond the task itself.
 
 ### S13. Update citations and remove redirects
 
@@ -322,3 +323,16 @@ with mechanism, which drifts.
   (the approaches weighed). Learned: check a roadmap item against the code before filing it (a "full undo history" was
   already built, with 100 steps), and that nothing removes a deleted story's baselines (one was
   orphaned).
+- **S12** (2026-12-15): three tasks, each a sentence, run once by Sonnet 5.5 with only the repository's
+  context: a Readout flickering between 0 and -0 (a real bug), a theme token for how strongly a
+  history's area fills, and a `Checkbox` for ui. All three finished unaided in under four minutes each,
+  about $1.55 together: each started with `start-work`, loaded its domain skill if there is one and ran
+  `verify`'s checks, and the first two updated the knowledge page they touched. The `Checkbox` session
+  stopped at the look of its mark, as the `contributing` rule asks, with both options in a Compare
+  story, its page waiting on the choice. Their
+  diffs and transcripts were read against the rules and skills and nothing needed correcting, so no
+  task ran twice. One question the context can't answer: which browsers MFDIY supports, raised by the
+  bug's session. How they ran: an empty `CLAUDE_CONFIG_DIR` isn't signed in, so instead
+  `claude -p --setting-sources project --strict-mcp-config` with `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`
+  (a first session listed what it had loaded, to check), in clones outside any folder with a
+  `CLAUDE.md` above it, of a local bare repository standing in for GitHub, so nothing could be pushed.
