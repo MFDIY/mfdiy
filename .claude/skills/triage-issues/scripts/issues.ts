@@ -5,13 +5,14 @@
  *   node .claude/skills/triage-issues/scripts/issues.ts list            milestones, every issue, and the marks to fix
  *   node .claude/skills/triage-issues/scripts/issues.ts read [<n>…]     bodies and comments, all or the ones given
  *
- * A line of `list` is: number, state, milestone, labels, title. The state comes from marks alone
- * (the track-work skill, section 4): blocked, question, help wanted, or "-" when none says. In a fork,
- * the issues are the original repository's (the `upstream` remote).
+ * `list` goes by the marks alone (the track-work skill, section 4): what's in Todo, then what's under
+ * way, then what waits, each by priority, then effort. An issue edited or commented on after its marks
+ * were last set is listed as one to read again. Priority and effort show only to those who may see the
+ * organization's fields. In a fork, the issues are the original repository's (the `upstream` remote).
  */
 import { execFileSync } from 'node:child_process';
 
-type Comment = { author: { login: string } | null; authorAssociation: string; body: string };
+type Comment = { author: { login: string } | null; authorAssociation: string; body: string; createdAt: string };
 type Issue = {
   author: { login: string } | null;
   authorAssociation: string;
@@ -20,9 +21,15 @@ type Issue = {
   closedByPullRequestsReferences: { nodes: { number: number }[] };
   comments: { nodes: Comment[]; totalCount: number };
   createdAt: string;
+  issueFieldValues: { nodes: { field?: { name: string }; name?: string }[] };
   labels: { nodes: { name: string }[] };
+  lastEditedAt: string | null;
   milestone: { title: string } | null;
   number: number;
+  parent: { number: number } | null;
+  status: { name: string } | null;
+  subIssuesSummary: { completed: number; total: number };
+  timelineItems: { nodes: { createdAt: string }[] };
   title: string;
   updatedAt: string;
 };
@@ -50,12 +57,26 @@ const QUERY = `query($owner: String!, $name: String!, $endCursor: String) {
     issues(first: 50, after: $endCursor, states: OPEN, orderBy: { field: CREATED_AT, direction: ASC }) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        number title body createdAt updatedAt authorAssociation author { login }
+        number title body createdAt updatedAt lastEditedAt authorAssociation author { login }
         milestone { title }
         labels(first: 20) { nodes { name } }
+        status { name }
+        issueFieldValues(first: 10) {
+          nodes { ... on IssueFieldSingleSelectValue { name field { ... on IssueFieldSingleSelect { name } } } }
+        }
+        parent { number }
+        subIssuesSummary { completed total }
         blockedBy(first: 20) { nodes { number state } }
         closedByPullRequestsReferences(first: 5) { nodes { number } }
-        comments(first: 100) { totalCount nodes { body authorAssociation author { login } } }
+        comments(last: 100) { totalCount nodes { body createdAt authorAssociation author { login } } }
+        timelineItems(last: 1, itemTypes: [LABELED_EVENT, UNLABELED_EVENT, ISSUE_FIELD_ADDED_EVENT, ISSUE_FIELD_CHANGED_EVENT]) {
+          nodes {
+            ... on LabeledEvent { createdAt }
+            ... on UnlabeledEvent { createdAt }
+            ... on IssueFieldAddedEvent { createdAt }
+            ... on IssueFieldChangedEvent { createdAt }
+          }
+        }
       }
     }
   }
@@ -72,37 +93,59 @@ const fetchIssues = (): Issue[] => {
 const labelsOf = (issue: Issue) => issue.labels.nodes.map(label => label.name);
 const openBlockers = (issue: Issue) => issue.blockedBy.nodes.filter(blocker => blocker.state === 'OPEN');
 
+/** In the order `list` shows them. */
+const STATUSES = ['Todo', 'In progress', 'In review', 'Backlog'];
+const PRIORITIES = ['Urgent', 'High', 'Medium', 'Low'];
+const EFFORTS = ['Low', 'Medium', 'High'];
+const KINDS = ['accessibility', 'bug', 'documentation', 'enhancement', 'tech debt'];
+
+const statusOf = (issue: Issue) => issue.status?.name ?? '-';
+const fieldOf = (issue: Issue, field: string) =>
+  issue.issueFieldValues.nodes.find(value => value.field?.name === field)?.name ?? '-';
+
+/** The place of a value among `names`; one that isn't there goes last. */
+const rank = (names: string[], value: string) => (names.includes(value) ? names.indexOf(value) : names.length);
+
 const stateOf = (issue: Issue): string => {
-  const blockers = openBlockers(issue);
-  if (blockers.length > 0) return `blocked by ${blockers.map(blocker => `#${blocker.number}`).join(' ')}`;
-  const labels = labelsOf(issue);
-  return ['blocked', 'question', 'help wanted'].find(label => labels.includes(label)) ?? '-';
+  const waits = ['question', 'blocked', 'needs person'].filter(label => labelsOf(issue).includes(label));
+  const blockers = openBlockers(issue).map(blocker => `#${blocker.number}`);
+  if (blockers.length > 0) waits.push(`waits on ${blockers.join(' ')}`);
+  return waits.length > 0 ? `${statusOf(issue)} (${waits.join(', ')})` : statusOf(issue);
 };
 
-const KINDS = ['accessibility', 'bug', 'documentation', 'enhancement', 'tech debt'];
 /** Who can change the repository; anyone else's words are only what they say. */
 const TEAM = ['COLLABORATOR', 'MEMBER', 'OWNER'];
 
 const from = (author: { login: string } | null, association: string) =>
   `${author?.login ?? 'ghost'}${TEAM.includes(association) ? '' : ' (outside the project)'}`;
 
-/** What a mark gets wrong, as far as a script can tell. */
+/** What the marks get wrong, as far as a script can tell. */
 const problemsOf = (issue: Issue): string[] => {
   const labels = labelsOf(issue);
-  const ready = labels.includes('help wanted') || labels.includes('good first issue');
-  const waits = labels.includes('blocked') || labels.includes('question') || openBlockers(issue).length > 0;
+  const blocked = labels.includes('blocked');
+  const waits = blocked || labels.includes('question');
+  const status = statusOf(issue);
   const problems: string[] = [];
-  if (!KINDS.some(kind => labels.includes(kind))) problems.push('no kind label');
+
+  if (!labels.some(label => KINDS.includes(label))) problems.push('no kind label');
   if (!labels.some(label => label.startsWith('area: '))) problems.push('no area label');
+  if (fieldOf(issue, 'Priority') === '-') problems.push('no priority');
+  if (fieldOf(issue, 'Effort') === '-') problems.push('no effort');
   if (!/^## What success looks like/m.test(issue.body)) problems.push('no "What success looks like"');
-  if (/^(\*\*)?blocked\b/im.test(issue.body) && !waits) problems.push('says it is blocked, but nothing marks it');
-  if (ready && waits) problems.push('marked both ready and waiting');
-  if (labels.includes('good first issue') && !labels.includes('help wanted')) {
-    problems.push('good first issue without help wanted');
+  if (status === 'Todo' && waits) problems.push('in Todo, but its labels say it waits');
+  if (status === 'Backlog' && !waits) problems.push('in Backlog, but no label says why');
+  if (status !== 'Todo' && (labels.includes('help wanted') || labels.includes('good first issue'))) {
+    problems.push('invites people, but is not in Todo');
   }
-  if (issue.blockedBy.nodes.length > 0 && openBlockers(issue).length === 0) {
-    problems.push('everything it was blocked by is closed: is it ready?');
+  if (!blocked && openBlockers(issue).length > 0) problems.push('blocked by an open issue, but not labelled blocked');
+  if (blocked && openBlockers(issue).length === 0) {
+    if (issue.blockedBy.nodes.length > 0) problems.push('labelled blocked, but every issue it waited on is closed');
+    else if (!/^(\*\*)?Blocked:/m.test(issue.body)) problems.push('labelled blocked, but nothing says by what');
   }
+
+  const marked = issue.timelineItems.nodes.at(-1)?.createdAt ?? issue.createdAt;
+  const touched = [issue.lastEditedAt ?? '', issue.comments.nodes.at(-1)?.createdAt ?? ''].sort().at(-1)!;
+  if (touched > marked) problems.push('edited or commented on since it was marked: read it again');
   return problems;
 };
 
@@ -119,12 +162,34 @@ const list = () => {
     console.log(`  ${milestone.description ?? 'no description'}`);
   }
 
-  const issues = fetchIssues();
-  console.log(`\n${issues.length} open issues: number | state | milestone | labels | title`);
+  const issues = fetchIssues().sort(
+    (a, b) =>
+      rank(STATUSES, statusOf(a)) - rank(STATUSES, statusOf(b)) ||
+      rank(PRIORITIES, fieldOf(a, 'Priority')) - rank(PRIORITIES, fieldOf(b, 'Priority')) ||
+      rank(EFFORTS, fieldOf(a, 'Effort')) - rank(EFFORTS, fieldOf(b, 'Effort')) ||
+      a.number - b.number
+  );
+  const shown = ['blocked', 'needs person', 'question'];
+  console.log(`\n${issues.length} open issues: number | status | priority | effort | milestone | labels | title`);
   for (const issue of issues) {
     const pulls = issue.closedByPullRequestsReferences.nodes.map(pull => ` [pull request #${pull.number}]`).join('');
-    const parts = [`#${issue.number}`, stateOf(issue), issue.milestone?.title ?? '-', labelsOf(issue).join(', ')];
-    console.log(`${parts.join(' | ')} | ${issue.title}${pulls}`);
+    const parts = [
+      `#${issue.number}`,
+      stateOf(issue),
+      fieldOf(issue, 'Priority'),
+      fieldOf(issue, 'Effort'),
+      issue.milestone?.title ?? '-',
+      labelsOf(issue)
+        .filter(label => !shown.includes(label))
+        .join(', '),
+      issue.title
+    ];
+    const { completed, total } = issue.subIssuesSummary;
+    const family = [
+      issue.parent ? ` [part of #${issue.parent.number}]` : '',
+      total > 0 ? ` [${completed} of ${total} sub-issues done]` : ''
+    ].join('');
+    console.log(`${parts.join(' | ')}${family}${pulls}`);
   }
 
   const problems = issues.flatMap(issue => problemsOf(issue).map(problem => `- #${issue.number}: ${problem}`));
@@ -145,7 +210,7 @@ const read = (numbers: number[]) => {
       console.log(`\n--- comment by ${from(comment.author, comment.authorAssociation)}\n${comment.body.trim()}`);
     }
     const unread = issue.comments.totalCount - issue.comments.nodes.length;
-    if (unread > 0) console.log(`\n--- ${unread} more comments: gh issue view ${issue.number} --comments`);
+    if (unread > 0) console.log(`\n--- ${unread} earlier comments: gh issue view ${issue.number} --comments`);
   }
 };
 

@@ -1,6 +1,6 @@
 ---
 name: track-work
-description: File, find and label work on GitHub: each issue a problem (a gap, a bug, poor UX, a missing feature) and what success looks like. Use to record work or find an issue. What to do next: `triage-issues`; decisions: `write-adr`; what's agreed: `write-knowledge-page`; a PR: `create-pull-request`.
+description: File, find and mark work on GitHub: each issue a problem (a gap, a bug, poor UX, a missing feature) and what success looks like. Use to record work or find an issue. What to do next: `triage-issues`; decisions: `write-adr`; what's agreed: `write-knowledge-page`; a PR: `create-pull-request`.
 argument-hint: '[file "<title>" | find "<words>"]'
 ---
 
@@ -60,13 +60,13 @@ problem behind it (the Y) needs something else.
 - Write the body to a file in a temporary folder and pass it with `--body-file`, so quotes and
   backticks survive; in a shell, a quoted heredoc (`<<'EOF'`) keeps them as written.
 
-## 4. Label it
+## 4. Mark it
 
-Every issue gets one kind and one area:
+An issue's marks say enough to choose what to work on without opening it. Every issue gets a kind and an
+area (labels), and a status, a priority and an effort (GitHub's own fields):
 
-- **Kind**: `enhancement` (a want), `bug`, `documentation`, `accessibility`, or `tech debt`
-  (something that works but costs us: outdated, slow, flaky or extra). Add `question` while it isn't
-  designed or decided, or when the work is a check a person owes (a device to try, terms to read).
+- **Kind**: `enhancement` (a want, or a check owed), `bug`, `documentation`, `accessibility`, or
+  `tech debt` (something that works but costs us: outdated, slow, flaky or extra).
 - **Area**: `area: <folder>`, named after the `docs/knowledge/` folder its pages live in, such as
   `area: widgets`, or `area: design` for `packages/ui`.
 
@@ -77,15 +77,43 @@ gh label create "area: <folder>" --color c5def5 --description "<what the area co
 
 Create an area label only when the area has no label yet.
 
-**Whether it can be started** is marked too, so nobody has to open an issue to find out. `question` is
-one such mark; the others are put on in triage (`triage-issues`, section 3), with a code owner's
-agreement:
+**Status, priority and effort** are set with a script, as `gh issue` can't yet:
 
-- **Blocked by another issue:** GitHub's own link, `gh issue edit <n> --add-blocked-by <other>`.
-- **Blocked by something outside the issues** (the game, another company): the `blocked` label, and a
-  line in the Problem section starting "Blocked:" that says what it waits on.
-- **Ready for anyone to take:** `help wanted`, and `good first issue` with it when it suits a first
-  change.
+```sh
+node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Medium --effort Low
+```
+
+- **Status**: `Todo` when someone could start today and tell when it's finished; `Backlog` while it waits.
+  From there GitHub moves it: a draft pull request that closes it makes it `In progress`, one ready for
+  review `In review`. Assigning someone makes it `Todo`, so put a waiting one back.
+- **What it waits on**, in `Backlog`, is a label, one or both:
+  - `question`: something isn't designed or decided, looks and words included.
+  - `blocked`: it can't be finished until something else happens. When that's another issue, link it too:
+    `gh issue edit <n> --add-blocked-by <other>`. When it isn't (the game, another company), a line in
+    the Problem section starting "Blocked:" says what.
+- **`needs person`**, in any status: finishing it takes a person with something a session hasn't got: a
+  device, a Windows PC, the game, an account, terms to read.
+- **Priority** is how much the problem hurts as it is today, never how much a fix is wanted:
+  - `Urgent`: it's harming players now, so other work stops.
+  - `High`: people lose data, are exposed, or can't use or change MFDIY; or a milestone rests on it.
+  - `Medium`: something many people do is hard or goes wrong, or a mistake can ship unnoticed.
+  - `Low`: few people meet it, it's a nicety, or it costs only us. Also when what's missing isn't
+    established yet.
+- **Effort** is a guess from what's known. `Low`: one sitting, in one area. `Medium`: one pull request over
+  several parts, or with options to choose between. `High`: several pull requests, or a design of its
+  own first.
+
+Change a mark when it stops being true: once a question is decided, the label goes and the status becomes
+`Todo`. `help wanted` and `good first issue` invite people from outside, so only a code owner puts them on,
+and only in `Todo`.
+
+**Sub-issues** split an issue too big for one pull request, once someone starts on it: each is a problem
+with its own success boxes, and the parent closes when its own are met. Issues that only share a subject
+share an area or a milestone, not a parent.
+
+```sh
+gh issue edit <parent> --add-sub-issue <n>,<n>
+```
 
 **Milestone**: each release is a milestone, as is any other goal worth finishing as one, and the
 issues it must hold are in it. Put an issue in one only when a code owner says so; otherwise leave it
@@ -102,7 +130,8 @@ Filing is public and notifies watchers: file when the person asked for it or agr
 side effect.
 
 ```sh
-gh issue create --title "<title>" --body-file <file> --label "enhancement,question,area: <folder>"
+gh issue create --title "<title>" --body-file <file> --label "enhancement,area: <folder>"
+node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Low --effort Low
 ```
 
 Then link it where the work was noted: the page's **Open** item ("issue #NN"), or the pull request that
@@ -119,6 +148,6 @@ a duplicate) takes a comment saying why: `gh issue close <n> --comment "<why>"`.
 - [ ] Searched, and no open issue covers it.
 - [ ] The title and body name the problem, never a fix; ideas for a fix are comments.
 - [ ] The body has Problem, then What success looks like, with boxes that check the problem is gone.
-- [ ] One kind label and one area label.
+- [ ] A kind and an area label; a status, a priority and an effort; in `Backlog`, a label saying why.
 - [ ] Nothing private in it.
 - [ ] The place it was noted links it.
