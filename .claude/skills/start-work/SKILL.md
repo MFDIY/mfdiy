@@ -68,7 +68,26 @@ Then confirm the branch starts at `<main>`: `git merge-base --is-ancestor <main>
 `node_modules`, so never while a dev server or Storybook runs from the same checkout. Node's version
 is in `.tool-versions`; if another one is running, ask the person to switch before going on.
 
-## 5. Read before building
+## 5. Take the issue
+
+Work normally starts from an issue, which its pull request closes (`create-pull-request`). No issue for it?
+Search, and say so to the person (`write-issue`, section 1). Then, before building:
+
+- **Assigned to someone else:** it's taken, so ask the person before going on.
+- **`Draft`, or `needs decision`:** settle what's open with the person first, and write it in the issue.
+- **`Large`, with no sub-issues:** split it, and take the first piece (`split-issue`).
+- **Free:** assign it to the person you're working with, then set it `In progress`, in that order, as assigning
+  sets `Todo`. A sub-issue's parent becomes `In progress` too, with nobody assigned.
+
+```sh
+gh issue edit <n> --add-assignee @me
+node .claude/skills/write-issue/scripts/plan.ts <n> --status "In progress"
+```
+
+Without push access, comment on the issue that you're taking it, and a code owner does both. If the work stops,
+give the issue back (`write-issue`, section 5).
+
+## 6. Read before building
 
 - `CLAUDE.md` is the map. Rules load by themselves as you read files: to see which ones a file
   brings, `node .claude/skills/edit-context/scripts/context.ts match <file>`.
@@ -76,15 +95,13 @@ is in `.tool-versions`; if another one is running, ask the person to switch befo
   code's own comments cite: a record (`ADR-0016`), or a page by its path in `docs/knowledge/`
   (`widgets/bar.md`).
 - The issue, if the task is one (`gh issue view <n> --comments`): the problem, what success looks
-  like, and ideas for a fix in its comments. Assigned to someone else: it's taken, so ask the person
-  before going on. Nobody: take it for the person you're working with, as an issue with no assignee
-  looks free to everyone (`gh issue edit <n> --add-assignee @me`). Without the access to, comment that
-  you're taking it. `Large` with no sub-issues: split it first (`split-issue`).
+  like, and ideas for a fix in its comments.
 - A task that contradicts a decision is raised before building, not worked around (the
   `contributing` rule). A change to how something looks or feels: `compare-looks`.
 
 ## Before building
 
+- [ ] The issue is assigned and `In progress`, or the person knows there's none.
 - [ ] The branch starts at a freshly fetched `<main>`, in a worktree or a fork's branch.
 - [ ] Nobody's uncommitted work was touched.
 - [ ] `npm ci` ran in this checkout, on the Node version in `.tool-versions`.

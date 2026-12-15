@@ -75,23 +75,27 @@ something on an issue, or when building a filter or a view.
 **Status, priority and effort** are set with a script, as `gh issue` can't yet:
 
 ```sh
-node .claude/skills/write-issue/scripts/plan.ts <n> --status Todo --priority Normal --effort Small
+node .claude/skills/write-issue/scripts/plan.ts <n> --status Backlog --priority Normal --effort Small
 ```
 
-- **Status**: `Todo` when someone could start today and tell when it's finished; `Backlog` while it waits.
-  From there GitHub moves it: a draft pull request that closes it makes it `In progress`, one ready for
-  review `In review`. Assigning someone makes it `Todo`, so put a waiting one back.
-- **What it waits on**, in `Backlog`, one or more of:
+- **Status** is where it is on its way to done, as GitHub means it, so its automatic moves stay right:
+  - `Draft`: not ready to be taken, as it needs more thought, more facts or a decision first.
+  - `Backlog`: ready, and nobody has it. New issues start here, so one with no type hasn't been sorted yet.
+  - `Todo`: someone has it, and hasn't started. Assigning a person sets it, so settle a `Draft` before
+    assigning it.
+  - `In progress`: being worked on. `start-work` sets it, as does linking a draft pull request.
+  - `In review`: set when its pull request is ready for review.
+- **What it waits on** can be true in any status:
   - **Another issue:** a "blocked by" link, `gh issue edit <n> --add-blocked-by <other>,<other>`. Never a
     label, as the link says which issue and ends when that one closes.
   - **Something that isn't an issue** (the game, another company): a line in the Problem section
     starting "Blocked:" that says what.
-  - **A decision:** the `needs decision` label, when something isn't designed or decided, looks and words
-    included.
+  - **A decision:** the `needs decision` label, which calls for a code owner's attention. Before work starts the
+    issue is also a `Draft`; later, such as when a pull request shows options to choose from, it keeps its
+    status.
 - **`needs hardware`**, a label, in any status: someone must try it on a real device or a Windows PC, or with
   the game running, before it's finished. Anyone who has that can, contributors included.
-- **Assignee**: whoever has taken it. An issue in `Todo` with no assignee is free to take, so assign it when
-  work starts (`start-work`, section 5) and unassign it if they stop. What only one person can do, such as
+- **Assignee**: whoever has it. Nobody assigned means free to take. What only one person can do, such as
   opening an account or agreeing to terms, is assigned to them from the start.
 - **Priority** is how much the problem hurts as it is today, never how much a fix is wanted:
   - `Urgent`: other work waits for it. People are losing data, exposed or locked out now, or a whole
@@ -104,7 +108,7 @@ node .claude/skills/write-issue/scripts/plan.ts <n> --status Todo --priority Nor
   takes it as it is: it's split first (`split-issue`).
 
 `help wanted` and `good first issue` invite people from outside, so only a code owner puts them on, and
-only in `Todo`.
+only in `Backlog`.
 
 **Milestone**: each release is a milestone, as is any other goal worth finishing as one, and the
 issues it must hold are in it. Put an issue in one only when a code owner says so; otherwise leave it
@@ -117,7 +121,7 @@ side effect.
 
 ```sh
 gh issue create --title "<title>" --body-file <file> --type Feature --label "area: <folder>"
-node .claude/skills/write-issue/scripts/plan.ts <n> --status Todo --priority Wishlist --effort Small
+node .claude/skills/write-issue/scripts/plan.ts <n> --status Backlog --priority Wishlist --effort Small
 ```
 
 Then link it where the work was noted: the page's **Open** item ("issue #NN"), or the pull request that
@@ -127,10 +131,11 @@ raised it.
 
 Change an issue when what it says stops being so; a mark nobody trusts is worse than none:
 
-- **Decided:** write the decision in the issue, with a link to its record, take off `needs decision` and set
-  `Todo`.
+- **Decided:** write the decision in the issue, with a link to its record, take off `needs decision`, and move
+  a `Draft` to `Backlog`.
 - **No longer waiting:** take out its "Blocked:" line, or check that its "blocked by" issue really closed
-  the gap, and set `Todo`.
+  the gap.
+- **Given up:** unassign it and set `Backlog`, with a comment on how far it got.
 - **Bigger than it looked:** set `Large`, unassign it and split it (`split-issue`). Keep what's done as
   the first piece.
 - **The problem is different:** edit the body, and say what changed in a comment, as an edit notifies nobody.
@@ -141,7 +146,7 @@ Change an issue when what it says stops being so; a mark nobody trusts is worse 
 - [ ] Searched, and no open issue covers it.
 - [ ] The title and body name the problem, never a fix; ideas for a fix are comments.
 - [ ] The body has Problem, then What success looks like, with boxes that check the problem is gone.
-- [ ] A type, an area label, a status, a priority and an effort; in `Backlog`, what it waits on.
+- [ ] A type, an area label, a status, a priority and an effort, and what it waits on.
 - [ ] One pull request can finish it, or it's `Large`.
 - [ ] Nothing private in it.
 - [ ] The place it was noted links it.

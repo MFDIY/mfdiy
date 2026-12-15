@@ -87,7 +87,8 @@ gh pr create --repo MFDIY/mfdiy --title "<title>" --body-file <file>   # from a 
 ```
 
 - **A draft** when options wait for a choice (`compare-looks`) or the work isn't finished; say
-  what it waits on in the first paragraph. Ready otherwise: it could merge as it is.
+  what it waits on in the first paragraph. While it waits for a choice, its issue has the `needs decision`
+  label; take it off once the choice is made. Ready otherwise: it could merge as it is.
 - **Check that GitHub made the link:** `gh pr view --json closingIssuesReferences --jq '.closingIssuesReferences[].number'`
   prints every issue that merging will close. Missing one: the word or the number is wrong. One too many: a
   closing word before a number you only meant to mention.

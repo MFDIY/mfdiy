@@ -31,7 +31,7 @@ node .claude/skills/triage-issues/scripts/issues.ts read <n>…
 gh pr list
 ```
 
-`list` prints the milestones with what each is for, the issues in `Todo` first, highest
+`list` prints the milestones with what each is for, the issues that are free to take first, highest
 priority and then least effort at the top, and the marks to fix. Read only:
 
 - the issues under "Marks to fix": a mark is missing or contradicts another, or someone edited or

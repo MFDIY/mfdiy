@@ -28,11 +28,11 @@ Read it first (`gh issue view <n> --comments`), and file what's left of it, if a
 
 ## 2. What it held up
 
-`gh issue view <n> --json blocking,parent` names what waited on it and its parent. Set `Todo` on each issue
-that nothing else holds back (`write-issue`, section 5), and look at the parent's boxes.
+`gh issue view <n> --json blocking,parent` names what waited on it and its parent. For each one that nothing
+else holds back, check that it can really go ahead (`write-issue`, section 5), and look at the parent's boxes.
 
 ## After closing
 
 - [ ] A comment, or the duplicate's link, says why it's closed.
 - [ ] Nothing it found is only in the issue.
-- [ ] What it blocked is in `Todo`, or still says what it waits on; its parent was checked.
+- [ ] What it blocked can go ahead, or still says what it waits on; its parent was checked.

@@ -5,8 +5,8 @@
  *   node .claude/skills/triage-issues/scripts/issues.ts list            milestones, every issue, and the marks to fix
  *   node .claude/skills/triage-issues/scripts/issues.ts read [<n>…]     bodies and comments, all or the ones given
  *
- * `list` goes by the marks alone (the write-issue skill, section 3): what's free in Todo, then what's
- * taken there, then what's under way, then what waits, each by priority, then effort. An issue edited or commented on after its marks
+ * `list` goes by the marks alone (the write-issue skill, section 3): what's free to take, then the rest
+ * of the backlog, then what someone has, then drafts, each by priority, then effort. An issue edited or commented on after its marks
  * were last set is listed as one to read again. Priority and effort show only to those who may see the
  * organization's fields. In a fork, the issues are the original repository's (the `upstream` remote).
  */
@@ -110,7 +110,7 @@ const takenBy = (issue: Issue) => issue.assignees.nodes.map(assignee => assignee
 const openBlockers = (issue: Issue) => issue.blockedBy.nodes.filter(blocker => blocker.state === 'OPEN');
 
 /** In the order `list` shows them. */
-const STATUSES = ['Todo', 'In progress', 'In review', 'Backlog'];
+const STATUSES = ['Backlog', 'Todo', 'In progress', 'In review', 'Draft'];
 
 const statusOf = (issue: Issue) => issue.status?.name ?? '-';
 const fieldOf = (issue: Issue, field: string) =>
@@ -129,6 +129,14 @@ const waitsOf = (issue: Issue): string[] => {
   ];
 };
 
+/** Anyone could start it now: ready, nobody has it, nothing is in the way, and one pull request can do it. */
+const isFree = (issue: Issue) =>
+  statusOf(issue) === 'Backlog' &&
+  issue.issueType !== null &&
+  takenBy(issue).length === 0 &&
+  waitsOf(issue).length === 0 &&
+  fieldOf(issue, 'Effort') !== 'Large';
+
 const stateOf = (issue: Issue): string => {
   const notes = [...waitsOf(issue), ...(labelsOf(issue).includes('needs hardware') ? ['needs hardware'] : [])];
   return notes.length > 0 ? `${statusOf(issue)} (${notes.join(', ')})` : statusOf(issue);
@@ -143,7 +151,6 @@ const from = (author: { login: string } | null, association: string) =>
 /** What the marks get wrong, as far as a script can tell. */
 const problemsOf = (issue: Issue): string[] => {
   const labels = labelsOf(issue);
-  const waits = waitsOf(issue).length > 0;
   const status = statusOf(issue);
   const problems: string[] = [];
 
@@ -152,19 +159,21 @@ const problemsOf = (issue: Issue): string[] => {
   if (fieldOf(issue, 'Priority') === '-') problems.push('no priority');
   if (fieldOf(issue, 'Effort') === '-') problems.push('no effort');
   if (!/^## What success looks like/m.test(issue.body)) problems.push('no "What success looks like"');
-  if (status === 'Todo' && waits) problems.push(`in Todo, but it waits: ${waitsOf(issue).join(', ')}`);
-  if (status === 'Backlog' && !waits) {
-    const closed = issue.blockedBy.nodes.length > 0 ? ', as every issue it was blocked by is closed' : '';
-    problems.push(`in Backlog, but nothing says what it waits on${closed}`);
+  const taken = takenBy(issue).length > 0;
+  if (labels.includes('needs decision') && (status === 'Backlog' || status === 'Todo')) {
+    problems.push(`needs a decision, but is in ${status}, not Draft`);
   }
-  if (status !== 'Todo' && (labels.includes('help wanted') || labels.includes('good first issue'))) {
-    problems.push('invites people, but is not in Todo');
+  if (status === 'Backlog' && taken) problems.push('in Backlog, but someone is assigned');
+  if (status === 'Todo' && !taken) problems.push('in Todo, but nobody is assigned');
+  if (status.startsWith('In ') && openBlockers(issue).length > 0) problems.push(`${status}, but blocked`);
+  if (!isFree(issue) && (labels.includes('help wanted') || labels.includes('good first issue'))) {
+    problems.push('invites people, but is not free to take');
   }
 
   // A parent is worked on through its sub-issues, so it's never taken itself.
   const { completed, total } = issue.subIssuesSummary;
   if (status.startsWith('In ') && total === 0) {
-    if (takenBy(issue).length === 0) problems.push(`${status}, but nobody is assigned`);
+    if (!taken) problems.push(`${status}, but nobody is assigned`);
     if (fieldOf(issue, 'Effort') === 'Large') problems.push(`${status}, but Large and not split`);
   }
   if (total > 0 && completed === total) problems.push('every sub-issue is closed: are its own success boxes met?');
@@ -194,7 +203,7 @@ const list = () => {
   const issues = fetchIssues().sort(
     (a, b) =>
       rank(STATUSES, statusOf(a)) - rank(STATUSES, statusOf(b)) ||
-      Number(takenBy(a).length > 0) - Number(takenBy(b).length > 0) ||
+      Number(isFree(b)) - Number(isFree(a)) ||
       rank(priorities, fieldOf(a, 'Priority')) - rank(priorities, fieldOf(b, 'Priority')) ||
       rank(efforts, fieldOf(a, 'Effort')) - rank(efforts, fieldOf(b, 'Effort')) ||
       a.number - b.number

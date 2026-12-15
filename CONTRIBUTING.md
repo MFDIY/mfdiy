@@ -10,14 +10,13 @@ they give are the same for everyone.
 
 Work is tracked in [GitHub issues](https://github.com/MFDIY/mfdiy/issues), nowhere else
 ([ADR-0015](docs/adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)). Each describes a problem
-and what success looks like, not a fix. Its status says whether you can take it: one in `Todo` can
-be started today, and one in `Backlog` waits. It may be blocked by another issue, which it links to,
-or labelled `needs decision`: not designed or decided yet, so talk it through on the issue before
-building. Priority says how much the problem hurts, and effort how big the work looks. A `Large` one
-is too big for one pull request: take one of its sub-issues, or say on it that you'd like to help
-split it.
+and what success looks like, not a fix. Its status says where it is: `Backlog` is ready to be taken,
+`Draft` still needs thought or a decision (talk it through on the issue before building), and in
+`Todo` or later someone has it. A blocked one links to the issue it waits on. Priority says how much
+the problem hurts, and effort how big the work looks. A `Large` one is too big for one pull request:
+take one of its sub-issues, or say on it that you'd like to help split it.
 
-An issue with nobody assigned is free to take. Say on it that you're taking it, and a code owner
+One in `Backlog` with nobody assigned is free to take. Say on it that you're taking it, and a code owner
 assigns it to you, so nobody else starts the same work. One labelled `needs hardware` has to be
 tried on a real device or a Windows PC, or with the game running, before it's finished. Found a
 problem with no issue? File one first (the `write-issue` skill, or the issue form), and wait for a
