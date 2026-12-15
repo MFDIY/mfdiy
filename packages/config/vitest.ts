@@ -59,14 +59,20 @@ export function storybookPackageProjects(packageDir: string): TestProjectInlineC
         browser: {
           enabled: true,
           headless: true,
-          // Motion that depends on timing, like a placeholder typing itself, would never screenshot the same.
-          provider: playwright({ contextOptions: { reducedMotion: 'reduce' } }),
+          provider: playwright({
+            // Motion that depends on timing, like a placeholder typing itself, would never screenshot the same.
+            contextOptions: { reducedMotion: 'reduce' },
+            // Chromium repaints only the boxes that changed, and text can bleed a pixel outside its
+            // box: after a scroll, that pixel sometimes stayed behind. This repaints whole tiles.
+            launchOptions: { args: ['--disable-partial-raster'] }
+          }),
           instances: [{ browser: 'chromium' }],
           expect: {
             toMatchScreenshot: {
               comparatorName: 'pixelmatch',
-              // Baselines are made by CI on the runner that checks them, so every pixel must match.
-              comparatorOptions: { threshold: 0 }
+              // Baselines are made by CI on the runner that checks them, so every pixel must match,
+              // also those the comparator takes for antialiasing, which it skips by default.
+              comparatorOptions: { includeAA: true, threshold: 0 }
             }
           }
         }
