@@ -41,12 +41,17 @@ a list. Each filter starts with `is:issue is:open`:
   others too, and shows only with `is:blocking` alone.
 - **Needs a decision:** `label:"needs decision"`, with `-field.priority:Wishlist` to leave the wishlist out
 - **In flight:** `(status:Todo OR status:"In progress" OR status:"In review")`
-
-Filters without a view:
-
 - **Needs splitting:** `field.effort:Large -has:sub-issue -status:Draft`, as a `Draft` is decided before it's
-  split (`split-issue`)
-- **Needs trying:** `label:"needs hardware" -is:blocked`
+  split (`split-issue`), and an issue with sub-issues already is
+
+One is a board, for an overview: columns by status, a swimlane for each milestone, sorted by priority and then
+effort. Its filter is whole, without `is:open`, so finished work shows under Done:
+
+- **Milestones:** `is:issue has:milestone -status:"Not planned" -status:Duplicate`. Moving a card to Todo
+  assigns nobody, so assign the person instead, which moves it.
+
+A filter without a view, for whoever has a device or a Windows PC at hand:
+`is:issue is:open label:"needs hardware" -is:blocked`.
 
 Anyone with triage access makes or changes a shared view, in the browser only, as the API doesn't offer them
 yet. Change this list with the view.
@@ -58,7 +63,7 @@ As far as we've found:
 - A parent doesn't close when its last sub-issue does.
 - "Blocked by" links only to issues, so a wait on anything else is a line in the text.
 - `gh issue` sets neither the status nor the fields, which is why `plan.ts` exists.
-- Views can't be sorted by what an issue blocks, so that's a view of its own.
+- Views sort by several things in turn, but not by what an issue blocks, so that's a view of its own.
 - Issue types, fields and their options belong to the organization, so only its owners change them.
   Read the options before relying on one: `plan.ts` names them when it refuses a wrong one.
 

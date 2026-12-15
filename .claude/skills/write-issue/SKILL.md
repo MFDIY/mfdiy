@@ -100,9 +100,11 @@ node .claude/skills/write-issue/scripts/plan.ts <n> --status Backlog --priority 
 - **Priority** is how much the problem hurts as it is today, never how much a fix is wanted:
   - `Urgent`: people are exposed, losing data or locked out now, or a whole milestone is stuck on it. Other
     work waiting on it isn't enough: the "blocked by" link shows that.
-  - `Normal`: something people do is hard or goes wrong.
-  - `Wishlist`: few people encounter it, it's a nice-to-have, or it only affects development. Also when
-    what's missing isn't established yet.
+  - `Normal`: something people do is hard or goes wrong. Contributing counts, so a step that fails for
+    contributors is `Normal`.
+  - `Wishlist`: few people encounter it, it's a nice-to-have, or it only affects development. So is a missing
+    test or check while nothing is wrong yet, a look that works but isn't settled, and a problem where what's
+    missing isn't established.
 - **Effort** is a guess from what's known. `Small`: one sitting, in one area. `Medium`: one pull request
   across several areas, or with options to choose between. `Large`: more than one pull request, so it's
   split before anyone takes it (`split-issue`).
