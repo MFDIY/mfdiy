@@ -2,7 +2,7 @@ import type { Elevation } from './props/Elevation.js';
 import type { TagName } from '../Box/props/TagName.js';
 
 import { mapMediaAndPseudoConditionalValue, type MediaAndPseudoConditionalValue } from '../../styles/sprinkles.css.js';
-import { Box, type BoxProps } from '../Box/Box.js';
+import { Box, type BoxProps, type StyleProps } from '../Box/Box.js';
 
 import * as elevationMaps from './elevationMaps.js';
 
@@ -14,11 +14,12 @@ export type SurfaceProps<T extends TagName> = Omit<BoxProps<T>, 'backgroundColor
 };
 
 export function Surface<T extends TagName = 'div'>({ children, elevation, ...restProps }: SurfaceProps<T>) {
-  const backgroundColor = mapMediaAndPseudoConditionalValue(elevation, v => elevationMaps.backgroundColor[v]);
-
-  return (
-    <Box {...restProps} backgroundColor={backgroundColor}>
-      {children}
-    </Box>
+  const backgroundColor: StyleProps['backgroundColor'] = mapMediaAndPseudoConditionalValue(
+    elevation,
+    v => elevationMaps.backgroundColor[v]
   );
+
+  const boxProps = { ...restProps, backgroundColor } as unknown as BoxProps<T>;
+
+  return <Box {...boxProps}>{children}</Box>;
 }

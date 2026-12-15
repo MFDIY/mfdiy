@@ -55,7 +55,7 @@ Node 24 (`.tool-versions`), npm workspaces. A new checkout or worktree needs `np
 - `npm run build`, then `npm start`: the bridge serving the built app on port 80, else 8420, else any
   free port
 - `npm run lint`, `npm run format`
-- `npm run typecheck -w <workspace>`: incremental; the root run takes ~90 s cold
+- `npm run typecheck -w <workspace>`: incremental; the root run takes ~20 s cold
 - `npm test`: unit tests (seconds)
 - `npm run test:stories:changed`: the story screenshot tests a change affects; `verify` says what else
 - `npm run check:context`: links, paths, citations and budgets in the context; runs on every commit
