@@ -70,8 +70,9 @@ export function storybookPackageProjects(packageDir: string): TestProjectInlineC
           expect: {
             toMatchScreenshot: {
               comparatorName: 'pixelmatch',
-              // Baselines are made by CI on the runner that checks them, so every pixel must match.
-              comparatorOptions: { threshold: 0 }
+              // Baselines are made by CI on the runner that checks them, so every pixel must match,
+              // also those the comparator takes for antialiasing, which it skips by default.
+              comparatorOptions: { includeAA: true, threshold: 0 }
             }
           }
         }
