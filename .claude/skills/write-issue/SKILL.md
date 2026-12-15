@@ -98,14 +98,20 @@ node .claude/skills/write-issue/scripts/plan.ts <n> --status Backlog --priority 
 - **Assignee**: whoever has it. Nobody assigned means free to take. What only one person can do, such as
   opening an account or agreeing to terms, is assigned to them from the start.
 - **Priority** is how much the problem hurts as it is today, never how much a fix is wanted:
-  - `Urgent`: other work waits for it. People are losing data, exposed or locked out now, or a whole
-    milestone is stuck on it.
-  - `Normal`: something people do is hard or goes wrong, or a mistake can ship unnoticed.
-  - `Wishlist`: few people meet it, it's a nicety, or it costs only us. Also when what's missing isn't
-    established yet.
+  - `Urgent`: people are exposed, losing data or locked out now, or a whole milestone is stuck on it. Other
+    work waiting on it isn't enough: the "blocked by" link shows that.
+  - `Normal`: something people do is hard or goes wrong. Contributing counts, so a step that fails for
+    contributors is `Normal`.
+  - `Wishlist`: few people encounter it, it's a nice-to-have, or it only affects development. So is a missing
+    test or check while nothing is wrong yet, a look that works but isn't settled, and a problem where what's
+    missing isn't established.
 - **Effort** is a guess from what's known. `Small`: one sitting, in one area. `Medium`: one pull request
-  over several parts, or with options to choose between. `Large`: more than one pull request, so nobody
-  takes it as it is: it's split first (`split-issue`).
+  across several areas, or with options to choose between. `Large`: more than one pull request, so it's
+  split before anyone takes it (`split-issue`).
+
+Each option's description on GitHub says the same in brief
+([references/github.md](references/github.md) has the command to read them). When the two differ, GitHub's
+is what people see: correct this section.
 
 `help wanted` and `good first issue` invite people from outside, so only a code owner puts them on, and
 only in `Backlog`.
