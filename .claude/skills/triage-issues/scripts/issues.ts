@@ -99,8 +99,6 @@ const openBlockers = (issue: Issue) => issue.blockedBy.nodes.filter(blocker => b
 const STATUSES = ['Todo', 'In progress', 'In review', 'Backlog'];
 const PRIORITIES = ['Urgent', 'High', 'Medium', 'Low'];
 const EFFORTS = ['Low', 'Medium', 'High'];
-/** An issue's kind is one of these labels, or the type `Bug`. */
-const KINDS = ['accessibility', 'documentation', 'enhancement', 'tech debt'];
 
 const statusOf = (issue: Issue) => issue.status?.name ?? '-';
 const fieldOf = (issue: Issue, field: string) =>
@@ -109,11 +107,19 @@ const fieldOf = (issue: Issue, field: string) =>
 /** The place of a value among `names`; one that isn't there goes last. */
 const rank = (names: string[], value: string) => (names.includes(value) ? names.indexOf(value) : names.length);
 
-const stateOf = (issue: Issue): string => {
-  const waits = ['question', 'blocked', 'needs person'].filter(label => labelsOf(issue).includes(label));
+/** What an issue waits on: open issues, something outside them (its "Blocked:" line), or a decision. */
+const waitsOf = (issue: Issue): string[] => {
   const blockers = openBlockers(issue).map(blocker => `#${blocker.number}`);
-  if (blockers.length > 0) waits.push(`waits on ${blockers.join(' ')}`);
-  return waits.length > 0 ? `${statusOf(issue)} (${waits.join(', ')})` : statusOf(issue);
+  return [
+    ...(blockers.length > 0 ? [`blocked by ${blockers.join(' ')}`] : []),
+    ...(/^(\*\*)?Blocked:/m.test(issue.body) ? ['blocked from outside'] : []),
+    ...(labelsOf(issue).includes('question') ? ['question'] : [])
+  ];
+};
+
+const stateOf = (issue: Issue): string => {
+  const notes = [...waitsOf(issue), ...(labelsOf(issue).includes('needs person') ? ['needs person'] : [])];
+  return notes.length > 0 ? `${statusOf(issue)} (${notes.join(', ')})` : statusOf(issue);
 };
 
 /** Who can change the repository; anyone else's words are only what they say. */
@@ -125,27 +131,22 @@ const from = (author: { login: string } | null, association: string) =>
 /** What the marks get wrong, as far as a script can tell. */
 const problemsOf = (issue: Issue): string[] => {
   const labels = labelsOf(issue);
-  const blocked = labels.includes('blocked');
-  const waits = blocked || labels.includes('question');
+  const waits = waitsOf(issue).length > 0;
   const status = statusOf(issue);
   const problems: string[] = [];
 
-  if (issue.issueType?.name !== 'Bug' && !labels.some(label => KINDS.includes(label))) {
-    problems.push('no kind: neither the type Bug nor a label');
-  }
+  if (!issue.issueType) problems.push('no type');
   if (!labels.some(label => label.startsWith('area: '))) problems.push('no area label');
   if (fieldOf(issue, 'Priority') === '-') problems.push('no priority');
   if (fieldOf(issue, 'Effort') === '-') problems.push('no effort');
   if (!/^## What success looks like/m.test(issue.body)) problems.push('no "What success looks like"');
-  if (status === 'Todo' && waits) problems.push('in Todo, but its labels say it waits');
-  if (status === 'Backlog' && !waits) problems.push('in Backlog, but no label says why');
+  if (status === 'Todo' && waits) problems.push(`in Todo, but it waits: ${waitsOf(issue).join(', ')}`);
+  if (status === 'Backlog' && !waits) {
+    const closed = issue.blockedBy.nodes.length > 0 ? ', as every issue it was blocked by is closed' : '';
+    problems.push(`in Backlog, but nothing says what it waits on${closed}`);
+  }
   if (status !== 'Todo' && (labels.includes('help wanted') || labels.includes('good first issue'))) {
     problems.push('invites people, but is not in Todo');
-  }
-  if (!blocked && openBlockers(issue).length > 0) problems.push('blocked by an open issue, but not labelled blocked');
-  if (blocked && openBlockers(issue).length === 0) {
-    if (issue.blockedBy.nodes.length > 0) problems.push('labelled blocked, but every issue it waited on is closed');
-    else if (!/^(\*\*)?Blocked:/m.test(issue.body)) problems.push('labelled blocked, but nothing says by what');
   }
 
   const marked = issue.timelineItems.nodes.at(-1)?.createdAt ?? issue.createdAt;
@@ -174,7 +175,7 @@ const list = () => {
       rank(EFFORTS, fieldOf(a, 'Effort')) - rank(EFFORTS, fieldOf(b, 'Effort')) ||
       a.number - b.number
   );
-  const shown = ['blocked', 'needs person', 'question'];
+  const shown = ['needs person', 'question'];
   console.log(
     `\n${issues.length} open issues: number | type | status | priority | effort | milestone | labels | title`
   );

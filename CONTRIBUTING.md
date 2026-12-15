@@ -11,8 +11,9 @@ they give are the same for everyone.
 Work is tracked in [GitHub issues](https://github.com/MFDIY/mfdiy/issues), nowhere else
 ([ADR-0015](docs/adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)). Each describes a problem
 and what success looks like, not a fix. Its status says whether you can take it: one in `Todo` can
-be started today, and one in `Backlog` waits. A label says why: `blocked` waits on something else,
-and `question` isn't designed or decided yet, so talk it through on the issue before building.
+be started today, and one in `Backlog` waits. It may be blocked by
+another issue, which it links to, or labelled `question`: not designed or decided yet, so talk it
+through on the issue before building.
 Priority says how much the problem hurts, and effort how big the work looks.
 
 Say on the issue that you're taking it, so nobody else starts the same work. Found a problem with no

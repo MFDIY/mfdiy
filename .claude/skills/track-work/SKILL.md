@@ -62,13 +62,16 @@ problem behind it (the Y) needs something else.
 
 ## 4. Mark it
 
-An issue's marks say enough to choose what to work on without opening it. Every issue gets a kind, an
-area, and a status, a priority and an effort (GitHub's own fields):
+An issue's marks say enough to choose what to work on without opening it. Every issue gets a type, an
+area label, a status, a priority and an effort:
 
-- **Kind**: something that doesn't work as it's meant to has the issue type `Bug`, never a label:
-  `gh issue edit <n> --type Bug`. Anything else has a label: `enhancement` (a want, or a check owed),
-  `documentation`, `accessibility`, or `tech debt` (something that works but costs us: outdated, slow,
-  flaky or extra).
+- **Type**, what kind of work it is, one only: `gh issue edit <n> --type "Tech Debt"`.
+  - `Bug`: something doesn't work as it's meant to.
+  - `Feature`: something players can't do, or find hard.
+  - `Task`: work players don't see directly, such as tests, docs or the repository's setup.
+  - `Tech Debt`: something that works but costs us: outdated, slow, flaky or extra.
+  - `Investigation`: nobody knows the answer until someone tries or reads something; what they find may
+    lead to other issues.
 - **Area**: `area: <folder>`, named after the `docs/knowledge/` folder its pages live in, such as
   `area: widgets`, or `area: design` for `packages/ui`.
 
@@ -79,6 +82,8 @@ gh label create "area: <folder>" --color c5def5 --description "<what the area co
 
 Create an area label only when the area has no label yet.
 
+`accessibility` is a label too, beside any type, as it's what an issue is about, not the kind of work.
+
 **Status, priority and effort** are set with a script, as `gh issue` can't yet:
 
 ```sh
@@ -88,11 +93,13 @@ node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Medi
 - **Status**: `Todo` when someone could start today and tell when it's finished; `Backlog` while it waits.
   From there GitHub moves it: a draft pull request that closes it makes it `In progress`, one ready for
   review `In review`. Assigning someone makes it `Todo`, so put a waiting one back.
-- **What it waits on**, in `Backlog`, is a label, one or both:
-  - `question`: something isn't designed or decided, looks and words included.
-  - `blocked`: it can't be finished until something else happens. When that's another issue, link it too:
-    `gh issue edit <n> --add-blocked-by <other>`. When it isn't (the game, another company), a line in
-    the Problem section starting "Blocked:" says what.
+- **What it waits on**, in `Backlog`, one or more of:
+  - **Another issue:** a "blocked by" link, `gh issue edit <n> --add-blocked-by <other>,<other>`. Never a
+    label, as the link says which issue and ends when that one closes.
+  - **Something that isn't an issue** (the game, another company): a line in the Problem section
+    starting "Blocked:" that says what.
+  - **A decision:** the `question` label, when something isn't designed or decided, looks and words
+    included.
 - **`needs person`**, in any status: finishing it takes a person with something a session hasn't got: a
   device, a Windows PC, the game, an account, terms to read.
 - **Priority** is how much the problem hurts as it is today, never how much a fix is wanted:
@@ -105,9 +112,9 @@ node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Medi
   several parts, or with options to choose between. `High`: several pull requests, or a design of its
   own first.
 
-Change a mark when it stops being true: once a question is decided, the label goes and the status becomes
-`Todo`. `help wanted` and `good first issue` invite people from outside, so only a code owner puts them on,
-and only in `Todo`.
+Change a mark when it stops being true: once nothing holds an issue back, its `question` label or
+"Blocked:" line goes and its status becomes `Todo`. `help wanted` and `good first issue` invite people
+from outside, so only a code owner puts them on, and only in `Todo`.
 
 **Sub-issues** split an issue too big for one pull request, once someone starts on it: each is a problem
 with its own success boxes, and the parent closes when its own are met. Issues that only share a subject
@@ -132,7 +139,7 @@ Filing is public and notifies watchers: file when the person asked for it or agr
 side effect.
 
 ```sh
-gh issue create --title "<title>" --body-file <file> --label "enhancement,area: <folder>"
+gh issue create --title "<title>" --body-file <file> --type Feature --label "area: <folder>"
 node .claude/skills/track-work/scripts/plan.ts <n> --status Todo --priority Low --effort Low
 ```
 
@@ -150,6 +157,6 @@ a duplicate) takes a comment saying why: `gh issue close <n> --comment "<why>"`.
 - [ ] Searched, and no open issue covers it.
 - [ ] The title and body name the problem, never a fix; ideas for a fix are comments.
 - [ ] The body has Problem, then What success looks like, with boxes that check the problem is gone.
-- [ ] A kind (the `Bug` type, or a label) and an area label; a status, a priority and an effort; in `Backlog`, a label saying why.
+- [ ] A type, an area label, a status, a priority and an effort; in `Backlog`, what it waits on.
 - [ ] Nothing private in it.
 - [ ] The place it was noted links it.
