@@ -17,6 +17,9 @@ Say on the issue that you're taking it, so nobody else starts the same work. Fou
 issue? File one first (the `track-work` skill, or the issue form), and wait for a code owner to agree
 it's wanted before building anything large.
 
+A vulnerability is the exception: report it privately, as [`SECURITY.md`](SECURITY.md) says, never in an
+issue.
+
 ## Set up
 
 1. Fork the repository, clone your fork, and add the original as `upstream`:
