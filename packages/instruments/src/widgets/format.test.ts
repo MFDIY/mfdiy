@@ -30,6 +30,14 @@ describe('formatNumber', () => {
     expect(en(-12, { digits: 3 })).toEqual({ digits: '12', fraction: '', sign: '-', value: -12, zeros: '0' });
   });
 
+  it('has no sign on a value that shows as zero', () => {
+    expect(en(-0)).toMatchObject({ digits: '0', sign: '' });
+    expect(en(-0.4)).toMatchObject({ digits: '0', sign: '' });
+    expect(en(-0.04, { decimals: 1, digits: 3 })).toMatchObject({ digits: '0', fraction: '0', sign: '', zeros: '00' });
+    expect(en(-0.5)).toMatchObject({ digits: '1', sign: '-' });
+    expect(en(-0.4, { decimals: 1 })).toMatchObject({ digits: '0', fraction: '4', sign: '-' });
+  });
+
   it('never pads past what the value already has', () => {
     expect(en(12345, { digits: 2 })).toMatchObject({ digits: '12345', zeros: '' });
   });
@@ -45,6 +53,11 @@ describe('formatNumberText', () => {
     expect(formatNumberText(-2.5, { decimals: 1, locale: 'en' })).toBe('-2.5');
     expect(formatNumberText(1234.5, { decimals: 1, locale: 'de' })).toBe('1234,5');
     expect(formatNumberText(7, { digits: 3, locale: 'en' })).toBe('007');
+  });
+
+  it('never writes -0', () => {
+    expect(formatNumberText(-0.4, { locale: 'en' })).toBe('0');
+    expect(formatNumberText(-0.04, { decimals: 1, locale: 'de' })).toBe('0,0');
   });
 });
 

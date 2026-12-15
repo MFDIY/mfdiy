@@ -21,6 +21,11 @@ shrinks only on the left, like an odometer, so its unit and last digit never mov
 line up by place value. Text stays left-aligned. In the chrome this covers number fields; on the MFD, the Readout and the Bar. Every font a theme can use has tabular digits for this
 ([Fonts](../themes/fonts.md)).
 
+### Zero has no sign
+
+A value that shows as zero is written without a minus sign (`0`, `0.0`, never `-0`), so a value
+hovering around zero doesn't flicker between the two.
+
 ### Leading zeros
 
 A number on the MFD can be padded with zeros to a fixed number of digits (`0999`), so even its left

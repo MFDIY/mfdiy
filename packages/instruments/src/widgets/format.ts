@@ -15,6 +15,8 @@ function numberFormat({ decimals = 0, digits = 0, locale }: NumberFormat): Intl.
     maximumFractionDigits: decimals,
     minimumFractionDigits: decimals,
     minimumIntegerDigits: Math.min(21, Math.max(1, digits)),
+    // No minus sign on a value that rounds to zero, or it flickers between 0 and -0 around zero.
+    signDisplay: 'negative',
     useGrouping: false
   });
 }
