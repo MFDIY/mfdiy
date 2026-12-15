@@ -62,10 +62,11 @@ export type TabsProps = {
 
 /**
  * A row of tabs, the active one underlined, over a hairline with `underline`, built on Base UI's
- * Tabs (0003): arrow keys move between them. Tabs sit flush (0022) and never scroll: those that
- * don't fit go into a menu, behind an icon button whose tooltip says how many there are, and the
- * active tab is always one of those shown. A long name is cut short with an ellipsis, and a tooltip
- * shows it in full. Takes the width of its container. Controlled: the page owns the value.
+ * Tabs (ADR-0033): arrow keys move between them. Tabs sit flush (design/controls.md) and never
+ * scroll: those that don't fit go into a menu, behind an icon button whose tooltip says how many
+ * there are, and the active tab is always one of those shown. A long name is cut short with an
+ * ellipsis, and a tooltip shows it in full. Takes the width of its container. Controlled: the page
+ * owns the value.
  */
 export function Tabs({ after, items, label, onValueChange, underline = false, value }: TabsProps) {
   const rowRef = useRef<HTMLDivElement>(null);

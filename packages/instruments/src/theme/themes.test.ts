@@ -15,7 +15,10 @@ import { describe, expect, it } from 'vitest';
 import { contrast, distance } from './scales.js';
 import { amberCrt, cherenkov, kittyCat, paper, phosphorCrt, safelight, shownTheme, themeOptions } from './themes.js';
 
-/** Neighbouring steps closer than this read as the same colour, and the scale stops being useful (0022). */
+/**
+ * Neighbouring steps closer than this read as the same colour, and the scale stops being useful
+ * (themes/standard-themes.md).
+ */
 const MINIMUM_STEP_GAP = 0.04;
 
 const themes = {
@@ -35,7 +38,8 @@ describe.each(Object.entries(themes))('%s', (_, values) => {
     }
   });
 
-  // Steps count contrast away from the background, so a light theme's scales run dark (0022).
+  // Steps count contrast away from the background, so a light theme's scales run dark
+  // (themes/contract.md).
   it.each(scaleNames)('keeps the steps of %s clearly distinct', scale => {
     const lightness = scaleSteps.map(step => oklchLightness(values[`${scale}.${step}`] ?? ''));
     const direction = Math.sign(lightness.at(-1)! - lightness[0]!);
@@ -79,7 +83,7 @@ const filledPairs: [front: TokenName, back: TokenName, least: number][] = [
 ];
 
 /**
- * What tells two states apart besides their colour (0022): a filled warning from what's lit, and
+ * What tells two states apart besides their colour (ADR-0008): a filled warning from what's lit, and
  * critical's blink from warning, so a monochrome theme can give them one colour.
  */
 type Apart = 'fill' | 'blink';
@@ -119,8 +123,9 @@ describe.each(Object.entries(checkedThemes))('%s on an MFD', (_, values) => {
 });
 
 describe.each(themeOptions.map(option => [option.theme.name, option.theme] as const))('%s', (_, theme) => {
-  // A standard theme is one the theme editor could make: a colour that isn't a step follows one (0028).
-  // Whole, so it never changes when another theme does, and a copy of it is whole too (0028).
+  // A standard theme is one the theme editor could make: a colour that isn't a step follows one
+  // (ADR-0013). Whole, so it never changes when another theme does, and a copy of it is whole too
+  // (ADR-0014).
   it('sets every primitive', () => {
     for (const name of tokenNames.filter(name => tokens[name].tier === 'primitive')) {
       expect(theme.tokens[name], name).toBeDefined();

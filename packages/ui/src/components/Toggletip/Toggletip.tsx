@@ -27,7 +27,7 @@ const triggerClass = [
   styles.trigger
 ].join(' ');
 
-/** A floating layer, so on the raised surface (0022). */
+/** A floating layer, so on the raised surface (design/brand.md). */
 const popupClass = designSystem({
   backgroundColor: 'surface.raised',
   borderColor: 'line.strong',
@@ -56,13 +56,13 @@ export type ToggletipProps = {
 };
 
 /**
- * A hint behind a small info button, built on Base UI's Popover (0003, 0022): it opens on hover
- * with a mouse, and on a tap or Enter, which also closes it, as do Escape and a press elsewhere.
- * The hint shows above the button, or below it where there's no room above.
- * Unlike a tooltip it works on touch screens. It holds hints only, never something the user must
- * see, like an error. Put it next to what it explains, such as a label; a field keeps the same text
- * as its description for assistive technology. The icon stays small; its hit area is a control's
- * size, without taking up that room.
+ * A hint behind a small info button, built on Base UI's Popover (ADR-0033, design/controls.md): it
+ * opens on hover with a mouse, and on a tap or Enter, which also closes it, as do Escape and a press
+ * elsewhere. The hint shows above the button, or below it where there's no room above. Unlike a
+ * tooltip it works on touch screens. It holds hints only, never something the user must see, like an
+ * error. Put it next to what it explains, such as a label; a field keeps the same text as its
+ * description for assistive technology. The icon stays small; its hit area is a control's size,
+ * without taking up that room.
  */
 export function Toggletip({ children, icon = 'info', label }: ToggletipProps) {
   const layer = usePopupLayer();

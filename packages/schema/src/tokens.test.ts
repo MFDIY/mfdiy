@@ -44,13 +44,13 @@ describe('isValidTokenValue', () => {
     ['line', 'background'],
     ['accent.8', '#59ff9c /* */'],
     ['accent.8', '12px'],
-    // Hex only (0022).
+    // Hex only (themes/values.md).
     ['accent.8', 'oklch(0.85 0.2 150)'],
     ['accent.8', 'rgb(89 255 156 / 50%)'],
     ['accent.8', 'black'],
     ['accent.8', '#59ff9'],
     ['radius', 'red'],
-    // Units only (0022): nothing in pixels or measured against anything but the screen.
+    // Units only (ADR-0009): nothing in pixels or measured against anything but the screen.
     ['radius', '4px'],
     ['border.width', '1px'],
     ['gap', '1rem'],
@@ -62,7 +62,7 @@ describe('isValidTokenValue', () => {
     ['label.tracking', '0.1cqmin'],
     ['radius', 'calc(1px + 2px)'],
     ['font.text', 'Arial} body { display: none'],
-    // Only bundled fonts, by name (0022).
+    // Only bundled fonts, by name (ADR-0011).
     ['font.text', '"Share Tech Mono", ui-monospace, monospace'],
     ['font.text', 'martian mono'],
     ['font.text', 'JetBrains Mono Variable'],

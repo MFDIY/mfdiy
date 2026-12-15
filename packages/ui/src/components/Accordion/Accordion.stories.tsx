@@ -43,7 +43,7 @@ type Story = StoryObj<typeof meta>;
 /** All closed: each row names its item and summarises what's inside. */
 export const Default = {} satisfies Story;
 
-/** One open from the start, as a widget's only input is (0023). */
+/** One open from the start. */
 export const OneOpen = { args: { defaultOpen: ['front'] } } satisfies Story;
 
 /** The open item's row sticks while its content scrolls under it, so it's clear what's being edited. */

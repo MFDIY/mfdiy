@@ -19,9 +19,9 @@ type ThemeDialogProps = {
 };
 
 /**
- * What can be done with a theme of the player's own besides changing it (0028), as with a profile
- * (0019): rename, duplicate, export and delete. Profiles and pages that wear a deleted theme wear
- * the next one in line instead (0027).
+ * What can be done with a theme of the player's own besides changing it (themes/theme-library.md), as
+ * with a profile (app/saving-profiles.md): rename, duplicate, export and delete. Profiles and pages
+ * that wear a deleted theme wear the next one in line instead (themes/choosing-a-theme.md).
  */
 export function ThemeDialog({ onClose, onDuplicated, stored }: ThemeDialogProps) {
   const request = useDocumentRequest();

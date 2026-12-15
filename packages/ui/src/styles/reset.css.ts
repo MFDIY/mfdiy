@@ -34,7 +34,7 @@ globalStyle('fieldset, select', {
   border: 'none'
 });
 
-/** No italics anywhere (0022): Martian Mono has none, and a browser's faked slant looks broken. */
+/** No italics anywhere (design/brand.md): Martian Mono has none, and a browser's faked slant looks broken. */
 globalStyle('address, cite, dfn, em, i, var', {
   fontStyle: 'normal'
 });

@@ -21,12 +21,12 @@ export type EditorHeaderProps = {
   canUndo: boolean;
   /** There are changes to save: Save turns to the accent and can be pressed. */
   dirty?: boolean | undefined;
-  /** Names the exit after where it goes, e.g. "Back to Fighter" (0008). */
+  /** Names the exit after where it goes, e.g. "Back to Fighter" (builder/profile-editor.md). */
   exitLabel?: string | undefined;
-  /** Every profile action but Save, as `MenuItem`s (0008). */
+  /** Every profile action but Save, as `MenuItem`s (builder/profile-editor.md). */
   menu: ReactNode;
   onAddPage: () => void;
-  /** Leaves the editor for the profile (0009). */
+  /** Leaves the editor for the profile (builder/profile-editor.md). */
   onExit: () => void;
   onPageChange: (id: string) => void;
   onRedo: () => void;
@@ -40,13 +40,13 @@ export type EditorHeaderProps = {
 };
 
 /**
- * The builder's header, in one row exactly a control high (0008): the logomark and a divider, the
- * page tabs with "+", then undo, redo, Save, a menu (☰) with every other profile action, and an
- * exit (×) back to the profile (0009), side by side. Save shows whether there's anything to save.
- * On a desktop a little room follows the exit; on narrower screens the logomark and its divider
- * give way, and on a phone undo and redo move to the top of the menu, so the tabs have the row.
- * Spans the page, and answers to its width: the row and the menu, which opens outside the header,
- * change together. It draws no hairline: what it's placed in does.
+ * The builder's header, in one row exactly a control high (builder/profile-editor.md): the logomark
+ * and a divider, the page tabs with "+", then undo, redo, Save, a menu (☰) with every other profile
+ * action, and an exit (×) back to the profile, side by side. Save shows whether there's anything to
+ * save. On a desktop a little room follows the exit; on narrower screens the logomark and its divider
+ * give way, and on a phone undo and redo move to the top of the menu, so the tabs have the row. Spans
+ * the page, and answers to its width: the row and the menu, which opens outside the header, change
+ * together. It draws no hairline: what it's placed in does.
  */
 export function EditorHeader({
   accent,

@@ -6,7 +6,7 @@ import { ThemeSchema } from './tokens.js';
 
 /*
  * The library of saved documents (called profiles in the interface). It lives on the bridge, so
- * every device on the network shares it. See docs/decisions/0019.
+ * every device on the network shares it. See ADR-0041.
  */
 
 /** Given out by the bridge, and also the document's file name, hence the narrow format. */
@@ -19,7 +19,7 @@ export const RevisionSchema = v.pipe(v.number(), v.safeInteger(), v.minValue(1))
 export const ThemeIdSchema = IdSchema;
 
 /**
- * The player's choice of theme for one profile and its pages (0027): the page's, else the
+ * The player's choice of theme for one profile and its pages (ADR-0012): the page's, else the
  * profile's, else the player's default. Kept beside the document, never in it, so it's never
  * shared with the profile. A theme that no longer exists counts as not chosen.
  */
@@ -39,15 +39,15 @@ export const StoredDocumentSchema = v.object({
   /** Milliseconds since the Unix epoch. */
   updatedAt: v.number(),
   document: MfdDocumentSchema,
-  /** The player's themes for it, saved with it but not part of it (0027). */
+  /** The player's themes for it, saved with it but not part of it (ADR-0012). */
   themes: v.optional(ProfileThemesSchema)
 });
 
 export type StoredDocument = v.InferOutput<typeof StoredDocumentSchema>;
 
 /**
- * A theme of the player's own as the bridge stores and sends it (0028), with an id from the
- * bridge, which never matches a built-in theme's. Built-in themes are never stored.
+ * A theme of the player's own as the bridge stores and sends it (themes/theme-library.md), with an id
+ * from the bridge, which never matches a built-in theme's. Built-in themes are never stored.
  */
 export const StoredThemeSchema = v.object({
   id: DocumentIdSchema,
@@ -75,7 +75,7 @@ export function summariseDocument({ id, revision, updatedAt, document }: StoredD
   return { id, revision, updatedAt, name: document.name, game: document.game, pageCount: document.pages.length };
 }
 
-/** The theme chosen for a page, before falling back to the profile's (0027). */
+/** The theme chosen for a page, before falling back to the profile's (themes/choosing-a-theme.md). */
 export function chosenTheme(themes: ProfileThemes | undefined, pageId: string): string | undefined {
   return themes?.pages?.[pageId] ?? themes?.profile;
 }

@@ -18,7 +18,10 @@ import { starterDocuments } from './starterDocuments.js';
  * - Mapping these actions to the game's TriggerGameAction names (see ListTriggerableActions).
  */
 
-/** Drafts until real frames show what players need, as are the steady numbers' limits; users change them per widget (0023). */
+/**
+ * Drafts until real frames show what players need, as are the steady numbers' limits; users change
+ * them per widget (ADR-0029).
+ */
 const runningLow: Thresholds = { low: { warning: 25, critical: 10 } };
 
 const overheating: Thresholds = { high: { warning: 80, critical: 95 } };

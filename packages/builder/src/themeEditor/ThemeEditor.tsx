@@ -15,11 +15,11 @@ export type ThemeEditorProps = {
 };
 
 /**
- * Makes and changes a theme (0028): one column of sections, the same on every device down to a
- * 320 px phone, each showing what it changes on the reference screen as it's edited; where two
- * columns fit, each section's head stays in view beside its fields. The preview, every widget in
- * the theme, is a sheet on every device, peeking until it's opened; pressing one of its widgets
- * closes it and goes to the section that edits it.
+ * Makes and changes a theme (themes/theme-editor.md): one column of sections, the same on every
+ * device down to a 320 px phone, each showing what it changes on the reference screen as it's edited;
+ * where two columns fit, each section's head stays in view beside its fields. The preview, every
+ * widget in the theme, is a sheet on every device, peeking until it's opened; pressing one of its
+ * widgets closes it and goes to the section that edits it.
  */
 export function ThemeEditor({ onChange, values }: ThemeEditorProps) {
   const [previewOpen, setPreviewOpen] = useState(false);

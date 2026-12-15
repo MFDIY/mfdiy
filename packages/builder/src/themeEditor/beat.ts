@@ -14,7 +14,7 @@ const fades = tokenNames.flatMap(name => {
 /**
  * The changes a theme takes when one token changes: that token's, then every fade that no longer
  * fits beside its steps on lowered to what they leave, so on and fade never exceed the beat's
- * twelve steps (0018, 0028). Setting 10/12 on with 4 fading leaves 2.
+ * twelve steps (themes/values.md). Setting 10/12 on with 4 fading leaves 2.
  */
 export function withBeatKept(
   name: TokenName,
@@ -36,7 +36,10 @@ export function withBeatKept(
   return changes;
 }
 
-/** Whether a fade has nothing to fade from, as its steps on are 0, so the widget never lights up (0018). */
+/**
+ * Whether a fade has nothing to fade from, as its steps on are 0, so the widget never lights up
+ * (widgets/alerts.md).
+ */
 export function fadeIsIdle(name: TokenName, values: TokenValues): boolean {
   const on = fades.find(entry => entry.fade === name)?.on;
 

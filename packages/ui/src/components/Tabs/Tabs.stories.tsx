@@ -68,7 +68,10 @@ export const Default = {} satisfies Story;
 /** With a hairline under the whole row, where nothing around the tabs draws one. */
 export const Underlined = { args: { underline: true } } satisfies Story;
 
-/** A tab with something to look at, such as a page with overlap (0026): marked, with the reason in its tooltip and name. */
+/**
+ * A tab with something to look at, such as a page with overlap (builder/profile-editor.md): marked,
+ * with the reason in its tooltip and name.
+ */
 export const Marked = {
   args: {
     items: [pages[0], { label: 'Combat', mark: 'Overlap', value: 'combat' }, pages[2]].filter(

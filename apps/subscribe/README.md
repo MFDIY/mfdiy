@@ -1,6 +1,6 @@
 # @mfdiy/subscribe
 
-The beta signup behind the landing page's "Email me when the beta opens" (decision 0029): a
+The beta signup behind the landing page's "Email me when the beta opens" ([ADR-0049](../../docs/adrs/ADR-0049-keep-the-mailing-list-in-resend-behind-a-cloudflare-worker.md)): a
 Cloudflare Worker at `subscribe.mfdiy.app`.
 
 1. `POST /subscribe` (from the landing page): checks the address and the Turnstile token, then

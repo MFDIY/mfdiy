@@ -1,7 +1,10 @@
 import { DEFAULT_SHAPE, DOCUMENT_SCHEMA_VERSION, type MfdDocument, type Shape } from './document.js';
 import { seedGrid } from './shape.js';
 
-/** A document with one empty page, its grid seeded with square-ish cells for the shape (0006). */
+/**
+ * A document with one empty page, its grid seeded with square-ish cells for the shape
+ * (builder/shapes-and-grids.md).
+ */
 export function createBlankDocument(name: string, game: string, shape: Shape = DEFAULT_SHAPE): MfdDocument {
   return {
     schema: DOCUMENT_SCHEMA_VERSION,

@@ -2,8 +2,8 @@ import { uiVars as v } from './vars.css.js';
 
 /*
  * The values every style prop accepts. Token-valued props only offer the interface's vocabulary
- * (0022); anything else is a fixed list. Fewer values here means less generated CSS and faster
- * type checks, so only add what a component needs.
+ * (design/brand.md); anything else is a fixed list. Fewer values here means less generated CSS and
+ * faster type checks, so only add what a component needs.
  */
 
 export const spacing = {
@@ -119,7 +119,7 @@ export const borderWidth = {
   none: '0px'
 } as const;
 
-/** Square by default (0022); `full` makes pills and dots. */
+/** Square by default (design/brand.md); `full` makes pills and dots. */
 export const borderRadius = {
   none: '0px',
   full: '9999px'

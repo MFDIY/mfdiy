@@ -6,7 +6,7 @@ export type Catalogue = {
   actions: readonly ActionDefinition[];
 };
 
-/** The game's signals and actions, and the signals the MFD provides: one per page, on while it's shown (0018). */
+/** The game's signals and actions, and the signals the MFD provides: one per page, on while it's shown (ADR-0017). */
 export function withPageSignals(catalogue: Catalogue, pages: readonly Pick<Page, 'id' | 'name'>[]): Catalogue {
   return { ...catalogue, signals: [...catalogue.signals, ...pageSignals(pages)] };
 }

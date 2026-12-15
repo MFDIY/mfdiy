@@ -32,7 +32,7 @@ export function resolvedValue(name: TokenName, values: TokenValues): string {
   return resolveToken(name, { ...cherenkov, ...values }) ?? '';
 }
 
-/** The theme's palette as it stands, a group per scale, for a colour to be picked from (0028). */
+/** The theme's palette as it stands, a group per scale, for a colour to be picked from (ADR-0013). */
 export function paletteGroups(values: TokenValues): PaletteGroup[] {
   return scaleNames.map(scale => ({
     colors: scaleSteps.map(step => {
@@ -53,13 +53,13 @@ export type TokenFieldProps = {
 };
 
 /**
- * One token of the theme being edited, in the field its type takes (0028): a colour picked from the
- * palette, which the palette's own steps set in hex; a choice of fonts or keywords; a length in
- * units (0022), letter spacing in `em`, a share of the cell as a percentage, the blink's steps out
- * of twelve (a fade at most what its steps on leave, and lowered to fit when they change; idle at
- * 0 on), or a percentage typed out. A token that falls back to another shows what it follows while it has no
- * value of its own; clearing it follows again.
- * Labelled by the token's name for now; the words players read are to be chosen (0025).
+ * One token of the theme being edited, in the field its type takes (themes/theme-editor.md): a colour
+ * picked from the palette, which the palette's own steps set in hex; a choice of fonts or keywords; a
+ * length in units (themes/values.md), letter spacing in `em`, a share of the cell as a percentage,
+ * the blink's steps out of twelve (a fade at most what its steps on leave, and lowered to fit when
+ * they change; idle at 0 on), or a percentage typed out. A token that falls back to another shows
+ * what it follows while it has no value of its own; clearing it follows again. Labelled by the
+ * token's name for now; the words players read are to be chosen (design/glossary.md).
  */
 export function TokenField({ name, onChange, values }: TokenFieldProps) {
   const spec: Spec = contract[name];

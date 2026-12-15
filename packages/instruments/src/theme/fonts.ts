@@ -16,7 +16,7 @@ export type BundledFontFace = {
   advance: number;
   /**
    * How far its digits' baseline sits above the bottom of a line set solid, as a share of its size,
-   * so smaller decimals sit on the whole digits' baseline (0018); measured in Chromium.
+   * so smaller decimals sit on the whole digits' baseline (widgets/digits.md); measured in Chromium.
    */
   baseline: number;
   /** The family its files register, as CSS takes it. */
@@ -24,10 +24,10 @@ export type BundledFontFace = {
 };
 
 /**
- * How each font a theme can name is drawn (0022): its family, loaded here from Fontsource (SIL Open
- * Font License; Martian Mono in `@mfdiy/ui`, VT323 in `fonts.css.ts`, drawn larger), and its digits' width, measured in
- * `docs/research/mfd-fonts.md`. Declaring a font costs nothing until a theme uses it, and then only
- * the scripts it shows are fetched.
+ * How each font a theme can name is drawn (ADR-0011): its family, loaded here from Fontsource (SIL
+ * Open Font License; Martian Mono in `@mfdiy/ui`, VT323 in `fonts.css.ts`, drawn larger), and its
+ * digits' width, measured in `docs/research/mfd-fonts.md`. Declaring a font costs nothing until a
+ * theme uses it, and then only the scripts it shows are fetched.
  */
 export const bundledFontFaces: Record<BundledFont, BundledFontFace> = {
   'Martian Mono': { advance: 0.65, baseline: 0.1, family: "'Martian Mono'" },

@@ -5,9 +5,10 @@ import { formatNumber } from './format.js';
 import { useSteadyNumber } from './useSteadyNumber.js';
 
 /**
- * A number input's value as a widget shows it (0018): steadied and limited to its updates per second
- * as its binding asks, then formatted with its decimals and padding. Every widget that shows a number
- * goes through here, so the Readout and the Bar can't drift apart. `null` without a number value.
+ * A number input's value as a widget shows it (widgets/steady-numbers.md): steadied and limited to
+ * its updates per second as its binding asks, then formatted with its decimals and padding. Every
+ * widget that shows a number goes through here, so the Readout and the Bar can't drift apart. `null`
+ * without a number value.
  */
 export function useShownNumber(
   input: ResolvedInput | undefined,

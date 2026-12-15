@@ -8,13 +8,13 @@ import * as styles from './Layout.css.js';
 /*
  * A page's grid and the areas widgets take up in it come from the document, so they can't be style
  * props. These components keep the inline styles in one place, so pages and the canvas never set
- * `style` on a Box themselves (0022).
+ * `style` on a Box themselves (ADR-0032).
  */
 
 type LayoutGridProps = Omit<BoxProps<'div'>, 'display' | 'style' | 'tagName'> & {
   grid: Grid;
   /**
-   * Measures one of its cells for the widgets in it to size their spacing in (0018). Only on the
+   * Measures one of its cells for the widgets in it to size their spacing in (ADR-0018). Only on the
    * page's own grid, filling a screen padded by `gap`: a shared subgrid's widgets use the page's cells.
    */
   measuresCell?: boolean | undefined;

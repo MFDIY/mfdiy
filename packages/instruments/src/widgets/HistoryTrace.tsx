@@ -17,8 +17,8 @@ export type HistoryTraceProps = {
 };
 
 /**
- * A number's live history for a widget's surface (0018): it moves on with the shared clock, apart
- * from the widget around it, which redraws only when its value changes.
+ * A number's live history for a widget's surface (widgets/history.md): it moves on with the shared
+ * clock, apart from the widget around it, which redraws only when its value changes.
  */
 export const HistoryTrace = memo(function HistoryTrace({
   fill,

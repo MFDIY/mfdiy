@@ -37,7 +37,7 @@ export const subgridManifest: WidgetManifest = {
   Component: Hatching
 };
 
-/** The page with its shared subgrids standing on it as widgets, above its own (0026). */
+/** The page with its shared subgrids standing on it as widgets, above its own (builder/shared-subgrids.md). */
 export function withSubgridsOnPage(
   page: Page,
   layout: Layout,
@@ -127,7 +127,7 @@ type SubgridContentsProps = {
 
 /**
  * A shared subgrid's widgets on its own grid, under a neutral hatching: seen, but not touched,
- * until it's entered (0026).
+ * until it's entered (builder/shared-subgrids.md).
  */
 export function SubgridContents({ renderWidget, subgrid }: SubgridContentsProps) {
   return (

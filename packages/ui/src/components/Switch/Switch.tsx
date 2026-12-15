@@ -23,7 +23,10 @@ const rowClass = [
 
 export type SwitchProps = {
   checked: boolean;
-  /** Explains the option: a hint in a toggletip by the label (0022), and its description for assistive technology. */
+  /**
+   * Explains the option: a hint in a toggletip by the label (design/controls.md), and its description
+   * for assistive technology.
+   */
   description?: string | undefined;
   disabled?: boolean | undefined;
   /** Explains what's wrong, under the label, in the critical colour. */
@@ -35,11 +38,10 @@ export type SwitchProps = {
 };
 
 /**
- * An option that's on or off and takes effect straight away, built on Base UI's Switch (0003).
- * Square like every control (0022): on, the knob turns white and slides across over a faint tint.
- * The label sits to its left on one row, so a list of switches reads like a settings list, and the
- * whole row toggles it.
- * Controlled: the page owns the state.
+ * An option that's on or off and takes effect straight away, built on Base UI's Switch (ADR-0033).
+ * Square like every control (design/controls.md): on, the knob turns white and slides across over a
+ * faint tint. The label sits to its left on one row, so a list of switches reads like a settings
+ * list, and the whole row toggles it. Controlled: the page owns the state.
  */
 export function Switch({ checked, description, disabled = false, error, label, onChange }: SwitchProps) {
   return (

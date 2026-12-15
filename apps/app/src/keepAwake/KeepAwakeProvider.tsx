@@ -5,7 +5,7 @@ import { KeepAwake, type KeepAwakeMethod } from './KeepAwake.js';
 const KeepAwakeContext = createContext<KeepAwake | undefined>(undefined);
 
 /**
- * Keeps the screen on from the first tap or key press anywhere in the app (0005), so a profile
+ * Keeps the screen on from the first tap or key press anywhere in the app (ADR-0038), so a profile
  * opened from the home page needs no tap to engage; one opened directly (a bookmark, the QR code,
  * a refresh) shows it.
  */
@@ -37,7 +37,7 @@ function useKeepAwakeStore(): KeepAwake {
   return keepAwake;
 }
 
-/** How the screen is kept on, and `engage`, to call from a tap (0005). */
+/** How the screen is kept on, and `engage`, to call from a tap (ADR-0038). */
 export function useKeepAwake(): { engage: () => void; method: KeepAwakeMethod } {
   const keepAwake = useKeepAwakeStore();
   const method = useSyncExternalStore(keepAwake.subscribe, keepAwake.getMethod, () => 'off' as const);

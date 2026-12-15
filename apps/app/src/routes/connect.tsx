@@ -8,9 +8,10 @@ import { HeaderLayout } from '../layout/HeaderLayout.js';
 import { useConnection } from '../telemetry/TelemetryProvider.js';
 
 /**
- * Connecting a phone or tablet (0004): `/connect`, or `/connect?profile=<id>` to open a profile
- * straight away. The bridge points to it from its window. The addresses come from the bridge, with
- * the port this page was served on, which is the bridge's own except during development.
+ * Connecting a phone or tablet (app/connecting-a-device.md): `/connect`, or `/connect?profile=<id>`
+ * to open a profile straight away. The bridge points to it from its window. The addresses come from
+ * the bridge, with the port this page was served on, which is the bridge's own except during
+ * development.
  */
 export default function Connect() {
   const { hello, status } = useConnection();

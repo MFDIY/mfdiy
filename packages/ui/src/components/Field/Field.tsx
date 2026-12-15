@@ -14,7 +14,10 @@ const rootClass = designSystem({ display: 'flex', flexDirection: 'column', gap: 
 export type FieldProps = {
   /** The control, e.g. a `NumberField` or `Select`; Base UI's controls take the label by themselves. */
   children: ReactNode;
-  /** Explains the field: a hint in a toggletip by the label (0022), and the field's description for assistive technology. */
+  /**
+   * Explains the field: a hint in a toggletip by the label (design/controls.md), and the field's
+   * description for assistive technology.
+   */
   description?: string | undefined;
   /** Greys the field out. With `onDisabledChange`, its switch shows it's off and stays usable. */
   disabled?: boolean | undefined;
@@ -29,9 +32,9 @@ export type FieldProps = {
 
 /**
  * A label, a control, and what explains it: a description and an error. Built on Base UI's Field
- * (0003), which ties the label and messages to the control for assistive technology. With
+ * (ADR-0033), which ties the label and messages to the control for assistive technology. With
  * `onDisabledChange`, a switch at the end of the label row turns the field on and off, such as an
- * alert level (0023): the label names both.
+ * alert level (builder/connecting-data.md): the label names both.
  */
 export function Field({
   children,

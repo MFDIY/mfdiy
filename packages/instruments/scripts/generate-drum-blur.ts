@@ -7,17 +7,17 @@ import { VT323_SIZE } from '../src/theme/fontSize.js';
 
 /**
  * Writes the digits of a drum, blurred only vertically, as alpha masks the Readout fills with the
- * digits' own colour while a drum rolls fast (0018), one per bundled font (0022): Martian Mono's, the
- * default, inline in `src/primitives/drumBlur.ts`; every other font's as a PNG in
- * `src/primitives/drumBlur/`, listed in `src/primitives/drumBlurMasks.ts`, so an MFD fetches only the
- * one its numbers font needs. Drawn in Chromium from each font's Latin file at the MFD's width, the
- * way CSS lays the drum out (one digit per line, line height 1, counting down from 0: 0, 9, 8 … 1, so
- * a rising number rolls down), and blurred around from the last line back to the first, so it
- * repeats without a seam. Run `npm run drum-blur -w @mfdiy/instruments` after changing the fonts or
- * the blur.
+ * digits' own colour while a drum rolls fast (widgets/digits.md), one per bundled font
+ * (themes/fonts.md): Martian Mono's, the default, inline in `src/primitives/drumBlur.ts`; every other
+ * font's as a PNG in `src/primitives/drumBlur/`, listed in `src/primitives/drumBlurMasks.ts`, so an
+ * MFD fetches only the one its numbers font needs. Drawn in Chromium from each font's Latin file at
+ * the MFD's width, the way CSS lays the drum out (one digit per line, line height 1, counting down
+ * from 0: 0, 9, 8 … 1, so a rising number rolls down), and blurred around from the last line back to
+ * the first, so it repeats without a seam. Run `npm run drum-blur -w @mfdiy/instruments` after
+ * changing the fonts or the blur.
  */
 const PIXELS_PER_EM = 64;
-/** Chosen by the maintainer over 0.3 em (0018). */
+/** Chosen by the maintainer over 0.3 em (widgets/digits.md). */
 const SIGMA_EM = 0.18;
 const STRETCH = 'semi-condensed';
 

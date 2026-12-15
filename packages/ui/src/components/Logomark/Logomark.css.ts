@@ -6,7 +6,10 @@ import { uiVars } from '../../styles/vars.css.js';
 /** The colour the logomark takes, set by `Logomark`'s `color`. */
 export const colorProperty = '--logomark-color';
 
-/** The least contrast a colour needs on the chrome to be taken, as for large text and lit legends (0018). */
+/**
+ * The least contrast a colour needs on the chrome to be taken, as for large text and lit legends
+ * (themes/standard-themes.md).
+ */
 const leastContrast = 3;
 
 const toLinear = (channel: number) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
@@ -42,8 +45,9 @@ const legibleColor = `color(from var(${colorProperty}, ${uiVars['accent']}) xyz-
   .join(' ')})`;
 
 /**
- * Wide, bold and tracked, with a faint glow in its own colour, as in the chrome's design (0022). Its
- * padding is part of it; the tracking after the last letter counts towards the padding at the end.
+ * Wide, bold and tracked, with a faint glow in its own colour, as in the chrome's design
+ * (design/brand.md). Its padding is part of it; the tracking after the last letter counts towards the
+ * padding at the end.
  */
 export const root = style({
   color: `var(${colorProperty}, ${uiVars['accent']})`,

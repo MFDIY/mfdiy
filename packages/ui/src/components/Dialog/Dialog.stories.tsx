@@ -149,7 +149,7 @@ export const ThreeActions = {
   }
 } satisfies Story;
 
-/** More than fits: only the content scrolls; the title and actions stay in view (0007). */
+/** More than fits: only the content scrolls; the title and actions stay in view (design/controls.md). */
 export const LongContent = {
   args: {
     title: '“Fighter” was changed on another device',

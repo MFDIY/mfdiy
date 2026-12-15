@@ -22,7 +22,7 @@ export type TraceProps = {
   /** The value at the bottom; lower values stay at the bottom. */
   min: number;
   points: TracePoints;
-  /** The parts of the trace in a warning or critical band take its colour (0023). */
+  /** The parts of the trace in a warning or critical band take its colour (widgets/history.md). */
   thresholds?: Thresholds | undefined;
 };
 
@@ -114,12 +114,12 @@ function bandPath(region: Region): string {
 }
 
 /**
- * A value's recent history, drawn as the surface of a widget, under its value (0018): a line, over a
- * faint area if filled, from zero, or from the bottom or top when the range doesn't include zero.
- * Fills its container, in the container's `color`, so a widget tints it by state; the parts in a
- * threshold's band take its colour. On a fixed range, so a steady value draws a steady line; values
- * beyond it stay at its edge. Points beyond either side are clipped, so a line that runs past both
- * edges never shows its ends.
+ * A value's recent history, drawn as the surface of a widget, under its value (widgets/history.md): a
+ * line, over a faint area if filled, from zero, or from the bottom or top when the range doesn't
+ * include zero. Fills its container, in the container's `color`, so a widget tints it by state; the
+ * parts in a threshold's band take its colour. On a fixed range, so a steady value draws a steady
+ * line; values beyond it stay at its edge. Points beyond either side are clipped, so a line that runs
+ * past both edges never shows its ends.
  */
 export function Trace({ fill = false, max, min, points, thresholds }: TraceProps) {
   const id = useId().replaceAll(/[^\w-]/g, '');

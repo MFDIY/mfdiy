@@ -14,16 +14,22 @@ import { WidgetProperties } from './WidgetProperties.js';
 export type PropertiesPanelProps = Pick<PagePropertiesProps, 'onDelete' | 'onDuplicate'> & {
   catalogue: Catalogue;
   documentTokens: TokenValues | undefined;
-  /** Focuses the page's name field while nothing is selected, e.g. on a page just duplicated (0023). */
+  /**
+   * Focuses the page's name field while nothing is selected, e.g. on a page just duplicated
+   * (builder/properties-panel.md).
+   */
   focusPageName?: boolean | undefined;
   layout: Layout;
-  /** `merge` names a run of typing in one field; changes with the same one are one undo step (0023). */
+  /**
+   * `merge` names a run of typing in one field; changes with the same one are one undo step
+   * (builder/profile-editor.md).
+   */
   onChange: (page: Page, merge?: string) => void;
   /** Changes the profile's settings; see `profile`. */
   onProfileChange?: ((profile: ProfileSettings, merge?: string) => void) | undefined;
-  /** Shows the profile's settings, from the page's theme (0027). */
+  /** Shows the profile's settings, from the page's theme (themes/choosing-a-theme.md). */
   onShowProfile?: (() => void) | undefined;
-  /** Changes the player's themes for the profile and its pages (0027). Without it, there are no theme fields. */
+  /** Changes the player's themes for the profile and its pages (ADR-0012). Without it, there are no theme fields. */
   onThemesChange?: ((themes: ProfileThemes | undefined) => void) | undefined;
   /** Fires with a slot's section opened, or `null` when it's closed; see `section`. */
   onSectionChange: (section: string | null) => void;
@@ -31,28 +37,32 @@ export type PropertiesPanelProps = Pick<PagePropertiesProps, 'onDelete' | 'onDup
   /** Fires with the widget's tab picked; see `tab`. */
   onTabChange: (tab: string) => void;
   page: Page;
-  /** The profile's pages, which a page button can show (0018). */
+  /** The profile's pages, which a page button can show (widgets/pressing.md). */
   pages: readonly PageChoice[];
   /** The profile's settings, shown instead of the page's while nothing is selected, with `onProfileChange`. */
   profile?: ProfileSettings | undefined;
-  /** The player's themes for the profile and its pages (0027), with `onThemesChange`. */
+  /** The player's themes for the profile and its pages (ADR-0012), with `onThemesChange`. */
   themes?: ProfileThemes | undefined;
-  /** A slot's open section (0023), kept by the editor so it stays open from one widget to the next, as `tab`. */
+  /**
+   * A slot's open section (builder/connecting-data.md), kept by the editor so it stays open from one
+   * widget to the next, as `tab`.
+   */
   section: string | null;
   selectedId: string | null;
   /**
-   * The widget's open tab (0023), kept by the editor so it stays open from one widget to the next;
-   * one a widget doesn't have opens its Widget tab.
+   * The widget's open tab (builder/properties-panel.md), kept by the editor so it stays open from one
+   * widget to the next; one a widget doesn't have opens its Widget tab.
    */
   tab: string;
-  /** No page button leads to the page (0026). */
+  /** No page button leads to the page (builder/shared-subgrids.md). */
   unreachable?: boolean | undefined;
 };
 
 /**
- * The properties panel (0023): the selected widget's, generated from its manifest, or the page's
- * while nothing is selected, or the profile's after its label was pressed (0006). A widget of a type
- * this version doesn't know can only be removed. Fits any box, as a sidebar or in a sheet (0008).
+ * The properties panel (builder/properties-panel.md): the selected widget's, generated from its
+ * manifest, or the page's while nothing is selected, or the profile's after its label was pressed. A
+ * widget of a type this version doesn't know can only be removed. Fits any box, as a sidebar or in a
+ * sheet (builder/panels-and-sheets.md).
  */
 export function PropertiesPanel({
   focusPageName,

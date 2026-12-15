@@ -11,7 +11,7 @@ export type TextFieldProps = {
   autoComplete?: string | undefined;
   /** Shows a button that empties the field while it has text. */
   clearable?: boolean | undefined;
-  /** Explains the field: a hint in a toggletip by the label (0022). */
+  /** Explains the field: a hint in a toggletip by the label (design/controls.md). */
   description?: string | undefined;
   disabled?: boolean | undefined;
   /** Explains what's wrong with the value. Shown under the field, which turns red. */

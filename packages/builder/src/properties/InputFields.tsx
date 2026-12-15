@@ -20,30 +20,34 @@ import { ALERTS_SECTION, HISTORY_SECTION, STEADY_SECTION } from './tabs.js';
 
 type InputFieldsProps = {
   binding: Binding | undefined;
-  /** How the widget shows this input's history, if it can (0018): a line, or a bar's recent range. */
+  /** How the widget shows this input's history, if it can (widgets/history.md): a line, or a bar's recent range. */
   history?: 'range' | 'trace' | undefined;
-  /** The history window a new binding starts with, and Reset goes back to (0018). */
+  /** The history window a new binding starts with, and Reset goes back to (widgets/history.md). */
   historyDefault?: HistoryWindow | undefined;
   /** Names the input's fields apart from other inputs', for undo. */
   input: string;
   merge: Merge;
   onBlur: (event: FocusEvent<HTMLElement>) => void;
-  /** Fires with the changed binding; `merge` names a run of typing (0023). */
+  /** Fires with the changed binding; `merge` names a run of typing (builder/profile-editor.md). */
   onChange: (binding: Binding, merge?: string) => void;
   onPick: () => void;
   /** Fires with the section opened, or `null` when it's closed; see `section`. */
   onSectionChange: (section: string | null) => void;
   /** Whether the widget needs this input to work, so having no signal is an error. */
   required: boolean;
-  /** The open section, Alerts, History or Steady numbers, kept by the editor across widgets (0023). */
+  /**
+   * The open section, Alerts, History or Steady numbers, kept by the editor across widgets
+   * (builder/connecting-data.md).
+   */
   section: string | null;
   signal: SignalDefinition | undefined;
 };
 
 /**
- * Everything about one of a widget's inputs, on its slot's tab (0023): its signal, then for a number
- * an accordion of its alerts with Hold alert for, its history and its steady numbers and updates per
- * second (0018), each summarised in its row, then Reset.
+ * Everything about one of a widget's inputs, on its slot's tab (builder/connecting-data.md): its
+ * signal, then for a number an accordion of its alerts with Hold alert for, its history and its
+ * steady numbers and updates per second (widgets/steady-numbers.md), each summarised in its row, then
+ * Reset.
  */
 export function InputFields({
   binding,

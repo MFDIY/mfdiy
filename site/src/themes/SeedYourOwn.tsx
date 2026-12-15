@@ -17,10 +17,11 @@ const FIRST_ACCENT = '#d58cff';
 const REPAINT_MS = 100;
 
 /**
- * The landing page's Themes section: the theme editor's seeding on the page (0028). A display mode and an accent, and
- * beside them an MFD wearing the theme they seed, every step of its palette, its warning and its
- * critical worked out as the theme editor works them out. While the picker is dragged, the MFD
- * takes a new accent at most 10 times a second, as restyling it for each is the costly part.
+ * The landing page's Themes section: the theme editor's seeding on the page
+ * (themes/theme-library.md). A display mode and an accent, and beside them an MFD wearing the theme
+ * they seed, every step of its palette, its warning and its critical worked out as the theme editor
+ * works them out. While the picker is dragged, the MFD takes a new accent at most 10 times a second,
+ * as restyling it for each is the costly part.
  */
 export function SeedYourOwn() {
   const [accent, setAccent] = useState(FIRST_ACCENT);

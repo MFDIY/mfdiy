@@ -1,7 +1,7 @@
 import { designSystem } from './design-system.js';
 import * as styles from './switch.css.js';
 
-/** A switch's track: square like every control (0022), dashed while it can't be used. */
+/** A switch's track: square like every control (design/controls.md), dashed while it can't be used. */
 export const switchTrackClass = (disabled: boolean) =>
   [
     designSystem({

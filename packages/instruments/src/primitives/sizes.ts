@@ -1,6 +1,6 @@
 /*
- * Shares of the page's cell that widgets size their insides by (0018), in one place, as both their
- * styles and the Bar's measuring read them.
+ * Shares of the page's cell that widgets size their insides by (ADR-0018), in one place, as both
+ * their styles and the Bar's measuring read them.
  */
 
 /** A label's size: the same on every widget of a page. */
@@ -23,18 +23,18 @@ export const LANE = 0.12;
 
 /**
  * A cut through a Bar's track, between segments and at zero, never thinner than a device pixel
- * (`devicePixel`, 0018).
+ * (`devicePixel`, widgets/sizing.md).
  */
 export const CUT = 0.04;
 
 /** The shortest a Bar's segment can be for segments to show; shorter, they'd only make it look striped. */
 export const MIN_SEGMENT = 0.16;
 
-/** A lane on a Bar too short for `LANE` (0018). */
+/** A lane on a Bar too short for `LANE` (widgets/sizing.md). */
 export const THIN_LANE = 0.06;
 
 /** A Bar's end labels, as a multiple of a label's size. */
 export const END_SCALE = 0.85;
 
-/** A number's decimals, as a multiple of its whole digits' size, and so of their width (0018). */
+/** A number's decimals, as a multiple of its whole digits' size, and so of their width (widgets/digits.md). */
 export const FRACTION_SCALE = 0.6;

@@ -21,7 +21,7 @@ describe('formatNumber', () => {
     expect(en(0.5, { decimals: 1, digits: 2 })).toMatchObject({ digits: '0', fraction: '5', zeros: '0' });
   });
 
-  it('never groups digits, in any locale (0022)', () => {
+  it('never groups digits, in any locale (design/numbers.md)', () => {
     expect(en(1234, { digits: 6 })).toMatchObject({ digits: '1234', zeros: '00' });
     expect(formatNumber(1234567.5, { decimals: 1, locale: 'de' })).toMatchObject({ digits: '1234567', fraction: '5' });
   });
@@ -42,7 +42,7 @@ describe('formatNumber', () => {
     expect(en(12345, { digits: 2 })).toMatchObject({ digits: '12345', zeros: '' });
   });
 
-  it('keeps the decimals apart, without the separator (0018)', () => {
+  it('keeps the decimals apart, without the separator (widgets/digits.md)', () => {
     expect(en(-2.45, { decimals: 2 })).toEqual({ digits: '2', fraction: '45', sign: '-', value: -2.45, zeros: '' });
     expect(en(10, { decimals: 1 })).toMatchObject({ digits: '10', fraction: '0' });
   });

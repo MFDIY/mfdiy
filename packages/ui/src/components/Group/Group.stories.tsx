@@ -39,7 +39,7 @@ export const WithDescription = {
   args: { description: 'Where the widget gets its values from.' }
 } satisfies Story;
 
-/** Around a widget's inputs, each an accordion item (0023), which reach its frame through `Bleed`. */
+/** Around a widget's inputs, each an accordion item (design/controls.md), which reach its frame through `Bleed`. */
 export const AroundAnAccordion = {
   args: {
     children: (

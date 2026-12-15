@@ -29,7 +29,7 @@ const triggerClass = designSystem({
   paddingRight: '2x'
 });
 
-/** A floating layer, so on the raised surface (0022); its items sit flush. */
+/** A floating layer, so on the raised surface (design/brand.md); its items sit flush. */
 const popupClass = [
   designSystem({
     backgroundColor: 'surface.raised',
@@ -69,7 +69,7 @@ export type SelectItem = {
 export type SelectProps = {
   /** Shows a button that clears the choice while there is one. */
   clearable?: boolean | undefined;
-  /** Explains the field: a hint in a toggletip by the label (0022). */
+  /** Explains the field: a hint in a toggletip by the label (design/controls.md). */
   description?: string | undefined;
   disabled?: boolean | undefined;
   /** Explains what's wrong with the choice. Shown under the field, which turns red. */
@@ -85,10 +85,10 @@ export type SelectProps = {
 };
 
 /**
- * A labelled choice from a short, fixed list, built on Base UI's Select (0003). Closed, it looks like
- * a text field; open, its list drops below it like a menu, the chosen item ticked. Arrow keys move,
- * typing jumps to an item. Clearable, a button beside it empties the choice. Controlled: the page
- * owns the value.
+ * A labelled choice from a short, fixed list, built on Base UI's Select (ADR-0033). Closed, it looks
+ * like a text field; open, its list drops below it like a menu, the chosen item ticked. Arrow keys
+ * move, typing jumps to an item. Clearable, a button beside it empties the choice. Controlled: the
+ * page owns the value.
  */
 export function Select({
   clearable = false,

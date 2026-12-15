@@ -12,7 +12,10 @@ import { demoProfile } from '../hero/demoProfile.js';
 
 const catalogue = { actions: starCitizen.actions, signals: starCitizen.signals };
 
-/** The hero's profile, in its landscape layouts only: the editor edits one layout per page (0006). */
+/**
+ * The hero's profile, in its landscape layouts only: the editor edits one layout per page
+ * (builder/shapes-and-grids.md).
+ */
 const startDocument: MfdDocument = {
   ...demoProfile,
   name: 'My profile',
@@ -32,10 +35,11 @@ function leave() {
 }
 
 /**
- * mfdiy.app/try: the profile editor (0008), the whole screen, on the hero's profile (its Flight and
- * Combat pages, and the shared subgrid of keys that shows them, 0026) and its scripted flight. It
- * wears Cherenkov, the default, until the visitor picks another theme. Nothing is saved, so there's
- * no Save; the exit goes back to the landing page.
+ * mfdiy.app/try: the profile editor (builder/profile-editor.md), the whole screen, on the hero's
+ * profile (its Flight and Combat pages, and the shared subgrid of keys that shows them,
+ * builder/shared-subgrids.md) and its scripted flight. It wears Cherenkov, the default, until the
+ * visitor picks another theme. Nothing is saved, so there's no Save; the exit goes back to the
+ * landing page.
  */
 export function TryEditor() {
   const [store] = useState(() => new FlightStore());

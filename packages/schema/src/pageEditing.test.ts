@@ -104,7 +104,7 @@ describe('MfdDocumentSchema', () => {
   });
 });
 
-describe('unreachablePages (0026)', () => {
+describe('unreachablePages (builder/shared-subgrids.md)', () => {
   const three = addPage(addPage(blank).document).document;
   const [first, second, third] = three.pages;
   const button = (id: string, page: string) => ({ id, type: 'label', action: { page } });

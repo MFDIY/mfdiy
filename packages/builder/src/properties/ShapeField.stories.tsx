@@ -33,7 +33,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** A new profile's shape: 16:10, close to most tablets (0006). */
+/** A new profile's shape: 16:10, close to most tablets (builder/shapes-and-grids.md). */
 export const Default: Story = {};
 
 /** A shape typed in pixels is kept as typed; only its ratio counts. */
@@ -60,7 +60,7 @@ export const PickingAPreset: Story = {
   }
 };
 
-/** The screen it's on, measured fullscreen for a moment where the browser allows it (0006). */
+/** The screen it's on, measured fullscreen for a moment where the browser allows it (builder/shapes-and-grids.md). */
 export const UsingThisScreen: Story = {
   tags: ['!dev', '!visual'],
   play: async ({ canvasElement, userEvent }) => {

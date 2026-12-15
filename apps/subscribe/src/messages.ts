@@ -51,7 +51,7 @@ export function failedPage(): Page {
   return { body: '<p>Try the link again in a moment.</p>', title: 'That didn’t work' };
 }
 
-/** A page in the brand's Panel white (0022), without scripts or anything fetched. */
+/** A page in the brand's Panel white (design/brand.md), without scripts or anything fetched. */
 export function renderPage({ body, title }: Page): string {
   return `<!doctype html>
 <html lang="en">

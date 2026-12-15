@@ -2,7 +2,7 @@ import { defaultNeutral, seedDefaults, type ThemeSeed } from '@mfdiy/instruments
 import { Box, Button, ColorField, Dialog, SegmentedControl, Stack, Text } from '@mfdiy/ui/components';
 import { useId, useState, type FormEvent } from 'react';
 
-/** A new theme's two kinds (0028), dark by default. */
+/** A new theme's two kinds (themes/theme-library.md), dark by default. */
 export const themeBrightnesses = [
   { label: 'Dark', value: 'dark' },
   { label: 'Light', value: 'light' }
@@ -14,14 +14,14 @@ export type NewThemeDialogProps = {
   /** Why the theme couldn't be made, shown until the next try. */
   error?: string | undefined;
   onClose: () => void;
-  /** Fires with the seed the player chose, to seed the new theme from (0028). */
+  /** Fires with the seed the player chose, to seed the new theme from (themes/theme-library.md). */
   onCreate: (seed: ThemeSeed) => void;
 };
 
 /**
- * Starts a new theme from its seed (0028): whether it's dark or light, then its accent, which it
- * needs, and its neutral, warning and critical, which it doesn't: left empty, each shows the
- * colour it will take, and the warning and critical follow the choice of dark or light.
+ * Starts a new theme from its seed (themes/theme-library.md): whether it's dark or light, then its
+ * accent, which it needs, and its neutral, warning and critical, which it doesn't: left empty, each
+ * shows the colour it will take, and the warning and critical follow the choice of dark or light.
  */
 export function NewThemeDialog({ busy = false, error, onClose, onCreate }: NewThemeDialogProps) {
   const [brightness, setBrightness] = useState<string>('dark');

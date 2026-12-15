@@ -10,8 +10,8 @@ import { withReferenceGap } from './reference.js';
 import { specimens } from './specimens.js';
 
 /*
- * The technical drawings that head some of the theme editor's sections (0028), each pointing at the
- * lengths its section sets.
+ * The technical drawings that head some of the theme editor's sections (themes/theme-editor.md), each
+ * pointing at the lengths its section sets.
  */
 
 /** The page shown above and left of a widget in a drawing, in pixels, so its outer edges show. */

@@ -56,8 +56,9 @@ export type ReferenceWidgetProps = {
 };
 
 /**
- * A widget as it looks on the reference screen (0028), on a patch of page with the gap around it.
- * Cherenkov's gap, so the theme's moves nothing here. Inert: it shows the theme and can't be pressed.
+ * A widget as it looks on the reference screen (themes/theme-editor.md), on a patch of page with the
+ * gap around it. Cherenkov's gap, so the theme's moves nothing here. Inert: it shows the theme and
+ * can't be pressed.
  */
 export function ReferenceWidget({ children, size, values }: ReferenceWidgetProps) {
   return (
@@ -79,9 +80,9 @@ export type ReferencePageProps = {
 };
 
 /**
- * Widgets as they look on the reference screen (0028), side by side on a patch of page, `columns`
- * to a row, with the gap around them. Cherenkov's gap, so the theme's moves nothing here. Inert: it
- * shows the theme and can't be pressed.
+ * Widgets as they look on the reference screen (themes/theme-editor.md), side by side on a patch of
+ * page, `columns` to a row, with the gap around them. Cherenkov's gap, so the theme's moves nothing
+ * here. Inert: it shows the theme and can't be pressed.
  */
 export function ReferencePage({ children, columns, size, values }: ReferencePageProps) {
   const shown = withReferenceGap(values);
@@ -124,10 +125,10 @@ export type ReferenceGridProps = {
 };
 
 /**
- * Four widgets as they look on the reference screen (0028), two by two as on a page, seen through
- * a patch of page one widget in size, centred where they meet, so the gap between them shows. The
- * patch keeps its size, as a `ReferenceWidget`'s does; only the widgets in it follow the theme's gap.
- * Inert: it shows the theme and can't be pressed.
+ * Four widgets as they look on the reference screen (themes/theme-editor.md), two by two as on a
+ * page, seen through a patch of page one widget in size, centred where they meet, so the gap between
+ * them shows. The patch keeps its size, as a `ReferenceWidget`'s does; only the widgets in it follow
+ * the theme's gap. Inert: it shows the theme and can't be pressed.
  */
 export function ReferenceGrid({ children, size, values }: ReferenceGridProps) {
   const gap = lengthPixels('gap', values);

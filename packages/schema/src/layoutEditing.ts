@@ -4,7 +4,7 @@ import { areasOverlap } from './layout.js';
 
 /*
  * Pure layout edits for the builder: every function returns a new value and knows nothing about
- * pixels, pointers or React. See docs/decisions/0006.
+ * pixels, pointers or React. See builder/arranging-widgets.md.
  */
 
 /** The grid a new page starts with. */
@@ -316,7 +316,10 @@ export function removeWidget(page: Page, id: string): Page {
   };
 }
 
-/** The page with a copy of a widget on top, at the same size in the nearest free spot (0023). */
+/**
+ * The page with a copy of a widget on top, at the same size in the nearest free spot
+ * (builder/arranging-widgets.md).
+ */
 export function duplicateWidget(page: Page, layout: Layout, id: string): { page: Page; id: string } {
   const widget = page.widgets.find(candidate => candidate.id === id);
   const area = layout.areas[id];
@@ -339,7 +342,10 @@ export function duplicateWidget(page: Page, layout: Layout, id: string): { page:
   };
 }
 
-/** A widget as it was copied: its settings, and where it was on the grid it was copied from (0006). */
+/**
+ * A widget as it was copied: its settings, and where it was on the grid it was copied from
+ * (builder/arranging-widgets.md).
+ */
 export type CopiedWidget = {
   area: Area;
   grid: Grid;
@@ -356,9 +362,9 @@ export function copyWidget(page: Page, layout: Layout, id: string): CopiedWidget
 }
 
 /**
- * The page with a copied widget pasted on top, exactly where it was (0006): the same cells on a grid
- * of the same size, otherwise the same share of the grid, scaled as when a grid's size changes and
- * kept on it. Whatever is already there is overlapped.
+ * The page with a copied widget pasted on top, exactly where it was (builder/arranging-widgets.md):
+ * the same cells on a grid of the same size, otherwise the same share of the grid, scaled as when a
+ * grid's size changes and kept on it. Whatever is already there is overlapped.
  */
 export function pasteWidget(
   page: Page,

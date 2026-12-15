@@ -5,8 +5,9 @@ import { designSystem } from '../../styles/design-system.js';
 export const root = style({});
 
 /**
- * Five variants (the fifth only for the landing page), and more only when a screen needs them (0022). They set typography only: colour
- * is the `color` prop, so a label inside a button takes the button's colour.
+ * Five variants (the fifth only for the landing page), and more only when a screen needs them
+ * (design/controls.md). They set typography only: colour is the `color` prop, so a label inside a
+ * button takes the button's colour.
  */
 export const variants = styleVariants({
   /** Short names of things: field labels, section headings, buttons. Uppercase and tracked. */

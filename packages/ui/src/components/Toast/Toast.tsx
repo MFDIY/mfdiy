@@ -35,7 +35,7 @@ type ToastViewProps = Pick<ToastOptions, 'action' | 'description' | 'dismissible
   title: string;
 };
 
-/** A floating layer, so on the raised surface (0022). Rendered by sonner, which stacks and moves it. */
+/** A floating layer, so on the raised surface (design/brand.md). Rendered by sonner, which stacks and moves it. */
 function ToastView({ action, description, dismissible = false, id, title }: ToastViewProps) {
   return (
     <Box
@@ -94,9 +94,9 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 let created = 0;
 
 /**
- * Shows toasts, stacked at the bottom of the screen; put it once around the app. Built on sonner
- * (0003), which only stacks, moves and times them: the toast itself is ours, as in Bonsai. Each
- * provider shows only its own toasts.
+ * Shows toasts, stacked at the bottom of the screen; put it once around the app. Built on sonner,
+ * which only stacks, moves and times them: the toast itself is ours, as in Bonsai. Each provider
+ * shows only its own toasts.
  */
 export function ToastProvider({ children }: PropsWithChildren) {
   const toasterId = useId();

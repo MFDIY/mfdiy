@@ -113,8 +113,8 @@ function Steadying({
 }
 
 /**
- * Steady numbers and updates per second (0018), side by side on the same live values, 20 times a
- * second like the game's feed. Every value but the simulator's jitters by up to
+ * Steady numbers and updates per second (widgets/steady-numbers.md), side by side on the same live
+ * values, 20 times a second like the game's feed. Every value but the simulator's jitters by up to
  * 1.6 m/s, as a real feed likely does.
  */
 export default {
@@ -166,7 +166,8 @@ export const UpdatesPerSecond: StoryObj = {
 
 /**
  * Digits roll on drums, like an odometer, and blur only vertically while a drum rolls fast the same
- * way, on steady numbers up to 2 m/s (0018). With reduced motion, nothing rolls or blurs.
+ * way, on steady numbers up to 2 m/s (widgets/digits.md). With reduced motion, nothing rolls or
+ * blurs.
  */
 export const RollingDigits: StoryObj = {
   render: function Render(_args, context) {

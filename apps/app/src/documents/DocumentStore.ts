@@ -36,8 +36,9 @@ const LOADING: WatchedDocument = { status: 'loading' };
 const MISSING: WatchedDocument = { status: 'missing' };
 
 /**
- * The library on the bridge, the player's own themes (0028), and the documents being looked at
- * right now. Keeps the last known state while disconnected, so a display survives a bridge restart.
+ * The library on the bridge, the player's own themes (themes/theme-library.md), and the documents
+ * being looked at right now. Keeps the last known state while disconnected, so a display survives a
+ * bridge restart.
  */
 export class DocumentStore {
   #link: BridgeLink;

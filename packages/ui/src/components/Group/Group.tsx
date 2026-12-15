@@ -8,7 +8,7 @@ import * as styles from './Group.css.js';
 
 export type GroupProps = {
   children: ReactNode;
-  /** A hint about the whole group, in a toggletip by its title (0022). */
+  /** A hint about the whole group, in a toggletip by its title (design/controls.md). */
   description?: string | undefined;
   title: string;
 };

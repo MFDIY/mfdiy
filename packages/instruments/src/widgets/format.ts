@@ -23,8 +23,8 @@ function numberFormat({ decimals = 0, digits = 0, locale }: NumberFormat): Intl.
 
 /**
  * Formats a number in the viewer's locale for drums, without grouping its digits, padded with
- * leading zeros if asked (0022): its decimals apart from its whole digits and without the decimal
- * separator, as `Digits` sets them apart instead (0018).
+ * leading zeros if asked (design/numbers.md): its decimals apart from its whole digits and without
+ * the decimal separator, as `Digits` sets them apart instead (widgets/digits.md).
  */
 export function formatNumber(value: number, format: NumberFormat = {}): ReadoutNumber {
   const parts = numberFormat(format).formatToParts(value);
@@ -57,7 +57,10 @@ export function formatNumber(value: number, format: NumberFormat = {}): ReadoutN
   return result;
 }
 
-/** Formats a number as text in the viewer's locale, without grouping its digits, with its decimal separator (0022). */
+/**
+ * Formats a number as text in the viewer's locale, without grouping its digits, with its decimal
+ * separator (design/numbers.md).
+ */
 export function formatNumberText(value: number, format: NumberFormat = {}): string {
   return numberFormat(format).format(value);
 }

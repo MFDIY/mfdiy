@@ -17,10 +17,10 @@ export type ThemeOverviewProps = {
 const titleOf = (section: string) => themeSections.find(entry => entry.id === section)?.title ?? section;
 
 /**
- * The theme editor's preview (0028): the theme being edited on every widget, a group each, at the
- * sizes and in the states that change how it's laid out, each on the reference screen. A group wraps
- * to the width it's given, and the preview scrolls. Pressing a widget opens the section of the panel
- * that edits it.
+ * The theme editor's preview (themes/theme-editor.md): the theme being edited on every widget, a
+ * group each, at the sizes and in the states that change how it's laid out, each on the reference
+ * screen. A group wraps to the width it's given, and the preview scrolls. Pressing a widget opens the
+ * section of the panel that edits it.
  */
 export function ThemeOverview({ onPick, values }: ThemeOverviewProps) {
   return (

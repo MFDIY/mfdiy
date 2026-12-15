@@ -108,7 +108,10 @@ export const Default: Story = {};
 
 export const Selected: Story = { args: { initialSelectedId: 'speed' } };
 
-/** Zoomed in, widgets are magnified, labels and all, as if seen closer up (0018, 0024). */
+/**
+ * Zoomed in, widgets are magnified, labels and all, as if seen closer up (widgets/sizing.md,
+ * builder/pan-and-zoom.md).
+ */
 export const ZoomedIn: Story = {
   args: { zoomedIn: true },
   play: async () => {
@@ -119,7 +122,7 @@ export const ZoomedIn: Story = {
 /** Handles must leave room to drag a one-cell widget. */
 export const SmallestWidgetSelected: Story = { args: { aspectRatio: 9 / 19, initialSelectedId: 'doors' } };
 
-/** Every widget at the size it starts at: 5 × 3 cells on a new 16:10 page (0006). */
+/** Every widget at the size it starts at: 5 × 3 cells on a new 16:10 page (builder/arranging-widgets.md). */
 export const DefaultSizes: Story = {
   tags: ['!dev'],
   args: {

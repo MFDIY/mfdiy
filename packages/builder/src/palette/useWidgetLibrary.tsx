@@ -30,8 +30,9 @@ const widgets = Object.values(widgetManifests);
 const rowId = (manifest: WidgetManifest) => `widget ${manifest.type}`;
 
 /**
- * The widget library (0006, 0008): widget types, searchable. A widget is added as a type, and
- * what it shows or does is chosen in its properties (0023), since a widget may take several signals.
+ * The widget library (builder/arranging-widgets.md): widget types, searchable. A widget is added as a
+ * type, and what it shows or does is chosen in its properties (builder/connecting-data.md), since a
+ * widget may take several signals.
  */
 export function useWidgetLibrary({ documentTokens, extra = [], pageTokens }: WidgetLibraryOptions): WidgetLibrary {
   const manifests = [...widgets, ...extra].sort((a, b) => a.label.localeCompare(b.label));

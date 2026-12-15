@@ -51,14 +51,15 @@ const en = (value: number, options: { decimals?: number; digits?: number } = {})
 export const Default = {} satisfies Story;
 
 /**
- * Numbers are right-aligned so the last digit never moves (0022). The unit shares the top line with
- * the label, so the number gets the whole width, sized for the most its signal can show (`1400`).
+ * Numbers are right-aligned so the last digit never moves (design/numbers.md). The unit shares the
+ * top line with the label, so the number gets the whole width, sized for the most its signal can show
+ * (`1400`).
  */
 export const WithUnit = {
   args: { boxed: true, characters: 4, label: 'SCM speed', unit: 'm/s', value: en(212) }
 } satisfies Story;
 
-/** Padded to four digits: the leading zeros are dimmer than the digits that count (0022). */
+/** Padded to four digits: the leading zeros are dimmer than the digits that count (design/numbers.md). */
 export const LeadingZeros = {
   args: { boxed: true, characters: 4, label: 'SCM speed', unit: 'm/s', value: en(212, { digits: 4 }) }
 } satisfies Story;
@@ -269,10 +270,10 @@ function LiveDecimals({ themeName }: { themeName: string }) {
 }
 
 /**
- * Decimals without a decimal separator (0018): smaller, on the whole digits' baseline, and counted
- * smaller when a widget sizes its digits, on a Readout in every state and on Bars, including one too
- * short for anything but its track; with no value yet, their dashes are smaller too. The values
- * change 10 times a second, so the decimals' drums roll.
+ * Decimals without a decimal separator (widgets/digits.md): smaller, on the whole digits' baseline,
+ * and counted smaller when a widget sizes its digits, on a Readout in every state and on Bars,
+ * including one too short for anything but its track; with no value yet, their dashes are smaller
+ * too. The values change 10 times a second, so the decimals' drums roll.
  */
 /**
  * Every state in Phosphor CRT, a monochrome theme: warning fills (`warning.fill`), as critical does,

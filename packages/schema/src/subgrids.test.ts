@@ -26,7 +26,7 @@ const strip: SharedSubgrid = {
   widgets: []
 };
 
-describe('subgridArea (0026)', () => {
+describe('subgridArea (ADR-0030)', () => {
   it('covers exactly the cells it was placed on, on the page it was placed on', () => {
     expect(subgridArea(strip.place, { columns: 24, rows: 15 })).toEqual(strip.place.area);
   });
@@ -101,7 +101,7 @@ describe('editing as a page', () => {
   });
 });
 
-describe('overlap (0026)', () => {
+describe('overlap (builder/shared-subgrids.md)', () => {
   const layout: Layout = {
     orientation: 'any',
     grid: { columns: 24, rows: 15 },
@@ -147,7 +147,7 @@ describe('overlap (0026)', () => {
   });
 });
 
-describe('copying and duplicating (0006, 0023)', () => {
+describe('copying and duplicating (builder/arranging-widgets.md)', () => {
   const buttons: SharedSubgrid = {
     ...strip,
     areas: { show: { column: 1, row: 1, columnSpan: 4, rowSpan: 2 } },

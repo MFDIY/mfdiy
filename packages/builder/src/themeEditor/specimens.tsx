@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { Bar, CornerBox, Label, Light, Pressable, Readout, RecentRange, Trace } from '@mfdiy/instruments';
 
 /*
- * The widgets the theme editor shows a theme on (0028): fixed values in fixed states, so every
- * part a token reaches is in view and holds still while it's edited.
+ * The widgets the theme editor shows a theme on (themes/theme-editor.md): fixed values in fixed
+ * states, so every part a token reaches is in view and holds still while it's edited.
  */
 
 const noop = () => undefined;

@@ -4,10 +4,10 @@ import { VT323_SIZE } from './fontSize.js';
 
 /**
  * VT323 (the VT323 Project Authors, SIL Open Font License; see `./fonts/VT323-OFL.txt`), a copy of
- * a DEC VT320 terminal's font, for the CRT themes (0022). Its letters are small for its size, so it's
- * drawn at 125 %, its capitals as tall as other fonts' (0.70 em), and a label is as large in it as in
- * any other font; its width and baseline in `fonts.ts` are measured at that size. Bundled here rather
- * than through Fontsource, whose faces can't be resized.
+ * a DEC VT320 terminal's font, for the CRT themes (themes/fonts.md). Its letters are small for its
+ * size, so it's drawn at 125 %, its capitals as tall as other fonts' (0.70 em), and a label is as
+ * large in it as in any other font; its width and baseline in `fonts.ts` are measured at that size.
+ * Bundled here rather than through Fontsource, whose faces can't be resized.
  */
 const vt323 = [
   {

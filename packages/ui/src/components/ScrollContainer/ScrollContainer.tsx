@@ -14,7 +14,7 @@ export type ScrollContainerProps = PropsWithChildren<{
   /**
    * Leaves out the hairlines where content is scrolled out of view, for a scroll area with nothing
    * fixed above or below it, such as a sidebar: a hairline marks where something stays put and
-   * content scrolls under it (0022).
+   * content scrolls under it (design/controls.md).
    */
   hideEdges?: boolean | undefined;
   /** Sets a callback to handle changes to whether content is overflowing at the bottom of the scroll container. */

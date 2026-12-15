@@ -23,7 +23,7 @@ import { resizeGrid } from './editing.js';
 import { Typing, useTyping } from './fields.js';
 
 export type PagePropertiesProps = {
-  /** Focuses the name field when shown, e.g. on a page just duplicated (0023). */
+  /** Focuses the name field when shown, e.g. on a page just duplicated (builder/properties-panel.md). */
   focusName?: boolean | undefined;
   layout: Layout;
   onChange: (page: Page, merge?: string) => void;
@@ -31,22 +31,28 @@ export type PagePropertiesProps = {
   onDelete?: (() => void) | undefined;
   /** Duplicates the page; greyed out without it. */
   onDuplicate?: (() => void) | undefined;
-  /** Shows the profile's properties, from the page's theme (0027). */
+  /** Shows the profile's properties, from the page's theme (themes/choosing-a-theme.md). */
   onShowProfile?: (() => void) | undefined;
-  /** Overrides the profile's theme on the page, or with `undefined` wears the profile's again (0027). Without it, there's no theme field. */
+  /**
+   * Overrides the profile's theme on the page, or with `undefined` wears the profile's again
+   * (themes/choosing-a-theme.md). Without it, there's no theme field.
+   */
   onThemeChange?: ((id: string | undefined) => void) | undefined;
   page: Page;
-  /** The id of the theme the profile wears, which the page wears unless it overrides it (0027). */
+  /**
+   * The id of the theme the profile wears, which the page wears unless it overrides it
+   * (themes/choosing-a-theme.md).
+   */
   profileTheme?: string | undefined;
-  /** The id of the page's own theme, overriding the profile's, if it has one (0027). */
+  /** The id of the page's own theme, overriding the profile's, if it has one (themes/choosing-a-theme.md). */
   theme?: string | undefined;
-  /** No page button leads to the page (0026). */
+  /** No page button leads to the page (builder/shared-subgrids.md). */
   unreachable?: boolean | undefined;
 };
 
 /**
- * What the panel shows while no widget is selected (0023): the page's name and grid, with Duplicate
- * and Delete in its header, as a widget's are.
+ * What the panel shows while no widget is selected (builder/properties-panel.md): the page's name and
+ * grid, with Duplicate and Delete in its header, as a widget's are.
  */
 export function PageProperties({
   focusName = false,
@@ -183,7 +189,10 @@ type ThemeNoteProps = {
   profileTheme?: string | undefined;
 };
 
-/** Says that a page's theme overrides the profile's, which it links to, or that it wears it (0027). */
+/**
+ * Says that a page's theme overrides the profile's, which it links to, or that it wears it
+ * (themes/choosing-a-theme.md).
+ */
 function ThemeNote({ onReset, onShowProfile, overridden, profileTheme }: ThemeNoteProps) {
   const profiles = onShowProfile ? <TextButton onClick={onShowProfile}>profile’s theme</TextButton> : 'profile’s theme';
   const name = findThemeOption(profileTheme, useThemeOptions())?.theme.name;

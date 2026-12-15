@@ -2,7 +2,7 @@ import type { Area, Grid, Layout, Page } from './document.js';
 
 /*
  * Pure layout geometry shared by the builder (snapping, overlap highlights) and the schema
- * (validating documents from elsewhere). See docs/decisions/0006.
+ * (validating documents from elsewhere). See builder/shapes-and-grids.md.
  */
 
 export function areasOverlap(a: Area, b: Area): boolean {

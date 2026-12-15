@@ -75,7 +75,7 @@ type BackgroundPress = {
   y: number;
 };
 
-/** Moves the view from outside the canvas, e.g. from a menu (0024). */
+/** Moves the view from outside the canvas, e.g. from a menu (builder/pan-and-zoom.md). */
 export type CanvasView = {
   /** Zooms out until the whole page fits, centred. */
   fit: () => void;
@@ -100,7 +100,8 @@ export type CanvasProps = {
   handleRef?: Ref<CanvasHandle> | undefined;
   /**
    * Shown above the page's top-left corner, at the same size whatever the zoom, e.g. a
-   * `CanvasLabel`. Fitting the page makes room for it (0006, 0024).
+   * `CanvasLabel`. Fitting the page makes room for it (builder/shapes-and-grids.md,
+   * builder/pan-and-zoom.md).
    */
   label?: ReactNode | undefined;
   /** The layout being edited: one of the page's own. */
@@ -111,7 +112,10 @@ export type CanvasProps = {
    */
   newWidgetArea?: ((point: GridPoint) => Area) | undefined;
   onChange: (page: Page) => void;
-  /** A double tap on a widget, or around the grid (`null`); returns whether it was handled (0026). */
+  /**
+   * A double tap on a widget, or around the grid (`null`); returns whether it was handled
+   * (builder/shared-subgrids.md).
+   */
   onDoubleTap?: ((widgetId: string | null) => boolean) | undefined;
   /** Fires when a press on a widget becomes a move or resize, and when that ends. */
   onDragChange?: ((dragging: boolean) => void) | undefined;
@@ -122,10 +126,11 @@ export type CanvasProps = {
   onEmptyTap?: ((point: GridPoint, pointerType: string) => void) | undefined;
   /**
    * Fires when the space around the grid is clicked or tapped without moving: around the page, or
-   * in its padding. Like clicking white space anywhere, it should let go of what's selected (0024).
+   * in its padding. Like clicking white space anywhere, it should let go of what's selected
+   * (builder/pan-and-zoom.md).
    */
   onOutsideTap?: (() => void) | undefined;
-  /** Fires when one finger drags across the page, which only two fingers move (0024). */
+  /** Fires when one finger drags across the page, which only two fingers move (builder/pan-and-zoom.md). */
   onPanHint?: (() => void) | undefined;
   onSelect: (widgetId: string | null) => void;
   page: Page;
@@ -134,7 +139,7 @@ export type CanvasProps = {
   /**
    * What to keep in view above an open sheet: the selected widget, or the cell marked to add one.
    * The view moves only when the selection or the mark changes, or a sheet opens, and only if it's
-   * hidden (0024).
+   * hidden (builder/pan-and-zoom.md).
    */
   reveal?: Area | null | undefined;
   selectedId: string | null;
@@ -143,7 +148,7 @@ export type CanvasProps = {
    * page that only plays the editor, such as the landing page; give the editor `inert` too.
    */
   still?: boolean | undefined;
-  /** The page around an entered shared subgrid, under a hatching (0026). */
+  /** The page around an entered shared subgrid, under a hatching (builder/shared-subgrids.md). */
   surround?: CanvasSurround | undefined;
 };
 
@@ -155,8 +160,9 @@ export type CanvasSurround = {
 
 /**
  * The page being edited: select, move and resize widgets on the grid, and pan and zoom around it
- * (0024). Fills any box it's given, edge to edge, and fits the page into it with room around it;
- * knows nothing about the page around it, so it can be reused on the display (0008, 0009).
+ * (builder/pan-and-zoom.md). Fills any box it's given, edge to edge, and fits the page into it with
+ * room around it; knows nothing about the page around it, so it can be reused on the display
+ * (ADR-0027).
  */
 export function Canvas({
   page,

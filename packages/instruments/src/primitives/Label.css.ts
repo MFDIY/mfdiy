@@ -7,7 +7,7 @@ import { pressable } from './Pressable.css.js';
 import { outline } from './shared.css.js';
 import { bloom } from './styleHelpers.js';
 
-/** Bare; in a Light's box when it can be pressed, so it sits among Lights as one more key (0018). */
+/** Bare; in a Light's box when it can be pressed, so it sits among Lights as one more key (widgets/label.md). */
 export const label = style({
   vars: { [outline]: token('label.key.line.width') },
   border: `${outline} solid transparent`,

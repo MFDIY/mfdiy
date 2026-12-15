@@ -33,9 +33,10 @@ export type RecentRangeProps = {
 };
 
 /**
- * A value's recent history as a Bar shows it (0018): the span from its lowest to its highest over the
- * binding's window, on a rail beside the bar, like an audio meter's peaks. Goes in a Bar's `recent`,
- * which gives it its scale, orientation and thresholds; the parts past a threshold take its colour.
+ * A value's recent history as a Bar shows it (widgets/bar.md): the span from its lowest to its
+ * highest over the binding's window, on a rail beside the bar, like an audio meter's peaks. Goes in a
+ * Bar's `recent`, which gives it its scale, orientation and thresholds; the parts past a threshold
+ * take its colour.
  */
 export const RecentRange = memo(function RecentRange({ high, low }: RecentRangeProps) {
   const { max, min, orientation, reversed, thresholds } = useContext(BarScaleContext);

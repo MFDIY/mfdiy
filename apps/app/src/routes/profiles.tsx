@@ -12,7 +12,7 @@ import { ProfileDialog } from '../documents/ProfileDialog.js';
 import { profilePath } from '../paths.js';
 import { useConnection } from '../telemetry/TelemetryProvider.js';
 
-/** The home page's Profiles tab, at `/`: every profile saved on the bridge (0019). */
+/** The home page's Profiles tab, at `/`: every profile saved on the bridge (app/saving-profiles.md). */
 export default function Profiles() {
   const { status, hello } = useConnection();
   const library = useLibrary();

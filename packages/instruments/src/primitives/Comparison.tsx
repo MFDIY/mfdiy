@@ -23,9 +23,9 @@ type ComparisonProps = {
 
 /**
  * Stories only: the page's cell in the instruments' Storybook, in pixels: the reference screen's, as in
- * the theme editor (`REFERENCE_CELL`, 0018, 0028). Set on every story by `storyCell`; a story that
- * draws a page of its own measures its own. Stories that lay out their own theme take its lengths on
- * the reference screen too (`referenceTheme`).
+ * the theme editor (`REFERENCE_CELL`, widgets/sizing.md). Set on every story by `storyCell`; a story
+ * that draws a page of its own measures its own. Stories that lay out their own theme take its
+ * lengths on the reference screen too (`referenceTheme`).
  */
 export const STORY_CELL = REFERENCE_CELL;
 

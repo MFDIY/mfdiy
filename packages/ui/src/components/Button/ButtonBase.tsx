@@ -51,7 +51,7 @@ export type ButtonBaseProps = BoxIntrinsicProps<'button'> &
 
 /**
  * A flat button with a hairline border and square corners; `Button` gives it a variant's colours.
- * One size: the shared control height, so buttons line up with fields (0022).
+ * One size: the shared control height, so buttons line up with fields (design/controls.md).
  */
 export function ButtonBase({
   backgroundColor = 'transparent',

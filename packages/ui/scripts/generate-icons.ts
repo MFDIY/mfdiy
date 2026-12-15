@@ -3,8 +3,8 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 
 /**
- * Writes `src/components/Icon/paths.ts` from Material Symbols, Sharp, weight 300 (0022). Add a name
- * from https://fonts.google.com/icons here and run `npm run icons -w @mfdiy/ui`.
+ * Writes `src/components/Icon/paths.ts` from Material Symbols, Sharp, weight 300 (design/brand.md).
+ * Add a name from https://fonts.google.com/icons here and run `npm run icons -w @mfdiy/ui`.
  */
 const names = [
   'add',

@@ -9,12 +9,15 @@
  * `check`, `budget` and `unmatched` exit with 1 when something fails. `check` runs them all and fails on:
  *
  * - a relative link that doesn't resolve, or whose `#anchor` names no heading of its target, in the
- *   context's Markdown (legacy redirects included; not the inbox or research notes, which aren't context
- *   yet);
+ *   context's Markdown (not research notes, which aren't context);
  * - a path in backticks that doesn't exist, from the repository root or the file's own folder (not in
- *   ADRs, which are snapshots and never change, nor paths git ignores);
+ *   ADRs, which never change, nor paths git ignores);
  * - a rule's `paths` or a knowledge page's `code` that matches nothing;
  * - an `ADR-NNNN` citation, anywhere in the repository, of a record that doesn't exist;
+ * - a knowledge page cited in code by its path in `docs/knowledge/` (`widgets/bar.md`) that doesn't
+ *   exist;
+ * - a citation of a legacy record by its bare number (`0018`): its ADRs and pages took over (not in ADRs,
+ *   which never change);
  * - a stale `docs/adrs/README.md` (`adr.ts index --check`);
  * - code in backticks split over two lines (outside ADRs), which hides its paths from this check;
  * - a skill whose `name` isn't its folder's, or whose `SKILL.md` never names one of its scripts or
@@ -125,8 +128,7 @@ const listingFraction = () => {
   return typeof skillListingBudgetFraction === 'number' ? skillListingBudgetFraction : DEFAULT_LISTING_FRACTION;
 };
 
-const knowledgePages = () =>
-  listFiles(join(root, 'docs', 'knowledge')).filter(file => !/(^|\/)(README|_inbox)\.md$/.test(file));
+const knowledgePages = () => listFiles(join(root, 'docs', 'knowledge')).filter(file => !/(^|\/)README\.md$/.test(file));
 
 const budget = (exit = true): Over => {
   const rules = readRules();
@@ -202,7 +204,7 @@ const unmatched = () => {
   fail(`${empty.length} glob(s) match no file`);
 };
 
-/** Markdown that is context, and whether its backticked paths are checked: not in ADRs, which never change. */
+/** Markdown that is context. */
 const contextFiles = (files: string[]) =>
   files.filter(
     file =>
@@ -211,8 +213,7 @@ const contextFiles = (files: string[]) =>
         file.startsWith('.claude/') ||
         file.startsWith('docs/') ||
         file.startsWith('.github/')) &&
-      !file.startsWith('docs/research/') &&
-      file !== 'docs/knowledge/_inbox.md'
+      !file.startsWith('docs/research/')
   );
 
 /** A file's lines, with fenced code blanked and, unless kept, inline code too: code is an example. */
@@ -252,6 +253,12 @@ const anchors = (text: string) => {
 };
 
 const GLOB = /[*?{[]/;
+
+/** A legacy record's bare number, `0001` to `0029`, rather than part of a longer number, a range or an id. */
+const LEGACY_CITATION = /(?<![\w.+#-])00(?:0[1-9]|[12]\d)(?![\w-])/g;
+
+/** This script, whose comments name made-up citations. */
+const CHECK = '.claude/skills/edit-context/scripts/context.ts';
 
 /** The paths git ignores (worktrees, caches, build output), which can't be checked against tracked files. */
 const ignoredPaths = (paths: string[]) => {
@@ -386,10 +393,14 @@ const check = () => {
         return [file.slice('docs/adrs/'.length, 'docs/adrs/'.length + 8), status] as const;
       })
   );
-  const cited = execFileSync('git', ['grep', '--untracked', '-n', '-I', '-E', 'ADR-[0-9]{4}', '--', '.'], {
-    cwd: root,
-    encoding: 'utf8'
-  })
+  const areas = [...new Set(knowledgePages().map(page => relative(join(root, 'docs', 'knowledge'), dirname(page))))];
+  const pageCitation = new RegExp(`(?<![\\w/.-])(?:docs/knowledge/)?((?:${areas.join('|')})/[\\w-]+\\.md)\\b`, 'g');
+  const pattern = `ADR-[0-9]{4}|00[0-2][0-9]|(${areas.join('|')})/[a-z0-9-]+\\.md`;
+  const cited = execFileSync(
+    'git',
+    ['grep', '--untracked', '-n', '-I', '-E', pattern, '--', '.', ':!package-lock.json'],
+    { cwd: root, encoding: 'utf8' }
+  )
     .split('\n')
     .filter(Boolean);
   const markdownProse = new Map<string, string[]>();
@@ -407,6 +418,17 @@ const check = () => {
       else if (status.startsWith('Superseded') && !file!.startsWith('docs/adrs/')) {
         warnings.push(`${file}:${lineNumber}: cites ${id}, ${status.replace(/\]\(.*?\)/g, ']')}`);
       }
+    }
+    if (!file!.endsWith('.md')) {
+      for (const [, page] of line.matchAll(pageCitation)) {
+        if (!exists(`docs/knowledge/${page}`)) {
+          failures.push(`${file}:${lineNumber}: cites ${page}, which isn't in docs/knowledge/`);
+        }
+      }
+    }
+    if (file!.startsWith('docs/adrs/ADR-') || file === CHECK) continue;
+    for (const [number] of line.matchAll(LEGACY_CITATION)) {
+      failures.push(`${file}:${lineNumber}: cites legacy record ${number}; cite the ADR or page that took it over`);
     }
   }
 

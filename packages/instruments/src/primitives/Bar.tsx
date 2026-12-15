@@ -38,16 +38,19 @@ export type BarProps = {
   max: number;
   /** The value at the low end of the scale. */
   min: number;
-  /** The value as shown, steadied and padded as its binding and options ask (0018), or `null`. */
+  /** The value as shown, steadied and padded as its binding and options ask (widgets/steady-numbers.md), or `null`. */
   number: ReadoutNumber | null;
   orientation?: BarOrientation | undefined;
-  /** The value's recent history, on a rail beside the bar: a `RecentRange`, which takes the bar's scale (0018). */
+  /**
+   * The value's recent history, on a rail beside the bar: a `RecentRange`, which takes the bar's
+   * scale (widgets/bar.md).
+   */
   recent?: ReactNode | undefined;
   /** Fills from the top or the right, such as a value counting down; the scale runs the other way. */
   reversed?: boolean | undefined;
   /**
-   * How many segments the bar shows, one per thing a counting signal counts, such as missiles (0018);
-   * they only show while each is long enough to see at the bar's size.
+   * How many segments the bar shows, one per thing a counting signal counts, such as missiles
+   * (widgets/bar.md); they only show while each is long enough to see at the bar's size.
    */
   segments?: number | undefined;
   state?: BarState | undefined;
@@ -220,16 +223,16 @@ function Overlay({
 const cellName = pageCell.replace(/^var\((--[^,)]+).*$/, '$1');
 const paddingName = vars.padding.replace(/^var\((--[^,)]+).*$/, '$1');
 
-/** How a bar fits: the step it takes, and whether it's a vertical bar turned a quarter (0018). */
+/** How a bar fits: the step it takes, and whether it's a vertical bar turned a quarter (widgets/sizing.md). */
 type Fit = { step: BarFit; turned: boolean };
 
 const roomiest: Fit = { step: 'below', turned: false };
 
 /**
- * How a bar fits its room (`fitHorizontalBar`, `fitVerticalBar`, 0018), worked out in the page's
- * cells whenever its cell changes size. The cell, not the frame, is measured, so a turned frame
- * measures as it would upright. Every length scales with the screen (0022), so the step is the same
- * at any size. Outside a page, as if it were 4 cells square.
+ * How a bar fits its room (`fitHorizontalBar`, `fitVerticalBar`, widgets/sizing.md), worked out in
+ * the page's cells whenever its cell changes size. The cell, not the frame, is measured, so a turned
+ * frame measures as it would upright. Every length scales with the screen (ADR-0009), so the step is
+ * the same at any size. Outside a page, as if it were 4 cells square.
  */
 function useBarFit(
   frame: RefObject<HTMLDivElement | null>,
@@ -301,20 +304,19 @@ function lengthOf(number: ReadoutNumber | null): number {
 }
 
 /**
- * A linear gauge (0018): how much of its range a value uses, at a glance. The label and unit share
- * the top line, the label cut short when it doesn't fit, and the value sits under them on drums, as
- * on a Readout. The fill runs from zero when the scale includes it, cut by a hairline there, so a
- * scale from −5 to 10 fills either way from a third of the way along; otherwise from the low end. A
- * vertical bar's end labels sit above and below it, right-aligned with the value; a horizontal bar's
- * at the ends they name. Without end labels, a recent range or thresholds, the track grows into
- * their room. A horizontal bar too short for all of it gives way in steps (`barFit`): the value
- * moves onto the top line, then the end labels go, then the lanes thin, and last the top line is
- * drawn over the track, without the lanes. A vertical bar too narrow for its layout turns a quarter
- * anticlockwise and is drawn as a horizontal bar, its text reading up along its length, giving way
- * in the same steps. Warning turns the fill, label, unit, end labels and box
- * amber and tints the empty track; critical fills the whole widget red, as on a Readout. A reversed
- * bar runs the other way; segments are cut out of the track while each is at least a sixth of a
- * cell long.
+ * A linear gauge (widgets/bar.md): how much of its range a value uses, at a glance. The label and
+ * unit share the top line, the label cut short when it doesn't fit, and the value sits under them on
+ * drums, as on a Readout. The fill runs from zero when the scale includes it, cut by a hairline
+ * there, so a scale from −5 to 10 fills either way from a third of the way along; otherwise from the
+ * low end. A vertical bar's end labels sit above and below it, right-aligned with the value; a
+ * horizontal bar's at the ends they name. Without end labels, a recent range or thresholds, the track
+ * grows into their room. A horizontal bar too short for all of it gives way in steps (`barFit`): the
+ * value moves onto the top line, then the end labels go, then the lanes thin, and last the top line
+ * is drawn over the track, without the lanes. A vertical bar too narrow for its layout turns a
+ * quarter anticlockwise and is drawn as a horizontal bar, its text reading up along its length,
+ * giving way in the same steps. Warning turns the fill, label, unit, end labels and box amber and
+ * tints the empty track; critical fills the whole widget red, as on a Readout. A reversed bar runs
+ * the other way; segments are cut out of the track while each is at least a sixth of a cell long.
  */
 export function Bar({
   characters,

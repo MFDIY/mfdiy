@@ -1,6 +1,6 @@
 import { MAX_GRID_SIZE, type Grid, type Shape } from './document.js';
 
-/** Cells along a new page's longer side: about a fingertip each on a tablet (0006). */
+/** Cells along a new page's longer side: about a fingertip each on a tablet (builder/shapes-and-grids.md). */
 const SEED_CELLS = 24;
 
 /** A screen's shape as a single number, for layout. */
@@ -32,7 +32,7 @@ export function parseShape(text: string): Shape | null {
 
 /**
  * A grid whose cells are as close to square as whole cells allow in this shape: 24 along the longer
- * side. New pages start with it; a page may change its grid after that (0006).
+ * side. New pages start with it; a page may change its grid after that (builder/shapes-and-grids.md).
  */
 export function seedGrid(shape: Shape): Grid {
   const ratio = shapeRatio(shape);

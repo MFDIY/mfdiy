@@ -28,9 +28,6 @@ From the argument, or ask:
   `code` covers it, the ADRs those pages cite, and the skills that name it
   (`git grep -l <path> -- .claude`).
 
-Out of scope: the legacy records in `docs/decisions/`, which are redirects kept only until code stops
-citing them (`docs/plans/ai-first.md`).
-
 For more than a handful of files, give each layer to its own subagent (general-purpose), asking for
 findings in the shape of section 4 and nothing else, so the reading stays out of this context.
 
@@ -62,7 +59,7 @@ memory: no personal paths, home folders, shell aliases, people's names or email 
 step that relies on personal memory ("as you remember", a memory's name). Start from
 
 ```sh
-git grep -nE '/Users/|/home/|C:\\Users|~/\.|@gmail|@users\.noreply' -- CLAUDE.md .claude docs ':!docs/decisions' ':!.claude/skills/detect-drift'
+git grep -nE '/Users/|/home/|C:\\Users|~/\.|@gmail|@users\.noreply' -- CLAUDE.md .claude docs ':!.claude/skills/detect-drift'
 ```
 
 and read every hit.

@@ -1,5 +1,5 @@
 /**
- * Keeps a fast-changing number readable without lagging what it says (0018, "Steady numbers").
+ * Keeps a fast-changing number readable without lagging what it says (ADR-0019).
  * Both settings are off unless given, and can be combined.
  */
 export type SteadyOptions = {

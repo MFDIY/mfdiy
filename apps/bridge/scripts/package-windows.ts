@@ -1,6 +1,7 @@
 /**
- * Builds the Windows download (0003, 0020): one zip with a portable Node.js, the bridge bundled
- * into a single file, the built app and a launcher. Runs on any OS, so it can be built in CI.
+ * Builds the Windows download (bridge/windows-download.md): one zip with a portable Node.js, the
+ * bridge bundled into a single file, the built app and a launcher. Runs on any OS, so it can be built
+ * in CI.
  *
  * Expects the app to be built (`npm run build`); `npm run package:windows` at the root does both.
  */

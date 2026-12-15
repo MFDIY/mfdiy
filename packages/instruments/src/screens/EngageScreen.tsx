@@ -10,10 +10,10 @@ export type EngageScreenProps = {
 };
 
 /**
- * "Tap to engage" (0005): shown in place of the MFD, in its theme and shape, until a tap starts
- * keeping the screen on. Unlike the MFD's buttons it answers to a whole tap (`click`), not a touch
- * (0010): the browser only counts a finished tap as the gesture it asks for, and the finger must
- * not land on the widget under it once the screen is gone.
+ * "Tap to engage" (app/keeping-the-screen-on.md): shown in place of the MFD, in its theme and shape,
+ * until a tap starts keeping the screen on. Unlike the MFD's buttons it answers to a whole tap
+ * (`click`), not a touch (ADR-0039): the browser only counts a finished tap as the gesture it asks
+ * for, and the finger must not land on the widget under it once the screen is gone.
  */
 export function EngageScreen({ name, onEngage }: EngageScreenProps) {
   return (

@@ -1,7 +1,7 @@
 import type { MouseEvent, PointerEvent } from 'react';
 
 /**
- * Event handlers that fire the instant an element is touched, not when it's released (0010). Each
+ * Event handlers that fire the instant an element is touched, not when it's released (ADR-0039). Each
  * pointer fires on its own, so several buttons can be pressed at once.
  */
 export function pressHandlers(onPress: () => void, disabled = false) {

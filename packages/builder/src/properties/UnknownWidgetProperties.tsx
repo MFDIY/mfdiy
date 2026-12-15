@@ -12,7 +12,8 @@ export type UnknownWidgetPropertiesProps = {
 
 /**
  * The properties of a widget whose type this version doesn't know, e.g. one from a newer version or
- * a type since removed: only Remove, as there's no manifest to build fields from (0023).
+ * a type since removed: only Remove, as there's no manifest to build fields from
+ * (builder/properties-panel.md).
  */
 export function UnknownWidgetProperties({ onChange, onSelect, page, widget }: UnknownWidgetPropertiesProps) {
   const sidebar = usePanelForm() === 'sidebars';

@@ -23,7 +23,7 @@ export type ShapeFieldProps = {
 };
 
 /**
- * A profile's shape (0006): typed as a ratio (16:10, 1920 × 1080), picked from common screens, or
+ * A profile's shape (ADR-0023): typed as a ratio (16:10, 1920 × 1080), picked from common screens, or
  * taken from the screen it's on, such as the tablet that will show it, measured fullscreen.
  */
 export function ShapeField({ focus = false, onChange, value }: ShapeFieldProps) {

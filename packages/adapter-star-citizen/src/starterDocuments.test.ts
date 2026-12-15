@@ -12,11 +12,11 @@ describe('starter documents', () => {
     expect(document.game).toBe('star-citizen');
   });
 
-  it.each(starterDocuments)('$name reaches every page with page buttons (0026)', document => {
+  it.each(starterDocuments)('$name reaches every page with page buttons (ADR-0030)', document => {
     expect([...unreachablePages(document)]).toEqual([]);
   });
 
-  it.each(starterDocuments)('$name leaves room for its shared subgrids on every page (0026)', document => {
+  it.each(starterDocuments)('$name leaves room for its shared subgrids on every page (ADR-0030)', document => {
     expect([...pagesWithSubgridOverlap(document)]).toEqual([]);
   });
 });

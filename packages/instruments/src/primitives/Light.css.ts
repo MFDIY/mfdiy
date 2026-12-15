@@ -29,7 +29,7 @@ const rimSpread = `max(0px, calc(${token('light.rim.width')} - ${outline}))`;
  * with `light.fill` on, the lens fills with it under `light.fill.text`; critical always fills, red,
  * as on a Readout and a Bar, and each wink lights it red instead, never filled, so the wink shows
  * in every theme. Off, the legend shows faintly in the colour it lights in first, mixed into
- * `light.off.text`, like an unlit annunciator's lens (0018).
+ * `light.off.text`, like an unlit annunciator's lens (widgets/light.md).
  */
 export const light = style({
   backgroundColor: token('light.off.surface'),

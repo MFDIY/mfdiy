@@ -4,7 +4,7 @@ import { uiVars } from '../vars.css.js';
 
 import { chromeTokens, coarsePointerTokens } from './chrome.js';
 
-/** The `mfdiy` theme on the whole page. Dark only; there are no colour schemes (0022). */
+/** The `mfdiy` theme on the whole page. Dark only; there are no colour schemes (design/brand.md). */
 createGlobalTheme(':root', uiVars, chromeTokens);
 
 /** Selected text inverts, like the primary button. */

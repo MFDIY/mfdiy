@@ -8,7 +8,7 @@ import { token } from '../theme/token.js';
 export const columns = createVar();
 export const rows = createVar();
 
-/** The theme's lengths, in units: thousandths of the screen's shorter side, as `cqmin` (0022). */
+/** The theme's lengths, in units: thousandths of the screen's shorter side, as `cqmin` (ADR-0009). */
 const screenLengths = tokenNames.filter(name => tokens[name].type === 'length');
 
 const measured = Object.fromEntries(
@@ -19,7 +19,8 @@ const measured = Object.fromEntries(
  * Works out the theme's lengths in pixels against the screen, on the element that fills it, and
  * hands them to what's inside as the tokens themselves. A `cqmin` is otherwise measured against the
  * nearest container wherever it's used, and every widget is one, so a unit would mean something
- * else in each widget (0022). Inside, `token()` reads the lengths in pixels, with the page's own.
+ * else in each widget (themes/values.md). Inside, `token()` reads the lengths in pixels, with the
+ * page's own.
  */
 export const measuresLengths = style({
   vars: Object.fromEntries(screenLengths.map(name => [measured[name], token(name)]))
@@ -32,7 +33,7 @@ globalStyle(`${measuresLengths} > *`, {
 /**
  * Measures the page's cell on its grid, against the screen it fills: the screen less one gap (the
  * page's padding on either side, less the gap after the last cell), shared by the cells, as on the
- * MFD and the canvas alike. Inside a size container, the page's own padding is `gap` (0018). Its
+ * MFD and the canvas alike. Inside a size container, the page's own padding is `gap` (ADR-0018). Its
  * lengths are measured too (`measuresLengths`).
  */
 export const measuresCell = style([
