@@ -24,8 +24,8 @@ story's screenshot included; these runs are how you find a problem before it doe
 
 - **Types**, per touched workspace: `npm run typecheck -w <workspace>`. It's incremental: a rerun
   takes about a second. The first run in a worktree, and any run after changing `packages/ui`,
-  takes ~20 s per package that imports `@mfdiy/ui` (~90 s for the root `npm run typecheck`), so
-  only run the root one when a shared package (`schema`, `ui`, `instruments`) changed.
+  takes a few seconds per package that imports `@mfdiy/ui` (~20 s for the root `npm run typecheck`),
+  so only run the root one when a shared package (`schema`, `ui`, `instruments`) changed.
 - **Lint**, only changed files: `npx eslint --fix <files>`. The commit hook lints and formats too.
 - **Unit tests**: `npm test -w <workspace>`, or `npm test` for the repository (seconds); narrow
   them as in "Choosing what runs" (section 2).

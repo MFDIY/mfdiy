@@ -3,6 +3,8 @@ code:
   - packages/config/vitest.ts
   - packages/config/storybook.setup.ts
   - .github/workflows/ci.yml
+  - packages/ui/src/components/Box/
+  - packages/ui/src/components/Surface/Surface.tsx
 decisions:
   - ADR-0043
 ---
@@ -53,10 +55,18 @@ Storybook and its addons are updated and added with Storybook's own commands, wh
 migrations, never by editing versions by hand (the `verify` skill's
 [dependencies](../../../.claude/skills/verify/references/dependencies.md)).
 
+### Type checks
+
+- **Every package checks ui's source**, so a slow type in ui slows the check of every package that
+  imports it, and CI's.
+- **A component generic over `Box`'s tag name casts its props to `BoxProps<T>`** before handing them
+  to `Box`, as `Surface` and instruments' `Frame` do. Spread uncast, TypeScript relates the attributes
+  of every tag name, which took 15 s of each check (issue
+  [#126](https://github.com/MFDIY/mfdiy/issues/126)). Callers are still checked against the
+  component's own props.
+
 ## Open
 
 - **Removed stories leave their baselines behind**: nothing deletes them.
 - **Accessibility**: only ui's stories are checked, and a failure is reported, not failed. A comment in
   `packages/config/vitest.ts` says every story is checked.
-- **Type checks** are slow wherever ui changes, as every package checks ui's source; building ui to
-  declaration files would end that (issue [#126](https://github.com/MFDIY/mfdiy/issues/126)).
