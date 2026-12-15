@@ -124,7 +124,7 @@ export const surface = style({
 
 /** Where warning fills, the history shows only its line there too, as on critical. */
 globalStyle(`${readout}[data-state="warning"] ${surface} .${traceFill}`, {
-  opacity: `calc(0.35 * (1 - ${fillShare}))`
+  opacity: `calc(${token('history.fill.tint')} * (1 - ${fillShare}))`
 });
 
 /** On a critical readout's red, the whole surface takes the readout's text colour, as red on red can't be seen. */

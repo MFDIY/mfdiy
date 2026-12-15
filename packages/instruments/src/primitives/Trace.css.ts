@@ -20,7 +20,7 @@ export const line = style({
 
 export const fill = style({
   fill: 'currentColor',
-  opacity: 0.35,
+  opacity: token('history.fill.tint'),
   transition: transition('opacity')
 });
 

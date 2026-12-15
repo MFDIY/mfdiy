@@ -50,6 +50,7 @@ export const themeSections: readonly ThemeSection[] = [
       'text.faint',
       'zeros',
       'history',
+      'history.fill.tint',
       'press.cue',
       'track',
       'accent',

@@ -41,10 +41,11 @@ stay at its edge.
 ### The look, on a Readout
 
 - **A line**, in a dim text colour unless the theme sets one.
-- **Fill**, a switch per input, off by default, adds a faint area between the line and zero, so a range
-  that runs below zero (G-force) fills up and down from it; from the bottom or top when the range
-  doesn't include zero. Off by default, as some histories read better as a line: an area filling up
-  through a low level, like fuel's, would always show its bands.
+- **Fill**, a switch per input, off by default, adds an area between the line and zero, so a range that
+  runs below zero (G-force) fills up and down from it; from the bottom or top when the range doesn't
+  include zero. The theme sets how strong it is, faint in the standard themes. Off by default, as some
+  histories read better as a line: an area filling up through a low level, like fuel's, would always
+  show its bands.
 - **A safe zone for the label and unit:** the history fills the Readout inside its margins, under the
   top line, so the label and unit are never drawn over and it never touches the edges. In a wide cell,
   where the label sits to the value's left, it starts after the label and runs from top to bottom. The
