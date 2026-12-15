@@ -21,6 +21,7 @@ type Issue = {
   closedByPullRequestsReferences: { nodes: { number: number }[] };
   comments: { nodes: Comment[]; totalCount: number };
   createdAt: string;
+  issueType: { name: string } | null;
   issueFieldValues: { nodes: { field?: { name: string }; name?: string }[] };
   labels: { nodes: { name: string }[] };
   lastEditedAt: string | null;
@@ -61,6 +62,7 @@ const QUERY = `query($owner: String!, $name: String!, $endCursor: String) {
         milestone { title }
         labels(first: 20) { nodes { name } }
         status { name }
+        issueType { name }
         issueFieldValues(first: 10) {
           nodes { ... on IssueFieldSingleSelectValue { name field { ... on IssueFieldSingleSelect { name } } } }
         }
@@ -97,7 +99,8 @@ const openBlockers = (issue: Issue) => issue.blockedBy.nodes.filter(blocker => b
 const STATUSES = ['Todo', 'In progress', 'In review', 'Backlog'];
 const PRIORITIES = ['Urgent', 'High', 'Medium', 'Low'];
 const EFFORTS = ['Low', 'Medium', 'High'];
-const KINDS = ['accessibility', 'bug', 'documentation', 'enhancement', 'tech debt'];
+/** An issue's kind is one of these labels, or the type `Bug`. */
+const KINDS = ['accessibility', 'documentation', 'enhancement', 'tech debt'];
 
 const statusOf = (issue: Issue) => issue.status?.name ?? '-';
 const fieldOf = (issue: Issue, field: string) =>
@@ -127,7 +130,9 @@ const problemsOf = (issue: Issue): string[] => {
   const status = statusOf(issue);
   const problems: string[] = [];
 
-  if (!labels.some(label => KINDS.includes(label))) problems.push('no kind label');
+  if (issue.issueType?.name !== 'Bug' && !labels.some(label => KINDS.includes(label))) {
+    problems.push('no kind: neither the type Bug nor a label');
+  }
   if (!labels.some(label => label.startsWith('area: '))) problems.push('no area label');
   if (fieldOf(issue, 'Priority') === '-') problems.push('no priority');
   if (fieldOf(issue, 'Effort') === '-') problems.push('no effort');
@@ -170,11 +175,14 @@ const list = () => {
       a.number - b.number
   );
   const shown = ['blocked', 'needs person', 'question'];
-  console.log(`\n${issues.length} open issues: number | status | priority | effort | milestone | labels | title`);
+  console.log(
+    `\n${issues.length} open issues: number | type | status | priority | effort | milestone | labels | title`
+  );
   for (const issue of issues) {
     const pulls = issue.closedByPullRequestsReferences.nodes.map(pull => ` [pull request #${pull.number}]`).join('');
     const parts = [
       `#${issue.number}`,
+      issue.issueType?.name ?? '-',
       stateOf(issue),
       fieldOf(issue, 'Priority'),
       fieldOf(issue, 'Effort'),

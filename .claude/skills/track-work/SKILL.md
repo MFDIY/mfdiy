@@ -62,11 +62,13 @@ problem behind it (the Y) needs something else.
 
 ## 4. Mark it
 
-An issue's marks say enough to choose what to work on without opening it. Every issue gets a kind and an
-area (labels), and a status, a priority and an effort (GitHub's own fields):
+An issue's marks say enough to choose what to work on without opening it. Every issue gets a kind, an
+area, and a status, a priority and an effort (GitHub's own fields):
 
-- **Kind**: `enhancement` (a want, or a check owed), `bug`, `documentation`, `accessibility`, or
-  `tech debt` (something that works but costs us: outdated, slow, flaky or extra).
+- **Kind**: something that doesn't work as it's meant to has the issue type `Bug`, never a label:
+  `gh issue edit <n> --type Bug`. Anything else has a label: `enhancement` (a want, or a check owed),
+  `documentation`, `accessibility`, or `tech debt` (something that works but costs us: outdated, slow,
+  flaky or extra).
 - **Area**: `area: <folder>`, named after the `docs/knowledge/` folder its pages live in, such as
   `area: widgets`, or `area: design` for `packages/ui`.
 
@@ -148,6 +150,6 @@ a duplicate) takes a comment saying why: `gh issue close <n> --comment "<why>"`.
 - [ ] Searched, and no open issue covers it.
 - [ ] The title and body name the problem, never a fix; ideas for a fix are comments.
 - [ ] The body has Problem, then What success looks like, with boxes that check the problem is gone.
-- [ ] A kind and an area label; a status, a priority and an effort; in `Backlog`, a label saying why.
+- [ ] A kind (the `Bug` type, or a label) and an area label; a status, a priority and an effort; in `Backlog`, a label saying why.
 - [ ] Nothing private in it.
 - [ ] The place it was noted links it.
