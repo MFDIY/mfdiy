@@ -92,7 +92,8 @@ rule, skill or knowledge page that should have prevented it, in the same pull re
 
 A code owner reviews every pull request, and it merges once one approves it, with a merge commit.
 Keep the description true as the change moves on, and answer review comments with new commits
-rather than force-pushing. Mention the issue it finishes (`Closes #NN`).
+rather than force-pushing. Say which issue it finishes (`Closes #NN`), so merging it closes the
+issue. One without an issue is allowed, but say why.
 
 ## Keep it public
 
