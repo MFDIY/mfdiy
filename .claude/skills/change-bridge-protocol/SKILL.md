@@ -71,8 +71,9 @@ npm test -w @mfdiy/schema -w @mfdiy/bridge -w @mfdiy/app
 
 `apps/bridge/src/hub.test.ts` drives the hub with fake devices and a fake game: give a new message or
 guard a test there, and see it fail with the change taken out. `DocumentStore.test.ts` drives the app's
-store with a fake connection. **No test covers that the bridge and the app agree**, so also see it work
-end to end on a bridge of your own, on a spare port with a scratch data folder, as 8420 may be
+store with a fake connection. `main.test.ts`, beside the hub's, starts the real bridge and checks who may
+connect, the size of a message and the `hello`. **No test runs the app against the bridge**, so also see
+it work end to end on a bridge of your own, on a spare port with a scratch data folder, as 8420 may be
 someone's `npm run dev`:
 
 ```sh
