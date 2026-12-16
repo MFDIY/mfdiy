@@ -21,9 +21,10 @@ The widget's own page in `docs/knowledge/widgets/` says what's agreed about it; 
 
 ## 1. Declare it
 
-In the widget's manifest in `packages/instruments/src/widgets/widgets.tsx`, add it to `options`. Its
-kinds are the `OptionSpec` type in `widgets/manifest.ts`: `string`, `number` (with `min` and `max`),
-`boolean`, or `choice` (with `choices`). Give it:
+In `packages/instruments/src/widgets/widgets.tsx`, add it to the widget's options (`barOptions`), which
+its manifest lists and its component reads. Its kinds are the `OptionSpec` type in
+`widgets/manifest.ts`: `string`, `number` (with `min` and `max`), `boolean`, or `choice` (with
+`choices`). Give it:
 
 - a `label` in the glossary's words (add a new term to `docs/knowledge/design/glossary.md` first);
 - a `default`, which is what every saved widget without the option shows;
@@ -35,9 +36,13 @@ its value when a player swaps the widget's type only if the new type has the sam
 
 ## 2. Read it
 
-In the widget's component, `readOption(props, '<key>', <fallback>)`. The fallback must equal the
-manifest's `default`: nothing checks it. `readOption` checks only the value's `typeof`, so narrow a
-`choice` to its values before using it (`orientation` in `BarWidget` does).
+In the widget's component, `readOption(props, '<key>', <type>Options.<key>)`, never `props.options`
+itself: it takes the default from the spec, so an unset option draws what the panel shows, and returns
+a `choice` as one of its values.
+
+`widgets/options.test.tsx` checks every option of every type by itself: unset draws the default, and
+every other value draws differently. It draws each widget on one number, with no action: an option that
+changes nothing there needs the test to draw it where it does, never an exception.
 
 Pass it to the primitive as a prop, sorted among the others (the `code` rule), and draw it in
 `primitives/<Type>.tsx` and its `.css.ts`, with the widget's own tokens: a colour or size it needs
@@ -74,8 +79,8 @@ that widget selected (`PageEditor`'s): read each new baseline (`verify`, section
 ## Before committing
 
 - [ ] It's a setting of one widget, not a theme's look or an input's setting.
-- [ ] Declared in the manifest with a label from the glossary and a default; read with the same
-      fallback.
+- [ ] Declared in the manifest with a label from the glossary and a default; read with
+      `readOption` from the same spec.
 - [ ] Drawn by the primitive, with a story for its values.
 - [ ] Saved profiles still read as before, or the change of default is named in the pull request.
 - [ ] Changed baselines read and listed in the commit.

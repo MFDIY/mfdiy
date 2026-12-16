@@ -10,7 +10,7 @@ import { Readout } from '../primitives/Readout.js';
 import { HistoryRange } from './HistoryRange.js';
 import { HistoryTrace } from './HistoryTrace.js';
 import { formatNumberText, formatValue, longestValue } from './format.js';
-import { readOption, type ResolvedInput, type WidgetManifest, type WidgetProps } from './manifest.js';
+import { readOption, type OptionSpec, type ResolvedInput, type WidgetManifest, type WidgetProps } from './manifest.js';
 import { useShownNumber } from './useShownNumber.js';
 
 /*
@@ -18,8 +18,75 @@ import { useShownNumber } from './useShownNumber.js';
  * props. Primitives never know about signals, bindings or the editor.
  */
 
+const labelOption = { label: 'Label', type: 'string', default: '' } as const;
+
+const decimalsOption = { label: 'Decimals', type: 'number', default: 0, min: 0, max: 3 } as const;
+
+const digitsOption = { label: 'Pad to digits', type: 'number', default: 0, min: 0, max: 9 } as const;
+
+const barOptions = {
+  label: labelOption,
+  orientation: {
+    label: 'Orientation',
+    type: 'choice',
+    default: 'horizontal',
+    choices: [
+      { label: 'Horizontal', value: 'horizontal' },
+      { label: 'Vertical', value: 'vertical' }
+    ]
+  },
+  reversed: {
+    label: 'Reversed',
+    type: 'boolean',
+    default: false,
+    description: 'Fills from the top, or from the right, such as a value counting down.'
+  },
+  decimals: decimalsOption,
+  digits: digitsOption,
+  ends: {
+    label: 'Ends',
+    type: 'boolean',
+    default: true,
+    description: "Shows the bar's range at its ends. Off, the bar grows into their room."
+  },
+  lowEnd: {
+    label: 'Low end',
+    type: 'string',
+    default: '',
+    description: 'Words for the low end, such as Empty. Leave it blank to show the number.'
+  },
+  highEnd: {
+    label: 'High end',
+    type: 'string',
+    default: '',
+    description: 'Words for the high end, such as Full. Leave it blank to show the number.'
+  }
+} as const satisfies Record<string, OptionSpec>;
+
+const readoutOptions = {
+  label: labelOption,
+  decimals: decimalsOption,
+  digits: digitsOption,
+  boxed: { label: 'Boxed', type: 'boolean', default: true }
+} as const satisfies Record<string, OptionSpec>;
+
+const labelOptions = {
+  label: labelOption,
+  align: {
+    label: 'Alignment',
+    type: 'choice',
+    default: 'center',
+    choices: [
+      { label: 'Left', value: 'start' },
+      { label: 'Centre', value: 'center' },
+      { label: 'Right', value: 'end' }
+    ],
+    withoutAction: true
+  }
+} as const satisfies Record<string, OptionSpec>;
+
 function inputLabel(props: WidgetProps, input: string, fallback: string): string {
-  return readOption(props, 'label', '') || props.inputs[input]?.signal.label || fallback;
+  return readOption(props, 'label', labelOption) || props.inputs[input]?.signal.label || fallback;
 }
 
 /**
@@ -77,6 +144,13 @@ function LightWidget(props: WidgetProps) {
   );
 }
 
+function readFormat(props: WidgetProps) {
+  return {
+    decimals: readOption(props, 'decimals', decimalsOption),
+    digits: readOption(props, 'digits', digitsOption)
+  };
+}
+
 /** An end of a bar's scale as a number: whole when it is, otherwise with the value's decimals. */
 function endOf(bound: number, decimals: number): string {
   return formatNumberText(bound, { decimals: Number.isInteger(bound) ? 0 : decimals });
@@ -85,17 +159,17 @@ function endOf(bound: number, decimals: number): string {
 function BarWidget(props: WidgetProps) {
   const input = props.inputs['value'];
   const signal = input?.signal.kind === 'number' ? input.signal : undefined;
-  const format = { decimals: readOption(props, 'decimals', 0), digits: readOption(props, 'digits', 0) };
+  const format = readFormat(props);
   const number = useShownNumber(input, format);
-  const orientation = readOption<string>(props, 'orientation', 'horizontal') === 'vertical' ? 'vertical' : 'horizontal';
+  const orientation = readOption(props, 'orientation', barOptions.orientation);
   const min = signal?.min ?? 0;
   const max = signal?.max ?? 100;
-  const reversed = readOption(props, 'reversed', false);
+  const reversed = readOption(props, 'reversed', barOptions.reversed);
   const counted = signal?.counts && Number.isInteger(min) && Number.isInteger(max) ? max - min : undefined;
-  const ends = readOption(props, 'ends', true)
+  const ends = readOption(props, 'ends', barOptions.ends)
     ? ([
-        readOption(props, 'lowEnd', '') || endOf(min, format.decimals),
-        readOption(props, 'highEnd', '') || endOf(max, format.decimals)
+        readOption(props, 'lowEnd', barOptions.lowEnd) || endOf(min, format.decimals),
+        readOption(props, 'highEnd', barOptions.highEnd) || endOf(max, format.decimals)
       ] as const)
     : undefined;
   const label = inputLabel(props, 'value', 'Bar');
@@ -144,7 +218,7 @@ function historyOf(input: ResolvedInput | undefined): ReactElement | undefined {
 function ReadoutWidget(props: WidgetProps) {
   const input = props.inputs['value'];
   const unit = input?.signal.kind === 'number' ? input.signal.unit : undefined;
-  const format = { decimals: readOption(props, 'decimals', 0), digits: readOption(props, 'digits', 0) };
+  const format = readFormat(props);
   const shown = useShownNumber(input, format);
   const characters = input ? longestValue(input.signal, format) : undefined;
   const label = inputLabel(props, 'value', 'Readout');
@@ -153,7 +227,7 @@ function ReadoutWidget(props: WidgetProps) {
     props,
     label,
     <Readout
-      boxed={readOption(props, 'boxed', true)}
+      boxed={readOption(props, 'boxed', readoutOptions.boxed)}
       characters={characters}
       decimals={format.decimals}
       label={label}
@@ -166,14 +240,10 @@ function ReadoutWidget(props: WidgetProps) {
 }
 
 function LabelWidget(props: WidgetProps) {
-  const align = readOption<string>(props, 'align', 'center');
-  const text = readOption(props, 'label', '') || props.action?.label || 'Label';
+  const align = readOption(props, 'align', labelOptions.align);
+  const text = readOption(props, 'label', labelOption) || props.action?.label || 'Label';
 
-  return pressable(
-    props,
-    text,
-    <Label align={props.action ? 'center' : align === 'start' || align === 'end' ? align : 'center'} text={text} />
-  );
+  return pressable(props, text, <Label align={props.action ? 'center' : align} text={text} />);
 }
 
 /**
@@ -181,8 +251,6 @@ function LabelWidget(props: WidgetProps) {
  * page of 24 × 16 cells (builder/arranging-widgets.md).
  */
 export const defaultSize = { width: 5 / 24, height: 3 / 16 } as const;
-
-const labelOption = { label: 'Label', type: 'string', default: '' } as const;
 
 const pressTokens = [
   'press.cue',
@@ -225,10 +293,6 @@ export const lightManifest: WidgetManifest = {
   Component: LightWidget
 };
 
-const decimalsOption = { label: 'Decimals', type: 'number', default: 0, min: 0, max: 3 } as const;
-
-const digitsOption = { label: 'Pad to digits', type: 'number', default: 0, min: 0, max: 9 } as const;
-
 export const barManifest: WidgetManifest = {
   type: 'bar',
   label: 'Bar',
@@ -237,44 +301,7 @@ export const barManifest: WidgetManifest = {
   inputs: {
     value: { label: 'Value', accepts: ['number'], bounded: true, history: 'range', historyDefault: 10, required: true }
   },
-  options: {
-    label: labelOption,
-    orientation: {
-      label: 'Orientation',
-      type: 'choice',
-      default: 'horizontal',
-      choices: [
-        { label: 'Horizontal', value: 'horizontal' },
-        { label: 'Vertical', value: 'vertical' }
-      ]
-    },
-    reversed: {
-      label: 'Reversed',
-      type: 'boolean',
-      default: false,
-      description: 'Fills from the top, or from the right, such as a value counting down.'
-    },
-    decimals: decimalsOption,
-    digits: digitsOption,
-    ends: {
-      label: 'Ends',
-      type: 'boolean',
-      default: true,
-      description: "Shows the bar's range at its ends. Off, the bar grows into their room."
-    },
-    lowEnd: {
-      label: 'Low end',
-      type: 'string',
-      default: '',
-      description: 'Words for the low end, such as Empty. Leave it blank to show the number.'
-    },
-    highEnd: {
-      label: 'High end',
-      type: 'string',
-      default: '',
-      description: 'Words for the high end, such as Full. Leave it blank to show the number.'
-    }
-  },
+  options: barOptions,
   previewShrunk: true,
   actionable: true,
   defaultSize,
@@ -309,12 +336,7 @@ export const readoutManifest: WidgetManifest = {
   inputs: {
     value: { label: 'Value', accepts: ['number', 'boolean', 'enum', 'string'], history: 'trace', required: true }
   },
-  options: {
-    label: labelOption,
-    decimals: decimalsOption,
-    digits: digitsOption,
-    boxed: { label: 'Boxed', type: 'boolean', default: true }
-  },
+  options: readoutOptions,
   actionable: true,
   defaultSize,
   minSize: { columns: 1, rows: 1 },
@@ -344,20 +366,7 @@ export const labelManifest: WidgetManifest = {
   description:
     'Static text, such as a caption. Given an action, it makes a button, such as one that shows another page.',
   inputs: {},
-  options: {
-    label: labelOption,
-    align: {
-      label: 'Alignment',
-      type: 'choice',
-      default: 'center',
-      choices: [
-        { label: 'Left', value: 'start' },
-        { label: 'Centre', value: 'center' },
-        { label: 'Right', value: 'end' }
-      ],
-      withoutAction: true
-    }
-  },
+  options: labelOptions,
   actionable: true,
   defaultSize,
   minSize: { columns: 1, rows: 1 },
