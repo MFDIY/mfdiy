@@ -52,7 +52,10 @@ issue.
 
 2. Use the Node version in [`.tool-versions`](.tool-versions), then `npm ci`.
    The story tests also need a browser, once: `npx playwright install chromium`.
-3. `npm run dev` runs the bridge on simulated telemetry and the app on http://localhost:4000. The rest
+3. Sign in to GitHub with its command line, [`gh`](https://cli.github.com): `gh auth login`, then
+   `gh auth setup-git` so git pushes with the same sign-in. The skills use `gh` for issues, pull requests
+   and CI's screenshots, and without a sign-in a session's first push waits on a window it can't see.
+4. `npm run dev` runs the bridge on simulated telemetry and the app on http://localhost:4000. The rest
    of the commands are in [`CLAUDE.md`](CLAUDE.md#commands).
 
 You don't need the game: the bridge's simulator stands in for it.

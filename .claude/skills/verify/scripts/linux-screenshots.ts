@@ -10,7 +10,7 @@
  * In a fork, the runs are the original repository's (the `upstream` remote).
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -75,12 +75,13 @@ const download = spawnSync(
   { encoding: 'utf8' }
 );
 const archive = readdirSync(folder).find(name => name.endsWith('.tgz'));
-const files = archive
-  ? execFileSync('tar', ['-tzf', join(folder, archive)], { encoding: 'utf8' })
-      .split('\n')
-      .filter(Boolean)
-  : [];
-if (archive) execFileSync('tar', ['-xzf', join(folder, archive), '-C', root]);
+// Read from stdin, as Git for Windows' tar takes the C: in a path for another computer's name.
+const tar = (flags: string): string =>
+  archive
+    ? execFileSync('tar', [flags, '-'], { cwd: root, encoding: 'utf8', input: readFileSync(join(folder, archive)) })
+    : '';
+const files = tar('-tzf').split(/\r?\n/).filter(Boolean);
+tar('-xzf');
 rmSync(folder, { force: true, recursive: true });
 
 if (download.status !== 0 && /no (valid )?artifacts?/i.test(download.stderr)) {
