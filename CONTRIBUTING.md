@@ -44,17 +44,25 @@ issue.
 
 ## Set up
 
+You need, on Windows, macOS or Linux:
+
+- [Git](https://git-scm.com/downloads); on Windows, Git for Windows with its default settings.
+- [Node](https://nodejs.org), in the version [`.tool-versions`](.tool-versions) names. npm comes with it.
+- [GitHub's command line](https://cli.github.com), `gh`, which the skills use for issues, pull requests and
+  CI's screenshots.
+- [Claude Code](https://claude.com/claude-code), if you work with it.
+
+Then:
+
 1. Fork the repository, clone your fork, and add the original as `upstream`:
 
    ```sh
    git remote add upstream https://github.com/MFDIY/mfdiy.git
    ```
 
-2. Use the Node version in [`.tool-versions`](.tool-versions), then `npm ci`.
-   The story tests also need a browser, once: `npx playwright install chromium`.
-3. Sign in to GitHub with its command line, [`gh`](https://cli.github.com): `gh auth login`, then
-   `gh auth setup-git` so git pushes with the same sign-in. The skills use `gh` for issues, pull requests
-   and CI's screenshots, and without a sign-in a session's first push waits on a window it can't see.
+2. Install the dependencies: `npm ci`. The story tests also need a browser, once: `npx playwright install chromium`.
+3. Sign in to GitHub: `gh auth login`, then `gh auth setup-git` so git pushes with the same sign-in.
+   Without it, a session's first push waits on a window it can't see.
 4. `npm run dev` runs the bridge on simulated telemetry and the app on http://localhost:4000. The rest
    of the commands are in [`CLAUDE.md`](CLAUDE.md#commands).
 
