@@ -53,9 +53,8 @@ type Story = StoryObj<typeof meta>;
 export const Default = {} satisfies Story;
 
 /**
- * The blink's steps (widgets/alerts.md): on and fade share the beat's twelve, so the fade goes no
- * further than the steps on leave, and lowering the room lowers the fade with it: 4 fading becomes 2
- * at 10/12.
+ * The blink's steps: on and fade share the beat's twelve, so the fade goes no further than the steps
+ * on leave, and lowering the room lowers the fade with it: 4 fading becomes 2 at 10/12.
  */
 export const BlinkSteps = {
   tags: ['!dev'],

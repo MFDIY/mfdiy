@@ -46,7 +46,7 @@ const padding = cells(token('padding'));
 const gap = cells(BAR_GAP);
 const insideWidth = `(100cqi - 2 * ${padding} - 2 * ${outline})`;
 const insideHeight = `(100cqh - 2 * ${padding} - 2 * ${outline})`;
-/** How thick a lane is: `LANE`, or `THIN_LANE` on a bar too short for it (widgets/sizing.md). */
+/** How thick a lane is: `LANE`, or `THIN_LANE` on a bar too short for it. */
 const laneThickness = createVar();
 /**
  * The page's cell, worked out on the widget like `radius`, so what's drawn inside the track (a size
@@ -72,19 +72,16 @@ const trackMinimum = `calc(2 * ${laneThickness})`;
 /** The least room the plot keeps for its track, lanes and end labels, so the value gives way first. */
 const plotMinimum = createVar();
 
-/**
- * The fill's and value's colour at warning: `bar.fill.warning`, or `bar.critical` while it winks
- * (widgets/alerts.md).
- */
+/** The fill's and value's colour at warning: `bar.fill.warning`, or `bar.critical` while it winks. */
 const alarm = createVar();
 
 /**
  * The colour at warning of the label, unit, end labels, outline and tracks' tint: `bar.warning`, or
- * `bar.critical` while it winks (widgets/alerts.md).
+ * `bar.critical` while it winks.
  */
 const alert = createVar();
 
-/** How much the bar fills at warning: by `warning.fill`, and never while critical winks (widgets/alerts.md). */
+/** How much the bar fills at warning: by `warning.fill`, and never while critical winks. */
 const fillShare = createVar();
 
 const filled = `calc(${fillShare} * 100%)`;
@@ -149,7 +146,7 @@ const onCritical = (properties: Record<string, string>) => ({
   selectors: { [`${bar}${critical} &`]: properties }
 });
 
-/** At warning, or while critical winks, the alert's colour (widgets/alerts.md); on a filled warning, the text on it. */
+/** At warning, or while critical winks, the alert's colour; on a filled warning, the text on it. */
 const onWarned = { selectors: { [`${bar}${warned} &`]: { color: onAlarm(alert) } } };
 
 /** On a filled warning, a colour mixed towards the text on it. */
@@ -164,7 +161,7 @@ export const label = style([
   onCritical({ color: token('status.critical.text') })
 ]);
 
-/** Takes away the room of what a bar doesn't show: a lane, or the end labels' rows (widgets/sizing.md). */
+/** Takes away the room of what a bar doesn't show: a lane, or the end labels' rows. */
 export const without = styleVariants({
   band: { vars: { [bandLane]: '0px' } },
   ends: { vars: { [endsShown]: '0' } },
@@ -208,9 +205,9 @@ export const value = style({
 });
 
 /**
- * A horizontal bar too short for its value under the top line (`barFit`, widgets/sizing.md): the
- * value moves onto the top line, after the label and before the unit, at the label's size so the line
- * stays where it is, and the plot takes the rest of the height.
+ * A horizontal bar too short for its value under the top line (`barFit`): the value moves onto the
+ * top line, after the label and before the unit, at the label's size so the line stays where it is,
+ * and the plot takes the rest of the height.
  */
 export const onLine = style({
   alignItems: 'last baseline',
@@ -261,7 +258,7 @@ export const overlay = style({
   transition: `${inkAhead} ${TRANSITION} ease, ${inkBehind} ${TRANSITION} ease`
 });
 
-/** The label, value and unit share the line's size; decimals and their dashes stay smaller (widgets/digits.md). */
+/** The label, value and unit share the line's size; decimals and their dashes stay smaller. */
 globalStyle(`${bar} ${overlay} *:not(${fraction})`, { fontSize: 'inherit' });
 
 export const offFill = style({
@@ -329,9 +326,9 @@ export const low = styleVariants({
 
 /**
  * The empty track, as round as `bar.track.radius`, tinted when the bar turns amber, or red while
- * critical winks: the alert's colour on the surface, never on the track's own colour, so warning
- * and critical can't mix into the same shade (widgets/bar.md). On a critical bar's red, the fill
- * takes the text colour and the track a quarter of it.
+ * critical winks: the alert's colour on the surface, never on the track's own colour, so warning and
+ * critical can't mix into the same shade. On a critical bar's red, the fill takes the text colour and
+ * the track a quarter of it.
  */
 export const track = style({
   backgroundColor: token('bar.track'),
@@ -473,8 +470,8 @@ const segmentMask = (direction: string, length: string) => {
 };
 
 /**
- * The track and fill cut into one segment per thing counted (widgets/bar.md), measured against the
- * track itself (a size container), so the gaps close as the bar gets too short for them.
+ * The track and fill cut into one segment per thing counted, measured against the track itself (a
+ * size container), so the gaps close as the bar gets too short for them.
  */
 export const segmented = styleVariants({
   vertical: { maskImage: segmentMask('to top', '100cqh') },

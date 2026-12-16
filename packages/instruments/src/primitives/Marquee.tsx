@@ -20,9 +20,8 @@ const SHUT_CLIP = 'inset(-1em 0 -1em 0)';
 const MarqueeEpoch = createContext(0);
 
 /**
- * Scrolls an MFD's cut texts again when it comes back into view, e.g. after the player switches
- * back to its browser tab (widgets/labels-and-legends.md). Without one, a marquee scrolls only when
- * it appears.
+ * Scrolls an MFD's cut texts again when it comes back into view, e.g. after the player switches back
+ * to its browser tab. Without one, a marquee scrolls only when it appears.
  */
 export function MarqueeProvider({ children }: { children: ReactNode }) {
   const [epoch, setEpoch] = useState(0);
@@ -50,14 +49,16 @@ export type MarqueeProps = Omit<BoxProps<'div'>, 'children' | 'ref'> & {
 };
 
 /**
- * A line of text, and its unit at the end, cut short with an ellipsis when the text doesn't fit
- * (widgets/labels-and-legends.md). Cut, it appears whole up to the line's end, the unit pushed out of
- * view; after a pause it scrolls until its end and the unit are in view; after another, the unit
- * stays in its place while the text scrolls back behind it, and rests cut. Once each time it appears,
- * never continuously, as motion on an MFD should mean something changed; never with reduced motion or
- * in a `Still` MFD, where it stays cut. Clipped by `clip-path` while it runs, never by switching
- * `overflow`, which shifts the widget below by a fraction of a pixel. Takes the line's layout as
- * props.
+ * A line of text, and its unit at the end, cut short with an ellipsis when the text doesn't fit. Cut,
+ * it appears whole up to the line's end, the unit pushed out of view; after a pause it scrolls until
+ * its end and the unit are in view; after another, the unit stays in its place while the text scrolls
+ * back behind it, and rests cut. Once each time it appears, never continuously, as motion on an MFD
+ * should mean something changed; never with reduced motion or in a `Still` MFD, where it stays cut.
+ * Clipped by `clip-path` while it runs, never by switching `overflow`, which shifts the widget below
+ * by a fraction of a pixel. Takes the line's layout as props.
+ *
+ * The builder doesn't flag a cut text: whether it's cut depends on the screen that shows it, and this
+ * shows it whole.
  */
 export function Marquee({ children, className, labelClassName, unit, unitClassName, ...lineProps }: MarqueeProps) {
   const line = useRef<HTMLDivElement>(null);

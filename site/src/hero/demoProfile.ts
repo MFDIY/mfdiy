@@ -5,7 +5,7 @@ import { DEFAULT_SHAPE, DOCUMENT_SCHEMA_VERSION, pageSignalId, withDefaultThresh
 
 const recent = { seconds: 10 } as const;
 
-/** Steady numbers on every number, as a player would set them against the game's jitter (widgets/steady-numbers.md). */
+/** Steady numbers on every number, as a player would set them against the game's jitter. */
 function steady(signal: string, steadyUpTo: number, rest: Omit<Binding, 'signal' | 'steadyUpTo'> = {}): Binding {
   return { signal, steadyUpTo, updatesPerSecond: 10, ...rest };
 }
@@ -35,8 +35,8 @@ const landscape = { orientation: 'landscape', grid: { columns: 10, rows: 6 } } a
 const portrait = { orientation: 'portrait', grid: { columns: 4, rows: 8 } } as const;
 
 /**
- * The hero's profile, as a player would build it: a calm Flight page to start on, and a Combat
- * page full of alerts, with a shared subgrid of keys across the bottom of both. Each page has a landscape
+ * The hero's profile, as a player would build it: a calm Flight page to start on, and a Combat page
+ * full of alerts, with a shared subgrid of keys across the bottom of both. Each page has a landscape
  * layout on near-square cells (10 × 6 at 16:10) and a portrait one (4 × 8).
  */
 export const demoProfile: MfdDocument = withDefaultThresholds(

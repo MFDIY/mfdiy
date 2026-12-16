@@ -12,9 +12,10 @@ const TICK_MS = 50;
 const START_SECONDS = 5;
 
 /**
- * The hero's telemetry: the Flight page's scripted flight and the Combat page's fight, each on a loop of its own, played at the game's rate, with each number's history
- * recorded as the app's `TelemetryStore` does, and the history before the start filled in, so the
- * widgets' history is there from the first frame.
+ * The hero's telemetry: the Flight page's scripted flight and the Combat page's fight, each on a loop
+ * of its own, played at the game's rate, with each number's history recorded as the app's
+ * `TelemetryStore` does, and the history before the start filled in, so the widgets' history is there
+ * from the first frame.
  */
 export class FlightStore {
   #elapsed = START_SECONDS;
@@ -35,7 +36,7 @@ export class FlightStore {
     this.#values = this.#record(START_SECONDS, now);
   }
 
-  /** The number's recorded history, for widgets that show one (widgets/history.md). */
+  /** The number's recorded history, for widgets that show one. */
   history(signal: string): SignalHistory | undefined {
     return this.#histories.get(signal);
   }

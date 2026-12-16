@@ -18,7 +18,7 @@ visitor sees what MFDIY makes before reading a word. It starts at `site/src/hero
 **Flight** shows first and is calm; **Combat** is a fight. A row of Flight and Combat keys across the
 bottom is a real shared subgrid
 ([Shared subgrids](../builder/shared-subgrids.md)), drawn over the page as the app draws it, each key
-lit by its page's signal, as page buttons are in the app ([Pressing a widget](../widgets/pressing.md)).
+lit by its page's signal, as page buttons are in the app.
 Each page has a landscape layout and a portrait one for narrow screens, and the keys cover the last
 row in both. A test checks the profile is a valid document and the keys sit on every page.
 
@@ -36,7 +36,7 @@ history recorded, and the history before the start filled in so it's there from 
   missiles fire, each incoming missile lights the lock critical and hits the shields, mostly the rear,
   and once the rear is down the hull takes damage; then the ship is repaired and rearmed.
 
-Its Readouts and Bars have steady numbers on ([Steady numbers](../widgets/steady-numbers.md)). A test checks both
+Its Readouts and Bars have steady numbers on. A test checks both
 flights loop, stay in range and reach the alerts they show.
 
 - **The incoming-missile signal is a number with a critical alert at 1**, not an on/off signal: only a

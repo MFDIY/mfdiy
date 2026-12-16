@@ -54,8 +54,7 @@ function useHistoryTime(): number {
 /**
  * The last `seconds` of a signal's history as points for a `Trace`, ending a column behind now, as
  * the column past its right edge ends now. Moves on with one clock shared by every trace, at most 15
- * times a second, and only while the browser shows it (widgets/history.md); in a `Still` MFD, drawn
- * once.
+ * times a second, and only while the browser shows it; in a `Still` MFD, drawn once.
  */
 export function useTrace(history: SignalHistory | undefined, seconds: number): TracePoints | undefined {
   const time = useHistoryTime();
@@ -65,8 +64,8 @@ export function useTrace(history: SignalHistory | undefined, seconds: number): T
 }
 
 /**
- * A signal's lowest and highest values over the last `seconds`, up to now, for a Bar's recent range
- * (widgets/bar.md). Moves on with the clock every history shares.
+ * A signal's lowest and highest values over the last `seconds`, up to now, for a Bar's recent range.
+ * Moves on with the clock every history shares.
  */
 export function useRecentRange(
   history: SignalHistory | undefined,

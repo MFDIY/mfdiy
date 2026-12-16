@@ -106,7 +106,7 @@ showing a page's colour).
   #66).
 - **Motion isn't**, except the blink's timing
   ([ADR-0010](../../adrs/ADR-0010-make-the-blink-the-only-themable-motion-counted-in-steps-of.md)).
-- **Hover and pressed states aren't**: the MFD is used by touch ([Pressing](../widgets/pressing.md)).
+- **Hover and pressed states aren't**: the MFD is used by touch.
 - **Nothing a player's theme sets reaches the chrome**
   ([ADR-0005](../../adrs/ADR-0005-give-the-brand-the-mfds-token-names-under-variables-of-its.md)).
 

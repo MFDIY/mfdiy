@@ -1,7 +1,7 @@
 # ADR-0016: Let any widget take an action
 
 Date: 2026-12-11
-Knowledge: [Pressing a widget](../knowledge/widgets/pressing.md), [Widget types](../knowledge/widgets/widget-types.md), [The Light](../knowledge/widgets/light.md), [The Label](../knowledge/widgets/label.md)
+Knowledge: none
 
 ## Status
 
@@ -58,7 +58,7 @@ so every pressable widget has them.
 **Disadvantages**
 
 - On a touch screen, nothing shows what can be pressed by pointing at it. _Mitigation:_ a pressable
-  widget shows corners at rest ([Pressing a widget](../knowledge/widgets/pressing.md)).
+  widget shows corners at rest ([Pressing a widget](https://github.com/MFDIY/mfdiy/blob/affc174/docs/knowledge/widgets/pressing.md)).
 - Giving a widget an action mustn't move its contents. _Mitigation:_ every widget keeps a corner box,
   empty without an action.
 - A stateless action has no state to show. _Mitigation:_ a Label is its key, never lit.

@@ -11,7 +11,10 @@ paths:
   where possible, with decision references; nothing else does. No comments on constants, refs, state,
   local functions or internal types, none explaining a small detail, and never one per tweak: put the
   reasoning in the commit message.
-- Cite the record that holds the decision (`ADR-0016`), or for what's agreed on a knowledge page, its
-  path in `docs/knowledge/` (`widgets/bar.md`), once per comment and without the heading, which may be
-  renamed. `npm run check:context` checks both.
+- Say why an obvious change fails in the doc comment of the exported thing it's about, in a sentence
+  ("Never fitted to the values in view, which makes jitter look like wild swings"), and only if a careful
+  reader couldn't work it out (ADR-0050). What must hold across several files is a scoped rule.
+- Cite the record that holds the decision (`ADR-0016`), or in an area that still has knowledge pages, the
+  page's path in `docs/knowledge/` (`themes/values.md`), once per comment and without the heading, which
+  may be renamed. `npm run check:context` checks both.
 - `useEffect` is for synchronising with external systems only; derive values during render.

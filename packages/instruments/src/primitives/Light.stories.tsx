@@ -136,8 +136,8 @@ const tints: { label: string; lit: LightState; name: string; tint: LightTint }[]
 ];
 
 /**
- * Off, a legend shows faintly in the colour its light lights in first: amber for a number that
- * warns, red for one with only critical thresholds (widgets/light.md). Each next to it lit.
+ * Off, a legend shows faintly in the colour its light lights in first: amber for a number that warns,
+ * red for one with only critical thresholds. Each next to it lit.
  */
 export const Tints: Story = {
   tags: ['!autodocs'],

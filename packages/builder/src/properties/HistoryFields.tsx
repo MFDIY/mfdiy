@@ -15,7 +15,7 @@ type HistoryFieldsProps = {
   merge: Merge;
   onBlur: (event: FocusEvent<HTMLElement>) => void;
   onChange: (binding: Binding, merge?: string) => void;
-  /** Shown as a bar's recent range, which has only a window: no Fill, Top or Bottom (widgets/bar.md). */
+  /** Shown as a bar's recent range, which has only a window: no Fill, Top or Bottom. */
   range?: boolean | undefined;
   signal: NumberSignal;
 };
@@ -35,10 +35,9 @@ function withHistory(binding: Binding, history: History | undefined): Binding {
 }
 
 /**
- * A number's history (widgets/history.md): Off, or how far back it goes; under the widget's value,
- * also whether its area is filled and the values at its bottom and top, which start at the signal's
- * range and are only saved once they differ, greyed out while it's off. A bar's recent range has only
- * the window.
+ * A number's history: Off, or how far back it goes; under the widget's value, also whether its area
+ * is filled and the values at its bottom and top, which start at the signal's range and are only
+ * saved once they differ, greyed out while it's off. A bar's recent range has only the window.
  */
 export function HistoryFields({ binding, input, merge, onBlur, onChange, range = false, signal }: HistoryFieldsProps) {
   const history = binding.history;

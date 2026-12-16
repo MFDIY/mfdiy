@@ -13,11 +13,11 @@ export const characters = createVar();
 
 /**
  * The colour at warning of the value, zeros, label, unit and outline: `readout.warning`, or
- * `readout.critical` while it winks (widgets/alerts.md).
+ * `readout.critical` while it winks.
  */
 const alarm = createVar();
 
-/** How much the readout fills at warning: by `warning.fill`, and never while critical winks (widgets/alerts.md). */
+/** How much the readout fills at warning: by `warning.fill`, and never while critical winks. */
 const fillShare = createVar();
 
 const filled = `calc(${fillShare} * 100%)`;
@@ -134,8 +134,8 @@ globalStyle(`${readout}[data-state="warning"] ${surface} .${traceFill}`, {
 globalStyle(`${readout}${critical} ${surface} *`, { color: 'inherit' });
 
 /**
- * A critical readout shows only its history's line, never an area that would dim its red
- * (widgets/history.md); it fades, as a wink can.
+ * A critical readout shows only its history's line, never an area that would dim its red; it fades,
+ * as a wink can.
  */
 globalStyle(`${readout}${critical} ${surface} .${traceFill}`, { opacity: 0 });
 

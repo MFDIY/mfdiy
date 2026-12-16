@@ -1,17 +1,21 @@
 ---
 name: write-knowledge-page
-description: Write or update a knowledge page in `docs/knowledge/`: what the code can't say about a part (agreed behaviour, guards, design, what's on trial or open). Use before changing even a sentence of one. Why: `write-adr`; work to do: `write-issue`; checking pages against code: `detect-drift`.
+description: Update a knowledge page in `docs/knowledge/`, in an area that still has them, or write a design page: what the code can't say (agreed behaviour, guards, design). Use before changing even a sentence of one. Why: `write-adr`; work to do: `write-issue`; checking pages against code: `detect-drift`.
 argument-hint: '[<area>/<topic> | update <page>]'
 ---
 
 # Write a knowledge page
 
-A knowledge page holds what a session needs before changing one part of MFDIY (the Bar, the theme
+A knowledge page holds what a session needs before changing one part of MFDIY (the theme
 contract, the properties panel, the bridge's protocol) and **can't learn from the code**: what was
-agreed, what mustn't be "fixed", and what isn't settled. The code is the only description of how it's
+agreed and what mustn't be "fixed". The code is the only description of how it's
 built. Pages change whenever the agreed behaviour does, in the same pull request. Why a choice was
 made belongs in an ADR (`write-adr`), which the page links to. The split is recorded in ADR-0001,
-ADR-0002 and ADR-0044.
+ADR-0002 and ADR-0050.
+
+**Pages are being retired, one area at a time (ADR-0050).** Update a page that's still there; never add one,
+outside `docs/knowledge/design/`. For an area with no pages, invoke `edit-context` with
+`where "<what's agreed>"`.
 
 ## 1. Where pages live
 
@@ -32,8 +36,9 @@ Only what the code can't say:
   from a source (a record, a code comment, the person); when none gives one, state the guard alone.
 - **Design:** looks, motion, layout and wording that were chosen, which change too often for an ADR.
   The chosen thing, not the value that tunes it (that's in the code).
-- **Status:** what's built but not yet confirmed (On trial), and what's agreed but not built or not
-  decided (Open), each linking its issue when there is one.
+- **Never open work:** what's not built, not decided or waiting to be tried is an issue (`write-issue`).
+  Some pages still have **On trial** and **Open** sections: add nothing to them, and when an item is done
+  or has an issue, take it out.
 
 **Never mechanism**: how the code does it. No walkthrough of files or functions, no order of steps or
 messages, no defaults, limits, timings, flags, folder layouts or lists the code enumerates, and no
@@ -55,22 +60,17 @@ to the code, or turn it into a test or a code comment beside it.
 ```markdown
 ---
 code:
-  - packages/instruments/src/primitives/bar/
-  - packages/instruments/src/widgets/bar/
+  - packages/builder/src/themeEditor/
 decisions:
   - ADR-0012
   - ADR-0013
 ---
 
-# The Bar
+# The theme editor
 
-One paragraph: what it is, what it's for, and where to see it (`Primitives/Bar` in Storybook).
+One paragraph: what it is, what it's for, and where to see it (its stories in Storybook).
 
 ## How it works
-
-## On trial
-
-## Open
 ```
 
 - **`code`**: the folders or files the page describes. Drift checks and path-scoped rules use it, so
@@ -80,12 +80,8 @@ One paragraph: what it is, what it's for, and where to see it (`Primitives/Bar` 
   Everything here is settled: it changes only with a code owner, in a PR that updates this page. Group
   it under `###` headings by sub-topic. Other pages link to these headings, and code cites the page by its path:
   renaming or removing either means fixing every link and citation (`npm run check:context` lists them).
-- **On trial**: built, but not yet confirmed by the maintainer (on a real device, by feel). Say what
-  would confirm it. List only what a source says is waiting; never add a check of your own.
-- **Open**: what isn't decided: questions, and wants agreed but not yet designed. Link an issue when
-  there is one.
 
-Leave out **On trial** or **Open** when empty. Don't add other `##` sections.
+Don't add other `##` sections.
 
 ## 5. Writing
 
@@ -99,7 +95,7 @@ Leave out **On trial** or **Open** when empty. Don't add other `##` sections.
   theme's choice. Name a standard theme's hue only when describing that theme.
 - **Point at the source of truth; don't copy it.** A value belongs on a page only when the value is the
   agreed behaviour ("a new widget is 5 × 3 cells"); otherwise leave it out, or name the token or story
-  a reader would look at (`bar.track.tint`, `Primitives/Bar` → Collapsing). Never list what code
+  a reader would look at (`blink.on`, `Primitives/Blink`). Never list what code
   enumerates (every token, every signal, every message).
 - **The player's words.** Anything a player reads uses the glossary (`docs/knowledge/design/glossary.md`). Plain
   words, short sentences, British spelling, units as the code rules write them (`4 s`, `25%`).

@@ -95,9 +95,9 @@ invoke `write-issue` with `<n>` and give the issue back.
 
 - `CLAUDE.md` is the map. Rules load by themselves as you read files: to see which ones a file
   brings, `node .claude/skills/edit-context/scripts/context.ts match <file>`.
-- The knowledge pages for the area (`docs/knowledge/README.md`) and the ADRs they cite, and what the
-  code's own comments cite: a record (`ADR-0016`), or a page by its path in `docs/knowledge/`
-  (`widgets/bar.md`).
+- The doc comments of what you'll change: they say why an obvious change fails, and cite the records
+  behind it (`ADR-0016`).
+- The area's knowledge pages, if it still has any (`docs/knowledge/README.md`), and the ADRs they cite.
 - The issue, if the task is one: `gh issue view <n>` for the problem and what success looks like, then
   `gh issue view <n> --comments` for ideas for a fix.
 - A task that contradicts a decision is raised before building, not worked around (the
@@ -109,11 +109,11 @@ invoke `write-issue` with `<n>` and give the issue back.
 - [ ] The branch starts at a freshly fetched `<main>`, in a worktree or a fork's branch.
 - [ ] Nobody's uncommitted work was touched.
 - [ ] `npm ci` ran in this checkout, on the Node version in `.tool-versions`.
-- [ ] You've read the pages and records the task touches, and can name them.
+- [ ] You've read the comments, records and pages the task touches, and can name the records.
 
 This skill ends here. Each kind of work after it has a skill of its own, invoked when that work begins:
 
 1. Building: the skill for what you build (a widget, a token, a component, a signal), if there is one.
-2. What's agreed changed: invoke `write-knowledge-page` with `update <page>`.
+2. What's agreed changed: invoke `edit-context` with `where "<it>"`.
 3. Before committing: invoke `verify`.
 4. Committing and opening the pull request: invoke `create-pull-request`.

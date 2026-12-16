@@ -129,13 +129,13 @@ function Blinking({ fade, hold, on, themeName }: BlinkArgs & { themeName: string
 }
 
 /**
- * Critical blinks (widgets/alerts.md): red for `blink.on` of the beat's twelve steps, then fading
- * over `blink.fade` steps into a wink that looks as warning does, in red, and red again at once on
- * the beat, on one clock, so every widget turns red again together. Turning critical shows at once: a
- * wink that would start before a widget has been red as long as a wink lasts is skipped. 0 steps on
- * never lights up; 12 never blinks. Held (Hold alert for, builder/connecting-data.md), a critical
- * alert ends just before the beat after its hold, on its wink. With reduced motion, as in the story
- * tests, critical stays red.
+ * Critical blinks: red for `blink.on` of the beat's twelve steps, then fading over `blink.fade` steps
+ * into a wink that looks as warning does, in red, and red again at once on the beat, on one clock, so
+ * every widget turns red again together. Turning critical shows at once: a wink that would start
+ * before a widget has been red as long as a wink lasts is skipped. 0 steps on never lights up; 12
+ * never blinks. Held (Hold alert for, builder/connecting-data.md), a critical alert ends just before
+ * the beat after its hold, on its wink. With reduced motion, as in the story tests, critical stays
+ * red.
  */
 export const Default: Story = {
   render: (args, context) => <Blinking {...args} themeName={String(context.globals['theme'] ?? '')} />

@@ -17,7 +17,7 @@ export const readoutStates = ['normal', 'warning', 'critical'] as const;
 export type ReadoutState = (typeof readoutStates)[number];
 
 export type ReadoutProps = {
-  /** In a hairline box; without one, only the value and its label show (widgets/readout.md). */
+  /** In a hairline box; without one, only the value and its label show. */
   boxed?: boolean | undefined;
   /**
    * How many characters the value is sized for, e.g. the most its signal can show, so it fills the
@@ -49,8 +49,10 @@ function lengthOf(value: ReadoutNumber | string | null): number {
 /**
  * A labelled value, e.g. speed or aUEC balance. The label and unit share the top line, so the value
  * gets the whole width, and the value sits at the bottom, so a row of readouts lines up; in a wide,
- * low cell the label moves to its left. Digits roll into place on drums; critical blinks
- * (widgets/readout.md).
+ * low cell the label moves to its left. Digits roll into place on drums; critical blinks.
+ *
+ * Critical fills it, as digits in critical's colour on a dark screen are the hardest to read at a
+ * glance.
  */
 export function Readout({
   boxed = false,

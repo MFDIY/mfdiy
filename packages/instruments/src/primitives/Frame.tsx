@@ -7,7 +7,7 @@ type FrameProps<T extends 'button' | 'div'> = BoxProps<T> & {
   /**
    * Lays the frame out a quarter turn round, as tall as its cell is wide, and turns it back
    * anticlockwise to cover the cell, so what reads left to right reads up: a narrow vertical Bar
-   * drawn as a horizontal one (widgets/sizing.md).
+   * drawn as a horizontal one.
    */
   turned?: boolean | undefined;
 };

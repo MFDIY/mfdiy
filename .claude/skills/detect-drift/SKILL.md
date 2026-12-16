@@ -47,8 +47,9 @@ the `.stories.tsx`; for commands, `package.json`'s scripts and the script's own 
 - **Knowledge pages:** How it works matches the code under `code`. A page that describes mechanism
   (files and functions walked through, orders of steps, defaults, limits, lists the code enumerates)
   is drift waiting to happen, even where it's still true: report it as Loose, and cut it with
-  `write-knowledge-page`. On trial items may have been confirmed or dropped since; ask rather than
-  guess. Every ADR in `decisions` links back on its Knowledge line.
+  `write-knowledge-page`. An **On trial** or **Open** item with an issue, or one done since, comes off the
+  page (ADR-0050). Every ADR in `decisions` links back on its Knowledge line.
+- **Doc comments:** a reason an obvious change fails still holds, and no comment names open work.
 - **ADRs:** never edited. Check that the code still follows each Accepted record and its Knowledge
   line points at live pages.
 - **`CLAUDE.md`:** the layout matches the folders and `package.json`'s workspaces, and every command

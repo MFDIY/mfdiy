@@ -5,16 +5,16 @@ import { token } from '../theme/token.js';
 import { LABEL, LABEL_IN_SMALL } from './sizes.js';
 
 /**
- * The theme's radius in pixels, worked out where a widget sets it (`vars: { [radius]: token('radius') }`)
- * and inherited as is: a radius in `cqmin` would otherwise measure whichever container a part sits
- * in, such as a bar's track, and come out a different size on every part of one widget.
+ * The theme's radius in pixels, worked out where a widget sets it (`vars: { [radius]: token('radius')
+ * }`) and inherited as is: a radius in `cqmin` would otherwise measure whichever container a part
+ * sits in, such as a bar's track, and come out a different size on every part of one widget.
  */
 export const radius = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
 
 /**
- * The width of a widget's outline in pixels, set where a widget sets its own (`readout.line.width`,
- * widgets/sizing.md) and inherited by its parts, which leave room for it. A widget also sets it on
- * the corner box around it, so a press's ripple stays inside the outline.
+ * The width of a widget's outline in pixels, set where a widget sets its own (`readout.line.width`)
+ * and inherited by its parts, which leave room for it. A widget also sets it on the corner box around
+ * it, so a press's ripple stays inside the outline.
  */
 export const outline = createVar({ syntax: '<length>', inherits: true, initialValue: '0px' });
 
@@ -38,7 +38,7 @@ const devicePixelVar = createVar();
 
 /**
  * One device pixel in CSS pixels, rounded up to the screen's resolution step (1×, 1.25×, 1.5×, 2×,
- * 2.5×, 3×, 4×), so a length at least this long is never too thin to draw (widgets/sizing.md).
+ * 2.5×, 3×, 4×), so a length at least this long is never too thin to draw.
  */
 export const devicePixel = fallbackVar(devicePixelVar, '1px');
 
@@ -81,7 +81,7 @@ export const cell = createVar();
 /**
  * How many steps of the beat a widget is red while critical blinks, and how many it then takes to
  * fade into the wink: each widget sets them from its own tokens (`readout.blink.on`, …), and the
- * blink's clock reads them from the element (widgets/alerts.md).
+ * blink's clock reads them from the element.
  */
 export const blinkOn = createVar();
 
@@ -90,7 +90,7 @@ export const blinkFade = createVar();
 /**
  * 1 when a theme fills what warns (`warning.fill`), written by `applyTokens`; 0 otherwise. A widget
  * mixes its fill by it at warning only, never while critical winks, so the wink stays unfilled and
- * critical is told from a filled warning by its blink (widgets/alerts.md, ADR-0008).
+ * critical is told from a filled warning by its blink (ADR-0008).
  */
 export const warningFill = createVar();
 
@@ -102,7 +102,7 @@ export const textBloom = createVar();
 
 /**
  * How long a blinking widget's colours take to change, set by the blink's clock from the fade, so a
- * wink cuts or fades as the theme says; unset, a change takes `transition` (widgets/alerts.md).
+ * wink cuts or fades as the theme says; unset, a change takes `transition`.
  */
 export const stateDuration = createVar();
 

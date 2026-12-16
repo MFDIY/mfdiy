@@ -42,7 +42,7 @@ describe('formatNumber', () => {
     expect(en(12345, { digits: 2 })).toMatchObject({ digits: '12345', zeros: '' });
   });
 
-  it('keeps the decimals apart, without the separator (widgets/digits.md)', () => {
+  it('keeps the decimals apart, without the separator', () => {
     expect(en(-2.45, { decimals: 2 })).toEqual({ digits: '2', fraction: '45', sign: '-', value: -2.45, zeros: '' });
     expect(en(10, { decimals: 1 })).toMatchObject({ digits: '10', fraction: '0' });
   });

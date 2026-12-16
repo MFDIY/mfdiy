@@ -64,7 +64,7 @@ Each type is described beside `tokenTypes`. Three choices are worth knowing:
   `blink.on` is how long critical stays lit and `blink.fade` how long it fades into its wink; together
   they never exceed the beat, so whatever a theme or a widget picks still winks in step with every other
   blinking widget. None on never lights up; a whole beat on never blinks. The theme editor keeps the
-  pair within the beat; how the blink looks is the widgets' ([How widgets show alerts](../widgets/alerts.md)).
+  pair within the beat; how the blink looks is the `widgets` rule's.
 
 ### What a theme can't time
 

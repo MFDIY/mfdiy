@@ -9,7 +9,7 @@ import { cellVariables } from './cellVariables.js';
 
 /*
  * The screen widgets are shown on outside a page, in the theme editor (themes/theme-editor.md) and in
- * the stories (widgets/sizing.md): the same everywhere, so a widget looks the same while a theme is
+ * the stories: the same everywhere, so a widget looks the same while a theme is
  * made on a phone or a PC, and in Storybook as in the theme editor. 40 px is about what a cell comes
  * out as on average when a new profile is seeded with roughly square cells, whatever the screen
  * (builder/shapes-and-grids.md): a 16:10 screen of 1024 × 640 px with the default 24 × 16 grid; a

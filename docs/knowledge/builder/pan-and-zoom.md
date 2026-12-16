@@ -78,7 +78,7 @@ Selecting a widget or marking a cell brings it into view above a half-open sheet
 ### Zoomed widgets
 
 Zooming magnifies a widget like any other change of size: its insides follow the page's cell
-([Sizing and fitting](../widgets/sizing.md)).
+([ADR-0018](../../adrs/ADR-0018-size-a-widget-s-insides-in-shares-of-the-page-s-cell.md)).
 
 ## Open
 

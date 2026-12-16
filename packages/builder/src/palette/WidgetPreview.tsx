@@ -14,7 +14,7 @@ const sample: SignalDefinition = {
   unit: '%'
 };
 
-/** A number's first alert level: warning before critical, high before low (widgets/widget-types.md). */
+/** A number's first alert level: warning before critical, high before low. */
 function firstAlert(signal: SignalDefinition): number | undefined {
   if (signal.kind !== 'number') {
     return undefined;

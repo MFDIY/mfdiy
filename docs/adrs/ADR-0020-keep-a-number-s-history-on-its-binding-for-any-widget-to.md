@@ -1,7 +1,7 @@
 # ADR-0020: Keep a number's history on its binding for any widget to draw
 
 Date: 2026-12-11
-Knowledge: [History](../knowledge/widgets/history.md), [The Bar](../knowledge/widgets/bar.md)
+Knowledge: none
 
 ## Status
 

@@ -126,7 +126,7 @@ export type PageEditorProps = Omit<
   onThemesChange?: ((themes: ProfileThemes | undefined) => void) | undefined;
   /** Changes the profile's shared subgrids; without it, none can be added (ADR-0030). */
   onSubgridsChange?: ((subgrids: SharedSubgrid[], merge?: string) => void) | undefined;
-  /** The pages a page button can show (widgets/pressing.md). */
+  /** The pages a page button can show. */
   pages?: readonly PageChoice[] | undefined;
   /**
    * The profile the page belongs to: named with the page and its shape in a label above the canvas,

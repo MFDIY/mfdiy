@@ -35,7 +35,7 @@ a toggletip by its label.
   ([Adding and arranging widgets](arranging-widgets.md)).
 - **A slot's tab** holds everything about one input ([Connecting data and alerts](connecting-data.md)).
 - **Action** `›` is a single field, as a widget takes at most one action
-  ([Pressing a widget](../widgets/pressing.md)), and always optional.
+  ([ADR-0040](../../adrs/ADR-0040-give-a-widget-one-action-and-let-the-bridge-hold-the-game-s.md)), and always optional.
 
 Rows marked `›` open a **side task**, a searchable list of the types, signals or actions that suit,
 which replaces the panel's contents and offers Back ([Panels and sheets](panels-and-sheets.md)).

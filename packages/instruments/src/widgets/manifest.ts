@@ -23,15 +23,15 @@ export type InputSpec = {
   /** Only numbers whose range means something, e.g. for a gauge (builder/connecting-data.md). */
   bounded?: boolean | undefined;
   /**
-   * How the widget shows a number's recent history (widgets/history.md): a line under its value
-   * (`trace`), with Fill, Top and Bottom, or its lowest and highest on a rail beside a bar (`range`).
+   * How the widget shows a number's recent history: a line under its value (`trace`), with Fill, Top
+   * and Bottom, or its lowest and highest on a rail beside a bar (`range`).
    */
   history?: 'range' | 'trace' | undefined;
-  /** The history window a new binding starts with (widgets/history.md); without one, history starts Off. */
+  /** The history window a new binding starts with; without one, history starts Off. */
   historyDefault?: HistoryWindow | undefined;
   /**
    * Bound to a page's "shown" signal when the widget is given a page action with no data yet, so a
-   * page button lights while its page is shown (widgets/pressing.md).
+   * page button lights while its page is shown.
    */
   pageShown?: boolean | undefined;
   required: boolean;
@@ -56,10 +56,7 @@ export type OptionSpec = (
   | { label: string; type: 'boolean'; default: boolean; description?: string }
   | { label: string; type: 'choice'; default: string; choices: readonly OptionChoice[]; description?: string }
 ) & {
-  /**
-   * Offered only while the widget has no action, e.g. a Label's alignment, as a button is centred
-   * (widgets/widget-types.md).
-   */
+  /** Offered only while the widget has no action, e.g. a Label's alignment, as a button is centred. */
   withoutAction?: boolean;
 };
 
@@ -72,22 +69,16 @@ export type OptionValue = string | number | boolean;
  * there for those that mark them, like a gauge's red line (ADR-0029).
  */
 export type ResolvedInput = {
-  /** The number's history to show, with the signal's range where the binding leaves it out (widgets/history.md). */
+  /** The number's history to show, with the signal's range where the binding leaves it out. */
   history?: { fill: boolean; max: number; min: number; seconds: number } | undefined;
   /** The number's recorded history, from the telemetry store. */
   recorded?: SignalHistory | undefined;
   signal: SignalDefinition;
   state: SignalState;
-  /**
-   * Steady numbers' limit, in the signal's unit, for widgets that show the value as a number
-   * (widgets/steady-numbers.md).
-   */
+  /** Steady numbers' limit, in the signal's unit, for widgets that show the value as a number. */
   steadyUpTo?: number | undefined;
   thresholds: Thresholds | undefined;
-  /**
-   * At most this many new numbers a second, for widgets that show the value as a number
-   * (widgets/steady-numbers.md).
-   */
+  /** At most this many new numbers a second, for widgets that show the value as a number. */
   updatesPerSecond?: number | undefined;
   value: SignalValue;
 };
@@ -181,7 +172,7 @@ type OptionValueOf<Spec extends OptionSpec> = Spec extends { choices: readonly {
       ? number
       : string;
 
-/** A widget's option, or its manifest's default when it's unset or not a value it can have (widgets/widget-types.md). */
+/** A widget's option, or its manifest's default when it's unset or not a value it can have. */
 export function readOption<const Spec extends OptionSpec>(
   props: WidgetProps,
   key: string,

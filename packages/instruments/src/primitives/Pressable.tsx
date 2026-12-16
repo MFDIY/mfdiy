@@ -8,7 +8,7 @@ import { pressHandlers } from './pressHandlers.js';
 
 export const pressStatuses = ['idle', 'pending', 'ok', 'failed'] as const;
 
-/** Where the last press stands: waiting for the game, accepted, or refused (widgets/pressing.md). */
+/** Where the last press stands: waiting for the game, accepted, or refused. */
 export type PressStatus = (typeof pressStatuses)[number];
 
 export type PressableProps = {
@@ -38,10 +38,14 @@ const rims = { failed: 'refused', idle: undefined, ok: 'accepted', pending: 'pen
 
 /**
  * Makes any widget pressable: it fires on touch (ADR-0039) and shows, with corners in the corner box
- * around the widget, that it can be pressed (widgets/pressing.md). A tap ripples from the touch
- * point, inside the widget; a rim in the corner box then shows the game's answer. It has no hover or
- * pressed look, since the MFD is used by touch. Widgets without an action keep the same room in a
- * `CornerBox`, so the two line up.
+ * around the widget, that it can be pressed. A tap ripples from the touch point, inside the widget; a
+ * rim in the corner box then shows the game's answer. It has no hover or pressed look, since the MFD
+ * is used by touch. Widgets without an action keep the same room in a `CornerBox`, so the two line
+ * up.
+ *
+ * The corners are never in the accent, which an accepted press uses.
+ *
+ * While its action is unavailable, only the corners go: what the widget shows is still true.
  */
 export function Pressable({
   children,

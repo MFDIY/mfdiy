@@ -16,7 +16,7 @@ export type BundledFontFace = {
   advance: number;
   /**
    * How far its digits' baseline sits above the bottom of a line set solid, as a share of its size,
-   * so smaller decimals sit on the whole digits' baseline (widgets/digits.md); measured in Chromium.
+   * so smaller decimals sit on the whole digits' baseline; measured in Chromium.
    */
   baseline: number;
   /** The family its files register, as CSS takes it. */

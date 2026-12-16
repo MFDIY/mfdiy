@@ -7,7 +7,12 @@ import { pressable } from './Pressable.css.js';
 import { outline } from './shared.css.js';
 import { bloom } from './styleHelpers.js';
 
-/** Bare; in a Light's box when it can be pressed, so it sits among Lights as one more key (widgets/label.md). */
+/**
+ * Bare; in a Light's box when it can be pressed, so it sits among Lights as one more key.
+ *
+ * Not a faint fill, which looks heavier than a lit Light, nor bare text with only the press corners,
+ * which reads as less pressable.
+ */
 export const label = style({
   vars: { [outline]: token('label.key.line.width') },
   border: `${outline} solid transparent`,

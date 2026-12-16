@@ -10,9 +10,9 @@ export type StillProps = {
 
 /**
  * Holds the MFD inside it still, for a picture of one rather than a display, such as the landing
- * page's, or while it's out of view (widgets/widget-types.md): critical widgets stay red without
- * blinking and cut labels don't scroll, as with reduced motion, and histories are drawn once, as they
- * stood when it was stilled. A root taking `stillRoot` doesn't transition either.
+ * page's, or while it's out of view: critical widgets stay red without blinking and cut labels don't
+ * scroll, as with reduced motion, and histories are drawn once, as they stood when it was stilled. A
+ * root taking `stillRoot` doesn't transition either.
  */
 export function Still({ children, held = true }: StillProps) {
   const [at, setAt] = useState(() => (held ? performance.now() : undefined));

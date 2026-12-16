@@ -110,9 +110,8 @@ export class TelemetryStore {
   }
 
   /**
-   * The recent history of a number signal, kept for every number signal from its first value,
-   * whether or not anything shows it, so a trace is full as soon as its page is shown
-   * (widgets/history.md).
+   * The recent history of a number signal, kept for every number signal from its first value, whether
+   * or not anything shows it, so a trace is full as soon as its page is shown.
    */
   getHistory = (id: string): SignalHistory | undefined => this.#histories.get(id);
 

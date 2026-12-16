@@ -1,6 +1,6 @@
 ---
 name: create-widget
-description: Add a widget type to the MFD: the problem it solves, its primitive, tokens, manifest, theme editor section, stories, page. Use when players need a new way to show the game's data. An option on an existing widget: `add-widget-option`; one token: `add-theme-token`; a control: `create-ui-component`.
+description: Add a widget type to the MFD: the problem it solves, its primitive, tokens, manifest, theme editor section, stories. Use when players need a new way to show the game's data. An option on an existing widget: `add-widget-option`; one token: `add-theme-token`; a control: `create-ui-component`.
 argument-hint: '[<Type>]'
 ---
 
@@ -9,14 +9,13 @@ argument-hint: '[<Type>]'
 A widget type shows the game's data in a way clearly better than a plain number. It's two parts: a
 **primitive** that draws, pure, knowing nothing of signals, and a **manifest** that connects it to
 signals and actions. Every other part of MFDIY (the widget library, the properties panel, the canvas,
-the app, the site) reads the manifests, so a new type registers in one place. What a widget is, and
-the contract every type meets, is on [Widget types](../../../docs/knowledge/widgets/widget-types.md);
-the `widgets` and `instruments` rules load with the files.
+the app, the site) reads the manifests, so a new type registers in one place. What
+every type must do is in the `widgets` and `instruments` rules, which load with the files.
 
 ## 1. The problem first
 
-- Start from a problem players have, not a widget: the Open issues on the widget types page (#71 to
-  #75) are where new types come from. Read the issue's success criteria.
+- Start from a problem players have, not a widget: the open issues labelled `area: widgets`
+  (`gh issue list --label "area: widgets"`) are where new types come from. Read the issue's success criteria.
 - Check it can't be an option on a type that exists (`add-widget-option`), and that it needs no touch
   interaction of its own: there's no Button widget, as any widget can take an action (ADR-0016).
 - Its look, motion and layout are a code owner's choice, made from options side by side:
@@ -34,7 +33,7 @@ primitive (`Light.tsx` is the smallest).
 - Exported from `packages/instruments/src/index.ts` with its props type, as the theme editor's
   specimens import it from there.
 - Its looks from `token()` only; pressable parts through `pressHandlers` (the `instruments` rule).
-- It meets the widget types page's "What every widget does": nothing drawn past its border, the
+- It does what every widget does (the `widgets` rule): nothing solid drawn past its border, the
   shared blink while critical, its corner box as wide as its outline.
 - Pure logic (a scale, a layout) in a module of its own with a unit test (`barScale.ts`,
   `barScale.test.ts`).
@@ -76,7 +75,7 @@ another package seems to need code for this type, the manifest is missing someth
 - In the builder: a story of its properties in `packages/builder/src/properties/PropertiesPanel.stories.tsx`,
   and, where swapping to or from it keeps or drops something the others don't, a case in
   `properties/editing.test.ts`.
-- Its preview in the widget library shows it **when it matters**, never idle (the widget types page):
+- Its preview in the widget library shows it **when it matters**, never idle:
   set `previewAlerting` or `previewShrunk` in the manifest if it needs them.
 
 ```sh
@@ -98,11 +97,11 @@ the properties panel's `Picking Type`.
 - The social card shows one of each widget: add it to `site/src/social/showcase.ts` then invoke
   `update-social-card` to retake the picture.
 
-## 7. Its page
+## 7. Its reasons
 
-Invoke `write-knowledge-page` with `widgets/<type>`: what it's for, what's agreed about how
-it looks and behaves, and what's on trial. Add it to "The types built" on the widget types page, and
-to the widgets list in `docs/knowledge/README.md`.
+In the primitive's doc comment, say why the obvious alternatives fail, a sentence each, from what was
+compared. What every widget must now do goes in the `widgets` rule: invoke `edit-context` with
+`where "<it>"`. What's left to do or try is an issue: invoke `write-issue`.
 
 ## Before committing
 
@@ -112,4 +111,4 @@ to the widgets list in `docs/knowledge/README.md`.
       passes.
 - [ ] Its manifest is in `widgetManifests` and exported; no other package has code for this type.
 - [ ] In the Showcase, `AllWidgets`, a properties panel story and the swap tests; every baseline read.
-- [ ] Its words in the glossary; its page written and linked; the social card retaken.
+- [ ] Its words in the glossary; its reasons in its doc comment; the social card retaken.

@@ -15,7 +15,7 @@ without having seen the conversation, so it has to stand on its own.
 The context changes with the code, in this pull request. For each that applies, before the checks:
 
 - **A correction or a new convention:** invoke `edit-context` with `where "<it>"`.
-- **Behaviour a knowledge page describes:** invoke `write-knowledge-page` with `update <page>`.
+- **Behaviour a knowledge page describes**, in an area that still has pages: invoke `write-knowledge-page` with `update <page>`.
 - **A decision that was agreed:** invoke `write-adr` with `new "<decision>"`.
 
 Then invoke `verify`, unless its checks have run since the last change.

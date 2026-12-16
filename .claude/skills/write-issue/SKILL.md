@@ -10,15 +10,15 @@ Every piece of work MFDIY tracks is a GitHub issue, never in another tool
 ([ADR-0015](../../../docs/adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)). Each is a problem one pull
 request can solve, written and marked the same way every time, so anyone can tell from a filter what it is and
 whether it's free to take. Issues hold work to do; what's settled stays in the repository (ADRs, knowledge
-pages, rules).
+rules, comments).
 
 ## 1. New, or a change?
 
 - **Work, so an issue:** a problem with MFDIY as it is: a gap, a bug, unpleasant UX, a missing feature,
   tech debt, something to try or find out, a question that blocks something.
-- **Not an issue:** a decision (`write-adr`), what's agreed about how something works
-  (`write-knowledge-page`), a must for every session (`edit-context`). A knowledge page's **Open** section
-  may list what's undecided, and links the issue when there is one.
+- **Not an issue:** a decision (`write-adr`), a must or a reason the code can't say (`edit-context`).
+- **Only an issue:** open work is never also listed in a page, a rule or a comment, where it outlives the
+  issue (ADR-0050).
 - **Search first:** `gh issue list --state all --search "<words> in:title,body" --json number,title,state`.
   An open issue for it: change that one (section 5), or add a comment to it. A closed one: read why
   before filing again, and link it.
@@ -69,8 +69,8 @@ something on an issue, or when building a filter or a view.
   - `Tech Debt`: something that works but costs us: outdated, slow, flaky or extra.
   - `Investigation`: nobody knows the answer until someone tries or reads something; what they find may
     lead to other issues.
-- **Area**: `area: <folder>`, named after the `docs/knowledge/` folder its pages live in, such as
-  `area: widgets`, or `area: design` for `packages/ui`.
+- **Area**: the part of MFDIY it's about (`gh label list --search area`), such as `area: widgets`, or
+  `area: design` for `packages/ui`.
 
 `accessibility` is a label too, beside any type, as it's what an issue is about, not the kind of work.
 
@@ -132,8 +132,8 @@ gh issue create --title "<title>" --body-file <file> --type Feature --label "are
 node .claude/skills/write-issue/scripts/plan.ts <n> --status Backlog --priority Wishlist --effort Small
 ```
 
-Then link it where the work was noted: the page's **Open** item ("issue #NN"), or the pull request that
-raised it.
+Then link it in the pull request that raised it. Where a knowledge page noted the work, take it off the
+page.
 
 ## 5. Change it
 
@@ -157,4 +157,4 @@ Change an issue when what it says stops being so; a mark nobody trusts is worse 
 - [ ] A type, an area label, a status, a priority and an effort, and what it waits on.
 - [ ] One pull request can finish it, or it's `Large`.
 - [ ] Nothing private in it.
-- [ ] The place it was noted links it.
+- [ ] The pull request that raised it links it, and no page still lists it.

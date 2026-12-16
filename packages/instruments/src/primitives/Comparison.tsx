@@ -22,10 +22,10 @@ type ComparisonProps = {
 };
 
 /**
- * Stories only: the page's cell in the instruments' Storybook, in pixels: the reference screen's, as in
- * the theme editor (`REFERENCE_CELL`, widgets/sizing.md). Set on every story by `storyCell`; a story
- * that draws a page of its own measures its own. Stories that lay out their own theme take its
- * lengths on the reference screen too (`referenceTheme`).
+ * Stories only: the page's cell in the instruments' Storybook, in pixels: the reference screen's, as
+ * in the theme editor (`REFERENCE_CELL`). Set on every story by `storyCell`; a story that draws a
+ * page of its own measures its own. Stories that lay out their own theme take its lengths on the
+ * reference screen too (`referenceTheme`).
  */
 export const STORY_CELL = REFERENCE_CELL;
 
@@ -34,7 +34,8 @@ export const inCells = (count: number) => `calc(${count * STORY_CELL}px - ${toke
 
 /**
  * Stories only: a table of widgets on an MFD in the theme picked in the toolbar, one row per look
- * being compared, each widget in a grid area of `size` cells of the story's page (`STORY_CELL`), as on a page.
+ * being compared, each widget in a grid area of `size` cells of the story's page (`STORY_CELL`), as
+ * on a page.
  */
 export function Comparison({ columns, rows, size = { columns: 5, rows: 3 }, themeName, tokens }: ComparisonProps) {
   const theme = findStorybookTheme(themeName);

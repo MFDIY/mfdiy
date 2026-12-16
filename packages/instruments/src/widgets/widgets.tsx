@@ -90,9 +90,8 @@ function inputLabel(props: WidgetProps, input: string, fallback: string): string
 }
 
 /**
- * Any widget with an action can be pressed; every widget keeps the room for its corners
- * (widgets/pressing.md). Pressable, it's named by the label it shows, which a Light's legend can't do
- * by itself.
+ * Any widget with an action can be pressed; every widget keeps the room for its corners. Pressable,
+ * it's named by the label it shows, which a Light's legend can't do by itself.
  */
 function pressable(props: WidgetProps, label: string, content: ReactElement): ReactElement {
   const { action } = props;
@@ -201,7 +200,7 @@ function BarWidget(props: WidgetProps) {
   );
 }
 
-/** The input's history as a widget's surface, when its binding shows one and it's recorded (widgets/history.md). */
+/** The input's history as a widget's surface, when its binding shows one and it's recorded. */
 function historyOf(input: ResolvedInput | undefined): ReactElement | undefined {
   return input?.history && input.recorded ? (
     <HistoryTrace

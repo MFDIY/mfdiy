@@ -1,6 +1,6 @@
 ---
 name: edit-context
-description: Decide where project context goes and write it: rules, `CLAUDE.md`, budgets, the context check. Use before editing either, after Claude got something wrong, or to ask "where does this go?". Decisions: `write-adr`; work: `write-issue`; how a part works: `write-knowledge-page`; skills: `write-skill`.
+description: Decide where project context goes and write it: rules, `CLAUDE.md`, budgets, the context check. Use before editing either, after Claude got something wrong, or for "where does this go?". Decisions: `write-adr`; work: `write-issue`; a page that's left: `write-knowledge-page`; skills: `write-skill`.
 argument-hint: '[where "<convention or correction>" | rule <topic> | budget]'
 ---
 
@@ -23,7 +23,8 @@ Ask these in order and stop at the first yes.
 | Must it stay private (launch dates, marketing, competitors, a person)?              | Personal memory, never the repository (it's public)  |
 | Is it architecture, or a choice a newcomer wouldn't expect, with a why?             | An ADR: `write-adr`                                  |
 | Is it how the code does something (files, steps, defaults, limits)?                 | The code: a test or a comment beside it, never prose |
-| Is it agreed behaviour, a guard, a design choice or a status the code can't say?    | A knowledge page: `write-knowledge-page`             |
+| Is it why an obvious change to one thing fails?                                     | That thing's doc comment (the `code` rule)           |
+| Is it a word players read, or a design convention?                                  | `docs/knowledge/design/`: `write-knowledge-page`     |
 | Is it work to do, waiting on someone, or not yet decided?                           | A GitHub issue (`write-issue`)                       |
 | Is it a repeatable procedure with steps, commands or a script?                      | A skill: `write-skill`                               |
 | Is it a must or never that applies whenever certain files are touched?              | A rule scoped to those paths                         |
@@ -32,8 +33,8 @@ Ask these in order and stop at the first yes.
 
 - **One home per fact.** Elsewhere, link to it. A rule may name the knowledge page, ADR, constant or
   story that holds the detail; it never copies it.
-- **No status anywhere but issues and knowledge pages.** What was built when, and by which pull
-  request, is in git. `CLAUDE.md` and rules never say "built", "done" or "on trial".
+- **No status anywhere but issues.** What was built when, and by which pull request, is in git. `CLAUDE.md` and rules never say "built", "done" or "on trial".
+- **Knowledge pages are being retired** (ADR-0050): keep the ones left true, and add none.
 - **A test, lint rule or type beats a sentence.** If code can enforce it, enforce it there and let the
   rule point at the check (as `tokenGraph.test.ts` does for tokens), or drop the rule.
 
@@ -103,8 +104,7 @@ wrong layer, not to trim words.
 `skillListingBudgetFraction` of the context window (`.claude/settings.json`). Over the cap, the skills
 used least lose their descriptions, and a newcomer has used none. So the repository's skills take at
 most a quarter of the cap on a 1M-token window, the smallest MFDIY supports (the session hooks warn on
-smaller); the rest is for Claude Code's skills and each contributor's. A session pays only for what it lists. Over it, a code owner
-raises the fraction.
+smaller); the rest is for Claude Code's skills and each contributor's. Over it, a code owner raises the fraction.
 
 `npm run check:context` checks the budgets and everything else mechanical (links and the
 headings they name, paths in backticks, globs, citations, skills cited by section, the ADR index; the script's header lists them), and runs on every
