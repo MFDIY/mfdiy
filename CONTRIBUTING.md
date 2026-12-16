@@ -39,6 +39,7 @@ issue.
    ```
 
 2. Use the Node version in [`.tool-versions`](.tool-versions), then `npm ci`.
+   The story tests also need a browser, once: `npx playwright install chromium`.
 3. `npm run dev` runs the bridge on simulated telemetry and the app on http://localhost:4000. The rest
    of the commands are in [`CLAUDE.md`](CLAUDE.md#commands).
 

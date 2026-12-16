@@ -34,7 +34,8 @@
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { basename, dirname, join, matchesGlob, normalize, relative, resolve } from 'node:path';
+import { relative as relativeHere, resolve, sep } from 'node:path';
+import { basename, dirname, join, matchesGlob, normalize, relative } from 'node:path/posix';
 
 const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
 const rulesDir = join(root, '.claude', 'rules');
@@ -59,10 +60,13 @@ const fail = (message: string): never => {
   process.exit(1);
 };
 
+/** A path from Node with forward slashes, as git and the context write them: on Windows, Node gives backslashes. */
+const slashed = (path: string) => path.replaceAll(sep, '/');
+
 const listFiles = (dir: string): string[] =>
   existsSync(dir)
     ? readdirSync(dir, { recursive: true, encoding: 'utf8' })
-        .map(name => join(dir, name))
+        .map(name => join(dir, slashed(name)))
         .filter(path => statSync(path).isFile() && path.endsWith('.md'))
         .sort()
     : [];
@@ -184,7 +188,7 @@ const match = (files: string[]) => {
   if (files.length === 0) fail('name at least one file');
   const rules = readRules();
   for (const file of files) {
-    const path = relative(root, resolve(process.cwd(), file));
+    const path = slashed(relativeHere(root, resolve(file)));
     const loaded = rules.filter(rule => rule.paths.some(glob => matchesGlob(path, glob)));
     console.log(`${path}\n${loaded.map(rule => `  ${rule.file}`).join('\n') || '  (no scoped rules)'}`);
   }
