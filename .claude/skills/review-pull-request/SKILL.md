@@ -28,6 +28,7 @@ The session gathers, reads and reports. A code owner decides.
 
 ```sh
 node .claude/skills/review-pull-request/scripts/review-facts.ts <n>
+gh pr view <n>
 gh pr view <n> --comments
 ```
 

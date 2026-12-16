@@ -13,7 +13,7 @@ import { mfdiy } from '@mfdiy/ui';
 import { describe, expect, it } from 'vitest';
 
 import { contrast, distance } from './scales.js';
-import { amberCrt, cherenkov, kittyCat, paper, phosphorCrt, safelight, shownTheme, themeOptions } from './themes.js';
+import { shownTheme, themeOptions } from './themes.js';
 
 /**
  * Neighbouring steps closer than this read as the same colour, and the scale stops being useful
@@ -21,17 +21,12 @@ import { amberCrt, cherenkov, kittyCat, paper, phosphorCrt, safelight, shownThem
  */
 const MINIMUM_STEP_GAP = 0.04;
 
-const themes = {
-  mfdiy,
-  Cherenkov: cherenkov,
-  'Phosphor CRT': phosphorCrt.tokens,
-  'Amber CRT': amberCrt.tokens,
-  Paper: paper.tokens,
-  Safelight: safelight.tokens,
-  'Kitty Cat': kittyCat.tokens
-} as Record<string, Partial<Record<TokenName, string>>>;
+type Values = Partial<Record<TokenName, string>>;
 
-describe.each(Object.entries(themes))('%s', (_, values) => {
+/** Every standard theme, from the list players choose from, so a new one can't skip the checks. */
+const standardThemes = themeOptions.map(({ theme }): [name: string, values: Values] => [theme.name, theme.tokens]);
+
+describe.each<[name: string, values: Values]>([['mfdiy', mfdiy], ...standardThemes])('%s', (_, values) => {
   it('has only valid values', () => {
     for (const [name, value] of Object.entries(values)) {
       expect(isValidTokenValue(name as TokenName, value ?? ''), name).toBe(true);
@@ -96,9 +91,7 @@ const apart: [TokenName, TokenName, Apart][] = [
   ['status.warning', 'status.critical', 'blink']
 ];
 
-const { mfdiy: _brand, ...checkedThemes } = themes;
-
-describe.each(Object.entries(checkedThemes))('%s on an MFD', (_, values) => {
+describe.each(standardThemes)('%s on an MFD', (_, values) => {
   const value = (name: TokenName) => resolveToken(name, values) ?? '';
   const told: Record<Apart, boolean> = {
     blink: Number(value('blink.on')) < 12,

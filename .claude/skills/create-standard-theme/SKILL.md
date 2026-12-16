@@ -44,10 +44,7 @@ export const <camelName>: Theme = { schema: THEME_SCHEMA_VERSION, name: '<Theme 
 - Add `{ id: '<kebab-id>', theme: <camelName> }` to `themeOptions` in the same file. Its place is the
   order players see. The `id` is saved in profiles, so it never changes once shipped.
 - Everything else follows from `themeOptions`: the pickers, the Themes tab, Storybook's theme toolbar,
-  the site.
-- Add it by hand to the `themes` map in `packages/instruments/src/theme/themes.test.ts`, with its
-  import: only themes in that map get the contrast and distinctness checks, and nothing fails if it's
-  missing.
+  the site, and the checks in `themes.test.ts`.
 
 ## 4. Check it
 
@@ -77,6 +74,6 @@ npm run test:stories:changed
 
 - [ ] A code owner chose the name and the look.
 - [ ] Every primitive set, every colour a palette step; no other theme spread in.
-- [ ] In `themeOptions` with a lasting `id`, and in `themes.test.ts`'s `themes` map; its tests pass.
+- [ ] In `themeOptions` with a lasting `id`; `themes.test.ts` passes.
 - [ ] Changed baselines read and listed in the commit.
 - [ ] `standard-themes.md` lists it.
