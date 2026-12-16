@@ -308,6 +308,45 @@ export const SearchFindsWidgets: Story = {
   }
 };
 
+/** Ctrl/⌘+F starts a search of the library without the mouse (builder/panels-and-sheets.md). */
+export const SearchFromTheKeyboard: Story = {
+  tags: ['!dev'],
+  play: async ({ canvasElement, userEvent }) => {
+    await gridOf(canvasElement);
+    blurActive();
+    await userEvent.keyboard(shortcut('f'));
+    await expect(screen.getByRole('combobox')).toHaveFocus();
+    await userEvent.keyboard('rea');
+    await expect(screen.getAllByRole('option')).toHaveLength(1);
+    await waitFor(() => expect(screen.getByRole('option', { name: /^Readout/ })).toHaveAttribute('data-highlighted'));
+  }
+};
+
+/** In a text field, Ctrl/⌘+F stays the browser's, and the field keeps the focus. */
+export const SearchShortcutInAField: Story = {
+  tags: ['!dev', '!visual'],
+  args: { page: pageWithBar, selectedId: 'fuel' },
+  play: async ({ canvasElement, userEvent }) => {
+    await gridOf(canvasElement);
+    const field = screen.getByRole('textbox', { name: 'Label' });
+
+    await userEvent.click(field);
+    await userEvent.keyboard(shortcut('f'));
+    await expect(field).toHaveFocus();
+  }
+};
+
+/** The library isn't beside the canvas on a phone, so Ctrl/⌘+F stays the browser's there. */
+export const PhoneSearchShortcut: Story = {
+  tags: ['!dev', '!visual'],
+  args: { phone: true },
+  play: async ({ userEvent }) => {
+    blurActive();
+    await userEvent.keyboard(shortcut('f'));
+    await expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+  }
+};
+
 /**
  * Clicking the white space around the page lets go of the selected widget, as anywhere else
  * (builder/pan-and-zoom.md).

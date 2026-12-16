@@ -16,6 +16,8 @@ How the profile editor fits the widget library and the properties panel around t
 ### Wide screens: sidebars
 
 - The **widget library** is on the left, **always visible**: widget types to add, searchable.
+  **Ctrl/⌘+F** focuses its search, instead of the browser's find; in a text field, a dialog, a menu or a
+  list it stays the browser's, as it does with sheets.
 - The **properties panel** is on the right, always there, so the canvas doesn't change size with the selection.
 - The **canvas** fills the rest, edge to edge, with the page fitted inside it
   ([Panning and zooming](pan-and-zoom.md)).
@@ -74,6 +76,4 @@ with a backdrop.
 
 - With touch only, a widget can't be dragged from the library: issue
   [#78](https://github.com/MFDIY/mfdiy/issues/78).
-- The library's search can't be reached from the keyboard: issue
-  [#79](https://github.com/MFDIY/mfdiy/issues/79).
 - Sidebars can't be made narrower or wider: issue [#80](https://github.com/MFDIY/mfdiy/issues/80).
