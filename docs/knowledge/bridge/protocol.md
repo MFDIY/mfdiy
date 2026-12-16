@@ -58,6 +58,3 @@ and picks up where it was.
 
 - A gaming PC with more than 16 network addresses would never connect, as the app refuses what the
   bridge sends first (issue [#90](https://github.com/MFDIY/mfdiy/issues/90)).
-- A device that can't read what the bridge sends first stays on "Connecting", with nothing saying why
-  (issue [#163](https://github.com/MFDIY/mfdiy/issues/163)).
-- An MFD that has lost the bridge doesn't show that its values are old (issue [#164](https://github.com/MFDIY/mfdiy/issues/164)).

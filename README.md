@@ -40,7 +40,7 @@ The bridge currently runs a **simulator** that generates plausible telemetry; co
 
 ## Status
 
-What's next is in the [issues](https://github.com/MFDIY/mfdiy/issues), and what must be finished for the first release is in the [milestones](https://github.com/MFDIY/mfdiy/milestones). The bridge runs on simulated telemetry until the game's telemetry feed returns.
+What's next is in the [milestones](https://github.com/MFDIY/mfdiy/milestones). The bridge runs on simulated telemetry until the game's telemetry feed returns.
 
 ## Contributing
 
