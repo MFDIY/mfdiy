@@ -69,9 +69,10 @@ npm run typecheck -w @mfdiy/schema -w @mfdiy/bridge -w @mfdiy/app
 npm test -w @mfdiy/schema -w @mfdiy/bridge -w @mfdiy/app
 ```
 
-**No test covers the hub**, or that the bridge and the app agree. Add a unit test beside the code you
-change where it's logic (`DocumentStore.test.ts` drives the store with a fake connection), and see it
-work end to end on a bridge of your own, on a spare port with a scratch data folder, as 8420 may be
+`apps/bridge/src/hub.test.ts` drives the hub with fake devices and a fake game: give a new message or
+guard a test there, and see it fail with the change taken out. `DocumentStore.test.ts` drives the app's
+store with a fake connection. **No test covers that the bridge and the app agree**, so also see it work
+end to end on a bridge of your own, on a spare port with a scratch data folder, as 8420 may be
 someone's `npm run dev`:
 
 ```sh
@@ -95,5 +96,6 @@ versions are handled), and `security.md` if a guard changes (`write-knowledge-pa
       misread it.
 - [ ] The hub has a `case` for a new request; the stores handle a new message.
 - [ ] The origin check, rate limit and revisions untouched, or the change agreed.
+- [ ] A test in `hub.test.ts` fails without the change to the hub.
 - [ ] Typecheck and tests pass in the schema, the bridge and the app; seen working end to end.
 - [ ] The protocol page says what's agreed.
