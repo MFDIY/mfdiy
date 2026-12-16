@@ -39,14 +39,16 @@ files would lose its home. Scoped rules are that home.
 Approach 2. What the code can't say goes where the change it guards against would be made:
 
 - **Why an obvious change fails:** a sentence in the doc comment of the exported thing it's about.
-- **What must hold across several files:** a rule scoped to them.
+- **What must hold across several files:** a rule scoped to them, with its reasons and what was ruled out. It
+  has no limit on length, as only a session that opens those files loads it.
 - **A decision with alternatives weighed:** a record, as before.
 - **Work to do, waiting or undecided:** an issue, and nowhere else.
 - **What the code does:** the code, its stories and its tests.
 
 The widgets' pages go first. Each other area follows in a pull request of its own, once the widgets have
 shown that nothing needed is lost; until then its pages stand, within ADR-0044's limits and with no new
-open work. This refines what ADR-0001 and ADR-0002 say about knowledge pages; their other parts stand.
+open work. This refines what ADR-0001 says about knowledge pages and short rules, and what ADR-0002 says
+about pages; their other parts stand.
 
 **Exceptions:**
 
@@ -67,8 +69,11 @@ open work. This refines what ADR-0001 and ADR-0002 say about knowledge pages; th
 
 - No page tells the whole story of one widget. _Mitigation:_ its stories show every state, and its doc
   comments say why.
-- Doc comments and rules grow, and can turn into pages themselves. _Mitigation:_ a comment holds only
-  what a careful reader of the code couldn't work out, and the context check warns about a long rule.
+- Rules grow, and a session that opens one file loads all of its rules. _Mitigation:_ a part that's only
+  about some of the files becomes a rule of its own, scoped to those.
+- A scoped rule loads only when Claude Code's Read tool opens a file, not when a shell prints it.
+  _Mitigation:_ the workflow rule, which every session loads, says to open a file that way before changing
+  it.
 - Behaviour that was agreed is harder to tell from what's incidental. _Mitigation:_ a rule or a test says
   what must hold; anything else is open to change, with a code owner where it's a look.
 - For a while some areas have pages and others don't. _Mitigation:_ `docs/knowledge/README.md` lists the

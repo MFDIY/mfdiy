@@ -61,9 +61,10 @@ paths:
 - **Scope it.** Leave out `paths` only when the rule matters for a task that touches no code at all
   (writing a decision, answering a question). Globs are relative to the repository root; prefer folders
   (`packages/ui/**`) and file kinds (`**/*.css.ts`) over single files, which get renamed.
-- **Short statements.** A bullet per rule, starting with the verb: "Use", "Never", "Keep". Add the why
-  in one clause when it isn't obvious, because a rule with a reason is followed in cases it didn't
-  foresee. No paragraphs, no examples longer than a line; a long example is a skill.
+- **Say it in full.** A bullet per rule, starting with the verb: "Use", "Never", "Keep". Then why, what was
+  ruled out and why that fails, and the file to copy, as a rule with its reasons is followed in cases it
+  didn't foresee. A scoped rule has no limit on length, as only the sessions that need it load it: never cut
+  a reason to make it shorter. Steps to carry out are a skill.
 - **Checks that can pass.** A rule that waits on a check (a review, a status, a command's output) must
   hold in every case it covers, the code owner's own pull requests included: GitHub doesn't let
   anyone approve their own pull request.
@@ -75,7 +76,8 @@ paths:
   looks), name the role, "a code owner" (`.github/CODEOWNERS`), never a person. No names, emails or
   personal paths.
 - **Players' words** for anything a player reads, per the glossary (`docs/knowledge/design/glossary.md`), in British English.
-- **Group by heading** only when a rule file holds clearly separate parts; most need none.
+- **Group by heading** once a rule file holds separate parts. A part that's only about some of the files is a
+  rule of its own, scoped to those.
 
 ## 3. `CLAUDE.md`
 
@@ -90,7 +92,6 @@ area's rule or skill.
 | -------------------------------------------------------------- | ------------------------ |
 | `CLAUDE.md`                                                    | under 5 KB               |
 | Loaded in every session: `CLAUDE.md` and rules with no `paths` | under 10 KB              |
-| One scoped rule                                                | about 3 KB at most       |
 | A skill's `SKILL.md`                                           | about 10 KB at most      |
 | A skill's description                                          | about 300 characters     |
 | Every skill's name and description together                    | a quarter of the listing |
@@ -120,8 +121,8 @@ node .claude/skills/edit-context/scripts/context.ts match <file>…   # the rule
 node .claude/skills/edit-context/scripts/context.ts unmatched       # globs in rules that match no tracked file
 ```
 
-Over budget means something is in the wrong layer: move detail to a page or skill, scope a rule more
-tightly, or merge two rules that say the same thing. Don't trim words until the meaning goes.
+Over budget means something is in the wrong layer: move detail to a scoped rule or a skill's reference, or
+merge two rules that say the same thing. Don't trim words until the meaning goes.
 
 What the check can't see (a renamed export, a claim the code no longer bears out) is the
 `detect-drift` skill's job.
