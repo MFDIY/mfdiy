@@ -1,7 +1,8 @@
 /**
  * Claude Code's SessionStart hook (`.claude/settings.json`). Prints notes for the session, if any:
  * the wrong Node version, dependencies missing (installed with `npm ci`) or out of date with the
- * lockfile, and how far the checkout is behind the main branch (ADR-0003). Always exits 0.
+ * lockfile, a fork without the `upstream` remote, and how far the checkout is behind the main branch
+ * (ADR-0003). Always exits 0.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -60,6 +61,19 @@ const checkDependencies = () => {
   }
 };
 
+const repositoryOf = url => /github\.com[:/]([^/]+\/[^/]+?)(\.git)?$/i.exec(url)?.[1].toLowerCase();
+
+const checkUpstream = () => {
+  if (git('remote').split('\n').includes('upstream')) return;
+  const original = readJson(join(root, 'package.json')).repository.url.replace(/^git\+/, '');
+  const origin = repositoryOf(git('remote', 'get-url', 'origin'));
+  if (!origin || origin === repositoryOf(original)) return;
+  notes.push(
+    `\`origin\` (${origin}) is a fork, and there's no \`upstream\` remote, so the skills and their scripts would ` +
+      `take the fork for the original. Before starting work: \`git remote add upstream ${original}\`.`
+  );
+};
+
 const checkBehind = () => {
   const remote = git('remote').split('\n').includes('upstream') ? 'upstream' : 'origin';
   git('fetch', '--quiet', remote, 'main');
@@ -82,6 +96,7 @@ const attempt = (check, what) => {
 };
 
 attempt(() => checkNode() && checkDependencies(), 'Node and the dependencies');
+attempt(checkUpstream, 'whether this is a fork');
 attempt(checkBehind, 'how far behind main this checkout is');
 
 if (notes.length > 0) console.log(`MFDIY session checks:\n${notes.map(note => `- ${note}`).join('\n')}`);

@@ -79,6 +79,7 @@ const meta = {
     emptyText: { control: { type: 'text' } },
     focusSearch: { control: { type: 'boolean' } },
     groups: { control: false },
+    handleRef: { control: false },
     label: { control: { type: 'text' } },
     placeholder: { control: { type: 'text' } },
     query: { control: { type: 'text' } }

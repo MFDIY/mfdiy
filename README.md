@@ -20,7 +20,7 @@ Game (local gRPC telemetry) ──▶ MFDIY bridge (your PC) ──WebSocket─�
 
 ## Development
 
-Requires Node 24.
+Requires Git and Node 24. To contribute, you need a little more: see [Set up](CONTRIBUTING.md#set-up).
 
 ```sh
 npm ci

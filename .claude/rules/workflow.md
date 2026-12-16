@@ -1,8 +1,8 @@
 # Workflow
 
-- Before starting work, run `git fetch origin` and branch from the fresh `origin/main`, in a worktree or
-  a fork (ADR-0003, the `start-work` skill). Rebase a branch made from a stale base before building
-  further.
+- Before starting work, fetch and branch from the fresh `origin/main` (`upstream/main` in a fork), in a
+  worktree or a fork (ADR-0003, the `start-work` skill). Rebase a branch made from a stale base before
+  building further.
 - Every change lands through a pull request (the `create-pull-request` skill), merged with a merge
   commit. Never push to `main` or force-push. It normally closes an issue (`Closes #NN`): remind the
   person when one doesn't.

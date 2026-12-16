@@ -1,5 +1,5 @@
 import { Autocomplete } from '@base-ui/react/autocomplete';
-import { useEffect, useRef, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useImperativeHandle, useRef, type PointerEvent, type ReactNode, type Ref } from 'react';
 
 import { designSystem } from '../../styles/design-system.js';
 import { Box } from '../Box/Box.js';
@@ -26,6 +26,11 @@ export type SearchListGroup = {
   label?: string | undefined;
 };
 
+export type SearchListHandle = {
+  /** Focuses the search field and selects what's in it, so typing starts a new search. */
+  focusSearch: () => void;
+};
+
 export type SearchListProps = {
   /** A way back, e.g. after choosing an item that opened more: a button in the search field, named after where it goes. */
   back?: { label: string; onBack: () => void } | undefined;
@@ -37,6 +42,8 @@ export type SearchListProps = {
   focusSearch?: boolean | undefined;
   /** What to list: already searched, as the list never filters on its own. */
   groups: readonly SearchListGroup[];
+  /** Lets the owner focus the search later, e.g. from a shortcut. */
+  handleRef?: Ref<SearchListHandle> | undefined;
   /** Names the search field and the list for assistive technology. */
   label: string;
   /** The item under the pointer or picked with the arrow keys, or null. */
@@ -88,6 +95,7 @@ export function SearchList({
   emptyText,
   focusSearch = false,
   groups,
+  handleRef,
   label,
   onHighlight,
   onItemPointerDown,
@@ -104,6 +112,14 @@ export function SearchList({
       inputRef.current?.focus();
     }
   }, [focusSearch]);
+
+  useImperativeHandle(handleRef, () => ({
+    focusSearch: () => {
+      inputRef.current?.focus();
+      inputRef.current?.select();
+    }
+  }));
+
   const items: Group[] = groups.map((group, index) => ({ value: group.label ?? `${index}`, items: [...group.items] }));
 
   return (

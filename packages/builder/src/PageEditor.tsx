@@ -38,6 +38,7 @@ import {
   usePanelForm,
   useToast,
   type PanelSide,
+  type SearchListHandle,
   type SearchListProps
 } from '@mfdiy/ui/components';
 import {
@@ -707,6 +708,7 @@ export function PageEditor({
               draggable={!marked}
               onItemPointerDown={handleItemPointerDown}
               onSelect={handleLibrarySelect}
+              still={still}
             />
           ),
           title: 'Add a widget'
@@ -827,14 +829,44 @@ function editSubgrid(
   };
 }
 
-/** The library's list; rows only drag out of a sidebar, never a sheet (builder/panels-and-sheets.md). */
-function LibraryList({ draggable, onItemPointerDown, ...restProps }: SearchListProps) {
+/**
+ * The library's list. Only in a sidebar, never a sheet, do rows drag out and does Ctrl/⌘+F focus the
+ * search (builder/panels-and-sheets.md).
+ */
+function LibraryList({ draggable, onItemPointerDown, still, ...restProps }: SearchListProps & { still: boolean }) {
   const sidebar = usePanelForm() === 'sidebars';
+  const listRef = useRef<SearchListHandle>(null);
+
+  const handleKey = useEffectEvent((event: KeyboardEvent) => {
+    const target = event.target instanceof Element ? event.target : null;
+
+    if (
+      event.defaultPrevented ||
+      !isModifierShortcut(event, 'f') ||
+      target?.closest('input, textarea, select, [contenteditable], [role="dialog"], [role="menu"], [role="listbox"]')
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    listRef.current?.focusSearch();
+  });
+
+  useEffect(() => {
+    if (!sidebar || still) {
+      return undefined;
+    }
+
+    window.addEventListener('keydown', handleKey);
+
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [sidebar, still]);
 
   return (
     <SearchList
       {...restProps}
       draggable={sidebar && draggable}
+      handleRef={listRef}
       onItemPointerDown={sidebar ? onItemPointerDown : undefined}
     />
   );

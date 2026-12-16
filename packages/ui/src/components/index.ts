@@ -108,6 +108,7 @@ export { Sheet, SheetPeekSpace, stops as sheetStops, type SheetProps } from './S
 export {
   SearchList,
   type SearchListGroup,
+  type SearchListHandle,
   type SearchListItem,
   type SearchListProps
 } from './SearchList/SearchList.js';
