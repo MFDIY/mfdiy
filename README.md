@@ -23,9 +23,11 @@ Game (local gRPC telemetry) ──▶ MFDIY bridge (your PC) ──WebSocket─�
 Requires Node 24.
 
 ```sh
-npm install
-npm run dev     # bridge simulator + app on http://localhost:4000 (open /display)
+npm ci
+npm run dev     # the bridge on simulated telemetry, and the app
 ```
+
+Then open http://localhost:4000 and choose **Open** on the Demo profile to see its MFD.
 
 To try it on a phone or tablet, build the app and let the bridge serve it on your network:
 
@@ -42,7 +44,7 @@ What's next is in the [issues](https://github.com/MFDIY/mfdiy/issues), and what 
 
 ## Contributing
 
-Contributions are welcome, with or without [Claude Code](https://claude.com/claude-code): the repository carries the context a session needs. Pick an [issue](https://github.com/MFDIY/mfdiy/issues), then read [`CONTRIBUTING.md`](CONTRIBUTING.md) for setting up, making a change and proposing a design.
+**Code contributions aren't open yet.** They open once the [Open for contributions](https://github.com/MFDIY/mfdiy/milestone/2) milestone is finished. [`CONTRIBUTING.md`](CONTRIBUTING.md) says what you can do until then, and how contributing will work.
 
 ## Disclaimer
 
