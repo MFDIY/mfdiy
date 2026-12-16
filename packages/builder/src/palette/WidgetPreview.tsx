@@ -84,10 +84,7 @@ export function WidgetPreview({ documentTokens, label, manifest, pageTokens, sig
     <manifest.Component
       action={undefined}
       inputs={Object.fromEntries(inputs)}
-      options={{
-        ...Object.fromEntries(Object.entries(manifest.options).map(([name, spec]) => [name, spec.default])),
-        label: label ?? manifest.label
-      }}
+      options={{ label: label ?? manifest.label }}
     />
   );
 

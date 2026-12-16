@@ -133,6 +133,7 @@ export type WidgetAction = {
 
 export type WidgetProps = {
   inputs: Partial<Record<string, ResolvedInput>>;
+  /** Only what the player set: `readOption` gives the rest their defaults. */
   options: Record<string, OptionValue>;
   action: WidgetAction | undefined;
 };
