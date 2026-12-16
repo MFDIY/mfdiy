@@ -98,8 +98,9 @@ give the issue back (`write-issue`, section 5).
 - The knowledge pages for the area (`docs/knowledge/README.md`) and the ADRs they cite, and what the
   code's own comments cite: a record (`ADR-0016`), or a page by its path in `docs/knowledge/`
   (`widgets/bar.md`).
-- The issue, if the task is one (`gh issue view <n> --comments`): the problem, what success looks
-  like, and ideas for a fix in its comments.
+- The issue, if the task is one: `gh issue view <n>` for the problem and what success looks like, then
+  `gh issue view <n> --comments` for ideas for a fix. Run both, as in a session `--comments` prints the
+  comments alone.
 - A task that contradicts a decision is raised before building, not worked around (the
   `contributing` rule). A change to how something looks or feels: `compare-looks`.
 
