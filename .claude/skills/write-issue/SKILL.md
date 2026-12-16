@@ -42,6 +42,8 @@ it, even when the problem behind it (the Y) needs something else.
   without changing their profile", not "a night theme exists". Each box can be confirmed without
   asking anyone; never "works well". Add what any fix must also keep true (other screens unchanged,
   readable in every standard theme).
+- **Every box can be ticked once its pull request merges.** One that has to wait for other work, such as
+  the rest of a milestone, is an issue of its own, blocked by that work.
 - **Ideas for a fix go in a comment**, after filing, each as one idea among others
   (`gh issue comment <n> --body-file <file>`), so the body stays open to a better one. Where an idea
   came from a decision record, say so.
