@@ -30,7 +30,7 @@ added, as the card shows one of each.
 
 Edit the files in section 1. Size the MFD in cells: the script prints the MFD's area in pixels
 and its ratio, for choosing `SHOWCASE_GRID` so the cells stay square (`git show 35369a0`). A
-change to what's shown is a look, so a code owner chooses it (`compare-looks`).
+change to what's shown is a look, so a code owner chooses it: invoke `compare-looks`.
 
 ## 3. Take the photograph
 
@@ -55,8 +55,8 @@ when nothing else has: commit it only when what it shows changed.
   what it is, and that no text is cut.
 - If what it shows changed, rewrite the `og:image:alt` text, which names the widgets. It's in three
   pages, kept the same: `site/index.html`, `site/try/index.html`, `site/privacy/index.html`.
-- If what's agreed about the card changed, update "The social preview" in
-  `docs/knowledge/site/landing-page.md` (`write-knowledge-page`).
+- If what's agreed about the card changed, invoke `write-knowledge-page` with
+  `update docs/knowledge/site/landing-page.md`: it's under "The social preview".
 
 ## Before committing
 
@@ -64,5 +64,5 @@ when nothing else has: commit it only when what it shows changed.
 - [ ] The landing page's Themes section still looks right, if `showcase.ts` changed
       (`npm run dev -w @mfdiy/site`, http://localhost:4100).
 - [ ] `og:image:alt` matches the picture, the same in all three pages.
-- [ ] `verify`: `npm run typecheck -w @mfdiy/site` and `npm test -w @mfdiy/site`.
+- [ ] Invoke `verify`. For the site that's `npm run typecheck -w @mfdiy/site` and `npm test -w @mfdiy/site`.
 - [ ] The commit says why the picture changed.

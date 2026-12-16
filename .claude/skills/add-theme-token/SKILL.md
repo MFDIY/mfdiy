@@ -53,8 +53,8 @@ no migration, as a theme without it falls back.
   brand's `mfdiy` in `packages/ui/src/styles/themes/mfdiy.ts`. TypeScript catches only `cherenkov` and
   `mfdiy`; `themes.test.ts` catches the rest.
 - A colour names a palette step, never a hex (the `themes` rule, ADR-0013).
-- The value is each theme's look, so propose them, and let a code owner choose where they differ by eye
-  (`compare-looks`).
+- The value is each theme's look, so propose them. Where they differ by eye, a code owner chooses: invoke
+  `compare-looks`.
 
 ## 5. The theme editor
 
@@ -76,7 +76,7 @@ npm run test:stories:changed
 
 `test:tokens` fails on a sideways fallback, a type that doesn't match its fallback's, a token nothing
 reads, or a read from a file that doesn't own the token. Expect the theme editor's baselines to move,
-and `Instruments/Tokens` for a semantic token; read each one (`verify`, section 2).
+and `Instruments/Tokens` for a semantic token; read each one, as `verify` says.
 
 ## Renaming or removing a token
 
@@ -92,4 +92,5 @@ theme vanish from the player's library (issue #97). Raise it with a code owner b
 - [ ] A primitive is set by every theme, the brand's included, from a palette step.
 - [ ] In exactly one theme editor section, and in its widget's manifest `tokens`.
 - [ ] Changed baselines read and listed in the commit.
-- [ ] The contract or values page updated if what's agreed changed (`write-knowledge-page`).
+- [ ] If what's agreed changed: invoke `write-knowledge-page` with `update themes/contract` or
+      `update themes/values`.

@@ -1,6 +1,6 @@
 ---
 name: start-work
-description: Start a change on a branch of its own from a fresh `main`: fetch, check the checkout, make a worktree or a fork's branch, install, read the context the task touches. Use before any change, or to bring a stale branch up to date. Checking the change is `verify`; opening it, `create-pull-request`.
+description: Start a change on a branch of its own from a fresh `main`: worktree or fork's branch, install, read what the task touches. Use before any change, instead of EnterWorktree or `git switch -c`, or to bring a stale branch up to date. Checking the change is `verify`; opening it, `create-pull-request`.
 argument-hint: '[<short-name>]'
 ---
 
@@ -41,7 +41,7 @@ On a branch that's behind `<main>`:
 - **Not pushed yet:** `git rebase <main>`.
 - **Already pushed:** `git merge <main>`. Rebasing a pushed branch needs a force-push, which the
   `workflow` rule forbids.
-- **Conflicts:** resolve them as the code is now on `<main>`, then re-run section 1 of `verify` for
+- **Conflicts:** resolve them as the code is now on `<main>`, then invoke `verify` for
   the files involved.
 
 ## 3. A branch of its own
@@ -75,11 +75,11 @@ is in `.tool-versions`; if another one is running, ask the person to switch befo
 ## 5. Take the issue
 
 Work normally starts from an issue, which its pull request closes (`create-pull-request`). No issue for it?
-Search, and say so to the person (`write-issue`, section 1). Then, before building:
+Invoke `write-issue` with `find "<words>"`, and say so to the person. Then, before building:
 
 - **Assigned to someone else:** it's taken, so ask the person before going on.
 - **`Draft`, or `needs decision`:** settle what's open with the person first, and write it in the issue.
-- **`Large`, with no sub-issues:** split it, and take the first piece (`split-issue`).
+- **`Large`, with no sub-issues:** invoke `split-issue` with `<n>`, and take the first piece.
 - **Free:** assign it to the person you're working with, then set it `In progress`, in that order, as assigning
   sets `Todo`. A sub-issue's parent becomes `In progress` too, with nobody assigned.
 
@@ -89,7 +89,7 @@ node .claude/skills/write-issue/scripts/plan.ts <n> --status "In progress"
 ```
 
 Without push access, comment on the issue that you're taking it, and a code owner does both. If the work stops,
-give the issue back (`write-issue`, section 5).
+invoke `write-issue` with `<n>` and give the issue back.
 
 ## 6. Read before building
 
@@ -101,7 +101,7 @@ give the issue back (`write-issue`, section 5).
 - The issue, if the task is one: `gh issue view <n>` for the problem and what success looks like, then
   `gh issue view <n> --comments` for ideas for a fix.
 - A task that contradicts a decision is raised before building, not worked around (the
-  `contributing` rule). A change to how something looks or feels: `compare-looks`.
+  `contributing` rule). For a change to how something looks or feels, invoke `compare-looks`.
 
 ## Before building
 
@@ -111,4 +111,9 @@ give the issue back (`write-issue`, section 5).
 - [ ] `npm ci` ran in this checkout, on the Node version in `.tool-versions`.
 - [ ] You've read the pages and records the task touches, and can name them.
 
-When the change is done: `verify`, then `create-pull-request`.
+This skill ends here. Each kind of work after it has a skill of its own, invoked when that work begins:
+
+1. Building: the skill for what you build (a widget, a token, a component, a signal), if there is one.
+2. What's agreed changed: invoke `write-knowledge-page` with `update <page>`.
+3. Before committing: invoke `verify`.
+4. Committing and opening the pull request: invoke `create-pull-request`.

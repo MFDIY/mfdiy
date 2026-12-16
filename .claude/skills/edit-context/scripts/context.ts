@@ -20,6 +20,8 @@
  *   which never change);
  * - a stale `docs/adrs/README.md` (`adr.ts index --check`);
  * - code in backticks split over two lines (outside ADRs), which hides its paths from this check;
+ * - a skill cited by a numbered section (`verify`, section 2), or a skill that links into another's folder,
+ *   outside ADRs: either sends a session to read the file, where it should load the skill;
  * - a skill whose `name` isn't its folder's, or whose `SKILL.md` never names one of its scripts or
  *   references;
  * - `CLAUDE.md` over 5 KB, or everything loaded in every session over 10 KB (ADR-0001's hard budgets);
@@ -179,7 +181,7 @@ const budget = (exit = true): Over => {
 
   if (exit) {
     if (over.warned.length > 0) console.log(`\nOver a soft budget\n${over.warned.map(line => `! ${line}`).join('\n')}`);
-    if (over.failed.length > 0) fail(`over budget: ${over.failed.join('; ')} (the edit-context skill, section 4)`);
+    if (over.failed.length > 0) fail(`over budget: ${over.failed.join('; ')} (the edit-context skill)`);
   }
   return over;
 };
@@ -254,6 +256,21 @@ const anchors = (text: string) => {
     found.add(anchor);
   }
   return found;
+};
+
+/** Every place a skill is cited by a numbered section, also when the citation runs onto the next line. */
+const sectionCitations = (text: string, skills: string[]) => {
+  const name = `\`?(?<![\\w/-])(${skills.join('|')})(?![\\w/-])\`?`;
+  const section = '(?:sections?|steps?)\\s+\\d+';
+  const gap = '[\\s*/#]+';
+  const pattern = new RegExp(
+    `${name}(?:\\s+skill)?(?:['’]s|,)?${gap}${section}|${section}${gap}(?:of|in)${gap}(?:the${gap})?${name}`,
+    'g'
+  );
+  return [...text.matchAll(pattern)].map(match => ({
+    line: text.slice(0, match.index).split('\n').length,
+    skill: match[1] ?? match[2]!
+  }));
 };
 
 const GLOB = /[*?{[]/;
@@ -370,6 +387,28 @@ const check = () => {
     }
   }
 
+  const skills = skillFiles().map(skill => basename(dirname(skill)));
+  for (const file of files.filter(file => /\.(md|[cm]?[jt]sx?|ya?ml)$/.test(file))) {
+    if (file.startsWith('docs/adrs/') || file === CHECK) continue;
+    const text = readFileSync(join(root, file), 'utf8');
+    const own = /^\.claude\/skills\/([^/]+)\//.exec(file)?.[1];
+    for (const { line, skill } of sectionCitations(
+      file.endsWith('.md') ? prose(text, true).join('\n') : text,
+      skills
+    )) {
+      failures.push(`${file}:${line}: cites ${skill} by section; name the skill, so a session loads it`);
+    }
+    if (own === undefined || !file.endsWith('.md')) continue;
+    prose(text, false).forEach((line, index) => {
+      for (const [, target] of line.matchAll(/\]\(([^)\s]+)\)/g)) {
+        const linked = /^\.claude\/skills\/([^/]+)\//.exec(normalize(join(dirname(file), target!)))?.[1];
+        if (linked && linked !== own) {
+          failures.push(`${file}:${index + 1}: links into ${linked}'s folder; name the skill, so a session loads it`);
+        }
+      }
+    });
+  }
+
   const ignored = ignoredPaths(missingPaths.map(missing => missing.path));
   for (const { at, path, word } of missingPaths) {
     if (!ignored.has(path)) failures.push(`${at}: \`${word}\` doesn't exist`);
@@ -457,7 +496,7 @@ const check = () => {
   if (warnings.length > 0) console.log(`\nWarnings\n${warnings.map(warning => `! ${warning}`).join('\n')}`);
   if (failures.length > 0) {
     console.error(`\nFailures\n${failures.map(failure => `✗ ${failure}`).join('\n')}`);
-    fail(`${failures.length} problem(s) in the context (the edit-context skill, section 4)`);
+    fail(`${failures.length} problem(s) in the context (the edit-context skill)`);
   }
   console.log('\nThe context check passed.');
 };

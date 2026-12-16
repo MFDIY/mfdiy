@@ -88,4 +88,4 @@ a jump.
 - [ ] In `bundledFonts` and `bundledFontFaces`, with measured advance and baseline.
 - [ ] Its drum blur generated, read, and in `drumBlurMasks.ts`.
 - [ ] Looked at on a Readout; changed baselines read and listed.
-- [ ] The fonts page updated if what's agreed or on trial changed (`write-knowledge-page`).
+- [ ] If what's agreed or on trial changed: invoke `write-knowledge-page` with `update themes/fonts`.

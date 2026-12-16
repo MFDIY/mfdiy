@@ -1,6 +1,6 @@
 ---
 name: compare-looks
-description: Show a code owner options for a look, motion or interaction side by side: a temporary prop, a Compare story, a draft PR; then keep the chosen one, drop the rest. Use when options differ by eye or feel; sketch layouts in chat. Building it: `create-widget`, `create-ui-component`; checks: `verify`.
+description: Show a code owner options for a look, motion or interaction side by side: a temporary prop, a Compare story, a draft PR; then keep the chosen one, drop the rest. Use when options differ by eye or feel, instead of describing them. Building it: `create-widget`, `create-ui-component`; checks: `verify`.
 argument-hint: '[<component> <what differs>]'
 ---
 
@@ -57,16 +57,16 @@ export const Compare<What>: Story = {
   `StatesFilled` in `Light.stories.tsx` passes its tokens).
 - **Motion and interaction:** the story has to run them: live values, or a button that sets them
   off again (a critical alert, a press).
-- **Its screenshot is committed** with the draft, from CI (`verify`, section 2): it shows the
+- **Its screenshot is committed** with the draft, from CI (`verify`): it shows the
   options in the pull request's files to anyone who doesn't run Storybook. Look at them yourself in
   the story's local screenshot first. It goes with the story.
 
-Look at each option before showing them (motion in your own Storybook: `verify`, section 4), and
+Look at each option before showing them (motion in your own Storybook, as `verify` says), and
 measure what can be measured (a gap in pixels on a phone, a fade in milliseconds).
 
 ## 4. A draft pull request
 
-Open it as a draft with `create-pull-request`: its title says what's compared ("Bar: compare
+Invoke `create-pull-request` with `draft`. Its title says what's compared ("Bar: compare
 segment gaps, twice the outline or a share of the cell"), and its description names the options
 and the measurements under Changes, your recommendation under Considerations, and where to try them:
 the command and the story
@@ -81,9 +81,9 @@ In the same pull request:
       type, the Compare story and its screenshot are gone. `git grep` for their names finds
       nothing.
 - [ ] Baselines change only where the chosen option differs from what was built: accept them and
-      list them (`verify`, section 2).
-- [ ] If the choice settles a decision, it's recorded (`write-adr`) or its knowledge page updated
-      (`write-knowledge-page`).
+      list them, as `verify` says.
+- [ ] If the choice settles a decision: invoke `write-adr` with `new "<decision>"`, or
+      `write-knowledge-page` with `update <page>`.
 - [ ] The commit says what was chosen over what ("Chosen over 0.06 of a cell and twice the
       outline", `git show d4ae09e`).
 - [ ] The description is rewritten for what's now in it, and the pull request marked ready

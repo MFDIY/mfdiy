@@ -1,7 +1,7 @@
 /**
  * Claude Code's SessionStart and PostModelSwitch hook (`.claude/settings.json`). Warns when the session's
  * model runs with less than a 1M-token context window, the smallest MFDIY's context is sized for (the
- * edit-context skill, section 4). Always exits 0.
+ * edit-context skill). Always exits 0.
  *
  * No hook is told the window, so it's judged from the model's id: Opus 4.7, Sonnet 5 and Haiku 5.5 and
  * later run with 1M by default, earlier ones with 200k unless their id ends in `[1m]`, and

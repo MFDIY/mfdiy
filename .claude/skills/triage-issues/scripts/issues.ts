@@ -5,7 +5,7 @@
  *   node .claude/skills/triage-issues/scripts/issues.ts list            milestones, every issue, and the marks to fix
  *   node .claude/skills/triage-issues/scripts/issues.ts read [<n>…]     bodies and comments, all or the ones given
  *
- * `list` goes by the marks alone (the write-issue skill, section 3): what's free to take, then the rest
+ * `list` goes by the marks alone (the write-issue skill): what's free to take, then the rest
  * of the backlog, then what someone has, then drafts, each by priority, then effort. An issue edited or commented on after its marks
  * were last set is listed as one to read again. Priority and effort show only to those who may see the
  * organization's fields. In a fork, the issues are the original repository's (the `upstream` remote).

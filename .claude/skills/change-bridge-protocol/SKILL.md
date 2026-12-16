@@ -85,8 +85,8 @@ app: `npm run dev`, then http://localhost:4000, which proxies its WebSocket to t
 
 ## 6. Record it
 
-Update `docs/knowledge/bridge/protocol.md` when what's agreed changes (a new kind of message, how
-versions are handled), and `security.md` if a guard changes (`write-knowledge-page`).
+When what's agreed changes (a new kind of message, how versions are handled), invoke
+`write-knowledge-page` with `update bridge/protocol`; if a guard changes, with `update bridge/security`.
 
 ## Before committing
 

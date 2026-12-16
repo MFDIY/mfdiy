@@ -1,6 +1,6 @@
 ---
 name: write-knowledge-page
-description: Write or update a knowledge page in `docs/knowledge/`: what the code can't say about a part (agreed behaviour, guards, design, what's on trial or open). Use when those change, or a page holds mechanism. Why: `write-adr`; work to do: `write-issue`; checking pages against code: `detect-drift`.
+description: Write or update a knowledge page in `docs/knowledge/`: what the code can't say about a part (agreed behaviour, guards, design, what's on trial or open). Use before changing even a sentence of one. Why: `write-adr`; work to do: `write-issue`; checking pages against code: `detect-drift`.
 argument-hint: '[<area>/<topic> | update <page>]'
 ---
 
@@ -45,7 +45,7 @@ to the code, or turn it into a test or a code comment beside it.
 ## 3. Before writing
 
 - **Read the page if it exists, and the ADRs it links.** A change that contradicts **How it works** is a
-  new decision: agree it, record it with `write-adr`, then update the page. A refinement within what's
+  new decision: agree it, invoke `write-adr` with `new "<decision>"`, then update the page. A refinement within what's
   decided (a new option, a fixed edge case) only updates the page.
 - **Read the code the page covers**, so it describes what is built rather than what was planned. When
   the two disagree, say so to the person instead of picking one.

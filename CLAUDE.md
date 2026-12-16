@@ -58,4 +58,4 @@ Node 24 (`.tool-versions`), npm workspaces. A new checkout or worktree needs `np
 - `npm run dev -w @mfdiy/ui`, `@mfdiy/instruments`, `@mfdiy/builder`: Storybook on 6006, 6007, 6008
 - `npm run dev -w @mfdiy/site`: the landing page on http://localhost:4100
 
-Before committing, follow the `verify` skill.
+Before committing, invoke the `verify` skill.

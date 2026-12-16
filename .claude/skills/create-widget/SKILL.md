@@ -19,8 +19,8 @@ the `widgets` and `instruments` rules load with the files.
   #75) are where new types come from. Read the issue's success criteria.
 - Check it can't be an option on a type that exists (`add-widget-option`), and that it needs no touch
   interaction of its own: there's no Button widget, as any widget can take an action (ADR-0016).
-- Its look, motion and layout are a code owner's choice, made from options side by side
-  (`compare-looks`); its words go into the glossary first (the `words-players-read` rule).
+- Its look, motion and layout are a code owner's choice, made from options side by side:
+  invoke `compare-looks`. Its words go into the glossary first (the `words-players-read` rule).
 - Agree the type with a code owner before building.
 
 ## 2. The primitive
@@ -43,7 +43,7 @@ primitive (`Light.tsx` is the smallest).
 
 ## 3. Its tokens
 
-Every look is a component token named `<type>.*`: add them with `add-theme-token`. Two steps are
+Every look is a component token named `<type>.*`: invoke `add-theme-token` with each name. Two steps are
 particular to a new type:
 
 - Add `<type>: ['<Type>.css.ts']` to `owners` in `packages/instruments/src/theme/tokenGraph.test.ts`.
@@ -60,7 +60,7 @@ In `packages/instruments/src/widgets/widgets.tsx`, beside the four built:
 - **`<type>Manifest: WidgetManifest`**: the fields are documented on the type in
   `widgets/manifest.ts`. Its `inputs` say which kinds of signal it accepts (and whether it needs a
   bounded one); its `options` are what the properties panel shows, in a constant the component
-  reads too (`barOptions`; `add-widget-option` for each);
+  reads too (`barOptions`; invoke `add-widget-option` with each);
   `defaultSize` is the shared one; `tokens` lists the tokens it reads, with `...pressTokens` if it's
   `actionable`.
 - Add the manifest to the list that builds `widgetManifests` at the bottom of the file, and export it
@@ -86,8 +86,8 @@ npm run test:tokens -w @mfdiy/instruments
 npm run test:stories
 ```
 
-`instruments` is shared, so run every story; read every new and changed baseline (`verify`,
-section 2), and check its motion in your own Storybook (`verify`, section 4). Every builder story
+`instruments` is shared, so run every story; read every new and changed baseline, and
+check its motion in your own Storybook, both as `verify` says. Every builder story
 that shows the widget library moves, as it lists one more type: `PageEditor`, `ProfileEditor` and
 the properties panel's `Picking Type`.
 
@@ -95,12 +95,12 @@ the properties panel's `Picking Type`.
 
 - Starter profiles (`packages/adapter-star-citizen/src/starterDocuments.ts`) and the landing page's
   MFDs, if a code owner wants it there.
-- The social card shows one of each widget: add it to `site/src/social/showcase.ts` and retake the
-  picture (`update-social-card`).
+- The social card shows one of each widget: add it to `site/src/social/showcase.ts` then invoke
+  `update-social-card` to retake the picture.
 
 ## 7. Its page
 
-`docs/knowledge/widgets/<type>.md` with `write-knowledge-page`: what it's for, what's agreed about how
+Invoke `write-knowledge-page` with `widgets/<type>`: what it's for, what's agreed about how
 it looks and behaves, and what's on trial. Add it to "The types built" on the widget types page, and
 to the widgets list in `docs/knowledge/README.md`.
 

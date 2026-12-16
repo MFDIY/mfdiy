@@ -78,12 +78,14 @@ One table, most misleading first:
 
 ## 5. Fix
 
-- **The prose is wrong, the code right** (a rename, a moved file): fix the rule with
-  `edit-context`, the skill with `write-skill`, the page with `write-knowledge-page`, in one pull
-  request (`create-pull-request`) that lists each drift it fixes.
+- **The prose is wrong, the code right** (a rename, a moved file): fix the prose through
+  the skill that owns it. Invoke `edit-context` with `rule <topic>`, `write-skill` with
+  `update <skill>` or `write-knowledge-page` with `update <page>`, then `create-pull-request` once,
+  for one pull request that lists each drift it fixes.
 - **The code is wrong, the prose right:** a bug; fix it in its own pull request, or report it.
 - **Not clear which, or a decision changed:** ask a code owner. An ADR the code no longer follows is
-  never edited: either the code goes back, or a new record supersedes it (`write-adr`), once agreed.
+  never edited: either the code goes back, or once agreed, invoke `write-adr` with
+  `supersede <N>`.
 
 ## After the audit
 

@@ -1,6 +1,6 @@
 ---
 name: edit-context
-description: Decide where project context goes and write it: rules, `CLAUDE.md`, budgets, the context check. Use after Claude got something wrong, or to ask "where does this go?". Decisions: `write-adr`; work: `write-issue`; how a part works: `write-knowledge-page`; skills: `write-skill`.
+description: Decide where project context goes and write it: rules, `CLAUDE.md`, budgets, the context check. Use before editing either, after Claude got something wrong, or to ask "where does this go?". Decisions: `write-adr`; work: `write-issue`; how a part works: `write-knowledge-page`; skills: `write-skill`.
 argument-hint: '[where "<convention or correction>" | rule <topic> | budget]'
 ---
 
@@ -41,7 +41,8 @@ Ask these in order and stop at the first yes.
 
 Rules live in `.claude/rules/<topic>.md`, one topic per file, named for the topic, not the folder
 (`styling.md`, `words-players-read.md`). Claude Code loads a rule with no `paths` in every session,
-and a rule with `paths` once Claude reads a file that matches one of its globs.
+and a rule with `paths` once Claude opens a file that matches one of its globs with the Read tool. Printing
+the file in a shell loads nothing.
 
 ```markdown
 ---
@@ -106,7 +107,7 @@ smaller); the rest is for Claude Code's skills and each contributor's. A session
 raises the fraction.
 
 `npm run check:context` checks the budgets and everything else mechanical (links and the
-headings they name, paths in backticks, globs, citations, the ADR index; the script's header lists them), and runs on every
+headings they name, paths in backticks, globs, citations, skills cited by section, the ADR index; the script's header lists them), and runs on every
 commit. In Markdown it reads code, fenced or in backticks, as an example and skips its links and
 citations: cite records and link pages as plain text, and put made-up ones in code.
 
