@@ -1,0 +1,112 @@
+import { starCitizen } from '@mfdiy/adapter-star-citizen';
+import { PROTOCOL_VERSION, ServerMessageSchema } from '@mfdiy/schema';
+import { once } from 'node:events';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import * as v from 'valibot';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { WebSocket, type ClientOptions } from 'ws';
+
+import { startBridge, type RunningBridge } from './testing/startBridge.js';
+
+const MEBIBYTE = 1024 * 1024;
+
+let data: string;
+let bridge: RunningBridge | undefined;
+const sockets: WebSocket[] = [];
+
+beforeAll(async () => {
+  data = await mkdtemp(join(tmpdir(), 'mfdiy-main-'));
+  bridge = await startBridge(data);
+}, 30_000);
+
+afterEach(() => {
+  for (const socket of sockets.splice(0)) {
+    socket.terminate();
+  }
+});
+
+afterAll(async () => {
+  await bridge?.stop();
+  await rm(data, { recursive: true, force: true });
+});
+
+function open({ path = '/ws', ...options }: ClientOptions & { path?: string } = {}): WebSocket {
+  const socket = new WebSocket(`ws://127.0.0.1:${bridge?.port}${path}`, options);
+
+  sockets.push(socket);
+
+  return socket;
+}
+
+function outcome(socket: WebSocket): Promise<'accepted' | 'refused'> {
+  return new Promise(resolve => {
+    socket.once('open', () => resolve('accepted'));
+    socket.once('error', () => resolve('refused'));
+  });
+}
+
+describe('who may connect', () => {
+  it("accepts the bridge's own page, and a program that sends no origin", async () => {
+    expect(await outcome(open({ origin: `http://127.0.0.1:${bridge?.port}` }))).toBe('accepted');
+    expect(await outcome(open())).toBe('accepted');
+  });
+
+  it('refuses a website', async () => {
+    expect(await outcome(open({ origin: 'https://example.com' }))).toBe('refused');
+  });
+
+  it('refuses a website that points its own name at the bridge', async () => {
+    expect(await outcome(open({ origin: 'http://example.com', headers: { host: 'example.com' } }))).toBe('refused');
+  });
+
+  it('refuses any path but its own', async () => {
+    expect(await outcome(open({ path: '/' }))).toBe('refused');
+  });
+});
+
+it("sends the game's whole catalogue first, in a message the app can read", async () => {
+  const [raw] = (await once(open(), 'message')) as [Buffer];
+
+  expect(v.parse(ServerMessageSchema, JSON.parse(raw.toString()))).toMatchObject({
+    type: 'hello',
+    protocol: PROTOCOL_VERSION,
+    game: starCitizen.game,
+    source: 'simulator',
+    signals: starCitizen.signals,
+    actions: starCitizen.actions
+  });
+});
+
+describe('the size of a message', () => {
+  // Answered as invalid, so the bridge has read it.
+  const request = JSON.stringify({ type: 'document-save', requestId: 'large' });
+
+  it('reads one of 1 MiB', async () => {
+    const socket = open();
+    const answer = new Promise(resolve => {
+      socket.on('message', (raw: Buffer) => {
+        const message = v.parse(ServerMessageSchema, JSON.parse(raw.toString()));
+
+        if (message.type === 'document-result') {
+          resolve(message);
+        }
+      });
+    });
+
+    await once(socket, 'open');
+    socket.send(request.padEnd(MEBIBYTE));
+
+    expect(await answer).toEqual({ type: 'document-result', requestId: 'large', status: 'invalid' });
+  });
+
+  it('closes the connection on a larger one', async () => {
+    const socket = open();
+
+    await once(socket, 'open');
+    socket.send(request.padEnd(MEBIBYTE + 1));
+
+    expect((await once(socket, 'close'))[0]).toBe(1009);
+  });
+});

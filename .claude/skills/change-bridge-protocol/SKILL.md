@@ -69,19 +69,19 @@ npm run typecheck -w @mfdiy/schema -w @mfdiy/bridge -w @mfdiy/app
 npm test -w @mfdiy/schema -w @mfdiy/bridge -w @mfdiy/app
 ```
 
-**No test covers the hub**, or that the bridge and the app agree. Add a unit test beside the code you
-change where it's logic (`DocumentStore.test.ts` drives the store with a fake connection), and see it
-work end to end on a bridge of your own, on a spare port with a scratch data folder, as 8420 may be
-someone's `npm run dev`:
+Give the change a test at each end it touches, and see it fail with the change taken out:
 
-```sh
-npm exec -w @mfdiy/bridge -- tsx src/main.ts --port <port> --no-static --data <scratch folder>
-```
+- `apps/bridge/src/hub.test.ts`: the hub, with fake devices and a fake game, for a message or a guard.
+- `apps/bridge/src/main.test.ts`: the bridge as it runs, for who may connect, the size of a message and
+  the `hello`.
+- `apps/app/src/documents/DocumentStore.test.ts`: the app's store, with a fake connection, for timing
+  and what's lost with the connection.
+- `apps/app/src/bridge.test.ts`: the app's stores against a running bridge, for whether both ends agree.
+  A new request or message always gets one here.
 
-Talk to `ws://localhost:<port>/ws` from a short script: Node's own `WebSocket` sends no `Origin`,
-which the bridge allows, as it's not a browser page. Stop the bridge by its own process when done
-(`add-signal`'s `check-hello.ts` does all this for `hello`). A person can also try it in the app:
-`npm run dev`, then http://localhost:4000, which proxies its WebSocket to the bridge on 8420.
+The two that start a bridge do it with `startBridge` (`apps/bridge/src/testing/startBridge.ts`), on a
+free port with a scratch data folder, so they never meet someone's `npm run dev`. To try the change in the
+app: `npm run dev`, then http://localhost:4000, which proxies its WebSocket to the bridge on 8420.
 
 ## 6. Record it
 
@@ -95,5 +95,7 @@ versions are handled), and `security.md` if a guard changes (`write-knowledge-pa
       misread it.
 - [ ] The hub has a `case` for a new request; the stores handle a new message.
 - [ ] The origin check, rate limit and revisions untouched, or the change agreed.
-- [ ] Typecheck and tests pass in the schema, the bridge and the app; seen working end to end.
+- [ ] A test fails without the change at each end it touches, and one in the app's `bridge.test.ts` covers a
+      new request or message.
+- [ ] Typecheck and tests pass in the schema, the bridge and the app.
 - [ ] The protocol page says what's agreed.

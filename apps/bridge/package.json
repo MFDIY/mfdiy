@@ -4,6 +4,9 @@
   "private": true,
   "description": "Runs on the gaming PC: streams game telemetry to MFDs on the local network and forwards their actions.",
   "type": "module",
+  "exports": {
+    "./testing": "./src/testing/startBridge.ts"
+  },
   "scripts": {
     "dev": "tsx watch src/main.ts --port 8420 --no-static --data .data",
     "package:windows": "tsx scripts/package-windows.ts",

@@ -64,10 +64,10 @@ npm run typecheck -w @mfdiy/adapter-star-citizen -w @mfdiy/bridge -w @mfdiy/site
 npm test -w @mfdiy/adapter-star-citizen -w @mfdiy/bridge -w @mfdiy/site
 ```
 
-**No test checks the catalogue against its schema.** A bad id, or a label over 64 characters, makes
-the app drop the bridge's first message whole, and every device stays on "connecting". So check that
-it arrives: the script starts the bridge on a free port, parses its `hello` as a device does, and
-looks for the ids you give.
+A bad id, or a label over 64 characters, makes the app drop the bridge's first message whole, and every
+device stays on "connecting". `apps/bridge/src/main.test.ts` fails on that. To see what the schema
+complains of, and that your ids arrive, the script starts the bridge on a free port, parses its `hello`
+as a device does, and looks for the ids you give.
 
 ```sh
 npx tsx .claude/skills/add-signal/scripts/check-hello.ts <signal or action id> …
