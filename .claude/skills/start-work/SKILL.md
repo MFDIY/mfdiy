@@ -22,7 +22,8 @@ git worktree list
 
 - **Which `main`.** A remote named `upstream` means you're in a fork: `main` is `upstream/main`, and
   you push to `origin`, your fork. Otherwise `main` is `origin/main`. Below, `<main>` is whichever
-  applies.
+  applies. The scripts in the skills tell a fork by that remote too, so if `origin` is a fork and
+  `upstream` is missing, add it first (`CONTRIBUTING.md`, Set up); the hook warns about it.
 - **Already on a branch for this task** (a worktree under `.claude/worktrees/`, or a branch you made
   earlier): skip to section 4, after bringing it up to date (section 2).
 - **Uncommitted changes** in the checkout you start from are someone else's work in progress. Never
@@ -54,11 +55,14 @@ Name it for the change, short and in kebab case (`bar-segment-gaps`), never afte
   worktree from `upstream/main` instead, then enter it with `EnterWorktree`'s `path`:
 
   ```sh
-  git worktree add -b <name> .claude/worktrees/<name> upstream/main
+  git worktree add --no-track -b <name> .claude/worktrees/<name> upstream/main
   ```
 
+  `--no-track` because the branch would otherwise pull from, and by some settings push to,
+  MFDIY's `main`.
+
 - **Without worktrees** (your own clone, with nothing else running in it):
-  `git switch -c <name> <main>`.
+  `git switch --no-track -c <name> <main>`.
 
 Then confirm the branch starts at `<main>`: `git merge-base --is-ancestor <main> HEAD && echo fresh`.
 

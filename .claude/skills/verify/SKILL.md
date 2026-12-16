@@ -78,6 +78,7 @@ Vitest.
 | List the names to filter on                           | `npx vitest list --project storybook` (in the package folder)                             |
 | Unit tests, same way                                  | `npm test -w @mfdiy/schema -- --changed`, `-- src/layoutEditing.test.ts`, `-- -t "grows"` |
 
+- In a fork, compare with `upstream/main` instead of `origin/main`, your fork's copy, which may be stale.
 - `--changed` follows imports across packages: a change in `ui` runs the builder stories that
   use it too. Changes to `package.json`, the lockfile or a Vitest config make it run everything.
 - `-t` matches the full test name, `<file> > <story name>`, so a story name (spaced words, as
