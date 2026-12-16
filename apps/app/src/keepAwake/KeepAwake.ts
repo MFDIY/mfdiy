@@ -1,4 +1,7 @@
 import videoUrl from './keepAwake.mp4?url';
+import videoWithSoundUrl from './keepAwakeWithSound.mp4?url';
+
+type NavigatorWithAudioSession = Navigator & { audioSession?: { type: string } };
 
 /**
  * How the screen is kept on (ADR-0038): not yet (`off`, until a tap engages it; `starting` just
@@ -61,13 +64,9 @@ export class KeepAwake {
     if (!this.#video) {
       const video = document.createElement('video');
 
-      video.muted = true;
-      video.loop = true;
       video.playsInline = true;
       video.setAttribute('aria-hidden', 'true');
-      video.setAttribute('muted', '');
       video.setAttribute('playsinline', '');
-      video.src = videoUrl;
       Object.assign(video.style, {
         height: '100vh',
         inset: '0',
@@ -77,6 +76,18 @@ export class KeepAwake {
         width: '100vw',
         zIndex: '-1'
       });
+
+      const { audioSession } = navigator as NavigatorWithAudioSession;
+
+      if (audioSession) {
+        this.#useSilentSound(video, audioSession);
+      } else {
+        video.muted = true;
+        video.loop = true;
+        video.setAttribute('muted', '');
+        video.src = videoUrl;
+      }
+
       document.body.append(video);
       this.#video = video;
     }
@@ -85,6 +96,22 @@ export class KeepAwake {
       () => this.#set('video'),
       () => this.#set('unavailable')
     );
+  }
+
+  /**
+   * Safari lets the screen turn off during a video that is muted, has no sound track or has `loop`
+   * set (`HTMLMediaElement::shouldDisableSleep` in WebKit). So there it plays a silent sound track,
+   * unmuted, and goes back to the start by itself. An `ambient` session mixes with the player's
+   * music instead of pausing it.
+   */
+  #useSilentSound(video: HTMLVideoElement, audioSession: { type: string }): void {
+    audioSession.type = 'ambient';
+    video.src = videoWithSoundUrl;
+    video.addEventListener('timeupdate', () => {
+      if (video.currentTime > video.duration / 2) {
+        video.currentTime = 0;
+      }
+    });
   }
 
   #stopVideo(): void {
