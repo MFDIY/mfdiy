@@ -133,6 +133,7 @@ export type WidgetAction = {
 
 export type WidgetProps = {
   inputs: Partial<Record<string, ResolvedInput>>;
+  /** Only what the player set: `readOption` gives the rest their defaults. */
   options: Record<string, OptionValue>;
   action: WidgetAction | undefined;
 };
@@ -172,8 +173,23 @@ export type WidgetManifest = {
   Component: ComponentType<WidgetProps>;
 };
 
-export function readOption<T extends OptionValue>(props: WidgetProps, key: string, fallback: T): T {
-  const value = props.options[key];
+type OptionValueOf<Spec extends OptionSpec> = Spec extends { choices: readonly { value: infer Value }[] }
+  ? Value
+  : Spec extends { type: 'boolean' }
+    ? boolean
+    : Spec extends { type: 'number' }
+      ? number
+      : string;
 
-  return typeof value === typeof fallback ? (value as T) : fallback;
+/** A widget's option, or its manifest's default when it's unset or not a value it can have (widgets/widget-types.md). */
+export function readOption<const Spec extends OptionSpec>(
+  props: WidgetProps,
+  key: string,
+  spec: Spec
+): OptionValueOf<Spec> {
+  const value = props.options[key];
+  const valid =
+    spec.type === 'choice' ? spec.choices.some(choice => choice.value === value) : typeof value === spec.type;
+
+  return (valid ? value : spec.default) as OptionValueOf<Spec>;
 }

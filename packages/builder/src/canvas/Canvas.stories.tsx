@@ -49,9 +49,7 @@ function renderWidget(widget: WidgetInstance) {
     <manifest.Component
       action={undefined}
       inputs={input ? { value: resolveInput(input.signal, input.value, undefined) } : {}}
-      options={Object.fromEntries(
-        Object.entries(manifest.options).map(([key, spec]) => [key, widget.options?.[key] ?? spec.default])
-      )}
+      options={widget.options ?? {}}
     />
   ) : null;
 }

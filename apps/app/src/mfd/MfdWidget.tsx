@@ -72,9 +72,11 @@ export function MfdWidget({ widget }: { widget: WidgetInstance }) {
     ])
   );
 
-  const options = Object.fromEntries(
-    Object.entries(manifest.options).map(([key, spec]) => [key, widget.options?.[key] ?? spec.default])
+  return (
+    <manifest.Component
+      action={manifest.actionable ? action : undefined}
+      inputs={inputs}
+      options={widget.options ?? {}}
+    />
   );
-
-  return <manifest.Component action={manifest.actionable ? action : undefined} inputs={inputs} options={options} />;
 }
