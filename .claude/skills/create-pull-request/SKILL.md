@@ -26,8 +26,8 @@ without having seen the conversation, so it has to stand on its own.
 finish the issue. Find it: the one the work started from (`start-work`), else search
 (`write-issue`, section 1). Check each box under its What success looks like against the change:
 
-- **Every box is met:** the description says `Closes #NN`. One word per issue: `Closes #12, closes #13`.
-- **Some are:** say `Part of #NN` and which boxes are left, as a closing word would close it unfinished. If
+- **Every box is met:** the description says `- Closes #NN`, a bullet and a closing word for each issue.
+- **Some are:** say `- Part of #NN` and which boxes are left, as a closing word would close it unfinished. If
   it can't be finished in one pull request, `split-issue`, and close the sub-issue instead.
 - **It's the last sub-issue:** check the parent's own boxes too. When they're all met, close both.
 - **There's none:** that's allowed, but not what's expected, so tell the person when you hand over (section
@@ -64,11 +64,14 @@ holds, and stay out of the description. Leave Considerations out when nothing el
 end with the attribution line Claude Code gives the session.
 
 - **Title:** like a commit subject.
-- **Context:** a paragraph or two, bullets if it helps, with `Closes #NN` on a line of its own. With no
-  issue, say in a sentence why there's none.
+- **Every issue or pull request it mentions goes in a bulleted list,** in every section. GitHub shows a
+  reference's title and state in a list item, and only a bare `#NN` link in a paragraph. The title lands
+  where the number stood, so give each a bullet of its own, with at most a few words before it
+  (`- Closes #NN`, `- Follows #NN`), and let the prose say in words what it's about.
+- **Context:** a paragraph or two, bullets if it helps, then the list of what it closes, is part of or
+  follows. With no issue to close, say in a sentence why there's none.
 - **Changes, a bullet each,** short: point at the diff rather than retelling it, and say what the
-  diff can't. An issue or pull request on a bullet of its own (`- #NN`) shows its title on GitHub,
-  so list related ones that way. Every group `pr-facts.ts` printed is covered:
+  diff can't. Every group `pr-facts.ts` printed is covered:
   - an ADR it adds: "Approving this accepts ADR-NNNN (<title>)", since it does (ADR-0002);
   - the knowledge pages and context it changes, and the correction or convention each carries;
   - baselines added, changed or removed, by story, and why;
@@ -108,6 +111,7 @@ gh pr create --repo MFDIY/mfdiy --title "<title>" --body-file <file>   # from a 
 
 ## Before handing over
 
+- [ ] No `#NN` in the description stands outside a bulleted list.
 - [ ] Changes covers every group `pr-facts.ts` printed, and Considerations is there when something
       else was weighed.
 - [ ] It's a draft if it waits on a choice or isn't finished, and says on what.
