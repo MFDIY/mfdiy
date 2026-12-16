@@ -59,7 +59,8 @@ In `packages/instruments/src/widgets/widgets.tsx`, beside the four built:
   `inputLabel`, and wraps what it draws in `pressable(…)` if it can take an action.
 - **`<type>Manifest: WidgetManifest`**: the fields are documented on the type in
   `widgets/manifest.ts`. Its `inputs` say which kinds of signal it accepts (and whether it needs a
-  bounded one); its `options` are what the properties panel shows (`add-widget-option` for each);
+  bounded one); its `options` are what the properties panel shows, in a constant the component
+  reads too (`barOptions`; `add-widget-option` for each);
   `defaultSize` is the shared one; `tokens` lists the tokens it reads, with `...pressTokens` if it's
   `actionable`.
 - Add the manifest to the list that builds `widgetManifests` at the bottom of the file, and export it

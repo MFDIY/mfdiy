@@ -107,9 +107,6 @@ function StillWidget({ still, widget }: { still: Still; widget: WidgetInstance }
     }
   }
 
-  const options = Object.fromEntries(
-    Object.entries(manifest.options).map(([key, spec]) => [key, widget.options?.[key] ?? spec.default])
-  );
   const actionId = gameActionOf(widget);
   const action: WidgetAction | undefined = actionId
     ? {
@@ -120,5 +117,11 @@ function StillWidget({ still, widget }: { still: Still; widget: WidgetInstance }
       }
     : undefined;
 
-  return <manifest.Component action={manifest.actionable ? action : undefined} inputs={inputs} options={options} />;
+  return (
+    <manifest.Component
+      action={manifest.actionable ? action : undefined}
+      inputs={inputs}
+      options={widget.options ?? {}}
+    />
+  );
 }

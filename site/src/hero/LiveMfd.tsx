@@ -154,11 +154,14 @@ export function DemoWidget({ onShowPage, pageId, pages = demoProfile.pages, stor
       resolvedInput && { ...resolvedInput, state: states[input] ?? resolvedInput.state }
     ])
   );
-  const options = Object.fromEntries(
-    Object.entries(manifest.options).map(([key, spec]) => [key, widget.options?.[key] ?? spec.default])
-  );
 
-  return <manifest.Component action={manifest.actionable ? action : undefined} inputs={inputs} options={options} />;
+  return (
+    <manifest.Component
+      action={manifest.actionable ? action : undefined}
+      inputs={inputs}
+      options={widget.options ?? {}}
+    />
+  );
 }
 
 /** A game action the pretend game accepts a moment after it's pressed. */

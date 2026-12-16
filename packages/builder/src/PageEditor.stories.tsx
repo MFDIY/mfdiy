@@ -32,9 +32,7 @@ function renderWidget(widget: WidgetInstance) {
     <manifest.Component
       action={action && { available: true, label: action.label, status: 'idle', trigger: () => undefined }}
       inputs={signal ? { value: resolveInput(signal, signal.kind === 'boolean' ? true : 64, binding) } : {}}
-      options={Object.fromEntries(
-        Object.entries(manifest.options).map(([key, spec]) => [key, widget.options?.[key] ?? spec.default])
-      )}
+      options={widget.options ?? {}}
     />
   ) : null;
 }
