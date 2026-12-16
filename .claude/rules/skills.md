@@ -1,0 +1,10 @@
+# Skills
+
+- A skill is instructions to carry out, not a page to look something up in. Before the first step of work
+  a skill covers, load it with the Skill tool, then follow it to its checklist.
+- A skill's name in a rule, in another skill or in what the person asks means: load it when its work begins.
+- Never open a `SKILL.md` to do its work, in a shell or with Read: having read it isn't having loaded it,
+  and steps read as information get skipped. Opening one is only for editing or checking the skill.
+- Look at the list of skills again each time the kind of work changes: building, writing a page, filing an
+  issue, checking, committing. The skill a task started with doesn't cover the rest.
+- Don't load a skill again while its text is in the conversation; once a summary has replaced it, do.

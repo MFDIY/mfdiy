@@ -73,7 +73,7 @@ npm run test:stories:changed
 ```
 
 The widget's properties panel stories in the builder change, and so does any editor story with
-that widget selected (`PageEditor`'s): read each new baseline (`verify`, section 2). Past options to copy: `git show 6fbc2ad` (the Readout's Boxed, a switch),
+that widget selected (`PageEditor`'s): read each new baseline, as `verify` says. Past options to copy: `git show 6fbc2ad` (the Readout's Boxed, a switch),
 `git show 3463f2d` (the Label's alignment, a choice that applies only without an action).
 
 ## Before committing

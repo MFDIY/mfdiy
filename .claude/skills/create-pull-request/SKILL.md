@@ -1,6 +1,6 @@
 ---
 name: create-pull-request
-description: Commit, push and open a pull request: messages, the description, records, stories and baselines touched, what to try, attribution; then answering reviews, merging. Use when a change is ready or needs a draft. Checks first: `verify`; options: `compare-looks`; someone else's: `review-pull-request`.
+description: Commit, push and open a pull request: messages, the description, records and baselines, what to try; then answering reviews, merging. Use when a change is ready or needs a draft, instead of `gh pr create`. Checks first: `verify`; options: `compare-looks`; someone else's: `review-pull-request`.
 argument-hint: '[draft]'
 ---
 
@@ -12,11 +12,11 @@ without having seen the conversation, so it has to stand on its own.
 
 ## 1. Ready?
 
-- [ ] `verify` done for this change, and you can say what ran.
-- [ ] The branch is up to date with `main` (`start-work`, section 2).
-- [ ] The context changed with the code, in this pull request: a correction or a new convention
-      (`edit-context`), behaviour a knowledge page describes (`write-knowledge-page`), a decision
-      that was agreed (`write-adr`).
+- [ ] `verify` was loaded and followed for this change, and you can say what ran.
+- [ ] The branch is up to date with `main` (`start-work`).
+- [ ] The context changed with the code, in this pull request, each kind with its skill loaded: a
+      correction or a new convention (`edit-context`), behaviour a knowledge page describes
+      (`write-knowledge-page`), a decision that was agreed (`write-adr`).
 - [ ] Nothing private: no personal notes, people's names, email addresses or personal paths (the
       `principles` rule). The repository is public.
 
@@ -24,7 +24,7 @@ without having seen the conversation, so it has to stand on its own.
 
 **Which issue does it finish?** A pull request normally closes one, so that merging it is all it takes to
 finish the issue. Find it: the one the work started from (`start-work`), else search
-(`write-issue`, section 1). Check each box under its What success looks like against the change:
+(`write-issue`). Check each box under its What success looks like against the change:
 
 - **Every box is met:** the description says `- Closes #NN`, a bullet and a closing word for each issue.
 - **Some are:** say `- Part of #NN` and which boxes are left, as a closing word would close it unfinished. If
@@ -39,7 +39,7 @@ finish the issue. Find it: the one the work started from (`start-work`), else se
   `Themes: Safelight joins the standard themes`. Plain words, British spelling, about 72 characters
   at most. Cite the records it follows in brackets at the end: `(ADR-0003)`.
 - **Body:** why, and what someone checking it should know: measurements, what was chosen over what,
-  the story to open. Baselines that changed, and why (`verify`, section 2). Wrap at about 72.
+  the story to open. Baselines that changed, and why. Wrap at about 72.
 - **Attribution:** end the message with the lines Claude Code gives the session for it.
 - Let the commit hook run (it lints, formats and runs `npm run check:context`); never `--no-verify`.
   A hook failure is a problem in the change: fix it and commit again.

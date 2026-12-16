@@ -71,15 +71,15 @@ exported lists with `createArgTypeFromConditionalStyleProp` (`packages/ui/.story
 `autodocs` and `visual` tags come from `packages/ui/.storybook/preview.tsx`; don't repeat them.
 
 - A story for each state worth checking: disabled, invalid, long text, narrow, open. Hidden test
-  stories are tagged `!dev` (`verify`, section 2).
+  stories are tagged `!dev` (`verify`).
 - Run them, and read each story's screenshot in `packages/ui/.vitest/screenshots/`; CI makes their
-  baselines (`verify`, section 2):
+  baselines (`verify`):
 
   ```sh
   npm run test:stories -w @mfdiy/ui -- src/components/<Name>
   ```
 
-- Hover, focus and press: look in your own Storybook (`verify`, section 4).
+- Hover, focus and press: look in your own Storybook, as `verify` says.
 
 ## 5. Use it
 

@@ -57,11 +57,11 @@ export const Compare<What>: Story = {
   `StatesFilled` in `Light.stories.tsx` passes its tokens).
 - **Motion and interaction:** the story has to run them: live values, or a button that sets them
   off again (a critical alert, a press).
-- **Its screenshot is committed** with the draft, from CI (`verify`, section 2): it shows the
+- **Its screenshot is committed** with the draft, from CI (`verify`): it shows the
   options in the pull request's files to anyone who doesn't run Storybook. Look at them yourself in
   the story's local screenshot first. It goes with the story.
 
-Look at each option before showing them (motion in your own Storybook: `verify`, section 4), and
+Look at each option before showing them (motion in your own Storybook, as `verify` says), and
 measure what can be measured (a gap in pixels on a phone, a fade in milliseconds).
 
 ## 4. A draft pull request
@@ -81,7 +81,7 @@ In the same pull request:
       type, the Compare story and its screenshot are gone. `git grep` for their names finds
       nothing.
 - [ ] Baselines change only where the chosen option differs from what was built: accept them and
-      list them (`verify`, section 2).
+      list them, as `verify` says.
 - [ ] If the choice settles a decision, it's recorded (`write-adr`) or its knowledge page updated
       (`write-knowledge-page`).
 - [ ] The commit says what was chosen over what ("Chosen over 0.06 of a cell and twice the

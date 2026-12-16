@@ -76,7 +76,7 @@ npm run test:stories:changed
 
 `test:tokens` fails on a sideways fallback, a type that doesn't match its fallback's, a token nothing
 reads, or a read from a file that doesn't own the token. Expect the theme editor's baselines to move,
-and `Instruments/Tokens` for a semantic token; read each one (`verify`, section 2).
+and `Instruments/Tokens` for a semantic token; read each one, as `verify` says.
 
 ## Renaming or removing a token
 

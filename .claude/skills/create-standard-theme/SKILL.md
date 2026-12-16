@@ -58,7 +58,7 @@ npm run test:stories:changed
   contrasts with the background and surface, and steps stay distinct. A failure is the palette to
   fix, never the check (the page's "Held to their checks").
 - Baselines that show the list of themes move: `Built In Themes` in the instruments, the profile
-  editor's and the properties panel's theme pickers. Read each (`verify`, section 2).
+  editor's and the properties panel's theme pickers. Read each, as `verify` says.
 - Look at it on every widget, in every alert state, in Storybook: `Instruments/Showcase` with the
   theme picked in the toolbar (`npm run dev -w @mfdiy/instruments`). Name that story in the pull
   request.

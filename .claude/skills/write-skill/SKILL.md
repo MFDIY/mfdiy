@@ -62,7 +62,8 @@ characters it says:
 
 - **what it does**, as the work it covers;
 - **when to use it**: the requests ("record that we decided X") and the moments (before every
-  commit) that should load it;
+  commit) that should load it, and what it replaces when a command or an edit by hand would seem to do
+  ("Use instead of `gh issue create`");
 - **its confusable siblings**, and what each is for instead: "What's agreed about a part:
   `write-knowledge-page`". When you add a skill, add it to the description of each sibling it could be
   mistaken for, too.
@@ -70,7 +71,7 @@ characters it says:
 Every session lists every skill's name and description, within a budget a share of the context window
 wide. Over it, Claude Code drops the descriptions of the skills used least, and those skills are then
 picked by name alone. `npm run check:context` fails when the repository's skills would take more than
-their share (`edit-context`, section 4): if a description runs long, shorten it; if not, a code owner
+their share (`edit-context`): if a description runs long, shorten it; if not, a code owner
 raises `skillListingBudgetFraction` in `.claude/settings.json`, and the pull request says so.
 
 ## 4. The steps
@@ -79,6 +80,10 @@ raises `skillListingBudgetFraction` in `.claude/settings.json`, and the pull req
   `<angle brackets>`. Try each one.
 - **Point, don't copy.** Name the rule, page, ADR, export or story that holds a fact, and link it.
   Name past work by its path while it exists, or by commit once it's gone (`git show f23abf1`).
+- **Hand work to another skill whole.** Name the skill where its work begins ("load `verify`", "read
+  each baseline, as `verify` says"), never a numbered section of it, nor a link to its files: a section
+  reads as a page to look something up in, so a session opens the file and takes one step from it
+  instead of loading the skill. `npm run check:context` fails on one.
 - **Made-up examples go in code** (backticks or a fence): the context check reads code in Markdown
   as an example and skips its links and citations.
 - **Hold for anyone.** Skills load for every contributor: name a role ("a code owner",

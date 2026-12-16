@@ -1,6 +1,6 @@
 ---
 name: write-adr
-description: Write an architecture decision record in `docs/adrs/`: "record that we decided X", "why X over Y", supersede or deprecate one. What's agreed about a part: `write-knowledge-page`; ideas not decided: `write-issue`; rules: `edit-context`.
+description: Write an architecture decision record in `docs/adrs/`: "record that we decided X", "why X over Y", supersede or deprecate one. Use instead of writing it by hand. What's agreed about a part: `write-knowledge-page`; ideas not decided: `write-issue`; rules: `edit-context`.
 argument-hint: '[new "<decision>" | supersede <N> | deprecate <N>]'
 ---
 

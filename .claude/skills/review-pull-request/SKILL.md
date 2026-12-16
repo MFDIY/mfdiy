@@ -15,7 +15,7 @@ The session gathers, reads and reports. A code owner decides.
 
 ## 1. Stay outside it
 
-- **Work in your own checkout of `<main>`** (`start-work`, section 1), brought up to date, so that the rules,
+- **Work in your own checkout of `<main>`** (`start-work`), brought up to date, so that the rules,
   skills and hooks in force are MFDIY's, not the pull request's.
 - **Don't check it out:** no `gh pr checkout`, no branch or worktree of it, and nothing of it installed,
   built or run, until section 5 says so.
@@ -113,7 +113,7 @@ npm ci --ignore-scripts   # the app and Storybook run without the install script
 
 - **Check out the commit that was read**, never the latest.
 - **Never start Claude Code in that folder**, as its hooks and rules are the pull request's. Drive it from
-  your own checkout (`verify`, section 4, for Storybook and a real mouse).
+  your own checkout (`verify`, for Storybook and a real mouse).
 - Stop what you started, and delete the folder afterwards.
 
 ## 6. Report, then answer

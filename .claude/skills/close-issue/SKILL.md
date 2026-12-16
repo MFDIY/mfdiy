@@ -6,8 +6,7 @@ argument-hint: '<n>'
 
 # Close an issue by hand
 
-Most issues close themselves when the pull request that says `Closes #NN` merges (`create-pull-request`,
-section 1). This is for the few that end any other way. If a change still has to be made, stop here: it needs a
+Most issues close themselves when the pull request that says `Closes #NN` merges (`create-pull-request`). This is for the few that end any other way. If a change still has to be made, stop here: it needs a
 pull request.
 
 ## 1. Close it
@@ -17,7 +16,7 @@ as an issue of its own (`write-issue`). Then, by how it ended:
 
 - **An `Investigation` with an answer, and nothing to change:** file what it led to, then
   `gh issue close <n> --comment "<what was found, with links>"`. An answer that belongs in the repository (a
-  page, a record: `edit-context`, section 1) is a change, so its pull request closes the issue.
+  page, a record: `edit-context` says where) is a change, so its pull request closes the issue.
 - **A parent** whose last sub-issue closed without closing it, as GitHub doesn't do it: check each of its own
   success boxes. All met: `gh issue close <n> --comment "<where each was met>"`. One unmet is another sub-issue
   (`split-issue`).
@@ -29,7 +28,7 @@ as an issue of its own (`write-issue`). Then, by how it ended:
 ## 2. What it held up
 
 `gh issue view <n> --json blocking,parent` names what waited on it and its parent. For each one that nothing
-else holds back, check that it can really go ahead (`write-issue`, section 5), and look at the parent's boxes.
+else holds back, load `write-issue` to check that it can really go ahead, and look at the parent's boxes.
 
 ## After closing
 

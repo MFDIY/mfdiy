@@ -86,8 +86,8 @@ npm run test:tokens -w @mfdiy/instruments
 npm run test:stories
 ```
 
-`instruments` is shared, so run every story; read every new and changed baseline (`verify`,
-section 2), and check its motion in your own Storybook (`verify`, section 4). Every builder story
+`instruments` is shared, so run every story; read every new and changed baseline, and
+check its motion in your own Storybook, both as `verify` says. Every builder story
 that shows the widget library moves, as it lists one more type: `PageEditor`, `ProfileEditor` and
 the properties panel's `Picking Type`.
 

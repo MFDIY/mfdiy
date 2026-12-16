@@ -41,7 +41,7 @@ On a branch that's behind `<main>`:
 - **Not pushed yet:** `git rebase <main>`.
 - **Already pushed:** `git merge <main>`. Rebasing a pushed branch needs a force-push, which the
   `workflow` rule forbids.
-- **Conflicts:** resolve them as the code is now on `<main>`, then re-run section 1 of `verify` for
+- **Conflicts:** resolve them as the code is now on `<main>`, then load `verify` and check
   the files involved.
 
 ## 3. A branch of its own
@@ -75,7 +75,7 @@ is in `.tool-versions`; if another one is running, ask the person to switch befo
 ## 5. Take the issue
 
 Work normally starts from an issue, which its pull request closes (`create-pull-request`). No issue for it?
-Search, and say so to the person (`write-issue`, section 1). Then, before building:
+Search, and say so to the person (`write-issue`). Then, before building:
 
 - **Assigned to someone else:** it's taken, so ask the person before going on.
 - **`Draft`, or `needs decision`:** settle what's open with the person first, and write it in the issue.
@@ -89,7 +89,7 @@ node .claude/skills/write-issue/scripts/plan.ts <n> --status "In progress"
 ```
 
 Without push access, comment on the issue that you're taking it, and a code owner does both. If the work stops,
-give the issue back (`write-issue`, section 5).
+load `write-issue` and give the issue back.
 
 ## 6. Read before building
 
@@ -111,4 +111,5 @@ give the issue back (`write-issue`, section 5).
 - [ ] `npm ci` ran in this checkout, on the Node version in `.tool-versions`.
 - [ ] You've read the pages and records the task touches, and can name them.
 
-When the change is done: `verify`, then `create-pull-request`.
+This skill ends here, and each kind of work after it has a skill of its own to load when it begins: the one
+for what you build, `write-knowledge-page` for a page, then `verify`, then `create-pull-request`.

@@ -1,6 +1,6 @@
 ---
 name: write-issue
-description: Write or update a GitHub issue: the problem, what success looks like, its marks (type, status, priority, effort, what it waits on). Use to record work, find an issue, or change one that's decided or unblocked. Too big: `split-issue`; finished: `close-issue`; all of them: `triage-issues`.
+description: Write or update a GitHub issue: the problem, what success looks like, its marks (type, status, priority, effort, what it waits on). Use to record work, find an issue or change one, instead of `gh issue create` or `edit`. Too big: `split-issue`; finished: `close-issue`; all of them: `triage-issues`.
 argument-hint: '[new "<title>" | find "<words>" | <n>]'
 ---
 
