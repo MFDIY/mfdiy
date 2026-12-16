@@ -1,6 +1,6 @@
 ---
 name: write-skill
-description: Write or change a skill in `.claude/skills/`: its description, steps, scripts and references, then try it once. Use to turn a repeated procedure into a skill, or when a skill's output needed correcting. Where context goes, and rules: `edit-context`; checking skills against code: `detect-drift`.
+description: Write or change a skill in `.claude/skills/`: description, steps, scripts and references, then try it once. Use to turn a procedure into a skill, or to correct one, instead of editing `SKILL.md` directly. Where context goes, and rules: `edit-context`; checking skills against code: `detect-drift`.
 argument-hint: '[new <verb-noun> | update <skill>]'
 ---
 
@@ -62,8 +62,9 @@ characters it says:
 
 - **what it does**, as the work it covers;
 - **when to use it**: the requests ("record that we decided X") and the moments (before every
-  commit) that should load it, and what it replaces when a command or an edit by hand would seem to do
-  ("Use instead of `gh issue create`");
+  commit) that should load it;
+- **what it replaces**, when a command or an edit by hand would seem to do ("Use instead of
+  `gh issue create`"): Claude passes over a skill for work it can already do without one;
 - **its confusable siblings**, and what each is for instead: "What's agreed about a part:
   `write-knowledge-page`". When you add a skill, add it to the description of each sibling it could be
   mistaken for, too.
@@ -80,10 +81,12 @@ raises `skillListingBudgetFraction` in `.claude/settings.json`, and the pull req
   `<angle brackets>`. Try each one.
 - **Point, don't copy.** Name the rule, page, ADR, export or story that holds a fact, and link it.
   Name past work by its path while it exists, or by commit once it's gone (`git show f23abf1`).
-- **Hand work to another skill whole.** Name the skill where its work begins ("load `verify`", "read
-  each baseline, as `verify` says"), never a numbered section of it, nor a link to its files: a section
-  reads as a page to look something up in, so a session opens the file and takes one step from it
-  instead of loading the skill. `npm run check:context` fails on one.
+- **Hand work to another skill as a step.** Where its work begins, write "invoke `write-adr` with
+  `new "<decision>"`", in a form its `argument-hint` gives: a name in brackets reads as a reference, and
+  a session opens the file instead of loading the skill. Names that only say who owns something stay
+  plain ("`edit-context`'s question").
+- **Never cite a numbered section of another skill, nor link to its files:** that asks for a lookup.
+  `npm run check:context` fails on one.
 - **Made-up examples go in code** (backticks or a fence): the context check reads code in Markdown
   as an example and skips its links and citations.
 - **Hold for anyone.** Skills load for every contributor: name a role ("a code owner",

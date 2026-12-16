@@ -18,8 +18,8 @@ the `themes` rule loads with the files.
   set lacks: the page lists the themes and what each is after.
 - **Its name**: evocative, after what makes its light or its surface, never a plain colour word, the
   game's terms or a brand. Offer a short, grouped shortlist with a recommendation (the `themes` rule).
-- **Its look**: build two to four candidates as palettes, shown side by side in a temporary story
-  (`compare-looks`; `git show 4ad24b6` compared candidates this way), and finish only the one chosen.
+- **Its look**: build two to four candidates as palettes, shown side by side in a temporary story:
+  invoke `compare-looks` (`git show 4ad24b6` compared candidates this way). Finish only the one chosen.
 
 ## 2. Write it
 
@@ -36,8 +36,8 @@ export const <camelName>: Theme = { schema: THEME_SCHEMA_VERSION, name: '<Theme 
   what each scale is for.
 - **Every primitive** set here, never spread from another theme. Every colour that isn't a palette
   step names one.
-- **Fonts** from `bundledFonts` (`packages/schema/src/tokens.ts`); a font not there yet: `add-font`
-  first.
+- **Fonts** from `bundledFonts` (`packages/schema/src/tokens.ts`); for a font not there yet,
+  invoke `add-font` with its name first.
 
 ## 3. Offer it
 
@@ -65,8 +65,8 @@ npm run test:stories:changed
 
 ## 5. Record it
 
-- Add it under "The themes" in `docs/knowledge/themes/standard-themes.md`, and under "Monochrome
-  themes" if it is one (`write-knowledge-page`).
+- Invoke `write-knowledge-page` with `update themes/standard-themes`: add it under "The themes", and
+  under "Monochrome themes" if it is one.
 - The landing page's hero shows a chosen few (`docs/knowledge/site/hero.md`); add it there only if a
   code owner asks.
 

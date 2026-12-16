@@ -47,7 +47,7 @@ when the marks turn out to be wrong often.
 
 ## 3. Mark what you read
 
-Load `write-issue`, and give each issue you read the marks it asks for, from its text and from `<main>`:
+Invoke `write-issue`, and give each issue you read the marks it asks for, from its text and from `<main>`:
 
 - **Done or a duplicate?** Propose closing it, saying why. Two issues with the same idea for a fix but
   different problems aren't duplicates.
@@ -75,14 +75,16 @@ quick isn't a reason.
   finished now over one waiting on something outside the project. To choose between two that tie: what
   unlocks others, then what gets dearer by waiting, then what catches mistakes in later work.
 - **Check what comes first.** Reproduce the problem, or read the code it names on `<main>`, and say which you
-  did and what you couldn't. If it's `Large`, what comes next is splitting it (`split-issue`).
+  did and what you couldn't. If it's `Large`, what comes next is splitting it: offer to with
+  `split-issue`.
 
 ## 6. Look for what's missing
 
 The issues hold only what someone noticed. Take the milestone's description, or the next group's goal,
 and walk through it as the person it's for, step by step, in the repository as it is: which step
 fails, or has nothing written about it? Try cheap steps for real, in a throwaway clone outside the
-repository. Each gap is an issue to propose, after a search (`write-issue`).
+repository. Each gap is an issue to propose, after a search: invoke `write-issue` with
+`find "<words>"`.
 
 ## 7. Propose
 
@@ -100,7 +102,7 @@ One message, short enough to decide on:
 
 ## 8. Apply what's agreed
 
-Only what was agreed, with `write-issue` for each new issue and for the marks. A new
+Only what was agreed. Invoke `write-issue` for each new issue and for the marks. A new
 milestone's description says what is true once it's finished:
 
 ```sh

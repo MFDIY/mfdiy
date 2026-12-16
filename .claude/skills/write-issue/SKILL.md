@@ -144,7 +144,7 @@ Change an issue when what it says stops being so; a mark nobody trusts is worse 
 - **No longer waiting:** take out its "Blocked:" line, or check that its "blocked by" issue really closed
   the gap.
 - **Given up:** unassign it and set `Backlog`, with a comment on how far it got.
-- **Bigger than it looked:** set `Large`, unassign it and split it (`split-issue`). Keep what's done as
+- **Bigger than it looked:** set `Large`, unassign it, and invoke `split-issue` with `<n>`. Keep what's done as
   the first piece.
 - **The problem is different:** edit the body, and say what changed in a comment, as an edit notifies nobody.
 - **Two problems in one:** keep one, file the other, and link them in a comment.

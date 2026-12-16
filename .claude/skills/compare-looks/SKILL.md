@@ -1,6 +1,6 @@
 ---
 name: compare-looks
-description: Show a code owner options for a look, motion or interaction side by side: a temporary prop, a Compare story, a draft PR; then keep the chosen one, drop the rest. Use when options differ by eye or feel; sketch layouts in chat. Building it: `create-widget`, `create-ui-component`; checks: `verify`.
+description: Show a code owner options for a look, motion or interaction side by side: a temporary prop, a Compare story, a draft PR; then keep the chosen one, drop the rest. Use when options differ by eye or feel, instead of describing them. Building it: `create-widget`, `create-ui-component`; checks: `verify`.
 argument-hint: '[<component> <what differs>]'
 ---
 
@@ -66,7 +66,7 @@ measure what can be measured (a gap in pixels on a phone, a fade in milliseconds
 
 ## 4. A draft pull request
 
-Open it as a draft with `create-pull-request`: its title says what's compared ("Bar: compare
+Invoke `create-pull-request` with `draft`. Its title says what's compared ("Bar: compare
 segment gaps, twice the outline or a share of the cell"), and its description names the options
 and the measurements under Changes, your recommendation under Considerations, and where to try them:
 the command and the story
@@ -82,8 +82,8 @@ In the same pull request:
       nothing.
 - [ ] Baselines change only where the chosen option differs from what was built: accept them and
       list them, as `verify` says.
-- [ ] If the choice settles a decision, it's recorded (`write-adr`) or its knowledge page updated
-      (`write-knowledge-page`).
+- [ ] If the choice settles a decision: invoke `write-adr` with `new "<decision>"`, or
+      `write-knowledge-page` with `update <page>`.
 - [ ] The commit says what was chosen over what ("Chosen over 0.06 of a cell and twice the
       outline", `git show d4ae09e`).
 - [ ] The description is rewritten for what's now in it, and the pull request marked ready

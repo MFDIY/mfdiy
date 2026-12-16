@@ -33,7 +33,7 @@ is public.
 
 ## 3. File them
 
-Write each with `write-issue`, with marks of its own: its type, area and priority are those of its problem, not
+For each, invoke `write-issue` with `new "<title>"`, with marks of its own: its type, area and priority are those of its problem, not
 the parent's. Put it in the parent's milestone when the milestone needs it.
 
 ```sh

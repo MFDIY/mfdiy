@@ -17,6 +17,6 @@
   diff has been read (the `review-pull-request` skill).
 - Open a file with the Read tool before changing it, never only in a shell: the rules scoped to it load
   with Read alone.
-- Before committing, load the `verify` skill, follow it and say what you ran.
+- Before committing, invoke the `verify` skill and say what you ran.
 - Track work in GitHub issues, never in another tool (ADR-0015, the `write-issue` skill); choose
   what's next with `triage-issues`.

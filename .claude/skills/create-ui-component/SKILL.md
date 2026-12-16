@@ -20,8 +20,8 @@ generator: each component is copied in shape from a sibling. The `ui`, `styling`
   `docs/knowledge/design/brand.md` if it brings a look of its own.
 - **Base UI first.** If Base UI has the part (its docs list them; ui imports them by subpath, such as
   `@base-ui/react/switch`), wrap it. Otherwise build it here on `Box` and the styling contract.
-- A new look or interaction is a code owner's choice: build the options with `compare-looks` before
-  finishing one.
+- A new look or interaction is a code owner's choice: invoke `compare-looks` to build the options
+  before finishing one.
 
 ## 2. The folder
 
@@ -94,7 +94,7 @@ starts with a user. Stories of the screens that change show the swap: run
 - [ ] No `className` or `style` from consumers, and the `.css.ts` holds only what style props can't.
 - [ ] Exported from `components/index.ts`; any new Base UI part is in `optimizeDeps.include`.
 - [ ] A `Default` story and a story per state; every new baseline read.
-- [ ] `verify` run: `npm run typecheck -w @mfdiy/ui`, then everything ui's consumers render
+- [ ] Invoke `verify`. For ui that's `npm run typecheck -w @mfdiy/ui`, then everything ui's consumers render
       (`npm run test:stories`), as ui is shared.
-- [ ] If the look was a choice, a code owner made it (`compare-looks`), and `controls.md` says what's
-      agreed (`write-knowledge-page`).
+- [ ] If the look was a choice, a code owner made it, and `controls.md` says what's agreed: invoke
+      `write-knowledge-page` with `update design/controls`.

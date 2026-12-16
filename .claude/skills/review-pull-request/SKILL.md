@@ -1,6 +1,6 @@
 ---
 name: review-pull-request
-description: Review someone else's pull request safely: read it without checking it out, what can run or steer Claude first, then what every review checks; trying it, answering, merging. Use for "review #NN", a contributor's or Dependabot's pull request. Your own, or answering a review: `create-pull-request`.
+description: Review someone else's pull request safely: what can run or steer Claude first, then what every review checks; trying it, answering, merging. Use for "review #NN", a contributor's or Dependabot's, instead of `gh pr checkout`. Your own, or answering a review: `create-pull-request`.
 argument-hint: '<n>'
 ---
 
@@ -79,7 +79,7 @@ what would fix it), or **not checked** (why). What the change doesn't touch is f
 6. **A code owner accepts each new ADR**, as approving the pull request does. Name each one, with its
    decision in a sentence.
 7. **A code owner chose each look, motion and interaction** it changes. Not chosen yet: it needs options
-   to compare (`compare-looks`). Name what to try, and where.
+   to compare: invoke `compare-looks`. Name what to try, and where.
 8. **Every new or changed screenshot was looked at**, and the description says why it changed.
 9. **The context changed with the code:** the knowledge page, rule or skill the change makes untrue. It
    tells other sessions only what a code owner would.
@@ -142,8 +142,8 @@ pushed since.
 - **More was pushed:** the approval doesn't cover it. Start again at section 2, with what changed since.
 - **Merging:** only when the code owner asks, and only the commit that was approved; GitHub refuses if it
   has moved on: `gh pr merge <n> --merge --match-head-commit <commit>`.
-- **The same request twice** is a gap in what contributors can read: fix the rule, skill or page
-  (`edit-context`).
+- **The same request twice** is a gap in what contributors can read: invoke `edit-context` with
+  `where "<the request>"`, and fix the rule, skill or page.
 
 ## Before handing over
 

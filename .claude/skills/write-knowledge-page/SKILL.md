@@ -45,7 +45,7 @@ to the code, or turn it into a test or a code comment beside it.
 ## 3. Before writing
 
 - **Read the page if it exists, and the ADRs it links.** A change that contradicts **How it works** is a
-  new decision: agree it, record it with `write-adr`, then update the page. A refinement within what's
+  new decision: agree it, invoke `write-adr` with `new "<decision>"`, then update the page. A refinement within what's
   decided (a new option, a fixed edge case) only updates the page.
 - **Read the code the page covers**, so it describes what is built rather than what was planned. When
   the two disagree, say so to the person instead of picking one.

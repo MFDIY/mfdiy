@@ -12,23 +12,28 @@ without having seen the conversation, so it has to stand on its own.
 
 ## 1. Ready?
 
-- [ ] `verify` was loaded and followed for this change, and you can say what ran.
+The context changes with the code, in this pull request. For each that applies, before the checks:
+
+- **A correction or a new convention:** invoke `edit-context` with `where "<it>"`.
+- **Behaviour a knowledge page describes:** invoke `write-knowledge-page` with `update <page>`.
+- **A decision that was agreed:** invoke `write-adr` with `new "<decision>"`.
+
+Then invoke `verify`, unless its checks have run since the last change.
+
+- [ ] `verify` is done for this change, and you can say what ran.
 - [ ] The branch is up to date with `main` (`start-work`).
-- [ ] The context changed with the code, in this pull request, each kind with its skill loaded: a
-      correction or a new convention (`edit-context`), behaviour a knowledge page describes
-      (`write-knowledge-page`), a decision that was agreed (`write-adr`).
 - [ ] Nothing private: no personal notes, people's names, email addresses or personal paths (the
       `principles` rule). The repository is public.
 
 - [ ] You know which issue it finishes (below).
 
 **Which issue does it finish?** A pull request normally closes one, so that merging it is all it takes to
-finish the issue. Find it: the one the work started from (`start-work`), else search
-(`write-issue`). Check each box under its What success looks like against the change:
+finish the issue. Find it: the one the work started from (`start-work`), else invoke
+`write-issue` with `find "<words>"`. Check each box under its What success looks like against the change:
 
 - **Every box is met:** the description says `- Closes #NN`, a bullet and a closing word for each issue.
 - **Some are:** say `- Part of #NN` and which boxes are left, as a closing word would close it unfinished. If
-  it can't be finished in one pull request, `split-issue`, and close the sub-issue instead.
+  it can't be finished in one pull request, invoke `split-issue` with it, and close the sub-issue instead.
 - **It's the last sub-issue:** check the parent's own boxes too. When they're all met, close both.
 - **There's none:** that's allowed, but not what's expected, so tell the person when you hand over (section
   5). Don't file one only to close it.

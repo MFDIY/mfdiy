@@ -14,8 +14,8 @@ that alone. Not everything is an option, so check first:
   comes from its theme (the `principles` rule).
 - **Something about the signal** (its alerts, history, steady numbers) is an input's setting, set per
   input ([Widget types](../../../docs/knowledge/widgets/widget-types.md#primitives-and-widgets)).
-- **A choice between looks** is a code owner's, made from options side by side (`compare-looks`)
-  before it becomes an option players get.
+- **A choice between looks** is a code owner's, made from options side by side before it becomes an
+  option players get: invoke `compare-looks`.
 
 The widget's own page in `docs/knowledge/widgets/` says what's agreed about it; read it first.
 
@@ -46,7 +46,7 @@ changes nothing there needs the test to draw it where it does, never an exceptio
 
 Pass it to the primitive as a prop, sorted among the others (the `code` rule), and draw it in
 `primitives/<Type>.tsx` and its `.css.ts`, with the widget's own tokens: a colour or size it needs
-that no token gives is a new token (`add-theme-token`). Add a story, or args on an existing one, for each value in
+that no token gives is a new token: invoke `add-theme-token` with its name. Add a story, or args on an existing one, for each value in
 `primitives/<Type>.stories.tsx`.
 
 ## 3. The properties panel
@@ -84,4 +84,5 @@ that widget selected (`PageEditor`'s): read each new baseline, as `verify` says.
 - [ ] Drawn by the primitive, with a story for its values.
 - [ ] Saved profiles still read as before, or the change of default is named in the pull request.
 - [ ] Changed baselines read and listed in the commit.
-- [ ] The widget's page says what's agreed about the option (`write-knowledge-page`).
+- [ ] The widget's page says what's agreed about the option: invoke `write-knowledge-page` with
+      `update widgets/<type>`.
