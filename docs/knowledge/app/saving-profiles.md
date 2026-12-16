@@ -79,4 +79,5 @@ again by itself ([The protocol](../bridge/protocol.md#losing-the-connection)).
 
 ## Open
 
-- Nothing on a profile's MFD says the bridge is gone, beyond its buttons showing they can't be pressed.
+- Nothing on a profile's MFD says the bridge is gone, beyond its buttons showing they can't be pressed
+  (issue [#164](https://github.com/MFDIY/mfdiy/issues/164)).
