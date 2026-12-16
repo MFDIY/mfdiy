@@ -1,48 +1,24 @@
 import { starCitizen } from '@mfdiy/adapter-star-citizen';
 import { PROTOCOL_VERSION, ServerMessageSchema } from '@mfdiy/schema';
-import { spawn, type ChildProcess } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import * as v from 'valibot';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { WebSocket, type ClientOptions } from 'ws';
 
+import { startBridge, type RunningBridge } from './testing/startBridge.js';
+
 const MEBIBYTE = 1024 * 1024;
 
 let data: string;
-let bridge: ChildProcess;
-let port: string;
+let bridge: RunningBridge | undefined;
 const sockets: WebSocket[] = [];
 
-// The bridge as a player runs it, on any free port, so what `main.ts` puts together is what's tested.
 beforeAll(async () => {
   data = await mkdtemp(join(tmpdir(), 'mfdiy-main-'));
-  bridge = spawn(
-    process.execPath,
-    ['--import', 'tsx', 'src/main.ts', '--port', '0', '--no-static', '--source', 'simulator', '--data', data],
-    { cwd: fileURLToPath(new URL('..', import.meta.url)) }
-  );
-
-  port = await new Promise((resolve, reject) => {
-    let output = '';
-    const read = (chunk: Buffer) => {
-      output += chunk.toString();
-
-      const listening = /http:\/\/localhost:(\d+)/.exec(output)?.[1];
-
-      if (listening) {
-        resolve(listening);
-      }
-    };
-
-    bridge.stdout?.on('data', read);
-    bridge.stderr?.on('data', read);
-    bridge.once('error', reject);
-    bridge.once('exit', () => reject(new Error(`The bridge stopped before listening:\n${output}`)));
-  });
+  bridge = await startBridge(data);
 }, 30_000);
 
 afterEach(() => {
@@ -52,16 +28,12 @@ afterEach(() => {
 });
 
 afterAll(async () => {
-  if (bridge.exitCode === null) {
-    bridge.kill();
-    await once(bridge, 'exit');
-  }
-
+  await bridge?.stop();
   await rm(data, { recursive: true, force: true });
 });
 
 function open({ path = '/ws', ...options }: ClientOptions & { path?: string } = {}): WebSocket {
-  const socket = new WebSocket(`ws://127.0.0.1:${port}${path}`, options);
+  const socket = new WebSocket(`ws://127.0.0.1:${bridge?.port}${path}`, options);
 
   sockets.push(socket);
 
@@ -77,7 +49,7 @@ function outcome(socket: WebSocket): Promise<'accepted' | 'refused'> {
 
 describe('who may connect', () => {
   it("accepts the bridge's own page, and a program that sends no origin", async () => {
-    expect(await outcome(open({ origin: `http://127.0.0.1:${port}` }))).toBe('accepted');
+    expect(await outcome(open({ origin: `http://127.0.0.1:${bridge?.port}` }))).toBe('accepted');
     expect(await outcome(open())).toBe('accepted');
   });
 
