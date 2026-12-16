@@ -1,7 +1,6 @@
 import videoUrl from './keepAwake.mp4?url';
 import videoWithSoundUrl from './keepAwakeWithSound.mp4?url';
 
-/** Safari's Audio Session API, which TypeScript's DOM types don't have yet. */
 type NavigatorWithAudioSession = Navigator & { audioSession?: { type: string } };
 
 /**
