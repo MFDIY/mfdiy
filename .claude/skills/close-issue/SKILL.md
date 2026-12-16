@@ -12,8 +12,8 @@ pull request.
 
 ## 1. Close it
 
-Read it first (`gh issue view <n> --comments`), and file what's left of it, if anything, as an issue of its own
-(`write-issue`). Then, by how it ended:
+Read it first (`gh issue view <n>`, then `gh issue view <n> --comments`), and file what's left of it, if anything,
+as an issue of its own (`write-issue`). Then, by how it ended:
 
 - **An `Investigation` with an answer, and nothing to change:** file what it led to, then
   `gh issue close <n> --comment "<what was found, with links>"`. An answer that belongs in the repository (a
