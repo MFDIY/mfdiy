@@ -1,18 +1,9 @@
 # Contributing to MFDIY
 
-> **Code contributions aren't open yet.** They open once the
-> [Open for contributions](https://github.com/MFDIY/mfdiy/milestone/2) milestone is finished: until then,
-> parts of what this page describes are missing or untried, and a pull request may wait a long time.
-> What helps now:
->
-> - **Report a problem**, or something you miss, as an
->   [issue](https://github.com/MFDIY/mfdiy/issues/new/choose).
-> - **Comment on an [issue](https://github.com/MFDIY/mfdiy/issues)** you have too, or know more about.
-> - **Try MFDIY** ([Set up](#set-up)) on your own phone, tablet or touchscreen, and say what went wrong.
->
-> The rest of this page is how contributing code will work.
+Thanks for helping. Code contributions are open: this page goes from finding an issue to having your
+change merged.
 
-Thanks for helping. MFDIY is built by directing [Claude Code](https://claude.com/claude-code), and the
+MFDIY is built by directing [Claude Code](https://claude.com/claude-code), and the
 repository carries everything a session needs to know: [`CLAUDE.md`](CLAUDE.md) is the map, rules in
 `.claude/rules/` load for the files you touch, and skills in `.claude/skills/` walk through each kind
 of work. You can contribute without Claude Code too: the skills are plain Markdown, and the steps
@@ -33,8 +24,15 @@ ready, with nobody assigned and nothing in the way. Say on the issue that you're
 owner assigns it to you, so nobody else starts the same work. One labelled `needs hardware` has to be
 tried on a real device or a Windows PC, or with the game running, before it's finished.
 
-Found a problem with no issue? File one first (the `write-issue` skill, or the issue form), and wait for
-a code owner to agree it's wanted before building anything large.
+You can help without changing code too:
+
+- **Report a problem**, or something you miss, as an
+  [issue](https://github.com/MFDIY/mfdiy/issues/new/choose).
+- **Comment on an [issue](https://github.com/MFDIY/mfdiy/issues)** you have too, or know more about.
+- **Try MFDIY** ([Set up](#set-up)) on your own phone, tablet or touchscreen, and say what went wrong.
+
+Want to fix a problem that has no issue? File one first (the `write-issue` skill, or the issue form),
+and wait for a code owner to agree it's wanted before building anything large.
 
 [first]: https://github.com/MFDIY/mfdiy/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee
 [free]: https://github.com/MFDIY/mfdiy/issues?q=is%3Aissue+is%3Aopen+status%3ABacklog+no%3Aassignee+has%3Atype+-is%3Ablocked+-field.effort%3ALarge

@@ -44,7 +44,7 @@ What's next is in the [issues](https://github.com/MFDIY/mfdiy/issues), and what 
 
 ## Contributing
 
-**Code contributions aren't open yet.** They open once the [Open for contributions](https://github.com/MFDIY/mfdiy/milestone/2) milestone is finished. [`CONTRIBUTING.md`](CONTRIBUTING.md) says what you can do until then, and how contributing will work.
+**Code contributions are open.** [Find something to work on](CONTRIBUTING.md#find-something-to-work-on) lists the issues that are free to take, and [Make a change](CONTRIBUTING.md#make-a-change) says how to get from there to a pull request. Reporting a problem or trying MFDIY on your own devices helps too: [`CONTRIBUTING.md`](CONTRIBUTING.md) covers it all.
 
 ## Disclaimer
 
