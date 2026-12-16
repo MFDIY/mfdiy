@@ -1,5 +1,17 @@
 # Contributing to MFDIY
 
+> **Code contributions aren't open yet.** They open once the
+> [Open for contributions](https://github.com/MFDIY/mfdiy/milestone/2) milestone is finished: until then,
+> parts of what this page describes are missing or untried, and a pull request may wait a long time.
+> What helps now:
+>
+> - **Report a problem**, or something you miss, as an
+>   [issue](https://github.com/MFDIY/mfdiy/issues/new/choose).
+> - **Comment on an [issue](https://github.com/MFDIY/mfdiy/issues)** you have too, or know more about.
+> - **Try MFDIY** ([Set up](#set-up)) on your own phone, tablet or touchscreen, and say what went wrong.
+>
+> The rest of this page is how contributing code will work.
+
 Thanks for helping. MFDIY is built by directing [Claude Code](https://claude.com/claude-code), and the
 repository carries everything a session needs to know: [`CLAUDE.md`](CLAUDE.md) is the map, rules in
 `.claude/rules/` load for the files you touch, and skills in `.claude/skills/` walk through each kind
@@ -96,6 +108,12 @@ rule, skill or knowledge page that should have prevented it, in the same pull re
 ## Reviews and merging
 
 A code owner reviews every pull request, and it merges once one approves it, with a merge commit.
+[What a review checks](.claude/skills/review-pull-request/SKILL.md#4-what-a-review-checks) is the same
+list for everyone, so you can go through it yourself first. Changes to what runs on other people's
+computers or steers their sessions (`.claude/`, npm scripts, dependencies, workflows) are read before
+anything else, so say why each is needed. Your first pull request's
+checks start once a code owner lets them run.
+
 Keep the description true as the change moves on, and answer review comments with new commits
 rather than force-pushing. Say which issue it finishes (`Closes #NN`), so merging it closes the
 issue. One without an issue is allowed, but say why.

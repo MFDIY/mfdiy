@@ -1,6 +1,6 @@
 ---
 name: create-pull-request
-description: Commit, push and open a pull request: messages, the description template, the records it adds, stories and baselines touched, what to try, attribution; then reviews and merging. Use when a change is ready for review or needs a draft. Checks before it: `verify`; options to choose: `compare-looks`.
+description: Commit, push and open a pull request: messages, the description, records, stories and baselines touched, what to try, attribution; then answering reviews, merging. Use when a change is ready or needs a draft. Checks first: `verify`; options: `compare-looks`; someone else's: `review-pull-request`.
 argument-hint: '[draft]'
 ---
 
