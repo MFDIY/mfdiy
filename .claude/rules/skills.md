@@ -9,4 +9,6 @@
   `create-pull-request`?"), so that a plain "yes" asks for the skill, not for the work by hand.
 - Look at the list of skills again each time the kind of work changes: building, writing a page, filing an
   issue, checking, committing. The skill a task started with doesn't cover the rest.
-- Don't load a skill again while its text is in the conversation; once a summary has replaced it, do.
+- Don't load a skill again while its text is in the conversation from the Skill tool's own result. Once a
+  summary has replaced that result, load it again, even when the conversation still lists the skill as used
+  earlier or quotes its steps: that is a reminder of what ran, not the skill loaded.
