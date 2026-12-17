@@ -37,6 +37,8 @@ every widget; what's particular to one is in its component's doc comment, so rea
 
 ## Numbers
 
+- Write a number as `docs/knowledge/design/numbers.md` says, the reference for numbers on the MFD and in the
+  chrome: read it before changing how one is aligned, padded or separated.
 - Show a number through `useShownNumber` and `Digits`, so every widget steadies, pads and draws it alike. Two
   ways of drawing one drift apart.
 - Never average or smooth a number: it lags exactly when the value moves fast, and shows one that isn't the
