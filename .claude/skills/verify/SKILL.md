@@ -39,8 +39,9 @@ or write a story for it, never a script that clicks through the app.
   widget at its smallest). Tag them `!dev`: hidden in Storybook's sidebar, still tested. Reach the
   state through args where possible; use a `play` function only for what props can't express
   (focus, hover, an open popover, typing).
-- **What they do**: every story renders, runs its `play` function and a11y checks, and is
-  screenshotted. Only CI compares the screenshots, exactly, with the Linux baselines beside the story
+- **What they do**: every story renders, runs its `play` function and is screenshotted. Only ui's
+  stories run a11y checks, which report a failure in the test output without failing the test, so
+  read them there. Only CI compares the screenshots, exactly, with the Linux baselines beside the story
   (`__screenshots__/<file>/<story>-1-chromium-linux.png`), as a baseline holds only where it was made
   (`.github/workflows/ci.yml` says why). Run here, each story's screenshot is saved to
   `<workspace>/.vitest/screenshots/<file>/<story>.png` instead, to look at.
