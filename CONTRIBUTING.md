@@ -90,7 +90,7 @@ allow them in your own `.claude/settings.local.json` (it isn't committed), or wi
 Every pull request runs lint, formatting, types, unit tests, the context check and every story's
 screenshot (`.github/workflows/ci.yml`); the commit hook runs some of them as you commit. Screenshots
 are compared only in CI, with Linux baselines that only CI makes, as a screenshot holds only where
-it was made ([Testing](docs/knowledge/development/testing.md#screenshots)). When CI finds
+it was made ([ADR-0043](docs/adrs/ADR-0043-test-the-ui-through-its-stories-in-a-real-browser-against.md)). When CI finds
 new or changed screenshots, its summary lists them, and `npm run screenshots:linux` brings them into
 your branch to read and commit (the `verify` skill).
 

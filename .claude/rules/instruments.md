@@ -15,3 +15,6 @@ paths:
 - Size an MFD's parts in the page's cells or the theme's units, never pixels, so the canvas shows the MFD
   as it will look at any zoom (ADR-0018, ADR-0009).
 - Pressable MFD elements use `pressHandlers`, so they fire on touch (ADR-0039).
+- Build an MFD's parts from `Box` for structure and `--mfd-*` tokens for every look, never from ui's
+  `Button` or other chrome: an MFD's buttons fire on touch and scale with their cell, and the chrome wears
+  only MFDIY's own theme (ADR-0005).

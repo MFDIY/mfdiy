@@ -69,6 +69,11 @@ export type CssVariablesProp = Record<`--${string}`, number | string>;
 
 export type ViewTransitionNameProp = string | undefined;
 
+/**
+ * A component generic over the tag name casts its props to this before spreading them on `Box`:
+ * spread uncast, TypeScript relates the attributes of every tag name, slowing every package's check
+ * (issue #126).
+ */
 export type BoxProps<T extends TagName> = IntrinsicProps<T> &
   StyleProps &
   PropsWithChildren<{
