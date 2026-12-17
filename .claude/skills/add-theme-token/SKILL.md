@@ -9,13 +9,12 @@ argument-hint: '[<token.name>]'
 Every look on an MFD comes from a theme token, so a theme restyles every widget without touching its
 code (ADR-0004). A token joins a layered graph (primitive → semantic → component, ADR-0006) that
 tests hold to its rules, and themes, the theme editor and saved files all follow from one list. What
-the tiers mean and how the graph must stay is on [The theme contract](../../../docs/knowledge/themes/contract.md);
-what a value may be, on [Theme values](../../../docs/knowledge/themes/values.md). The `themes` and
-`instruments` rules load with the files.
+the tiers mean, how the graph must stay and what a value may be are in the `themes` rule, which loads
+with the files, as does the `instruments` rule.
 
 ## 1. Name it, and find its tier
 
-Read the contract page first, then decide:
+Read the `themes` rule's "The contract" first, then decide:
 
 - **Component** (`bar.track.radius`): one part of one widget. Most new tokens are these. It falls back
   to a token of its own part, or to a semantic one, never to another widget's.
@@ -86,11 +85,10 @@ theme vanish from the player's library (issue #97). Raise it with a code owner b
 
 ## Before committing
 
-- [ ] The tier and fallback follow the contract page; the description is written for players.
+- [ ] The tier and fallback follow the `themes` rule; the description is written for players.
 - [ ] Read through `token()` with its name written out; `npm run test:tokens -w @mfdiy/instruments`
       passes.
 - [ ] A primitive is set by every theme, the brand's included, from a palette step.
 - [ ] In exactly one theme editor section, and in its widget's manifest `tokens`.
 - [ ] Changed baselines read and listed in the commit.
-- [ ] If what's agreed changed: invoke `write-knowledge-page` with `update themes/contract` or
-      `update themes/values`.
+- [ ] If what must hold for every token changed: invoke `edit-context` with `rule themes`.

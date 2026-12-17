@@ -4,14 +4,14 @@ import type { StoredTheme, Theme } from '@mfdiy/schema';
 const MAX_UNDO_STEPS = 100;
 
 /**
- * A theme being changed in the theme editor (themes/theme-library.md). Saving doesn't clear its
+ * A theme being changed in the theme editor. Saving doesn't clear its
  * history, so undo reaches past a save.
  */
 export type ThemeEdit = {
   /** The saved version these changes were made to. */
   base: StoredTheme;
   future: readonly Theme[];
-  /** Names the run of changes the last one belonged to, such as one token's (themes/theme-library.md). */
+  /** Names the run of changes the last one belonged to, such as one token's. */
   merge?: string | undefined;
   past: readonly Theme[];
   theme: Theme;
@@ -27,8 +27,8 @@ export function isThemeDirty(edit: ThemeEdit): boolean {
 }
 
 /**
- * A change to the theme; one with the same `merge` as the last is part of the same undo step
- * (themes/theme-library.md).
+ * A change to the theme; one with the same `merge` as the last is part of the same undo step:
+ * a run of changes to one token is one step.
  */
 export function changeTheme(edit: ThemeEdit, theme: Theme, merge?: string): ThemeEdit {
   if (merge !== undefined && merge === edit.merge) {

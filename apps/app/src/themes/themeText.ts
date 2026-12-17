@@ -3,7 +3,7 @@ import type { FailedOutcome } from '../documents/documentText.js';
 import { failureText } from '../documents/documentText.js';
 
 /**
- * Why a request about one of the player's themes failed (themes/theme-library.md), as `failureText`
+ * Why a request about one of the player's themes failed, as `failureText`
  * says it for profiles.
  */
 export const themeFailureText: Record<FailedOutcome['status'], string> = {
@@ -13,5 +13,5 @@ export const themeFailureText: Record<FailedOutcome['status'], string> = {
   stale: 'This theme was changed on another device. Check it and try again.'
 };
 
-/** A new theme's name until it's renamed (themes/theme-library.md). */
+/** A new theme's name until it's renamed: New asks for a seed, never a name. */
 export const NEW_THEME_NAME = 'New theme';

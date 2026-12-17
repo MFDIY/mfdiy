@@ -7,18 +7,6 @@ missing here has no pages, and none are added. Until its area's turn, a page cha
 request as the behaviour it describes, and takes no new open work, which goes in an issue. Write pages with the `write-knowledge-page` skill. Why things were
 decided is in [`docs/adrs/`](../adrs/) ([ADR-0001](../adrs/ADR-0001-keep-shared-context-in-the-repository-and-load-it.md)).
 
-## Themes
-
-How an MFD's look is themed, and how players choose and make themes.
-
-- [The theme contract](themes/contract.md): the tokens, their tiers and what they mean.
-- [Theme values](themes/values.md): what each token's value may be; lengths in units.
-- [Fonts](themes/fonts.md): the bundled fonts and what a font must do.
-- [Standard themes](themes/standard-themes.md): the themes MFDIY ships, and their checks.
-- [Choosing a theme](themes/choosing-a-theme.md): which theme an MFD wears, and theme previews.
-- [The theme editor](themes/theme-editor.md): making and changing a theme.
-- [The theme library](themes/theme-library.md): the Themes tab, new themes, saving and files.
-
 ## The builder
 
 How a player builds a profile in the profile editor.

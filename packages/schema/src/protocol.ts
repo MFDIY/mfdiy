@@ -106,7 +106,7 @@ export const DocumentMissingMessageSchema = v.object({
 
 /**
  * Every theme of the player's own, in full, as every device needs them to show the profiles that
- * wear them (themes/theme-library.md). Sent on connect and whenever any of them changes.
+ * wear them, as any MFD may wear one. Sent on connect and whenever any of them changes.
  */
 export const ThemesMessageSchema = v.object({
   type: v.literal('themes'),
@@ -233,7 +233,7 @@ export const DeleteThemeMessageSchema = v.object({
   revision: RevisionSchema
 });
 
-/** Requests about the player's own themes (themes/theme-library.md). Duplicating one is creating a copy. */
+/** Requests about the player's own themes. Duplicating one is creating a copy. */
 export const ThemeRequestSchema = v.variant('type', [
   CreateThemeMessageSchema,
   SaveThemeMessageSchema,

@@ -8,7 +8,7 @@ import { Box } from '@mfdiy/ui/components';
 type ScreenShapeProps = {
   children: ReactNode;
   document: MfdDocument;
-  /** The theme the page shown wears, with the document's overrides over it (themes/choosing-a-theme.md). */
+  /** The theme the page shown wears, with the document's overrides over it. */
   tokens: TokenValues;
 };
 

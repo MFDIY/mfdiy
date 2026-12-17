@@ -12,7 +12,7 @@ type Json = Record<string, unknown>;
 const isObject = (value: unknown): value is Json =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-/* ---------------- Themes: version 1 → 2 (themes/values.md) ---------------- */
+/* ---------------- Themes: version 1 → 2 ---------------- */
 
 /**
  * Where each version 1 token's value goes. Primitives come first, so that a semantic or component
@@ -99,7 +99,7 @@ export function migrateTheme(theme: unknown): unknown {
   return migrateThemeV2(migrateThemeV1(theme));
 }
 
-/* ---------------- Documents: version 1 → 2 (themes/values.md) ---------------- */
+/* ---------------- Documents: version 1 → 2 ---------------- */
 
 const litStateMoves: Record<string, string> = { caution: 'warning', warning: 'critical' };
 
@@ -182,7 +182,7 @@ export function migrateDocument(document: unknown): unknown {
   return migrateDocumentV2(migrateDocumentV1(document));
 }
 
-/* ---------------- Themes and documents: version 2 → 3 (themes/values.md) ---------------- */
+/* ---------------- Themes and documents: version 2 → 3 ---------------- */
 
 /**
  * Tokens version 3 removed: an unlit Light's legend is now its lit colour mixed into the lens, as

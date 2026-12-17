@@ -19,7 +19,7 @@ Numbers that change, like a live speed, or that get compared, like a column of v
 right-aligned with their unit after them in a fixed place. A changing number then grows or
 shrinks only on the left, like an odometer, so its unit and last digit never move, and stacked numbers
 line up by place value. Text stays left-aligned. In the chrome this covers number fields; on the MFD, the Readout and the Bar. Every font a theme can use has tabular digits for this
-([Fonts](../themes/fonts.md)).
+([ADR-0011](../../adrs/ADR-0011-bundle-the-fonts-a-theme-can-use-each-with-tabular-digits.md)).
 
 ### Zero has no sign
 

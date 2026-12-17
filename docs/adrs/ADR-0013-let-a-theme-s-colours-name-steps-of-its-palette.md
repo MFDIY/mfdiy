@@ -1,7 +1,7 @@
 # ADR-0013: Let a theme's colours name steps of its palette
 
 Date: 2026-12-11
-Knowledge: [Theme values](../knowledge/themes/values.md), [The theme editor](../knowledge/themes/theme-editor.md), [Standard themes](../knowledge/themes/standard-themes.md)
+Knowledge: none
 
 ## Status
 

@@ -149,7 +149,7 @@ const heldStates: { name: string; props: Partial<PressableProps> }[] = [
 
 /**
  * Every state held still (`frozen`, and a `ripple` held partway spread), as a specimen shows them
- * in the theme editor (themes/theme-editor.md): the answers and the waiting lights paused as they
+ * in the theme editor: the answers and the waiting lights paused as they
  * first appear.
  */
 export const Held: Story = {

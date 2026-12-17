@@ -77,7 +77,7 @@ export type ScaleStep = (typeof scaleSteps)[number];
 
 export type ScaleTokenName = `${ScaleName}.${ScaleStep}`;
 
-/** Every step of every scale, scale by scale: the palette (themes/contract.md). */
+/** Every step of every scale, scale by scale: the palette (ADR-0007). */
 export const scaleTokenNames: readonly ScaleTokenName[] = scaleNames.flatMap(scale =>
   scaleSteps.map(step => `${scale}.${step}` as const)
 );
@@ -121,7 +121,8 @@ const scaleTokens = Object.fromEntries(
 
 /**
  * `sharesBeatWith` names the `steps` token a fade shares the beat with: together they never exceed
- * `BLINK_STEPS` (themes/values.md).
+ * `BLINK_STEPS`, so whatever a theme picks still winks in step with every other
+ * blinking widget (ADR-0010).
  */
 type StepsLimits = { sharesBeatWith?: string };
 
@@ -689,7 +690,7 @@ const UNSAFE_VALUE = /url\(|image\(|image-set\(|src\(|var\(|env\(|attr\(|express
 const NUMBER = String.raw`-?(?:\d+(?:\.\d*)?|\.\d+)`;
 
 /**
- * Hex (themes/values.md): `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`. A colour other than the
+ * Hex: `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`. A colour other than the
  * palette's own steps may name a step instead (`neutral.5`), and follows it (ADR-0013).
  */
 const HEX_COLOR_PATTERN = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
@@ -698,7 +699,7 @@ const HEX_COLOR_PATTERN = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const LENGTH_PATTERN = /^(?:0|(?:\d+(?:\.\d*)?|\.\d+)cqmin)$/;
 
 /**
- * A length as the theme editor shows it: a plain number of units (themes/values.md), with no CSS
+ * A length as the theme editor shows it: a plain number of units (ADR-0009), with no CSS
  * unit, which a player never sees. `undefined` for a value that isn't a length.
  */
 export function lengthToUnits(value: string): number | undefined {
@@ -711,7 +712,7 @@ export function lengthToUnits(value: string): number | undefined {
   return trimmed === '0' ? 0 : Math.round(parseFloat(trimmed) * 10 * 1000) / 1000;
 }
 
-/** A number of units, as a player types it in the theme editor, as a theme stores it (themes/values.md). */
+/** A number of units, as a player types it in the theme editor, as a theme stores it (ADR-0009). */
 export function unitsToLength(units: number): string {
   const tenths = Math.round(Math.max(0, units) * 1000) / 10000;
 

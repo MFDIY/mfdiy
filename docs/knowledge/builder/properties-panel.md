@@ -65,7 +65,7 @@ with the selection.
 - **Delete** happens at once and shows a toast with **Undo**, as undo reaches past a save
   ([The profile editor](profile-editor.md)). A profile always has a page, so Delete is greyed out on the
   last one.
-- The page's theme is chosen here too ([Choosing a theme](../themes/choosing-a-theme.md)), and a page no
+- The page's theme is chosen here too ([ADR-0012](../../adrs/ADR-0012-keep-players-theme-choices-in-their-library-on-the-bridge.md)), and a page no
   page button leads to shows a warning ([Shared subgrids](shared-subgrids.md)).
 
 The **profile's settings** show when the canvas's label is pressed

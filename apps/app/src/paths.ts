@@ -3,7 +3,7 @@ export function profilePath(id: string, page?: string): string {
   return `/profile/${id}${page === undefined ? '' : `?page=${encodeURIComponent(page)}`}`;
 }
 
-/** The address of a theme, opened in the theme editor (themes/theme-library.md): `/theme/<id>`. */
+/** The address of a theme, opened in the theme editor: `/theme/<id>`. */
 export function themePath(id: string): string {
   return `/theme/${id}`;
 }

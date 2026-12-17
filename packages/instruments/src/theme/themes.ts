@@ -9,7 +9,7 @@ export type PrimitiveTokenValues = Record<PrimitiveTokenName, string>;
  */
 
 /**
- * Cherenkov, the flagship theme (themes/standard-themes.md) and the one every MFD falls back to,
+ * Cherenkov, the flagship theme and the one every MFD falls back to,
  * named after the blue glow around a reactor's core: a pale ice cyan on slate, in Saira, with gold
  * for warning and a true red for critical, which stay apart from the cyan and from each other. A
  * modern look at home beside the game, not a CRT.
@@ -77,11 +77,11 @@ export const cherenkov: PrimitiveTokenValues = {
 };
 
 /**
- * A standard theme: green on a dark screen, like a monochrome CRT (themes/standard-themes.md). Truly
- * monochrome: every scale is the one phosphor colour, at full strength or less excited, never
- * lighter. Warning fills (`warning.fill`), and critical is told from it by its blink, a flash that
- * decays like phosphor (1/12 on, 11/12 fading). Its letters and numbers bloom (`text.glow`), in
- * VT323, a terminal's font.
+ * A standard theme: green on a dark screen, like a monochrome CRT. Truly monochrome
+ * (ADR-0008): every scale is the one phosphor colour, at full strength or less excited, never
+ * lighter, as a lighter shade reads as another colour. Warning fills (`warning.fill`), and critical
+ * is told from it by its blink, a flash that decays like phosphor (1/12 on, 11/12 fading). Its
+ * letters and numbers bloom (`text.glow`), in VT323, a terminal's font.
  */
 export const phosphorCrt: Theme = {
   schema: THEME_SCHEMA_VERSION,
@@ -154,11 +154,11 @@ export const phosphorCrt: Theme = {
 };
 
 /**
- * A standard theme: amber on a dark screen, like a monochrome CRT (themes/standard-themes.md). Truly
- * monochrome: every scale is the one phosphor colour, at full strength or less excited, never
- * lighter. Warning fills (`warning.fill`), and critical is told from it by its blink, a flash that
- * decays like phosphor (1/12 on, 11/12 fading). Its letters and numbers bloom (`text.glow`), in
- * VT323, a terminal's font.
+ * A standard theme: amber on a dark screen, like a monochrome CRT. Truly monochrome
+ * (ADR-0008): every scale is the one phosphor colour, at full strength or less excited, never
+ * lighter, as a lighter shade reads as another colour. Warning fills (`warning.fill`), and critical
+ * is told from it by its blink, a flash that decays like phosphor (1/12 on, 11/12 fading). Its
+ * letters and numbers bloom (`text.glow`), in VT323, a terminal's font.
  */
 export const amberCrt: Theme = {
   schema: THEME_SCHEMA_VERSION,
@@ -231,12 +231,11 @@ export const amberCrt: Theme = {
 };
 
 /**
- * A standard light theme, inspired by e-ink (themes/standard-themes.md): black ink on warm paper,
- * with colour only for warning and critical, so they're the only colour on screen. E-ink reflects
- * light rather than giving it off, so nothing glows; a lit Light has a heavy ink rim instead
- * (`light.rim.width`). Its scales run dark from the paper (themes/contract.md). Like every standard
- * theme, it takes every colour from its palette: leading zeros and history follow steps of their own,
- * fainter than their defaults.
+ * A standard light theme, inspired by e-ink: black ink on warm paper, with colour only for warning
+ * and critical, so they're the only colour on screen. E-ink reflects light rather than giving it off,
+ * so nothing glows; a lit Light has a heavy ink rim instead (`light.rim.width`). Its scales run dark
+ * from the paper (ADR-0007). Like every standard theme, it takes every colour from its palette
+ * (ADR-0013): leading zeros and history follow steps of their own, fainter than their defaults.
  */
 export const paper: Theme = {
   schema: THEME_SCHEMA_VERSION,
@@ -309,7 +308,7 @@ export const paper: Theme = {
 };
 
 /**
- * A standard theme for flying in the dark (themes/standard-themes.md), named after a darkroom's red
+ * A standard theme for flying in the dark, named after a darkroom's red
  * lamp: deep red on black, which keeps eyes used to the dark as cockpits' red lighting did.
  * Monochrome as the CRT themes are: every scale is the one red, at full strength or less, never
  * lighter; warning fills (`warning.fill`) and critical is told from it by a hard flash, half on, half
@@ -386,12 +385,12 @@ export const safelight: Theme = {
 };
 
 /**
- * A standard theme (themes/standard-themes.md), inspired by a cute idol cat of the game's world and
- * the light blue, pink and black of her ship's livery, though never named after her: light blue
- * letters and lines on near black, with pink for what's lit. In Jost, rounder than any other theme,
- * with a soft glow on its letters. Lit Lights fill pink like candy buttons (`light.fill`), labels
- * show as typed, and critical pulses rather than flashes, fading into its wink. Lemon for warning and
- * a red leaning orange for critical, so neither is mistaken for the pink.
+ * A standard theme, inspired by a cute idol cat of the game's world and the light blue, pink and
+ * black of her ship's livery, though never named after her, as a theme takes no name from the game's
+ * world: light blue letters and lines on near black, with pink for what's lit. In Jost, rounder than
+ * any other theme, with a soft glow on its letters. Lit Lights fill pink like candy buttons
+ * (`light.fill`), labels show as typed, and critical pulses rather than flashes, fading into its
+ * wink. Lemon for warning and a red leaning orange for critical, so neither is mistaken for the pink.
  */
 export const kittyCat: Theme = {
   schema: THEME_SCHEMA_VERSION,
@@ -459,10 +458,10 @@ export const kittyCat: Theme = {
   }
 };
 
-/** A theme a player can choose, by the id their choice is saved under (themes/choosing-a-theme.md). */
+/** A theme a player can choose, by the id their choice is saved under (ADR-0012). */
 export type ThemeOption = { id: string; theme: Theme };
 
-/** The themes a player can choose from: the built-in ones, Cherenkov first (themes/standard-themes.md). */
+/** The themes a player can choose from: the built-in ones, Cherenkov first, in the order players see them. */
 export const themeOptions: readonly ThemeOption[] = [
   { id: 'cherenkov', theme: { schema: THEME_SCHEMA_VERSION, name: 'Cherenkov', tokens: cherenkov } },
   { id: 'phosphor-crt', theme: phosphorCrt },
@@ -474,13 +473,12 @@ export const themeOptions: readonly ThemeOption[] = [
 
 export const builtInThemes: Theme[] = themeOptions.map(option => option.theme);
 
-/** The theme every MFD wears unless the player chooses another (themes/choosing-a-theme.md). */
+/** The theme every MFD wears unless the player chooses another. */
 export const defaultThemeOption = themeOptions[0]!;
 
 /**
  * The theme with this id among `options` (the player's, from `useThemeOptions`; the built-in ones
- * by default), or `undefined` if there's none such, which counts as not chosen
- * (themes/choosing-a-theme.md).
+ * by default), or `undefined` if there's none such, which counts as not chosen.
  */
 export function findThemeOption(
   id: string | undefined,
@@ -490,8 +488,9 @@ export function findThemeOption(
 }
 
 /**
- * The theme a page wears (themes/choosing-a-theme.md): its own, else its profile's, else the default,
- * Cherenkov. A theme that no longer exists is skipped, so the next layer shows.
+ * The theme a page wears: its own, else its profile's, else the default, Cherenkov (ADR-0012). A
+ * theme that no longer exists, such as a deleted one, is skipped, so the next layer shows. The same on
+ * every device showing the profile: there's no choice per device.
  */
 export function shownTheme(
   themes: ProfileThemes | undefined,

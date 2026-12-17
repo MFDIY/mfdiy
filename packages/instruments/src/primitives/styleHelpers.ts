@@ -10,7 +10,8 @@ export const glow = (color: string, radius = token('glow')) =>
 
 /**
  * A glow around every letter and digit in its own colour, like a CRT's phosphor, as wide as the
- * theme's `text.glow`, and none at all where it's 0 (themes/contract.md); `share` of it, a number
+ * theme's `text.glow`, and none at all where it's 0, as a glow of no width still draws the
+ * text twice, heavier; `share` of it, a number
  * from 0 to 1, shrinks it on a fill.
  */
 export const bloom = (share = '1') =>

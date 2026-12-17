@@ -19,7 +19,7 @@ const measured = Object.fromEntries(
  * Works out the theme's lengths in pixels against the screen, on the element that fills it, and
  * hands them to what's inside as the tokens themselves. A `cqmin` is otherwise measured against the
  * nearest container wherever it's used, and every widget is one, so a unit would mean something
- * else in each widget (themes/values.md). Inside, `token()` reads the lengths in pixels, with the
+ * else in each widget (ADR-0009). Inside, `token()` reads the lengths in pixels, with the
  * page's own.
  */
 export const measuresLengths = style({

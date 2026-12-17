@@ -1,6 +1,6 @@
 /**
  * Perceived lightness (OKLCH `L`, 0–1) of a hex colour; alpha is ignored. Used to keep the steps of
- * a scale clearly distinct (themes/standard-themes.md), and later by the theme editor to warn about
+ * a scale clearly distinct, and later by the theme editor to warn about
  * steps that are too close or clip to white or black.
  */
 export function oklchLightness(hex: string): number {

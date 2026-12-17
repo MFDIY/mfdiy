@@ -26,17 +26,17 @@ export type ProfilePropertiesProps = {
    * (builder/profile-editor.md).
    */
   onChange: (profile: ProfileSettings, merge?: string) => void;
-  /** Chooses the profile's theme (themes/choosing-a-theme.md). Without it, there's no theme field. */
+  /** Chooses the profile's theme (ADR-0012). Without it, there's no theme field. */
   onThemeChange?: ((id: string) => void) | undefined;
   profile: ProfileSettings;
-  /** The id of the profile's theme, if one is chosen (themes/choosing-a-theme.md). */
+  /** The id of the profile's theme, if one is chosen; without one it wears Cherenkov. */
   theme?: string | undefined;
 };
 
 /**
  * What the panel shows after pressing the canvas's label (builder/shapes-and-grids.md): the profile's
- * name, its shape, what a display does on a screen of another shape, and its theme
- * (themes/choosing-a-theme.md). Changing the shape leaves every page's grid as it is; pages added
+ * name, its shape, what a display does on a screen of another shape, and its theme.
+ * Changing the shape leaves every page's grid as it is; pages added
  * later get square-ish cells for the new shape.
  */
 export function ProfileProperties({ onChange, onThemeChange, profile, theme }: ProfilePropertiesProps) {

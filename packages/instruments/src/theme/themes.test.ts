@@ -16,8 +16,7 @@ import { contrast, distance } from './scales.js';
 import { shownTheme, themeOptions } from './themes.js';
 
 /**
- * Neighbouring steps closer than this read as the same colour, and the scale stops being useful
- * (themes/standard-themes.md).
+ * Neighbouring steps closer than this read as the same colour, and the scale stops being useful.
  */
 const MINIMUM_STEP_GAP = 0.04;
 
@@ -34,7 +33,7 @@ describe.each<[name: string, values: Values]>([['mfdiy', mfdiy], ...standardThem
   });
 
   // Steps count contrast away from the background, so a light theme's scales run dark
-  // (themes/contract.md).
+  // (ADR-0007).
   it.each(scaleNames)('keeps the steps of %s clearly distinct', scale => {
     const lightness = scaleSteps.map(step => oklchLightness(values[`${scale}.${step}`] ?? ''));
     const direction = Math.sign(lightness.at(-1)! - lightness[0]!);

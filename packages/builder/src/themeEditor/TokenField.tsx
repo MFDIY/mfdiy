@@ -53,13 +53,13 @@ export type TokenFieldProps = {
 };
 
 /**
- * One token of the theme being edited, in the field its type takes (themes/theme-editor.md): a colour
- * picked from the palette, which the palette's own steps set in hex; a choice of fonts or keywords; a
- * length in units (themes/values.md), letter spacing in `em`, a share of the cell as a percentage,
- * the blink's steps out of twelve (a fade at most what its steps on leave, and lowered to fit when
- * they change; idle at 0 on), or a percentage typed out. A token that falls back to another shows
- * what it follows while it has no value of its own; clearing it follows again. Labelled by the
- * token's name for now; the words players read are to be chosen (design/glossary.md).
+ * One token of the theme being edited, in the field its type takes: a colour picked from the palette,
+ * by the step's name so it follows the step (ADR-0013), which the palette's own steps set in hex; a
+ * choice of fonts or keywords; a length in units (ADR-0009), letter spacing in `em`, a share of the
+ * cell as a percentage, the blink's steps out of twelve (a fade at most what its steps on leave, and
+ * lowered to fit when they change; idle at 0 on), or a percentage typed out. A token that falls back
+ * to another shows what it follows while it has no value of its own; clearing it follows again.
+ * Labelled by the token's name for now; the words players read are to be chosen (design/glossary.md).
  */
 export function TokenField({ name, onChange, values }: TokenFieldProps) {
   const spec: Spec = contract[name];

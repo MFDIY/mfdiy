@@ -15,6 +15,6 @@ paths:
   ("Never fitted to the values in view, which makes jitter look like wild swings"), and only if a careful
   reader couldn't work it out (ADR-0050). What must hold across several files is a scoped rule.
 - Cite the record that holds the decision (`ADR-0016`), or in an area that still has knowledge pages, the
-  page's path in `docs/knowledge/` (`themes/values.md`), once per comment and without the heading, which
+  page's path in `docs/knowledge/` (`design/numbers.md`), once per comment and without the heading, which
   may be renamed. `npm run check:context` checks both.
 - `useEffect` is for synchronising with external systems only; derive values during render.

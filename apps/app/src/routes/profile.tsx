@@ -65,7 +65,7 @@ function ProfileView({ id }: { id: string }) {
 
   const page = document?.pages.find(candidate => candidate.id === pageId) ?? document?.pages[0];
   const themes = watched.status === 'ready' ? watched.stored.themes : undefined;
-  /** The theme the page wears (themes/choosing-a-theme.md), under the document's own overrides. */
+  /** The theme the page wears (ADR-0012), under the document's own overrides. */
   const tokens = { ...(page && shownTheme(themes, page.id, options).theme.tokens), ...document?.tokens };
 
   return (

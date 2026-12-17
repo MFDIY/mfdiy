@@ -64,4 +64,4 @@ How numbers and their units are written is in [Numbers](numbers.md).
 ## Open
 
 - "Default theme", "on foot" and "in a vehicle" need words here before they reach the interface
-  ([Choosing a theme](../themes/choosing-a-theme.md#open)).
+  ([Choosing a theme](https://github.com/MFDIY/mfdiy/blob/e93e880/docs/knowledge/themes/choosing-a-theme.md#open)).

@@ -26,9 +26,9 @@ export type ColorFieldProps = {
 };
 
 /**
- * A labelled colour: a swatch that opens the browser's picker, and the colour in hex to type
- * (themes/theme-editor.md). What's typed is passed on only once it's a valid hex colour; until
- * then the field shows what's wrong, and leaving it goes back to the last valid colour.
+ * A labelled colour: a swatch that opens the browser's picker, and the colour in hex to type, as a
+ * palette's steps take in the theme editor. What's typed is passed on only once it's a valid hex
+ * colour; until then the field shows what's wrong, and leaving it goes back to the last valid colour.
  */
 export function ColorField({
   clearable = false,

@@ -1,7 +1,7 @@
 # ADR-0007: Name colour scales by role, and warning and critical by meaning
 
 Date: 2026-12-11
-Knowledge: [The theme contract](../knowledge/themes/contract.md)
+Knowledge: none
 
 ## Status
 

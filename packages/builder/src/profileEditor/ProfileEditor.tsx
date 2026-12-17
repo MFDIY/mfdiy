@@ -108,7 +108,7 @@ export function ProfileEditor<H extends ProfileHistory>({
   const selected = selectedId !== null && selectable.includes(selectedId) ? selectedId : null;
   // Shared subgrids don't nest (ADR-0030).
   const pastable = copied !== null && (copied.kind === 'widget' || !entered);
-  /** The page in the theme it wears (themes/choosing-a-theme.md), under the document's own overrides. */
+  /** The page in the theme it wears (ADR-0012), under the document's own overrides. */
   const documentTokens: TokenValues = {
     ...(page && shownTheme(themes, page.id, options).theme.tokens),
     ...document.tokens
@@ -137,7 +137,7 @@ export function ProfileEditor<H extends ProfileHistory>({
   }
 
   /**
-   * Ctrl/⌘+Z undoes and Shift+Ctrl/⌘+Z redoes, as in the theme editor (themes/theme-library.md),
+   * Ctrl/⌘+Z undoes and Shift+Ctrl/⌘+Z redoes, as in the theme editor,
    * except in text fields, which undo typing.
    */
   const handleKey = useEffectEvent((event: KeyboardEvent) => {
@@ -177,7 +177,7 @@ export function ProfileEditor<H extends ProfileHistory>({
   }
 
   /**
-   * A copy of a page wears the same theme as the page (themes/choosing-a-theme.md), and its name is
+   * A copy of a page wears the same theme as the page, and its name is
    * focused to rename it (builder/properties-panel.md).
    */
   function handleDuplicatePage(id: string) {

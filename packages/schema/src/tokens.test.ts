@@ -46,7 +46,7 @@ describe('isValidTokenValue', () => {
     ['line', 'background'],
     ['accent.8', '#59ff9c /* */'],
     ['accent.8', '12px'],
-    // Hex only (themes/values.md).
+    // Hex only (ADR-0013).
     ['accent.8', 'oklch(0.85 0.2 150)'],
     ['accent.8', 'rgb(89 255 156 / 50%)'],
     ['accent.8', 'black'],

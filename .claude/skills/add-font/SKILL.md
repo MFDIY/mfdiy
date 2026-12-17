@@ -9,13 +9,13 @@ argument-hint: '[<Font name>]'
 A theme names its fonts (`font.text`, `font.numeric`) from a fixed list of bundled fonts, never ones a
 viewer has installed or a CDN serves (ADR-0011), since the bridge serves the app on the local network.
 Numbers roll on drums and are sized to their width, so a font comes with measurements and a blurred
-strip of digits of its own. What a font must do, and what bundling one takes, is on
-[Fonts](../../../docs/knowledge/themes/fonts.md); how to measure one is in
+strip of digits of its own. What a font must do, and what bundling one takes, is in
+the `themes` rule; how to measure one is in
 [the research note](../../../docs/research/mfd-fonts.md#measuring-a-font).
 
 ## 1. Does it qualify?
 
-Check each of the page's rules in "What a font must do" before bundling it: the SIL Open Font
+Check each of the checks in the `themes` rule's "Fonts" before bundling it: the SIL Open Font
 License, digits exactly tabular, Latin Extended. The licence and scripts are in the package's
 `package.json` and `unicode.json`; install it (section 2) to measure it as the research note's
 "Measuring a font" says. The script does the drawing, and prints the digits' widths, whether they're
@@ -83,9 +83,9 @@ a jump.
 
 ## Before committing
 
-- [ ] It passes every rule on the fonts page, and the research note's table has its row.
+- [ ] It passes every check in the `themes` rule, and the research note's table has its row.
 - [ ] Installed in `@mfdiy/instruments`, imported in `fonts.ts` (or self-hosted with its licence).
 - [ ] In `bundledFonts` and `bundledFontFaces`, with measured advance and baseline.
 - [ ] Its drum blur generated, read, and in `drumBlurMasks.ts`.
 - [ ] Looked at on a Readout; changed baselines read and listed.
-- [ ] If what's agreed or on trial changed: invoke `write-knowledge-page` with `update themes/fonts`.
+- [ ] If what a font must do changed: invoke `edit-context` with `rule themes`.

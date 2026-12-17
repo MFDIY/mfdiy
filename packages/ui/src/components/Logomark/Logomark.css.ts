@@ -8,7 +8,7 @@ export const colorProperty = '--logomark-color';
 
 /**
  * The least contrast a colour needs on the chrome to be taken, as for large text and lit legends
- * (themes/standard-themes.md).
+ * on a standard theme (`themes.test.ts`).
  */
 const leastContrast = 3;
 

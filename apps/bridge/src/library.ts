@@ -96,7 +96,7 @@ export async function openLibrary(dataDirectory: string, starters: readonly MfdD
 
   /**
    * Writes to a temporary file first, so a crash halfway never damages the saved document. Themes of
-   * pages the document no longer has are dropped (themes/choosing-a-theme.md).
+   * pages the document no longer has are dropped (ADR-0012).
    */
   async function write({ themes, ...rest }: StoredDocument): Promise<LibraryResult> {
     const pruned = pruneThemes(themes, rest.document);

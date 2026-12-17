@@ -27,7 +27,7 @@ export type ThemeEditorHeaderProps = {
 };
 
 /**
- * The theme editor's header (themes/theme-library.md), one row over a hairline like the profile
+ * The theme editor's header, one row over a hairline like the profile
  * editor's (builder/profile-editor.md): the logomark in the theme's accent, the theme's name, which
  * renames it, then undo, redo, Save, a menu (☰) with Import and Export, and an exit (×) back to
  * Themes. On a phone undo and redo move to the top of the menu, so the name has the row. It draws no

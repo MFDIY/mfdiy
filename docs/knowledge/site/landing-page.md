@@ -46,7 +46,7 @@ does in the app. So the page changes colour with the MFD, and nothing else does.
 
 The theme editor's seeding on the page: a display mode and an accent, beside an MFD with one of each
 widget wearing the theme they seed, worked out as the theme editor works it out
-([The theme editor](../themes/theme-editor.md)). It starts on an accent none of the standard themes
+(the `theme-editor` rule). It starts on an accent none of the standard themes
 have, so it shows something new.
 
 - **The MFD is held still** (no blink, marquee or transitions): otherwise every pick restarts every

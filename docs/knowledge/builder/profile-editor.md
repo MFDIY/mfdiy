@@ -21,7 +21,7 @@ Where a player builds a profile: a header over a canvas, with the widget library
 `ProfileEditor` holds everything between the header and the canvas
 ([ADR-0027](../../adrs/ADR-0027-write-the-profile-editor-once-for-every-page-that-hosts-it.md)): the
 header, pages, [shared subgrids](shared-subgrids.md), copy and paste, the player's theme choices
-([Choosing a theme](../themes/choosing-a-theme.md)) and undo.
+([ADR-0012](../../adrs/ADR-0012-keep-players-theme-choices-in-their-library-on-the-bridge.md)) and undo.
 
 A host brings only what's its own:
 

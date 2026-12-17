@@ -98,10 +98,10 @@ export const chromeTokens = {
   'size.panel': '280px',
   /**
    * A page in one column, padding included, as wide as the narrowest phone, so it's laid out the same
-   * on every device (themes/theme-editor.md).
+   * on every device, as the theme editor is.
    */
   'size.column': '320px',
-  /** Two such columns side by side, where they fit (themes/theme-editor.md). */
+  /** Two such columns side by side, where they fit. */
   'size.columns': '640px',
   /** The widest the landing page's content gets (`site/`). */
   'size.page': '1120px',

@@ -14,7 +14,7 @@ const fades = tokenNames.flatMap(name => {
 /**
  * The changes a theme takes when one token changes: that token's, then every fade that no longer
  * fits beside its steps on lowered to what they leave, so on and fade never exceed the beat's
- * twelve steps (themes/values.md). Setting 10/12 on with 4 fading leaves 2.
+ * twelve steps (ADR-0010). Setting 10/12 on with 4 fading leaves 2.
  */
 export function withBeatKept(
   name: TokenName,

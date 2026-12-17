@@ -16,14 +16,15 @@ export type ThemePreviewProps = {
 };
 
 /**
- * A theme at a glance, as the theme picker shows it (themes/choosing-a-theme.md), drawn from the
- * theme's own tokens: a widget's box on its surface holding its name (scrolling once if cut, as a
- * label does), its fonts for words and numbers (067 as a Readout draws it, a leading zero and a
- * decimal) and a bar; three lights, critical (Fire), on and off, beside the box on its background;
- * and its palette, a row of swatches per scale. Stylised rather than real widgets, so it reads at the
- * size of a card. Fills the width it's given, at 16:10, as a screen three cells tall: the theme's
- * lengths (outlines, rims, radii, glows) are as on the reference screen, in proportion to that cell
- * (`PREVIEW_CELL`), so they keep their size beside the widgets drawn.
+ * A theme at a glance, as the theme picker and the Themes tab show it, drawn from the theme's own
+ * tokens: a widget's box on its surface holding its name (scrolling once if cut, as a label does),
+ * its fonts for words and numbers (067 as a Readout draws it, a leading zero and a decimal) and a
+ * bar; three lights, critical (Fire), on and off, beside the box on its background; and its palette,
+ * a row of swatches per scale. Text sits on the surface, as a theme's text colours are meant for it.
+ * Stylised rather than real widgets, so it reads at the size of a card. Fills the width it's given,
+ * at 16:10, as a screen three cells tall: the theme's lengths (outlines, rims, radii, glows) are as
+ * on the reference screen, in proportion to that cell (`PREVIEW_CELL`), so they keep their size
+ * beside the widgets drawn.
  */
 export function ThemePreview({ theme = builtInThemes[0] }: ThemePreviewProps) {
   return (

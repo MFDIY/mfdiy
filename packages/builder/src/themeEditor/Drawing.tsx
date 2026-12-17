@@ -7,7 +7,7 @@ import { assignInlineVars } from '@vanilla-extract/dynamic';
 
 import * as styles from './Drawing.css.js';
 
-/** How much the drawing magnifies the reference screen (themes/theme-editor.md). */
+/** How much the drawing magnifies the reference screen. */
 export const DRAWING_SCALE = 6;
 
 /** Between the furthest dimension's end and the labels, in pixels, crossed by a dashed leader. */
@@ -40,7 +40,7 @@ export type DrawingProps = {
 };
 
 /**
- * A technical drawing of a widget (themes/theme-editor.md): part of it magnified 6×, with a row under
+ * A technical drawing of a widget: part of it magnified 6×, with a row under
  * it for each length a theme sets, each dimension's ends running up into the edges it measures, and
  * the token that sets it after the dimensions, a dashed leader away. A length that spans the others
  * goes above instead, its lines running down. Drawn from the theme's values, so it changes as they

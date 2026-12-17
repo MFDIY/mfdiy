@@ -27,7 +27,7 @@ vocabulary as MFD themes, but a player's theme never reaches it
 - **Choosing a theme never changes the chrome**, unless designed to, as the logomark takes the theme's
   accent. The chrome borrows the names MFD themes use for what it shares with them (`surface`,
   `text.dim`, `accent`, `status.warning`, the colour scales, the text font;
-  [Theme contract](../themes/contract.md)), so there's one set of names to learn, document and build the
+  the `themes` rule), so there's one set of names to learn, document and build the
   theme editor for, never a promise that the two look alike.
 - **Not shared:** spacing and sizing. An MFD's sizes scale with its cell and the screen; the chrome's
   are in pixels and rem, with touch-sized targets.
@@ -56,7 +56,8 @@ vocabulary as MFD themes, but a player's theme never reaches it
 
 ### Type
 
-- **Martian Mono, condensed**, mono, bundled like every font ([Fonts](../themes/fonts.md)).
+- **Martian Mono, condensed**, mono, bundled like every font
+  ([ADR-0011](../../adrs/ADR-0011-bundle-the-fonts-a-theme-can-use-each-with-tabular-digits.md)).
 - **Uppercase only for short labels and buttons**; names, values, descriptions and headings in mixed
   case, for readability.
 - **A few sizes**; only the landing page's headline is larger than a heading.

@@ -9,8 +9,8 @@ paths:
 # The builder
 
 - How the profile editor works is in `docs/knowledge/builder/`: read the page for what you change, and
-  update it in the same pull request when the behaviour changes. The theme editor's pages are in
-  `docs/knowledge/themes/`.
+  update it in the same pull request when the behaviour changes. The theme editor is the `theme-editor`
+  rule.
 - Develop the builder in Storybook first (`npm run dev -w @mfdiy/builder`), independent of the page
   hosting it.
 - Add profile editor features to `ProfileEditor` (`packages/builder/src/profileEditor`), never to a host

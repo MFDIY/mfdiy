@@ -40,7 +40,7 @@ const vertical = bar({
 });
 
 /**
- * The preview's groups (themes/theme-editor.md), a widget each, in the order the panel edits them:
+ * The preview's groups, a widget each, in the order the panel edits them:
  * each widget at the sizes and in the states that change how it's laid out, so a theme is seen on all
  * of them.
  */

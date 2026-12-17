@@ -31,7 +31,7 @@ from the device the builder is open on, such as the tablet that will show it.
   Safari on an iPhone, it takes the screen's own size, turned the way the device is held.
 - **New profiles are 16:10**: Android tablets' ratio, and closer to an iPad's than 16:9 is.
 - **Creating a profile asks for its shape**, then for its theme, a step that can be skipped
-  ([Choosing a theme](../themes/choosing-a-theme.md)), and opens its canvas; its name and everything
+  ([ADR-0012](../../adrs/ADR-0012-keep-players-theme-choices-in-their-library-on-the-bridge.md)), and opens its canvas; its name and everything
   else are set there. Save as new and duplicating keep the shape.
 
 The builder **always shows pages in the profile's shape**, on any device, so a profile looks the same on

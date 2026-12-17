@@ -26,7 +26,7 @@ type MfdRendererProps = {
 };
 
 /**
- * Renders an MFD document in the theme the page wears (themes/choosing-a-theme.md): its tokens, then
+ * Renders an MFD document in the theme the page wears (ADR-0012): its tokens, then
  * the document's, the page's and each widget's overrides cascade over it. Each widget subscribes only
  * to the signals it is bound to. Shared subgrids are drawn above the page's widgets, so they take the
  * touches where they overlap; between their widgets, touches reach the page

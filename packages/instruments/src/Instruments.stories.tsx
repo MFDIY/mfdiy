@@ -85,7 +85,7 @@ export default {
 
 export const AllPrimitives: StoryObj = {};
 
-/** Every primitive in Paper, the light theme (themes/standard-themes.md). */
+/** Every primitive in Paper, the light theme, whose scales run dark from the background. */
 export const OnPaper: StoryObj = { globals: { theme: 'Paper' } };
 
 /**

@@ -27,7 +27,7 @@ export type PropertiesPanelProps = Pick<PagePropertiesProps, 'onDelete' | 'onDup
   onChange: (page: Page, merge?: string) => void;
   /** Changes the profile's settings; see `profile`. */
   onProfileChange?: ((profile: ProfileSettings, merge?: string) => void) | undefined;
-  /** Shows the profile's settings, from the page's theme (themes/choosing-a-theme.md). */
+  /** Shows the profile's settings, from the page's theme. */
   onShowProfile?: (() => void) | undefined;
   /** Changes the player's themes for the profile and its pages (ADR-0012). Without it, there are no theme fields. */
   onThemesChange?: ((themes: ProfileThemes | undefined) => void) | undefined;

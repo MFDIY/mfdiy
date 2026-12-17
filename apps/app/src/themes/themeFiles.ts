@@ -10,7 +10,7 @@ export type PickedTheme = { status: 'ok'; theme: Theme } | { status: 'unreadable
 export const unreadableThemeText = 'This file isn’t a theme MFDIY can read.';
 
 /**
- * Asks the player for a theme file and reads it (themes/theme-library.md), checked against the theme
+ * Asks the player for a theme file and reads it, checked against the theme
  * schema, as any theme from outside is. `undefined` when no file is picked.
  */
 export function pickThemeFile(): Promise<PickedTheme | undefined> {
@@ -47,7 +47,7 @@ export function parseTheme(text: string): PickedTheme {
   }
 }
 
-/** Saves the theme as a file named after it, through the browser's downloads (themes/theme-library.md). */
+/** Saves the theme as a file named after it, through the browser's downloads, unsaved changes too. */
 export function downloadTheme(theme: Theme): void {
   const url = URL.createObjectURL(new Blob([`${JSON.stringify(theme, null, 2)}\n`], { type: 'application/json' }));
   const link = document.createElement('a');

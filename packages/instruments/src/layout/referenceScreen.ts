@@ -8,7 +8,7 @@ import { cherenkov } from '../theme/themes.js';
 import { cellVariables } from './cellVariables.js';
 
 /*
- * The screen widgets are shown on outside a page, in the theme editor (themes/theme-editor.md) and in
+ * The screen widgets are shown on outside a page, in the theme editor and in
  * the stories: the same everywhere, so a widget looks the same while a theme is
  * made on a phone or a PC, and in Storybook as in the theme editor. 40 px is about what a cell comes
  * out as on average when a new profile is seeded with roughly square cells, whatever the screen
