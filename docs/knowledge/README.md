@@ -51,16 +51,6 @@ What MFDIY offers, and who pays for what.
 
 - [Paid offerings](product/paid-offerings.md): what stays free, who pays, and the plans to come.
 
-## The site
-
-The landing page at https://mfdiy.app, and the mailing list.
-
-- [The landing page](site/landing-page.md): its copy, sections, accent, resting out of view and the
-  social preview.
-- [The hero](site/hero.md): the live MFD, its two pages, their flights and the themes.
-- [The played editor](site/played-editor.md): the profile editor playing itself, and `/try/`.
-- [The mailing list](site/mailing-list.md): signing up, confirming, and the privacy page.
-
 ## Development
 
 How the repository is built and checked.

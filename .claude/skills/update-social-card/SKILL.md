@@ -9,8 +9,8 @@ argument-hint: '[--theme <id>]'
 A link to any page of mfdiy.app shows one picture: a photograph of the social card, a page that is
 never deployed (`site/social/index.html`). The card is a real MFD built from the packages, so
 anything it draws can change under it, and nothing checks that the picture is current: the Pages
-workflow deploys the committed PNG as it is. What the card shows is agreed in
-`docs/knowledge/site/landing-page.md`, under "The social preview".
+workflow deploys the committed PNG as it is. What the card shows is in the doc comments of
+`SocialCard` and the showcase's widgets.
 
 ## 1. What feeds it
 
@@ -55,8 +55,8 @@ when nothing else has: commit it only when what it shows changed.
   what it is, and that no text is cut.
 - If what it shows changed, rewrite the `og:image:alt` text, which names the widgets. It's in three
   pages, kept the same: `site/index.html`, `site/try/index.html`, `site/privacy/index.html`.
-- If what's agreed about the card changed, invoke `write-knowledge-page` with
-  `update docs/knowledge/site/landing-page.md`: it's under "The social preview".
+- If what the card shows changed, make the doc comments of `SocialCard` and the showcase's widgets
+  (`site/src/social/showcase.ts`) say so.
 
 ## Before committing
 
