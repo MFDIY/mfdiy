@@ -1,14 +1,14 @@
-import type { Area, Grid, Layout, Page, WidgetInstance } from './document.js';
-
+import { DEFAULT_SHAPE, type Area, type Grid, type Layout, type Page, type WidgetInstance } from './document.js';
 import { areasOverlap } from './layout.js';
+import { seedGrid } from './shape.js';
 
 /*
  * Pure layout edits for the builder: every function returns a new value and knows nothing about
  * pixels, pointers or React (ADR-0025).
  */
 
-/** The grid a new page starts with. */
-export const DEFAULT_GRID: Grid = { columns: 24, rows: 16 };
+/** The grid a new page of the default shape starts with (`seedGrid`). */
+export const DEFAULT_GRID: Grid = seedGrid(DEFAULT_SHAPE);
 
 /** A size, or a distance to move or resize by, in whole cells. */
 export type CellSize = { columns: number; rows: number };

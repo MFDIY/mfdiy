@@ -247,10 +247,10 @@ function LabelWidget(props: WidgetProps) {
 
 /**
  * The size every widget starts at, as a share of the page: 5 cells wide and 3 tall on a new 16:10
- * page of 24 × 16 cells. One size for every type, a shared subgrid's included, so the spot marked for
- * a new widget doesn't change with the type picked; each must work at it.
+ * page (`seedGrid`). One size for every type, a shared subgrid's included, so the spot marked for a
+ * new widget doesn't change with the type picked; each must work at it.
  */
-export const defaultSize = { width: 5 / 24, height: 3 / 16 } as const;
+export const defaultSize = { width: 5 / 24, height: 3 / 15 } as const;
 
 const pressTokens = [
   'press.cue',
