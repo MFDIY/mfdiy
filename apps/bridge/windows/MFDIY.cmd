@@ -1,5 +1,6 @@
 @echo off
 rem Starts the MFDIY bridge with the Node.js that comes with it. Arguments are passed on to it.
+rem Its window is the bridge's console, and waits when the bridge stops, so an error can be read.
 setlocal
 title MFDIY bridge
 if not exist "%~dp0node\node.exe" (

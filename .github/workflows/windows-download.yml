@@ -1,8 +1,8 @@
 name: Windows download
 
-# Builds the zip players download (bridge/windows-download.md) and keeps it as this run's artifact.
-# GitHub wraps the artifact in a zip of its own: extract that first to get MFDIY-windows-x64.zip. Only
-# run by hand (Actions → Windows download → Run workflow), on the branch to package.
+# Builds the zip players download and keeps it as this run's artifact. GitHub wraps the artifact in a
+# zip of its own: extract that first to get MFDIY-windows-x64.zip. Only run by hand (Actions → Windows
+# download → Run workflow), on the branch to package, while there are no releases.
 
 on:
   workflow_dispatch:

@@ -44,7 +44,7 @@ export type Library = {
   subscribe(listener: (change: LibraryChange) => void): () => void;
 };
 
-/** Where this operating system keeps an app's data. */
+/** Where this operating system keeps an app's data: never beside the program, so a new version keeps it. */
 export function defaultDataDirectory(): string {
   switch (process.platform) {
     case 'win32':

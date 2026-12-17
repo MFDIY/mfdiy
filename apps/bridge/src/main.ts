@@ -20,7 +20,10 @@ import { isAllowedOrigin } from './origin.js';
 import { createSource, DEFAULT_SOURCE } from './sources.js';
 import { openThemeLibrary } from './themeLibrary.js';
 
-/** Port 0 is any free port: 8420 can fall in a range Windows reserves (Hyper-V, WSL). */
+/**
+ * Port 80 gives an address with no port to type, and Windows lets any program take it without being
+ * an administrator. Port 0 is any free port: 8420 can fall in a range Windows reserves (Hyper-V, WSL).
+ */
 const DEFAULT_PORTS = [80, 8420, 0];
 
 /** Room for a very large document; anything bigger closes the connection. */

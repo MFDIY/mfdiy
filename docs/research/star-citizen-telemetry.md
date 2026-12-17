@@ -1,6 +1,6 @@
 # Star Citizen telemetry: what's known
 
-The evidence behind [Signals and sources](../knowledge/bridge/signals-and-sources.md): what the
+The evidence behind the game's signals and actions ([ADR-0034](../adrs/ADR-0034-describe-every-game-as-game-agnostic-signals-and-actions.md)): what the
 community has documented about Star Citizen's local telemetry, how it compares with the signals in
 `packages/adapter-star-citizen`, and what only a real frame can settle. Use it when connecting the
 bridge to the game, or changing the catalogue. Collected from community sources in November 2026;

@@ -1,7 +1,7 @@
 # ADR-0035: Keep telemetry in a store outside React, subscribed per signal
 
 Date: 2026-12-11
-Knowledge: [The protocol](../knowledge/bridge/protocol.md)
+Knowledge: none
 
 ## Status
 

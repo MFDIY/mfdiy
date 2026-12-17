@@ -8,10 +8,8 @@ argument-hint: '[<message type>]'
 
 The bridge and every device talk over one WebSocket in JSON. Both ends check every message against
 one Valibot schema, and a change one end wouldn't understand bumps the protocol's version, which the
-app checks on connecting. What's agreed about the protocol is on
-[The protocol](../../../docs/knowledge/bridge/protocol.md), and the guards on the connection on
-[Security](../../../docs/knowledge/bridge/security.md); the `bridge`, `schema` and `app` rules load
-with the files.
+app checks on connecting. What's agreed about the protocol is in the `protocol` rule, and the guards
+on the connection in the `bridge` rule; they load with the files, as do the `schema` and `app` rules.
 
 ## 1. What changes, and for whom
 

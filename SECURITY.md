@@ -20,7 +20,7 @@ ones.
 The bridge trusts every device on the player's own network, with no login and no encryption, so that a
 device on that network can press buttons or change profiles isn't a vulnerability by itself. A website
 doing so through the player's browser is, and so is a shared theme or profile that does more than
-change an MFD. [Who can reach the bridge](docs/knowledge/bridge/security.md) says what it guards
+change an MFD. [The bridge rule](.claude/rules/bridge.md) (Who can reach it) says what it guards
 against and why.
 
 A problem in the game itself goes to its developer.

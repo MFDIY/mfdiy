@@ -1,7 +1,7 @@
 # ADR-0042: Accept WebSockets only from the bridge's own pages at a local address
 
 Date: 2026-12-11
-Knowledge: [Who can reach the bridge](../knowledge/bridge/security.md)
+Knowledge: none
 
 ## Status
 
@@ -54,7 +54,7 @@ set up, while every device on the network keeps working as before.
 
 - Anything on the local network is still trusted. _Mitigation:_ the network is the player's own, and
   the bridge checks every message, allowlists actions and rate-limits them
-  ([Who can reach the bridge](../knowledge/bridge/security.md)).
+  ([Who can reach the bridge](https://github.com/MFDIY/mfdiy/blob/d8f0cb6/docs/knowledge/bridge/security.md)).
 - A page served from anywhere else, such as a development server on another port, is refused.
   _Mitigation:_ in development, the app's server passes `/ws` on to the bridge, so the page and the
   socket share an origin.
