@@ -14,16 +14,10 @@ import { WidgetProperties } from './WidgetProperties.js';
 export type PropertiesPanelProps = Pick<PagePropertiesProps, 'onDelete' | 'onDuplicate'> & {
   catalogue: Catalogue;
   documentTokens: TokenValues | undefined;
-  /**
-   * Focuses the page's name field while nothing is selected, e.g. on a page just duplicated
-   * (builder/properties-panel.md).
-   */
+  /** Focuses the page's name field while nothing is selected, e.g. on a page just duplicated. */
   focusPageName?: boolean | undefined;
   layout: Layout;
-  /**
-   * `merge` names a run of typing in one field; changes with the same one are one undo step
-   * (builder/profile-editor.md).
-   */
+  /** `merge` names a run of typing in one field; changes with the same one are one undo step. */
   onChange: (page: Page, merge?: string) => void;
   /** Changes the profile's settings; see `profile`. */
   onProfileChange?: ((profile: ProfileSettings, merge?: string) => void) | undefined;
@@ -43,26 +37,24 @@ export type PropertiesPanelProps = Pick<PagePropertiesProps, 'onDelete' | 'onDup
   profile?: ProfileSettings | undefined;
   /** The player's themes for the profile and its pages (ADR-0012), with `onThemesChange`. */
   themes?: ProfileThemes | undefined;
-  /**
-   * A slot's open section (builder/connecting-data.md), kept by the editor so it stays open from one
-   * widget to the next, as `tab`.
-   */
+  /** A slot's open section, kept by the editor so it stays open from one widget to the next, as `tab`. */
   section: string | null;
   selectedId: string | null;
   /**
-   * The widget's open tab (builder/properties-panel.md), kept by the editor so it stays open from one
-   * widget to the next; one a widget doesn't have opens its Widget tab.
+   * The widget's open tab, kept by the editor so it stays open from one widget to the next, also on
+   * another page, so one setting can be gone through on several widgets in a row; one a widget
+   * doesn't have opens its Widget tab.
    */
   tab: string;
-  /** No page button leads to the page (builder/shared-subgrids.md). */
+  /** No page button leads to the page. */
   unreachable?: boolean | undefined;
 };
 
 /**
- * The properties panel (builder/properties-panel.md): the selected widget's, generated from its
- * manifest, or the page's while nothing is selected, or the profile's after its label was pressed. A
- * widget of a type this version doesn't know can only be removed. Fits any box, as a sidebar or in a
- * sheet (builder/panels-and-sheets.md).
+ * The properties panel: the selected widget's, generated from its manifest, never written per widget,
+ * so it works for widgets nobody has designed yet (ADR-0028); or the page's while nothing is
+ * selected, so it's never empty; or the profile's after its label was pressed. A widget of a type
+ * this version doesn't know can only be removed. Fits any box, as a sidebar or in a sheet.
  */
 export function PropertiesPanel({
   focusPageName,

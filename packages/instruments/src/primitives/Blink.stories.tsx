@@ -18,10 +18,7 @@ import { Trace } from './Trace.js';
 type BlinkArgs = {
   /** `blink.fade`: how many steps it takes to fade into the wink, after its steps on. */
   fade: number;
-  /**
-   * Hold alert for, in seconds (builder/connecting-data.md): a critical alert held this long after it
-   * clears, ending on the beat.
-   */
+  /** Hold alert for, in seconds: a critical alert held this long after it clears, ending on the beat. */
   hold: number;
   /** `blink.on`: how many of the beat's twelve steps critical is red; 0 never lights up, 12 never blinks. */
   on: number;
@@ -133,9 +130,8 @@ function Blinking({ fade, hold, on, themeName }: BlinkArgs & { themeName: string
  * into a wink that looks as warning does, in red, and red again at once on the beat, on one clock, so
  * every widget turns red again together. Turning critical shows at once: a wink that would start
  * before a widget has been red as long as a wink lasts is skipped. 0 steps on never lights up; 12
- * never blinks. Held (Hold alert for, builder/connecting-data.md), a critical alert ends just before
- * the beat after its hold, on its wink. With reduced motion, as in the story tests, critical stays
- * red.
+ * never blinks. Held (Hold alert for), a critical alert ends just before the beat after its hold, on
+ * its wink. With reduced motion, as in the story tests, critical stays red.
  */
 export const Default: Story = {
   render: (args, context) => <Blinking {...args} themeName={String(context.globals['theme'] ?? '')} />

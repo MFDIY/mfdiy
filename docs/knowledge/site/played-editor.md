@@ -11,8 +11,7 @@ decisions:
 
 The landing page's Build it without code shows the real profile editor, not a mock-up or a video,
 building a page by itself; then a visitor can try it at `/try/`. It's the same editor the app hosts
-([The profile editor](../builder/profile-editor.md),
-[ADR-0027](../../adrs/ADR-0027-write-the-profile-editor-once-for-every-page-that-hosts-it.md)). It starts
+([ADR-0027](../../adrs/ADR-0027-write-the-profile-editor-once-for-every-page-that-hosts-it.md)). It starts
 at `site/src/editor/PlayedEditor.tsx`.
 
 ## How it works

@@ -3,7 +3,7 @@ import type { FocusEvent, ReactNode } from 'react';
 import { Box, Button, Field } from '@mfdiy/ui/components';
 import { useRef, useState } from 'react';
 
-/** Merges what's typed into one undo step per visit to a field (builder/profile-editor.md). */
+/** Merges what's typed into one undo step per visit to a field. */
 export type Merge = (field: string) => string;
 
 /**
@@ -50,7 +50,7 @@ type OpensRowProps = {
   value: string | undefined;
 };
 
-/** A field whose choice is made in a side task that replaces the panel (builder/panels-and-sheets.md). */
+/** A field whose choice is made in a side task that replaces the panel. */
 export function OpensRow({ description, empty, label, onOpen, required = false, value }: OpensRowProps) {
   const missing = required && value === undefined;
 

@@ -94,7 +94,7 @@ export const chromeTokens = {
   /** The one height every control shares (buttons, fields, …), so they always line up (design/controls.md). */
   'size.control': '32px',
   'size.canvas.handle': '24px',
-  /** A side panel beside the canvas, such as the widget library (builder/panels-and-sheets.md). */
+  /** A side panel beside the canvas, such as the widget library. */
   'size.panel': '280px',
   /**
    * A page in one column, padding included, as wide as the narrowest phone, so it's laid out the same

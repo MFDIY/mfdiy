@@ -36,17 +36,17 @@ export type AppHeaderProps = {
   /** Leads home from the logomark. */
   onHome?: (() => void) | undefined;
   /**
-   * Tabs after the logomark, behind a divider, as the editor's pages are (builder/profile-editor.md):
-   * the home page's Profiles and Themes.
+   * Tabs after the logomark, behind a divider, as the editor's pages are: the home page's Profiles
+   * and Themes.
    */
   tabs?: Pick<TabsProps, 'items' | 'label' | 'onValueChange' | 'value'> | undefined;
 };
 
 /**
  * The header on the home page, a profile (ADR-0026) and a theme: the same one row over a hairline as
- * the editor's (builder/profile-editor.md), with the logomark on the left, which leads home, then any
- * tabs, and Connect a device, Edit and Fullscreen on the right, after how the screen is kept on
- * (ADR-0038). It draws no hairline: what it's placed in does.
+ * the editor's, with the logomark on the left, which leads home, then any tabs, and Connect a device,
+ * Edit and Fullscreen on the right, after how the screen is kept on (ADR-0038). It draws no hairline:
+ * what it's placed in does.
  */
 export function AppHeader({ accent, keepAwake, onConnect, onEdit, onFullscreen, onHome, tabs }: AppHeaderProps) {
   return (

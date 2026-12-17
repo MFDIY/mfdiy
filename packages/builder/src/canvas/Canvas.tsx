@@ -75,7 +75,7 @@ type BackgroundPress = {
   y: number;
 };
 
-/** Moves the view from outside the canvas, e.g. from a menu (builder/pan-and-zoom.md). */
+/** Moves the view from outside the canvas, e.g. from a menu. */
 export type CanvasView = {
   /** Zooms out until the whole page fits, centred. */
   fit: () => void;
@@ -99,9 +99,8 @@ export type CanvasProps = {
   /** Receives a `CanvasHandle`. */
   handleRef?: Ref<CanvasHandle> | undefined;
   /**
-   * Shown above the page's top-left corner, at the same size whatever the zoom, e.g. a
-   * `CanvasLabel`. Fitting the page makes room for it (builder/shapes-and-grids.md,
-   * builder/pan-and-zoom.md).
+   * Shown above the page's top-left corner, at the same size whatever the zoom, e.g. a `CanvasLabel`.
+   * Fitting the page makes room for it.
    */
   label?: ReactNode | undefined;
   /** The layout being edited: one of the page's own. */
@@ -112,34 +111,31 @@ export type CanvasProps = {
    */
   newWidgetArea?: ((point: GridPoint) => Area) | undefined;
   onChange: (page: Page) => void;
-  /**
-   * A double tap on a widget, or around the grid (`null`); returns whether it was handled
-   * (builder/shared-subgrids.md).
-   */
+  /** A double tap on a widget, or around the grid (`null`); returns whether it was handled. */
   onDoubleTap?: ((widgetId: string | null) => boolean) | undefined;
   /** Fires when a press on a widget becomes a move or resize, and when that ends. */
   onDragChange?: ((dragging: boolean) => void) | undefined;
   /**
    * Fires when an empty cell is tapped while nothing is selected: with a selection, the first tap
-   * only lets go of it. Comes with what was used to tap.
+   * only lets go of it. Both happen on release, so a drag across empty cells pans instead. Comes with
+   * what was used to tap.
    */
   onEmptyTap?: ((point: GridPoint, pointerType: string) => void) | undefined;
   /**
-   * Fires when the space around the grid is clicked or tapped without moving: around the page, or
-   * in its padding. Like clicking white space anywhere, it should let go of what's selected
-   * (builder/pan-and-zoom.md).
+   * Fires when the space around the grid is clicked or tapped without moving: around the page, or in
+   * its padding. Like clicking white space anywhere, it should let go of what's selected.
    */
   onOutsideTap?: (() => void) | undefined;
-  /** Fires when one finger drags across the page, which only two fingers move (builder/pan-and-zoom.md). */
+  /** Fires when one finger drags across the page, which only two fingers move. */
   onPanHint?: (() => void) | undefined;
   onSelect: (widgetId: string | null) => void;
   page: Page;
   /** Renders a widget's contents. Presses never reach it. */
   renderWidget: (widget: WidgetInstance) => ReactNode;
   /**
-   * What to keep in view above an open sheet: the selected widget, or the cell marked to add one.
-   * The view moves only when the selection or the mark changes, or a sheet opens, and only if it's
-   * hidden (builder/pan-and-zoom.md).
+   * What to keep in view above an open sheet: the selected widget, or the cell marked to add one. The
+   * view moves only when the selection or the mark changes, or a sheet opens, and only if it's
+   * hidden: centred above the sheet, zoomed out only if it doesn't fit, never in.
    */
   reveal?: Area | null | undefined;
   selectedId: string | null;
@@ -148,7 +144,7 @@ export type CanvasProps = {
    * page that only plays the editor, such as the landing page; give the editor `inert` too.
    */
   still?: boolean | undefined;
-  /** The page around an entered shared subgrid, under a hatching (builder/shared-subgrids.md). */
+  /** The page around an entered shared subgrid, under a hatching. */
   surround?: CanvasSurround | undefined;
 };
 
@@ -159,10 +155,16 @@ export type CanvasSurround = {
 };
 
 /**
- * The page being edited: select, move and resize widgets on the grid, and pan and zoom around it
- * (builder/pan-and-zoom.md). Fills any box it's given, edge to edge, and fits the page into it with
- * room around it; knows nothing about the page around it, so it can be reused on the display
- * (ADR-0027).
+ * The page being edited: select, move and resize widgets on the grid, and pan and zoom around it.
+ * Dragging and resizing are its own code on Pointer Events, never HTML5 drag and drop, which doesn't
+ * work on touch (ADR-0025). It claims every touch gesture and stops overscroll, so a drag never
+ * competes with scrolling, pull-to-refresh or the back swipe. One finger is for widgets and cells,
+ * two for the page, so the two never compete; a second finger landing before a widget has moved makes
+ * a pinch, and once one is moving it does nothing. A press becomes a drag only once it moves, so a
+ * tap stays a tap, and there's no double tap to zoom, which would make every tap on a cell wait for a
+ * second. Pressing the selected widget again selects the one under it (ADR-0024). Fills any box it's
+ * given, edge to edge, and fits the page into it with room around it; knows nothing about the page
+ * around it, so it can be reused on the display (ADR-0027).
  */
 export function Canvas({
   page,

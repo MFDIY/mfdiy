@@ -62,12 +62,11 @@ export type AccordionProps = {
 };
 
 /**
- * A list of items that open to show their content, built on Base UI's Accordion (ADR-0033,
- * builder/connecting-data.md). Each item's row names it and summarises what's inside, so a closed
- * list can still be read. Only one item is open at a time, and with `sticky` its row sticks while its
- * content scrolls under it. Uncontrolled with `defaultOpen`, or controlled with `open`. Like a list's
- * rows, items fill their container and pad their own content; let them reach a frame's edges with
- * `Bleed`.
+ * A list of items that open to show their content, built on Base UI's Accordion (ADR-0033). Each
+ * item's row names it and summarises what's inside, so a closed list can still be read. Only one item
+ * is open at a time, and with `sticky` its row sticks while its content scrolls under it.
+ * Uncontrolled with `defaultOpen`, or controlled with `open`. Like a list's rows, items fill their
+ * container and pad their own content; let them reach a frame's edges with `Bleed`.
  */
 export function Accordion({ defaultOpen = [], items, onOpenChange, open, sticky = false }: AccordionProps) {
   const Row = sticky ? Sticky : Fragment;

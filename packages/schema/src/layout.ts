@@ -2,7 +2,8 @@ import type { Area, Grid, Layout, Page } from './document.js';
 
 /*
  * Pure layout geometry shared by the builder (snapping, overlap highlights) and the schema
- * (validating documents from elsewhere). See builder/shapes-and-grids.md.
+ * (validating documents from elsewhere). Widgets must lie within the grid but may always overlap,
+ * with no setting, and documents from elsewhere are held to the same (ADR-0024).
  */
 
 export function areasOverlap(a: Area, b: Area): boolean {

@@ -23,7 +23,7 @@ import { resizeGrid } from './editing.js';
 import { Typing, useTyping } from './fields.js';
 
 export type PagePropertiesProps = {
-  /** Focuses the name field when shown, e.g. on a page just duplicated (builder/properties-panel.md). */
+  /** Focuses the name field when shown, e.g. on a page just duplicated. */
   focusName?: boolean | undefined;
   layout: Layout;
   onChange: (page: Page, merge?: string) => void;
@@ -46,13 +46,14 @@ export type PagePropertiesProps = {
   profileTheme?: string | undefined;
   /** The id of the page's own theme, overriding the profile's, if it has one (themes/choosing-a-theme.md). */
   theme?: string | undefined;
-  /** No page button leads to the page (builder/shared-subgrids.md). */
+  /** No page button leads to the page. */
   unreachable?: boolean | undefined;
 };
 
 /**
- * What the panel shows while no widget is selected (builder/properties-panel.md): the page's name and
- * grid, with Duplicate and Delete in its header, as a widget's are.
+ * What the panel shows while no widget is selected: the page's name and grid, with Duplicate and
+ * Delete in its header, as a widget's are. Delete asks nothing first, as undo brings the page back. A
+ * page no page button leads to says so with a warning (ADR-0017).
  */
 export function PageProperties({
   focusName = false,

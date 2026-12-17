@@ -11,9 +11,9 @@ function steady(signal: string, steadyUpTo: number, rest: Omit<Binding, 'signal'
 }
 
 /**
- * The keys that show each page: a shared subgrid (builder/shared-subgrids.md), the same in the same
- * place on every page, a row across the bottom, each lit while its page is shown. Placed on the
- * portrait grid's last row, it covers the landscape grid's last row too.
+ * The keys that show each page: a shared subgrid, the same in the same place on every page, a row
+ * across the bottom, each lit while its page is shown. Placed on the portrait grid's last row, it
+ * covers the landscape grid's last row too.
  */
 const pageKeys: SharedSubgrid = {
   id: 'page-keys',

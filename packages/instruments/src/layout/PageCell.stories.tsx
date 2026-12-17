@@ -37,7 +37,7 @@ function Cell({ area, children }: { area: Area; children: ReactNode }) {
   );
 }
 
-/** A 16:10 page of widgets of many sizes, in a 24 × 15 grid as a new page gets (builder/shapes-and-grids.md). */
+/** A 16:10 page of widgets of many sizes, in a 24 × 15 grid as a new page gets. */
 function Page({ measuresCell, theme, title }: { measuresCell: boolean; theme: Theme | undefined; title: string }) {
   return (
     <Box

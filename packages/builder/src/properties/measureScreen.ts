@@ -77,11 +77,11 @@ function exitFullscreen(): void {
 }
 
 /**
- * The shape of the screen this page is on, as an MFD shown fullscreen on it gets it
- * (builder/shapes-and-grids.md): the window's size while fullscreen, so bars the browser or the
- * system keep aren't counted. Goes fullscreen for a moment to measure it, unless it already is; where
- * it can't, such as Safari on an iPhone, the screen's own size, turned the way the device is held.
- * Call it from a press, as browsers only go fullscreen for one.
+ * The shape of the screen this page is on, as an MFD shown fullscreen on it gets it: the window's
+ * size while fullscreen, so bars the browser or the system keep aren't counted. Goes fullscreen for a
+ * moment to measure it, unless it already is; where it can't, such as Safari on an iPhone, the
+ * screen's own size, turned the way the device is held. Call it from a press, as browsers only go
+ * fullscreen for one.
  */
 export async function measureScreen(): Promise<Shape> {
   if (fullscreenElement() !== null) {

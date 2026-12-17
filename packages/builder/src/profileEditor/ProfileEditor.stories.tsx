@@ -53,7 +53,7 @@ const flight: Page = {
   name: 'Flight'
 };
 
-/** A strip along the bottom with a key for each page, as starter profiles have (builder/shared-subgrids.md). */
+/** A strip along the bottom with a key for each page, as starter profiles have. */
 const keys: SharedSubgrid = {
   areas: {
     'show-flight': { column: 1, row: 1, columnSpan: 4, rowSpan: 2 },
@@ -124,10 +124,7 @@ export const Default: Story = {};
 /** Where the profile is kept, as in the app: Save lights up once anything has changed. */
 export const Savable: Story = { args: { savable: true } };
 
-/**
- * On a phone, undo and redo are in ☰, so the page tabs have the row, and the properties are a sheet
- * (builder/profile-editor.md).
- */
+/** On a phone, undo and redo are in ☰, so the page tabs have the row, and the properties are a sheet. */
 export const Phone: Story = { globals: { viewport: { value: 'mobile2', isRotated: false } } };
 
 /** "+" adds a page and shows it; Undo takes it away again and shows the page it was on. */
@@ -147,10 +144,7 @@ export const AddingAPageAndUndoing: Story = {
   }
 };
 
-/**
- * Deleting a page asks nothing first: a toast offers Undo, which brings it back and shows it
- * (builder/profile-editor.md).
- */
+/** Deleting a page asks nothing first: a toast offers Undo, which brings it back and shows it. */
 export const DeletingAPageAndUndoing: Story = {
   tags: ['!dev', '!visual'],
   play: async ({ canvasElement, userEvent }) => {
@@ -169,7 +163,7 @@ export const DeletingAPageAndUndoing: Story = {
   }
 };
 
-/** A duplicate is shown with its name ready to rename (builder/properties-panel.md). */
+/** A duplicate is shown with its name ready to rename. */
 export const DuplicatingAPage: Story = {
   tags: ['!dev', '!visual'],
   play: async ({ canvasElement, userEvent }) => {

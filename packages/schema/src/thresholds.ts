@@ -23,7 +23,10 @@ const sides = ['low', 'high'] as const;
 
 const levels = ['warning', 'critical'] as const;
 
-/** The levels of a binding's alerts that are switched on, as a widget gets them (builder/connecting-data.md). */
+/**
+ * The levels of a binding's alerts that are switched on, as a widget gets them: widgets never work
+ * out alerts, they're given the value's state and these levels (ADR-0029).
+ */
 export function activeThresholds(settings: ThresholdSettings | undefined): Thresholds | undefined {
   const active: Thresholds = {};
 
@@ -46,7 +49,7 @@ export function activeThresholds(settings: ThresholdSettings | undefined): Thres
   return Object.keys(active).length > 0 ? active : undefined;
 }
 
-/** Alerts with these levels switched on, such as a signal's defaults (builder/connecting-data.md). */
+/** Alerts with these levels switched on, such as a signal's defaults. */
 export function thresholdSettings(thresholds: Thresholds): ThresholdSettings {
   const settings: ThresholdSettings = {};
 
@@ -63,7 +66,11 @@ export function thresholdSettings(thresholds: Thresholds): ThresholdSettings {
   return settings;
 }
 
-/** A binding to a signal, starting from the signal's default alerts, switched on (builder/connecting-data.md). */
+/**
+ * A binding to a signal, starting from the signal's default alerts, switched on. They're copied in,
+ * never looked up later, so what the panel shows is what's stored, and a later change to the defaults
+ * never changes a profile.
+ */
 export function bindingFor(signal: SignalDefinition): Binding {
   return signal.kind === 'number' && signal.thresholds
     ? { signal: signal.id, thresholds: thresholdSettings(signal.thresholds) }

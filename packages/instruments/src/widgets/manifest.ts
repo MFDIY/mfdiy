@@ -20,7 +20,7 @@ export type InputSpec = {
   label: string;
   /** Signal kinds this input accepts; the builder only offers compatible signals. */
   accepts: readonly SignalKind[];
-  /** Only numbers whose range means something, e.g. for a gauge (builder/connecting-data.md). */
+  /** Only numbers whose range means something, e.g. for a gauge. */
   bounded?: boolean | undefined;
   /**
    * How the widget shows a number's recent history: a line under its value (`trace`), with Fill, Top
@@ -47,8 +47,7 @@ export type OptionChoice = { label: string; value: string };
 
 /**
  * A static widget setting the user fills in, e.g. a label override, with an optional `description`
- * the builder shows in a toggletip by its label. A `choice` is a few values, all in view
- * (builder/properties-panel.md).
+ * the builder shows in a toggletip by its label. A `choice` is a few values, all in view.
  */
 export type OptionSpec = (
   | { label: string; type: 'string'; default: string; description?: string }
@@ -152,10 +151,7 @@ export type WidgetManifest = {
   previewShrunk?: boolean | undefined;
   /** Whether the widget can trigger an action when pressed: a game action, or showing a page (ADR-0016). */
   actionable: boolean;
-  /**
-   * Size of a new widget as a share of the page, so it looks the same on any grid density
-   * (builder/arranging-widgets.md).
-   */
+  /** Size of a new widget as a share of the page, so it looks the same on any grid density. */
   defaultSize: { width: number; height: number };
   /** In cells. */
   minSize: { columns: number; rows: number };

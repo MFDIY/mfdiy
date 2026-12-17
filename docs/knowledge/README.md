@@ -19,23 +19,6 @@ How an MFD's look is themed, and how players choose and make themes.
 - [The theme editor](themes/theme-editor.md): making and changing a theme.
 - [The theme library](themes/theme-library.md): the Themes tab, new themes, saving and files.
 
-## The builder
-
-How a player builds a profile in the profile editor.
-
-- [The profile editor](builder/profile-editor.md): one editor for every host; the header, pages, Save,
-  undo and leaving.
-- [Panels and sheets](builder/panels-and-sheets.md): the library and properties as sidebars or sheets,
-  and side tasks.
-- [Shapes and grids](builder/shapes-and-grids.md): a profile's shape, a page's grid, overlap and
-  stacking.
-- [Adding and arranging widgets](builder/arranging-widgets.md): adding, moving, resizing, copying and
-  pasting.
-- [Panning and zooming](builder/pan-and-zoom.md): the canvas's view, by fingers, mouse and keys.
-- [The properties panel](builder/properties-panel.md): a widget's, a page's and the profile's settings.
-- [Connecting data and alerts](builder/connecting-data.md): a slot's signal, its alerts and Reset.
-- [Shared subgrids](builder/shared-subgrids.md): widgets on every page, and entering a subgrid.
-
 ## Design
 
 MFDIY's own look, worn by the builder's chrome and the landing page.

@@ -13,12 +13,12 @@ export type ProfileSnapshot = {
 };
 
 /**
- * A profile being edited, with its undo history (builder/profile-editor.md). A host can keep more on
- * it, such as the saved version the changes were made to; every step keeps it.
+ * A profile being edited, with its undo history. A host can keep more on it, such as the saved
+ * version the changes were made to; every step keeps it.
  */
 export type ProfileHistory = ProfileSnapshot & {
   future: readonly ProfileSnapshot[];
-  /** Names the run of typing the last change belonged to, if any (builder/profile-editor.md). */
+  /** Names the run of typing the last change belonged to, if any. */
   merge?: string | undefined;
   past: readonly ProfileSnapshot[];
 };
@@ -29,8 +29,9 @@ export function startProfileHistory({ document, themes }: ProfileSnapshot): Prof
 }
 
 /**
- * A change to the document; one with the same `merge` as the last is part of the same undo step
- * (builder/profile-editor.md).
+ * A change to the document; one with the same `merge` as the last is part of the same undo step. A
+ * pick or a toggle is a step of its own; typing in a field becomes one step when the field is left,
+ * never one per keystroke.
  */
 export function changeProfile<H extends ProfileHistory>(history: H, document: MfdDocument, merge?: string): H {
   return step(history, { document, themes: history.themes }, merge);
