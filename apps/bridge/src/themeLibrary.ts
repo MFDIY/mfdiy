@@ -27,7 +27,7 @@ export type ThemeLibrary = {
 
 /**
  * The player's own themes (themes/theme-library.md), one JSON file each in `themes`, beside the
- * profiles' folder, saved the way profiles are (app/saving-profiles.md): explicitly, with a revision,
+ * profiles' folder, saved the way profiles are (ADR-0041): explicitly, with a revision,
  * refusing changes made to an older one. Kept in memory too, and files are only ever named after ids
  * from memory.
  */

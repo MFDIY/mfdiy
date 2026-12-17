@@ -7,7 +7,7 @@ type WebkitDocument = Document & {
 
 type WebkitElement = HTMLElement & { webkitRequestFullscreen?: () => void };
 
-/** Whether the browser can show the page fullscreen; Safari on an iPhone can't (app/showing-a-profile.md). */
+/** Whether the browser can show the page fullscreen; Safari on an iPhone can't (ADR-0026). */
 export function canFullscreen(): boolean {
   const webkit = document as WebkitDocument;
 
@@ -38,7 +38,7 @@ function isFullscreen(): boolean {
   return (document.fullscreenElement ?? (document as WebkitDocument).webkitFullscreenElement ?? null) !== null;
 }
 
-/** Whether the page is shown fullscreen (app/showing-a-profile.md). */
+/** Whether the page is shown fullscreen, which hides the header. */
 export function useFullscreen(): boolean {
   return useSyncExternalStore(subscribe, isFullscreen, () => false);
 }

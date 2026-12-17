@@ -1,7 +1,7 @@
 # ADR-0036: Serve the app from the bridge over plain HTTP on the local network
 
 Date: 2026-12-11
-Knowledge: [Running the bridge](../knowledge/bridge/running-the-bridge.md), [Who can reach the bridge](../knowledge/bridge/security.md), [Connecting a device](../knowledge/app/connecting-a-device.md), [The Windows download](../knowledge/bridge/windows-download.md), [Keeping the screen on](../knowledge/app/keeping-the-screen-on.md), [The protocol](../knowledge/bridge/protocol.md)
+Knowledge: [Running the bridge](../knowledge/bridge/running-the-bridge.md), [Who can reach the bridge](../knowledge/bridge/security.md), [The Windows download](../knowledge/bridge/windows-download.md), [The protocol](../knowledge/bridge/protocol.md)
 
 ## Status
 
@@ -40,7 +40,7 @@ connection come from one origin, nothing is blocked, and nothing is installed on
 Approach 3. It's the only one that works on every device with nothing to install or accept, and it
 needs no online service. The bridge listens on port 80 where it can, so the address needs no port, and
 offers a QR code of its address, so phones never type it
-([Connecting a device](../knowledge/app/connecting-a-device.md)).
+([Connecting a device](https://github.com/MFDIY/mfdiy/blob/39ca046/docs/knowledge/app/connecting-a-device.md)).
 
 **Exceptions:**
 

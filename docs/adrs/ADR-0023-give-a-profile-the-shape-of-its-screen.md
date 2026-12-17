@@ -1,7 +1,7 @@
 # ADR-0023: Give a profile the shape of its screen
 
 Date: 2026-12-11
-Knowledge: [Shapes and grids](../knowledge/builder/shapes-and-grids.md), [Showing a profile](../knowledge/app/showing-a-profile.md)
+Knowledge: [Shapes and grids](../knowledge/builder/shapes-and-grids.md)
 
 ## Status
 

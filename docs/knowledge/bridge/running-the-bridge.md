@@ -36,7 +36,7 @@ A gaming PC is often on several networks: the home network, and VPNs, WSL, Hyper
 bridge offers every address another device could open the app at, **the likeliest first**: real
 network adapters before virtual ones, and home networks' ranges before others. Addresses no other
 device can use (the PC's own, self-assigned ones) are never offered. The first is the one in every QR
-code; [Connecting a device](../app/connecting-a-device.md) offers the others.
+code; the Connect a device page (`ConnectDevice`) offers the others.
 
 ### The console is its window
 
@@ -51,7 +51,7 @@ Until the bridge has a window of its own, its console is it. A player learns the
 
 Profiles and themes are kept in the operating system's folder for app data (`%APPDATA%\MFDIY` on
 Windows), never beside the program, so a new version keeps them. `npm run dev` keeps its own, so
-developing never touches a developer's real profiles. What's in it is in [Saving profiles](../app/saving-profiles.md).
+developing never touches a developer's real profiles. Why profiles are kept there, saved only when the player says, is [ADR-0041](../../adrs/ADR-0041-keep-profiles-in-one-library-on-the-bridge-saved-only-when.md).
 
 ## On trial
 

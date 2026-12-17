@@ -16,7 +16,7 @@ decisions:
 The player's own themes: where they're listed, how a new one is made, and how they're kept, saved,
 imported and exported. Editing one is the [theme editor](theme-editor.md)'s; which theme an MFD wears is
 in [Choosing a theme](choosing-a-theme.md). Players' themes work as their profiles do
-([Saving profiles](../app/saving-profiles.md)), so what's the same isn't repeated here. Start at
+([ADR-0041](../../adrs/ADR-0041-keep-profiles-in-one-library-on-the-bridge-saved-only-when.md)), so what's the same isn't repeated here. Start at
 `apps/app/src/routes/themes.tsx`.
 
 ## How it works

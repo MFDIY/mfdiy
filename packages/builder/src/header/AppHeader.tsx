@@ -2,7 +2,7 @@ import { Box, IconButton, Logomark, Tabs, Toggletip, type TabsProps } from '@mfd
 
 import { HeaderDivider } from './HeaderDivider.js';
 
-/** How the screen is kept on (app/keeping-the-screen-on.md), as the header shows it. */
+/** How the screen is kept on (ADR-0038), as the header shows it. */
 export const keepAwakeMethods = ['unavailable', 'video', 'wake-lock'] as const;
 
 export type KeepAwakeMethod = (typeof keepAwakeMethods)[number];
@@ -22,13 +22,16 @@ const keepAwakeHints: Record<KeepAwakeMethod, { hint: string; label: string }> =
 export type AppHeaderProps = {
   /** The accent of the page shown, which the logomark takes. */
   accent?: string | undefined;
-  /** How the screen is kept on, shown with a hint; leave it out until it's engaged (app/keeping-the-screen-on.md). */
+  /** How the screen is kept on, shown with a hint; leave it out until it's engaged (ADR-0038). */
   keepAwake?: KeepAwakeMethod | undefined;
-  /** Shows the QR code another device can scan to open the app, or the profile shown (app/connecting-a-device.md). */
+  /**
+   * Opens Connect a device, the QR code another device can scan to open the app or a profile. Only the
+   * home page offers it: devices are set up from the PC before flying, and a profile's header stays bare.
+   */
   onConnect?: (() => void) | undefined;
   /** Opens the editor on the page shown. */
   onEdit?: (() => void) | undefined;
-  /** Shows the MFD fullscreen; leave it out where the browser can't (app/showing-a-profile.md). */
+  /** Shows the MFD fullscreen, the browser's own (ADR-0026); leave it out where the browser can't. */
   onFullscreen?: (() => void) | undefined;
   /** Leads home from the logomark. */
   onHome?: (() => void) | undefined;
@@ -40,11 +43,10 @@ export type AppHeaderProps = {
 };
 
 /**
- * The header on the home page, a profile (app/showing-a-profile.md) and a theme: the same one row
- * over a hairline as the editor's (builder/profile-editor.md), with the logomark on the left, which
- * leads home, then any tabs, and Connect a device (app/connecting-a-device.md), Edit and Fullscreen
- * on the right, after how the screen is kept on (app/keeping-the-screen-on.md). It draws no hairline:
- * what it's placed in does.
+ * The header on the home page, a profile (ADR-0026) and a theme: the same one row over a hairline as
+ * the editor's (builder/profile-editor.md), with the logomark on the left, which leads home, then any
+ * tabs, and Connect a device, Edit and Fullscreen on the right, after how the screen is kept on
+ * (ADR-0038). It draws no hairline: what it's placed in does.
  */
 export function AppHeader({ accent, keepAwake, onConnect, onEdit, onFullscreen, onHome, tabs }: AppHeaderProps) {
   return (

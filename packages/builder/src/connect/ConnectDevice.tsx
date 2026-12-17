@@ -26,9 +26,10 @@ export type ConnectDeviceProps = {
 const ALL_PROFILES = 'all';
 
 /**
- * Connecting a phone or tablet (app/connecting-a-device.md): a QR code it can scan to open the app,
- * or a profile straight away, with the address to type as a fallback. A gaming PC on more than one
- * network (a VPN, a virtual machine) offers each of its addresses, the likeliest first.
+ * Connecting a phone or tablet: a QR code it can scan to open the app, or a profile straight away, as
+ * typing an address on a phone is slow and error-prone; the address to type stays beside it, for a
+ * device that can't scan. A gaming PC on more than one network (a VPN, a virtual machine) offers each
+ * of its addresses, the likeliest first.
  */
 export function ConnectDevice({
   address,

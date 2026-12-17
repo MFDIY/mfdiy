@@ -12,7 +12,7 @@ import { MfdRenderer } from '../mfd/MfdRenderer.js';
 import { ScreenShape } from '../mfd/ScreenShape.js';
 import { canFullscreen, enterFullscreen, useFullscreen } from '../mfd/fullscreen.js';
 
-/** Navigation state that opens a profile in the editor, e.g. one just created (app/saving-profiles.md). */
+/** Navigation state that opens a profile in the editor, e.g. one just created. */
 export type ProfileState = { edit: true };
 
 export default function Profile() {
@@ -25,7 +25,7 @@ export default function Profile() {
  * One address per profile (ADR-0026): `/profile/<id>`, with the page shown in `?page=`. It shows the
  * MFD, working and following every save, under a header with Edit and Fullscreen. Editing is a mode
  * of the same address, so a refresh or a bookmark shows the profile. Until a tap keeps the screen on,
- * the MFD waits behind "Tap to engage" (app/keeping-the-screen-on.md).
+ * the MFD waits behind "Tap to engage" (ADR-0038).
  */
 function ProfileView({ id }: { id: string }) {
   const watched = useWatchedDocument(id);

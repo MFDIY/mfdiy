@@ -13,7 +13,10 @@ type ProfileDialogProps = {
   profile: DocumentSummary;
 };
 
-/** What can be done with a profile besides showing and editing it. */
+/**
+ * What can be done with a profile besides showing and editing it. Rename and Delete send the revision
+ * the player saw, so newer work from another device is never deleted unseen (ADR-0041).
+ */
 export function ProfileDialog({ onClose, profile }: ProfileDialogProps) {
   const request = useDocumentRequest();
   const [step, setStep] = useState<'menu' | 'rename' | { deleteRevision: number }>('menu');

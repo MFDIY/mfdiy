@@ -67,8 +67,8 @@ button whose tooltip says how many, rather than a "+N" label, so the row fits th
 Save is a plain button that **shows the save status itself**, on every screen: the accent while there
 are changes to save, quiet and greyed out when there are none. No status text sits beside it, as text of
 changing length shifts the buttons around it. A failed save says why in a toast that stays until
-dismissed; a profile changed on another device is explained when Save is pressed. How profiles are saved
-is [Saving profiles](../app/saving-profiles.md).
+dismissed; a profile changed on another device is explained when Save is pressed. Why profiles are saved
+only when the player says is [ADR-0041](../../adrs/ADR-0041-keep-profiles-in-one-library-on-the-bridge-saved-only-when.md).
 
 ### Undo and redo
 
@@ -82,8 +82,7 @@ is [Saving profiles](../app/saving-profiles.md).
 
 ### Leaving the editor
 
-The editor opens from a profile's **Edit** button on the page being shown
-([Showing a profile](../app/showing-a-profile.md)), at the profile's own address
+The editor opens from a profile's **Edit** button on the page being shown, at the profile's own address
 ([ADR-0026](../../adrs/ADR-0026-show-and-edit-a-profile-at-one-address-with-one-editor.md)). The
 **exit (×)** at the far right, named after where it goes ("Back to Fighter"), shows the profile again on
 the page being edited. There's no preview mode: the profile itself shows the MFD with live data, exactly
