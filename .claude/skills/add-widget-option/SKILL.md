@@ -13,11 +13,12 @@ that alone. Not everything is an option, so check first:
 - **A look every widget of a theme shares** is a theme token (`add-theme-token`): every look on an MFD
   comes from its theme (the `principles` rule).
 - **Something about the signal** (its alerts, history, steady numbers) is an input's setting, set per
-  input ([Widget types](../../../docs/knowledge/widgets/widget-types.md#primitives-and-widgets)).
+  input (`Binding` in `packages/schema`).
 - **A choice between looks** is a code owner's, made from options side by side before it becomes an
   option players get: invoke `compare-looks`.
 
-The widget's own page in `docs/knowledge/widgets/` says what's agreed about it; read it first.
+The widget's doc comments say what was tried and fails; read them first, in `primitives/<Type>.tsx` and its
+`.css.ts`.
 
 ## 1. Declare it
 
@@ -84,5 +85,4 @@ that widget selected (`PageEditor`'s): read each new baseline, as `verify` says.
 - [ ] Drawn by the primitive, with a story for its values.
 - [ ] Saved profiles still read as before, or the change of default is named in the pull request.
 - [ ] Changed baselines read and listed in the commit.
-- [ ] The widget's page says what's agreed about the option: invoke `write-knowledge-page` with
-      `update widgets/<type>`.
+- [ ] If an obvious alternative fails, the primitive's doc comment says why in a sentence.

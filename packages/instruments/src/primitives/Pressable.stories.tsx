@@ -40,7 +40,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A label with an action: a button (widgets/label.md). */
+/** A label with an action: a button. */
 export const Default = {} satisfies Story;
 
 /** A light with an action: a lit push-button, like in a cockpit. */
@@ -51,8 +51,8 @@ export const LitButton = {
 const speed = { digits: '212', fraction: '', sign: '', value: 212, zeros: '0' };
 
 /**
- * Every widget keeps a corner box, so one with an action lines up with one without
- * (widgets/pressing.md): the first row has no actions.
+ * Every widget keeps a corner box, so one with an action lines up with one without: the first row has
+ * no actions.
  */
 export const AllWidgets: Story = {
   tags: ['!autodocs'],

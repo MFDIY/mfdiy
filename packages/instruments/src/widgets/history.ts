@@ -2,12 +2,12 @@ import type { TracePoints } from '../primitives/Trace.js';
 
 import { historyWindows } from '@mfdiy/schema';
 
-/** How far back a signal's history goes, in seconds: the longest window a widget can show (widgets/history.md). */
+/** How far back a signal's history goes, in seconds: the longest window a widget can show. */
 export const HISTORY_SECONDS = Math.max(...historyWindows);
 
 const INITIAL_CAPACITY = 256;
 
-/** How many columns a history is averaged in, whatever its window (widgets/history.md). */
+/** How many columns a history is averaged in, whatever its window. */
 export const HISTORY_COLUMNS = 120;
 
 /**
@@ -54,12 +54,12 @@ export class SignalHistory {
 
   /**
    * The history from `from` to `to` as points for a `Trace`: `x` from 0 (`from`) to 1 (`to`), and the
-   * value there, `NaN` for a gap. Each point is the average of a column of equal time, weighted by how
-   * long each value held in it. Columns are fixed in time, starting at whole multiples of their width,
-   * so a value stays in its column as the window slides and the line already drawn never changes
-   * (widgets/history.md). At 10 s a column is under two of the game's frames, so it shows every
-   * value. One more column is averaged on each side, so the line always runs past both edges and its
-   * ends never show; the one after `to` ends a column after it, which must not be in the future.
+   * value there, `NaN` for a gap. Each point is the average of a column of equal time, weighted by
+   * how long each value held in it. Columns are fixed in time, starting at whole multiples of their
+   * width, so a value stays in its column as the window slides and the line already drawn never
+   * changes. At 10 s a column is under two of the game's frames, so it shows every value. One more
+   * column is averaged on each side, so the line always runs past both edges and its ends never show;
+   * the one after `to` ends a column after it, which must not be in the future.
    */
   points(from: number, to: number, count = HISTORY_COLUMNS): TracePoints {
     const width = (to - from) / count;
@@ -84,7 +84,7 @@ export class SignalHistory {
     return points;
   }
 
-  /** The lowest and highest values held between `from` and `to`, or `undefined` without any (widgets/bar.md). */
+  /** The lowest and highest values held between `from` and `to`, or `undefined` without any. */
   range(from: number, to: number): { high: number; low: number } | undefined {
     let high = Number.NEGATIVE_INFINITY;
     let low = Number.POSITIVE_INFINITY;

@@ -78,7 +78,7 @@ page's widget on the same cells are never confused, which dragging widgets betwe
 
 **Switching pages is a widget like any other**: a widget whose action shows a page, placed by the
 profile's author, usually in a shared subgrid
-([Pressing a widget → Page buttons](../widgets/pressing.md#page-buttons)). The MFD adds no tabs of its
+([ADR-0017](../../adrs/ADR-0017-provide-the-page-shown-as-signals-the-mfd-provides.md)). The MFD adds no tabs of its
 own, which leaves the whole screen to the author, as on a real MFD. The editor **warns about pages no
 page button leads to**; they stay reachable through the editor: Edit, pick the page, leave. Starter
 profiles with more than one page have page buttons in a shared subgrid.

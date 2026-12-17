@@ -15,8 +15,8 @@ decisions:
 # Connecting data and alerts
 
 How a player connects a widget to the game's data and says when it should warn, in the
-[properties panel](properties-panel.md). What widgets do with an alert is in
-[How widgets show alerts](../widgets/alerts.md). See `Builder/PropertiesPanel` in Storybook; the code
+[properties panel](properties-panel.md). What widgets do with an alert is
+the `widgets` rule's. See `Builder/PropertiesPanel` in Storybook; the code
 starts at `InputFields`.
 
 ## How it works
@@ -32,9 +32,10 @@ signal.
 The tab holds its **Signal** `›` first. Once a number signal is connected, an accordion of sections follows, then **Reset**; an empty slot, or an on/off, choice or text signal, has the Signal row only:
 
 - **Alerts**: a high and a low side, each with a **Warning** and a **Critical** level, then **Hold alert for** (below).
-- **History**, on widgets that show one ([History](../widgets/history.md)).
+- **History**, on widgets that show one
+  ([ADR-0020](../../adrs/ADR-0020-keep-a-number-s-history-on-its-binding-for-any-widget-to.md)).
 - **Steady numbers**, with a note that alerts never wait for them
-  ([Steady numbers](../widgets/steady-numbers.md)).
+  ([ADR-0019](../../adrs/ADR-0019-steady-a-number-with-an-adaptive-deadband-and-a-ratchet.md)).
 
 Each section's row summarises it ("Low 25 / 10%", "10 s", "Off"), so a closed section can still be
 read. One is open at a time, none at first, and it stays open from one widget to the next, as the tab
@@ -51,7 +52,7 @@ action is always optional, so "No action" is no error.
 
 Picking a signal lists only those that suit the slot: a **Bar** only offers signals whose range means
 something (hull and fuel, not a balance or a ship's speed), since a gauge of a guessed range misleads. The profile's pages are signals too
-([Pressing a widget → Page buttons](../widgets/pressing.md#page-buttons)).
+([ADR-0017](../../adrs/ADR-0017-provide-the-page-shown-as-signals-the-mfd-provides.md)).
 
 ### Alerts belong to a binding
 
@@ -82,8 +83,7 @@ only the levels that are on.
 
 **Hold alert for**, per binding: a state rises at once, so an alert is never late, but falls back only
 once the value has stayed back that long, so a value hovering at a level doesn't flicker. It steadies the
-colour only; the value always shows live. A critical alert ends on the blink's beat
-([How widgets show alerts](../widgets/alerts.md)).
+colour only; the value always shows live. A critical alert ends on the blink's beat.
 
 ### Reset
 

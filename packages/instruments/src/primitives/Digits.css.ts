@@ -78,7 +78,11 @@ export const blurredDigits = style({
   }
 });
 
-/** Opacity held while a drum rolls at a level, easing back when it changes, e.g. as the drum stops. */
+/**
+ * Opacity held while a drum rolls at a level, easing back when it changes, e.g. as the drum stops.
+ *
+ * Never by restarting a fade with every number, which triples the time spent on styles.
+ */
 const blurOpacity = (opacities: Record<0 | BlurLevel, number>) =>
   styleVariants(opacities, opacity => ({
     opacity,
@@ -88,10 +92,11 @@ const blurOpacity = (opacities: Record<0 | BlurLevel, number>) =>
 export const blurredOpacity = blurOpacity({ 0: 0, 1: 0.5, 2: 0.8, 3: 1 });
 
 /**
- * A number's decimals, in place of a decimal separator (widgets/digits.md): smaller, by
- * `FRACTION_SCALE`, on the whole digits' baseline. Lines set solid align at the bottom, where a
- * smaller digit's baseline sits lower, so they're lifted by the difference, from the numbers font's
- * baseline depth.
+ * A number's decimals, in place of a decimal separator: smaller, by `FRACTION_SCALE`, on the whole
+ * digits' baseline. Lines set solid align at the bottom, where a smaller digit's baseline sits lower,
+ * so they're lifted by the difference, from the numbers font's baseline depth.
+ *
+ * Not inverted or underlined at full size, which reads as just more digits.
  */
 export const fraction = style({
   alignSelf: 'flex-end',

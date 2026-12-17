@@ -49,7 +49,7 @@ type Signal = {
   min: number;
   range: readonly [string, string];
   source: (random: () => number) => (seconds: number) => number;
-  /** Steady numbers, up to this much, in the live stories (widgets/steady-numbers.md). */
+  /** Steady numbers, up to this much, in the live stories. */
   steadyUpTo: number;
   thresholds: Thresholds;
   unit: string;
@@ -387,8 +387,8 @@ const segmentSizes: { height: number; orientation: BarOrientation; width: number
 
 /**
  * Counted things, one segment each, at several sizes: the gaps show only while each segment is at
- * least a sixth of a cell long, so 8 missiles are segmented at every size, and 24 decoys only once the bar is
- * long enough.
+ * least a sixth of a cell long, so 8 missiles are segmented at every size, and 24 decoys only once
+ * the bar is long enough.
  */
 export const Segments: Story = {
   tags: ['!autodocs'],
@@ -442,11 +442,10 @@ const collapseStates = [
 ] as const;
 
 /**
- * A horizontal bar 5 cells wide on a tablet's page (a cell of 53 px), getting shorter
- * (widgets/sizing.md): the value moves onto the top line once it would be smaller than the label,
- * then the end labels go, then the lanes thin, and last the top line is drawn over the track, inked
- * where the fill passes. "Track only" has no end labels, band or recent range, so it keeps more as it
- * shrinks.
+ * A horizontal bar 5 cells wide on a tablet's page (a cell of 53 px), getting shorter: the value
+ * moves onto the top line once it would be smaller than the label, then the end labels go, then the
+ * lanes thin, and last the top line is drawn over the track, inked where the fill passes. "Track
+ * only" has no end labels, band or recent range, so it keeps more as it shrinks.
  */
 export const Collapsing: Story = {
   tags: ['!autodocs'],
@@ -554,9 +553,9 @@ function NarrowingBars({
 }
 
 /**
- * A vertical bar 6 cells tall (a cell of 40 px), getting narrower (widgets/sizing.md): upright
- * while a horizontal bar as tall as it is wide would show everything; narrower, it turns a quarter
- * anticlockwise, its text reading up along its length, and gives way as a horizontal bar does: the value onto the top line,
+ * A vertical bar 6 cells tall (a cell of 40 px), getting narrower: upright while a horizontal bar as
+ * tall as it is wide would show everything; narrower, it turns a quarter anticlockwise, its text
+ * reading up along its length, and gives way as a horizontal bar does: the value onto the top line,
  * then no end labels, then thin lanes, then the top line over the track. "Track only" has no end
  * labels, band or recent range, so it stays upright longer.
  */
@@ -635,7 +634,7 @@ export const OneLine: Story = {
 
 /**
  * A G-force bar on one line, across and turned, its decimals smaller than its whole digits, as on
- * every other step, and so are their dashes before there's a value (widgets/digits.md).
+ * every other step, and so are their dashes before there's a value.
  */
 export const OneLineDecimals: Story = {
   tags: ['!autodocs', '!dev'],
@@ -776,8 +775,7 @@ type LiveBarProps = {
 
 /**
  * A live bar, its state held for a second as the app holds a binding's state
- * (builder/connecting-data.md), its number steadied when asked (widgets/steady-numbers.md); the fill
- * always follows the value.
+ * (builder/connecting-data.md), its number steadied when asked; the fill always follows the value.
  */
 function LiveBar({ live, orientation, rangeless = false, signal, steady }: LiveBarProps) {
   const shown = useSteadyNumber(live.value, {

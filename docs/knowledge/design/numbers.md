@@ -8,8 +8,8 @@ code:
 # Numbers
 
 How MFDIY writes numbers, on the MFD and in the chrome alike: as instruments do, so a changing value
-stays still where it can and a column of values lines up. How the Readout and the Bar draw them (drums,
-smaller decimals) is in [Digits](../widgets/digits.md).
+stays still where it can and a column of values lines up. The Readout and the Bar draw them
+with `Digits` (drums, smaller decimals).
 
 ## How it works
 
@@ -38,8 +38,7 @@ The zeros are drawn dimmer than the digits that count. When a value turns warnin
 
 - **No group separators**: `1400`, never `1,400`, as avionics don't group digits and a separator would
   sit among padding zeros (`0,212`). A long number, such as an aUEC balance, reads harder for it.
-- **No decimal separator on drums**: decimals are set apart by their look instead
-  ([Digits](../widgets/digits.md)).
+- **No decimal separator on drums**: decimals are set apart by their look instead.
 - Text, such as a Bar's end labels, keeps the device's locale's decimal separator.
 
 ### Units in running text

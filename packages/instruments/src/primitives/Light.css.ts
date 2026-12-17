@@ -27,9 +27,12 @@ const rimSpread = `max(0px, calc(${token('light.rim.width')} - ${outline}))`;
 /**
  * Lit, the legend and the rim (`light.rim.width`) glow in the light's colour over a dark lens, or,
  * with `light.fill` on, the lens fills with it under `light.fill.text`; critical always fills, red,
- * as on a Readout and a Bar, and each wink lights it red instead, never filled, so the wink shows
- * in every theme. Off, the legend shows faintly in the colour it lights in first, mixed into
- * `light.off.text`, like an unlit annunciator's lens (widgets/light.md).
+ * as on a Readout and a Bar, and each wink lights it red instead, never filled, so the wink shows in
+ * every theme. Off, the legend shows faintly in the colour it lights in first, mixed into
+ * `light.off.text`, like an unlit annunciator's lens.
+ *
+ * Don't fill a lit Light to make it stand out, as a fill means critical, nor use `text.dim` for an
+ * unlit legend, as that's for labels meant to be read.
  */
 export const light = style({
   backgroundColor: token('light.off.surface'),

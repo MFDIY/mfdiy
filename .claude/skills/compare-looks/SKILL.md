@@ -27,8 +27,8 @@ One switch selects the option, and every other story and screen keeps what's bui
   segment gaps were compared this way, with `segmentGapLooks` and `SegmentGapLook` in `Bar.tsx` and
   a `styleVariants` in `Bar.css.ts`, all removed once one was chosen (`git show f23abf1`). The
   default is what's built now, or, for something new, your recommendation, so no baseline changes.
-- Mark each part temporary in its doc comment, with what it chooses and the page it concerns:
-  "How wide the gap between segments is, to compare (temporary, widgets/bar.md)".
+- Mark each part temporary in its doc comment, with what it chooses:
+  "How wide the gap between segments is, to compare (temporary)".
 - **On an MFD, a look that is only a different value of a theme token needs no prop:** give each
   option its token values instead (every look on an MFD comes from its theme: the `principles`
   rule).
@@ -82,8 +82,8 @@ In the same pull request:
       nothing.
 - [ ] Baselines change only where the chosen option differs from what was built: accept them and
       list them, as `verify` says.
-- [ ] If the choice settles a decision: invoke `write-adr` with `new "<decision>"`, or
-      `write-knowledge-page` with `update <page>`.
+- [ ] If an option fails for a reason the next person wouldn't see, the component's doc comment says so in
+      a sentence. If the choice settles a decision: invoke `write-adr` with `new "<decision>"`.
 - [ ] The commit says what was chosen over what ("Chosen over 0.06 of a cell and twice the
       outline", `git show d4ae09e`).
 - [ ] The description is rewritten for what's now in it, and the pull request marked ready

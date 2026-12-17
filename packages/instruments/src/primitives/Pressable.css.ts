@@ -39,8 +39,8 @@ export const hold = keyframes({ to: { opacity: 1 } });
 const fadeOut = keyframes({ from: { opacity: 1 }, to: { opacity: 0 } });
 
 /**
- * Room around every widget, pressable or not, so they line up: the outermost box of a widget, where
- * a pressable one draws its corners, with air between them and the widget (widgets/pressing.md).
+ * Room around every widget, pressable or not, so they line up: the outermost box of a widget, where a
+ * pressable one draws its corners, with air between them and the widget.
  */
 export const cornerBox = style({
   vars: { [outline]: token('border.width'), [radius]: token('radius') },
@@ -170,7 +170,7 @@ export const refused = style([
   }
 ]);
 
-/** The tap feedback's layer: the widget's content box, which clips it (widgets/pressing.md). */
+/** The tap feedback's layer: the widget's content box, which clips it. */
 export const tapLayer = style({
   borderRadius: `max(0px, ${radius} - ${outline})`,
   inset: `calc(${room} + ${outline})`,

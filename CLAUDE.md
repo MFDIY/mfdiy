@@ -17,7 +17,7 @@ out over WebSocket and forwards presses to the game as actions.
 | ------------------------------------------------------------- | ------------------------------------------------------ |
 | Musts and nevers, loaded for the files you touch              | `.claude/rules/`                                       |
 | Workflows: checking, recording, editing the context           | `.claude/skills/`                                      |
-| What's agreed, which code can't say: cited `widgets/bar.md`   | [`docs/knowledge/`](docs/knowledge/README.md)          |
+| What's agreed, which code can't say, in areas not yet retired | [`docs/knowledge/`](docs/knowledge/README.md)          |
 | Why: decisions, cited `ADR-0001`                              | [`docs/adrs/`](docs/adrs/README.md)                    |
 | What's next and what's waiting: issues, in release milestones | [GitHub issues](https://github.com/MFDIY/mfdiy/issues) |
 

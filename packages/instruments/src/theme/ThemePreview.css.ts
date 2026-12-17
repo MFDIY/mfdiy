@@ -64,7 +64,7 @@ export const lights = style({
 
 /**
  * A Light's lens: off, its legend tinted in; lit, a rim and legend in `light.on`; critical, filled
- * red (widgets/light.md).
+ * red.
  */
 export const light = style({
   backgroundColor: token('light.off.surface'),
@@ -113,9 +113,8 @@ export const digits = style({
 export const zeros = style({ color: token('readout.zeros') });
 
 /**
- * A decimal, as a Readout draws it (widgets/digits.md): smaller, by `FRACTION_SCALE`, on the whole
- * digits' baseline, lifted as `Digits` lifts it, less the half-leading the specimen's tighter lines
- * take off.
+ * A decimal, as a Readout draws it: smaller, by `FRACTION_SCALE`, on the whole digits' baseline,
+ * lifted as `Digits` lifts it, less the half-leading the specimen's tighter lines take off.
  */
 export const fraction = style({
   fontSize: `${FRACTION_SCALE}em`,

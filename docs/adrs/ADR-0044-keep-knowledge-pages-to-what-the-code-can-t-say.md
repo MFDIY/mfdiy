@@ -5,7 +5,7 @@ Knowledge: none
 
 ## Status
 
-Accepted
+Superseded by [ADR-0050](ADR-0050-keep-what-the-code-can-t-say-beside-the-code-and-retire-the.md)
 
 ## Context
 

@@ -30,7 +30,7 @@ game's fields ([ADR-0034](../../adrs/ADR-0034-describe-every-game-as-game-agnost
 - **An action** says whether the game lets it be held
   ([ADR-0040](../../adrs/ADR-0040-give-a-widget-one-action-and-let-the-bridge-hold-the-game-s.md)).
 - **Signals the MFD provides** start with `mfd.`, which no game may use
-  ([Pressing a widget](../widgets/pressing.md#page-buttons)).
+  ([ADR-0017](../../adrs/ADR-0017-provide-the-page-shown-as-signals-the-mfd-provides.md)).
 
 ### An adapter per game
 

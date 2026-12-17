@@ -23,7 +23,7 @@ const attachedUnits = new Set(['%', '°']);
 export const withUnit = (value: number | string, unit: string | undefined): string =>
   unit ? `${value}${attachedUnits.has(unit) ? '' : ' '}${unit}` : String(value);
 
-/** How far back a history goes, as the History field says it (widgets/history.md). */
+/** How far back a history goes, as the History field says it. */
 export const historyWindowLabels: Record<HistoryWindow, string> = {
   10: '10 s',
   30: '30 s',
@@ -33,7 +33,7 @@ export const historyWindowLabels: Record<HistoryWindow, string> = {
 
 /**
  * A new binding to a signal: its signal's default alerts (builder/connecting-data.md), and the
- * history window its input starts with, such as a Bar's 10 s (widgets/history.md).
+ * history window its input starts with, such as a Bar's 10 s.
  */
 export function defaultBinding(signal: SignalDefinition, historyDefault?: HistoryWindow): Binding {
   const binding = bindingFor(signal);

@@ -20,9 +20,9 @@ import { ALERTS_SECTION, HISTORY_SECTION, STEADY_SECTION } from './tabs.js';
 
 type InputFieldsProps = {
   binding: Binding | undefined;
-  /** How the widget shows this input's history, if it can (widgets/history.md): a line, or a bar's recent range. */
+  /** How the widget shows this input's history, if it can: a line, or a bar's recent range. */
   history?: 'range' | 'trace' | undefined;
-  /** The history window a new binding starts with, and Reset goes back to (widgets/history.md). */
+  /** The history window a new binding starts with, and Reset goes back to. */
   historyDefault?: HistoryWindow | undefined;
   /** Names the input's fields apart from other inputs', for undo. */
   input: string;
@@ -46,8 +46,7 @@ type InputFieldsProps = {
 /**
  * Everything about one of a widget's inputs, on its slot's tab (builder/connecting-data.md): its
  * signal, then for a number an accordion of its alerts with Hold alert for, its history and its
- * steady numbers and updates per second (widgets/steady-numbers.md), each summarised in its row, then
- * Reset.
+ * steady numbers and updates per second, each summarised in its row, then Reset.
  */
 export function InputFields({
   binding,

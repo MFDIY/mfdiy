@@ -28,7 +28,7 @@ From the apps down to the schema, never back up:
 - **The schema depends on nothing of ours.** Every public format (documents, themes, signals, the
   protocol) has its schema and its migrations there, so the bridge and the app check the same shapes.
 - **Instruments know nothing of the builder or the app.** Primitives know nothing of data or editing
-  either; widgets and their manifests do ([Widget types](../widgets/widget-types.md)).
+  either; widgets and their manifests do.
 - **The builder is independent of the page hosting it**
   ([ADR-0027](../../adrs/ADR-0027-write-the-profile-editor-once-for-every-page-that-hosts-it.md)).
 - **The app never depends on a game's adapter.** It learns the game from the bridge, so it stays the
@@ -57,7 +57,7 @@ theme can reach the chrome, not even the editing controls drawn over an MFD
 MFD's every look is a theme's token, a public format
 ([ADR-0004](../../adrs/ADR-0004-build-every-look-on-an-mfd-from-theme-tokens-and-keep-themes.md)). So
 instruments use `Box` for structure and `--mfd-*` tokens for every look, and never ui's `Button`: an
-MFD's buttons fire on touch and scale with their cell ([Pressing a widget](../widgets/pressing.md)).
+MFD's buttons fire on touch and scale with their cell ([ADR-0039](../../adrs/ADR-0039-fire-a-widget-s-action-when-it-s-touched.md)).
 
 ### Built in Storybook first
 

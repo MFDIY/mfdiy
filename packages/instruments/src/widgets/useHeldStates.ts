@@ -11,9 +11,8 @@ const severity: Record<SignalState, number> = { normal: 0, warning: 1, critical:
 
 /**
  * When a held state falls back, `seconds` after `now` (both on `performance.now()`'s clock). A
- * critical alert, which blinks, holds on until just before the next beat, so it ends on its wink,
- * in step with every blinking widget, rather than mid-blink (widgets/alerts.md): at most a beat
- * later.
+ * critical alert, which blinks, holds on until just before the next beat, so it ends on its wink, in
+ * step with every blinking widget, rather than mid-blink: at most a beat later.
  */
 export function holdEnds(now: number, seconds: number, held: SignalState): number {
   const end = now + seconds * 1000;

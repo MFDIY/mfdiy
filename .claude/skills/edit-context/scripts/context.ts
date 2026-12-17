@@ -14,7 +14,7 @@
  *   ADRs, which never change, nor paths git ignores);
  * - a rule's `paths` or a knowledge page's `code` that matches nothing;
  * - an `ADR-NNNN` citation, anywhere in the repository, of a record that doesn't exist;
- * - a knowledge page cited in code by its path in `docs/knowledge/` (`widgets/bar.md`) that doesn't
+ * - a knowledge page cited in code by its path in `docs/knowledge/` (`themes/values.md`) that doesn't
  *   exist;
  * - a citation of a legacy record by its bare number (`0018`): its ADRs and pages took over (not in ADRs,
  *   which never change);
@@ -31,7 +31,7 @@
  *   contributor's.
  *
  * It warns on citations of superseded records outside `docs/adrs/`, and on the soft budgets: a
- * scoped rule, a skill, a skill's description or a knowledge page over its "about" size. In Markdown, code (fenced or in
+ * skill, a skill's description or a knowledge page over its "about" size. In Markdown, code (fenced or in
  * backticks) is an example: its links and citations aren't checked.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -46,7 +46,6 @@ const skillsDir = join(root, '.claude', 'skills');
 const KB = 1000;
 const CLAUDE_MD_BUDGET = 5 * KB;
 const ALWAYS_LOADED_BUDGET = 10 * KB;
-const SCOPED_RULE_BUDGET = 3 * KB;
 const SKILL_BUDGET = 10 * KB;
 const SKILL_DESCRIPTION_BUDGET = 300;
 const KNOWLEDGE_PAGE_WORDS = 800;
@@ -150,11 +149,11 @@ const budget = (exit = true): Over => {
   for (const rule of always) console.log(`  ${rule.file.padEnd(64)} ${kb(rule.size).padStart(8)}`);
   row(over, 'Together', alwaysSize, ALWAYS_LOADED_BUDGET, true);
 
-  console.log('\nScoped rules (soft budgets from here: ! warns)');
+  console.log('\nScoped rules (no budget: only the sessions that need them load them)');
   for (const rule of rules.filter(rule => rule.paths.length > 0))
-    row(over, rule.file, rule.size, SCOPED_RULE_BUDGET, false);
+    console.log(`  ${rule.file.padEnd(64)} ${kb(rule.size).padStart(8)}`);
 
-  console.log('\nSkills, and their descriptions in characters');
+  console.log('\nSkills, and their descriptions in characters (soft budgets from here: ! warns)');
   for (const skill of skillFiles()) {
     const file = relative(root, skill);
     row(over, file, statSync(skill).size, SKILL_BUDGET, false);

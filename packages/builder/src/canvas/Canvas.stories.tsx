@@ -106,10 +106,7 @@ export const Default: Story = {};
 
 export const Selected: Story = { args: { initialSelectedId: 'speed' } };
 
-/**
- * Zoomed in, widgets are magnified, labels and all, as if seen closer up (widgets/sizing.md,
- * builder/pan-and-zoom.md).
- */
+/** Zoomed in, widgets are magnified, labels and all, as if seen closer up (builder/pan-and-zoom.md). */
 export const ZoomedIn: Story = {
   args: { zoomedIn: true },
   play: async () => {

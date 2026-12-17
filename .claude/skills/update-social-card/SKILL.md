@@ -16,7 +16,7 @@ workflow deploys the committed PNG as it is. What the card shows is agreed in
 
 - `site/src/social/SocialCard.tsx`: the logomark, the headline and the MFD, in a theme
   (`?theme=`, Cherenkov unless given).
-- `site/src/social/StillMfd.tsx`: the MFD, stopped (`Still`, [Widget types](../../../docs/knowledge/widgets/widget-types.md#held-still)).
+- `site/src/social/StillMfd.tsx`: the MFD, stopped (`Still`).
 - `site/src/social/showcase.ts`: its profile, one of each widget in a telling state, and its grid
   (`SHOWCASE_GRID`). The landing page's Themes section draws the same showcase
   (`site/src/themes/`), so a change here shows on the live page too: look at both.

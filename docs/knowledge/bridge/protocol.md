@@ -39,7 +39,7 @@ a change wakes only the widgets bound to it
 ### Actions are only input
 
 A press sends the action, and the bridge answers whether the game took it, never what changed; that
-comes back through the signals, like any data ([Pressing a widget](../widgets/pressing.md)). A device
+comes back through the signals, like any data. A device
 that hears nothing back gives up after a while and shows the press as refused.
 
 ### Profiles and themes travel on the same connection

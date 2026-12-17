@@ -6,9 +6,8 @@ type NameProps = Omit<MarqueeProps, 'children'> & {
 };
 
 /**
- * A value's name and unit on one line, in the look of a label; a name cut short scrolls once to
- * show the rest, its unit with it (`Marquee`, widgets/labels-and-legends.md). Takes the line's layout
- * as props.
+ * A value's name and unit on one line, in the look of a label; a name cut short scrolls once to show
+ * the rest, its unit with it (`Marquee`). Takes the line's layout as props.
  */
 export function Name({ label, labelClassName, ...props }: NameProps) {
   return (

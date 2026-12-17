@@ -37,7 +37,7 @@ export type PropertiesPanelProps = Pick<PagePropertiesProps, 'onDelete' | 'onDup
   /** Fires with the widget's tab picked; see `tab`. */
   onTabChange: (tab: string) => void;
   page: Page;
-  /** The profile's pages, which a page button can show (widgets/pressing.md). */
+  /** The profile's pages, which a page button can show. */
   pages: readonly PageChoice[];
   /** The profile's settings, shown instead of the page's while nothing is selected, with `onProfileChange`. */
   profile?: ProfileSettings | undefined;

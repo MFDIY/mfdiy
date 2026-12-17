@@ -8,8 +8,8 @@ export type CornerBoxProps = {
 };
 
 /**
- * The room a widget without an action keeps around itself, where a pressable one draws its
- * corners, so widgets line up whether they can be pressed or not (widgets/pressing.md).
+ * The room a widget without an action keeps around itself, where a pressable one draws its corners,
+ * so widgets line up whether they can be pressed or not.
  */
 export function CornerBox({ children }: CornerBoxProps) {
   return (

@@ -1,7 +1,7 @@
 # ADR-0017: Provide the page shown as signals the MFD provides
 
 Date: 2026-12-11
-Knowledge: [Pressing a widget](../knowledge/widgets/pressing.md)
+Knowledge: none
 
 ## Status
 

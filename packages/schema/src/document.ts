@@ -21,15 +21,14 @@ export const AreaSchema = v.object({
 
 export type Area = v.InferOutput<typeof AreaSchema>;
 
-/** How far back a widget can show a number's history, in seconds: 10 s, 30 s, 1 min or 5 min (widgets/history.md). */
+/** How far back a widget can show a number's history, in seconds: 10 s, 30 s, 1 min or 5 min. */
 export const historyWindows = [10, 30, 60, 300] as const;
 
 export type HistoryWindow = (typeof historyWindows)[number];
 
 /**
- * A number's recent history, drawn under a widget's value (widgets/history.md): how far back, whether
- * the area under its line is filled, and the values at the bottom and top, each left out for the
- * signal's own range.
+ * A number's recent history, drawn under a widget's value: how far back, whether the area under its
+ * line is filled, and the values at the bottom and top, each left out for the signal's own range.
  */
 export const HistorySchema = v.pipe(
   v.object({
@@ -126,7 +125,7 @@ export function gameActionOf(widget: WidgetInstance): string | undefined {
   return typeof widget.action === 'string' ? widget.action : undefined;
 }
 
-/** The page a page button shows, if that's what it does (widgets/pressing.md). */
+/** The page a page button shows, if that's what it does. */
 export function pageActionOf(widget: WidgetInstance): string | undefined {
   return typeof widget.action === 'object' ? widget.action.page : undefined;
 }

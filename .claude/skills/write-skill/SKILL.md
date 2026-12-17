@@ -7,8 +7,8 @@ argument-hint: '[new <verb-noun> | update <skill>]'
 # Write a skill
 
 A skill is a procedure Claude follows step by step when a kind of work comes up: starting a
-change, writing a record, comparing looks. It holds the how; rules hold the musts, knowledge pages
-what is, ADRs why (ADR-0001). The project builds the skill before its output (the `principles`
+change, writing a record, comparing looks. It holds the how; rules hold the musts, doc comments
+the reasons behind one part, ADRs the decisions (ADR-0001, ADR-0050). The project builds the skill before its output (the `principles`
 rule): write or update the skill that makes a kind of thing, make the thing with it, and fix the
 skill whenever its output needs correcting. Whether something belongs in a skill at all is
 `edit-context`'s question.

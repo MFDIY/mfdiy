@@ -29,8 +29,8 @@ export const TRANSITION_MS = 250;
 export const TRANSITION = `${TRANSITION_MS}ms`;
 
 /**
- * Eases a change of state, such as a colour turning amber, over `TRANSITION`; while critical
- * blinks, over the wink's fade instead (widgets/alerts.md).
+ * Eases a change of state, such as a colour turning amber, over `TRANSITION`; while critical blinks,
+ * over the wink's fade instead.
  */
 export const transition = (...properties: string[]) =>
   properties.map(property => `${property} ${fallbackVar(stateDuration, TRANSITION)} ease`).join(', ');
@@ -39,10 +39,10 @@ export const transition = (...properties: string[]) =>
 export const valueTransition = (...properties: string[]) =>
   properties.map(property => `${property} ${TRANSITION} ease`).join(', ');
 
-/** A critical widget, between winks: filled red (widgets/alerts.md). */
+/** A critical widget, between winks: filled red. */
 export const critical = '[data-state="critical"]:not([data-wink])';
 
-/** A widget at warning, or a critical one winking, which looks as warning does, in red (widgets/alerts.md). */
+/** A widget at warning, or a critical one winking, which looks as warning does, in red. */
 export const warned = ':is([data-state="warning"], [data-state="critical"][data-wink])';
 
 /** A length in the page's cells (`cell`, ADR-0018); outside a page, as if the widget were 4 cells square. */

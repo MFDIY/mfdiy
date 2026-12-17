@@ -36,10 +36,7 @@ export function withBeatKept(
   return changes;
 }
 
-/**
- * Whether a fade has nothing to fade from, as its steps on are 0, so the widget never lights up
- * (widgets/alerts.md).
- */
+/** Whether a fade has nothing to fade from, as its steps on are 0, so the widget never lights up. */
 export function fadeIsIdle(name: TokenName, values: TokenValues): boolean {
   const on = fades.find(entry => entry.fade === name)?.on;
 

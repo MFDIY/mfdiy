@@ -22,9 +22,9 @@ function numberFormat({ decimals = 0, digits = 0, locale }: NumberFormat): Intl.
 }
 
 /**
- * Formats a number in the viewer's locale for drums, without grouping its digits, padded with
- * leading zeros if asked (design/numbers.md): its decimals apart from its whole digits and without
- * the decimal separator, as `Digits` sets them apart instead (widgets/digits.md).
+ * Formats a number in the viewer's locale for drums, without grouping its digits, padded with leading
+ * zeros if asked (design/numbers.md): its decimals apart from its whole digits and without the
+ * decimal separator, as `Digits` sets them apart instead.
  */
 export function formatNumber(value: number, format: NumberFormat = {}): ReadoutNumber {
   const parts = numberFormat(format).formatToParts(value);

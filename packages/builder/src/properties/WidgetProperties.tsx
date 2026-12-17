@@ -48,7 +48,7 @@ export type WidgetPropertiesProps = {
   /** Fires with the tab picked, which the editor keeps across selections (builder/properties-panel.md). */
   onTabChange: (tab: string) => void;
   page: Page;
-  /** The profile's pages, which a page button can show (widgets/pressing.md). */
+  /** The profile's pages, which a page button can show. */
   pages: readonly PageChoice[];
   /** A slot's open section, which the editor keeps across selections, as the tab (builder/connecting-data.md). */
   section: string | null;

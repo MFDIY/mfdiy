@@ -89,8 +89,8 @@ export const AllPrimitives: StoryObj = {};
 export const OnPaper: StoryObj = { globals: { theme: 'Paper' } };
 
 /**
- * Each widget's outline in a width and colour of its own (widgets/sizing.md), measured against the
- * screen as on a page, a ripple held inside the Label's.
+ * Each widget's outline in a width and colour of its own, measured against the screen as on a page, a
+ * ripple held inside the Label's.
  */
 export const Outlines: StoryObj = {
   tags: ['!dev'],

@@ -5,7 +5,7 @@ import { token } from '../theme/token.js';
 import { outline } from './shared.css.js';
 import { cells } from './styleHelpers.js';
 
-/** How much the legend is shrunk so its widest word fits, and it fits on two lines (widgets/labels-and-legends.md). */
+/** How much the legend is shrunk so its widest word fits, and it fits on two lines. */
 export const scale = createVar();
 
 /** The padding of a frame that holds a legend, which the legend's size leaves room for. */

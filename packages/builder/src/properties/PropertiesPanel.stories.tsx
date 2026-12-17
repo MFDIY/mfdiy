@@ -165,7 +165,7 @@ const page: PageData = {
   ]
 };
 
-/** The profile's pages, for page buttons (widgets/pressing.md). */
+/** The profile's pages, for page buttons. */
 const pages = [page, { id: 'combat', name: 'Combat' }];
 
 type DemoProps = {
@@ -374,7 +374,7 @@ export const Readout: Story = { args: { section: ALERTS_SECTION, tab: VALUE_TAB,
 
 /**
  * A readout with Reduce jitter by and Max updates per second on, and a note that alerts don't wait
- * for them (widgets/steady-numbers.md).
+ * for them.
  */
 export const ReadoutSteadied: Story = { args: { section: STEADY_SECTION, tab: VALUE_TAB, selectedId: 'steady-speed' } };
 
@@ -397,7 +397,7 @@ export const SwitchingOnSteadyNumbers: Story = {
   }
 };
 
-/** A readout with a minute of history, its top set to 400 m/s and its bottom the signal's own (widgets/history.md). */
+/** A readout with a minute of history, its top set to 400 m/s and its bottom the signal's own. */
 export const ReadoutWithHistory: Story = {
   args: { section: HISTORY_SECTION, tab: VALUE_TAB, selectedId: 'speed-history' }
 };
@@ -422,11 +422,11 @@ export const PickingHistory: Story = {
 
 /**
  * A horizontal Bar with words at its ends: Orientation is a choice of two, all in view; its History
- * is a recent range, so it has only a window, no Fill, Top or Bottom (widgets/bar.md).
+ * is a recent range, so it has only a window, no Fill, Top or Bottom.
  */
 export const BarAcross: Story = { args: { selectedId: 'fuel-across' } };
 
-/** A Bar's History starts at 10 s, and Reset goes back to that rather than Off (widgets/bar.md). */
+/** A Bar's History starts at 10 s, and Reset goes back to that rather than Off. */
 export const BarHistoryDefault: Story = {
   tags: ['!dev', '!visual'],
   args: { section: HISTORY_SECTION, tab: VALUE_TAB, selectedId: 'empty' },
@@ -454,7 +454,7 @@ export const LightWithAction: Story = { args: { tab: ACTION_TAB, selectedId: 'ge
 /** A light on a number: off while normal, amber and red as it crosses its thresholds. */
 export const LightOnANumber: Story = { args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'low-fuel' } };
 
-/** A label with an action is a button: no data, only an action, and always centred (widgets/label.md). */
+/** A label with an action is a button: no data, only an action, and always centred. */
 export const LabelWithAction: Story = {
   args: { selectedId: 'lights' },
   play: async ({ canvasElement }) => {
@@ -462,7 +462,7 @@ export const LabelWithAction: Story = {
   }
 };
 
-/** A label without an action is a caption, aligned as its author chooses (widgets/label.md). */
+/** A label without an action is a caption, aligned as its author chooses. */
 export const Caption: Story = {
   args: { selectedId: 'caption' },
   play: async ({ canvasElement }) => {
@@ -470,7 +470,7 @@ export const Caption: Story = {
   }
 };
 
-/** A page button: a widget whose action shows a page (widgets/pressing.md). */
+/** A page button: a widget whose action shows a page. */
 export const PageButton: Story = { args: { tab: ACTION_TAB, selectedId: 'to-combat' } };
 
 /** A widget's action is a game action, or showing one of the profile's pages (ADR-0016). */
@@ -487,8 +487,8 @@ export const PickingAction: Story = {
 };
 
 /**
- * A light given a page action while it has no data yet is lit by that page: it's on while the page
- * is shown, like a page button in a cockpit (widgets/pressing.md).
+ * A light given a page action while it has no data yet is lit by that page: it's on while the page is
+ * shown, like a page button in a cockpit.
  */
 export const PageActionLightsALight: Story = {
   tags: ['!dev'],

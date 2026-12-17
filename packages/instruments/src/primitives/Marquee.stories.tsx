@@ -37,9 +37,9 @@ const en = (value: number, options: { decimals?: number; digits?: number } = {})
   formatNumber(value, { ...options, locale: 'en' });
 
 /**
- * A line that doesn't fit rests cut short. When it appears, it shows whole up to the line's end,
- * then scrolls once to show the rest and scrolls back (widgets/labels-and-legends.md). With reduced
- * motion, as in these screenshots, it stays cut.
+ * A line that doesn't fit rests cut short. When it appears, it shows whole up to the line's end, then
+ * scrolls once to show the rest and scrolls back. With reduced motion, as in these screenshots, it
+ * stays cut.
  */
 export const Default = {
   render: args => <Marquee {...args} labelClassName={labelClass} />
@@ -120,8 +120,7 @@ function PhonePage({ themeName }: { themeName: string }) {
 
 /**
  * A phone's page as it opens: every cut label scrolls at once, 2 s after the page opens, and rests
- * again (widgets/labels-and-legends.md). Turn reduced motion off to see it move; "Open page again"
- * replays it.
+ * again. Turn reduced motion off to see it move; "Open page again" replays it.
  */
 export const Live: Story = {
   tags: ['!autodocs'],

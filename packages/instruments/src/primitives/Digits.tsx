@@ -8,9 +8,8 @@ import { FRACTION_SCALE } from './sizes.js';
 import { TRANSITION_MS } from './styleHelpers.js';
 
 /**
- * A number split for display: its sign, the leading zeros drawn dim, then the whole digits that
- * count (design/numbers.md), and its decimals, without the separator, as `Digits` sets them apart
- * (widgets/digits.md).
+ * A number split for display: its sign, the leading zeros drawn dim, then the whole digits that count
+ * (design/numbers.md), and its decimals, without the separator, as `Digits` sets them apart.
  */
 export type ReadoutNumber = {
   digits: string;
@@ -22,7 +21,7 @@ export type ReadoutNumber = {
 
 /**
  * How many characters wide a number is drawn, its decimals counting `FRACTION_SCALE` each, so a
- * widget sizes its digits to fill the width it has (widgets/digits.md).
+ * widget sizes its digits to fill the width it has.
  */
 export function numberWidth(number: ReadoutNumber): number {
   return (number.sign + number.zeros + number.digits).length + number.fraction.length * FRACTION_SCALE;
@@ -32,9 +31,9 @@ const DRUM_TEXT = Array.from({ length: drumLines }, (_, index) => (10 - (index %
 /** How long a roll takes, in seconds: the same on every MFD (`TRANSITION_MS`, ADR-0010). */
 const ROLL_SECONDS = TRANSITION_MS / 1000;
 /**
- * A ratchet, like steady numbers' (widgets/digits.md): a drum that keeps rolling the way it went
- * blurs by its speed, but one that turns back blurs only past this many digits, as a digit jittering
- * between two values turns back and barely moves, however often it changes.
+ * A ratchet, like steady numbers': a drum that keeps rolling the way it went blurs by its speed, but
+ * one that turns back blurs only past this many digits, as a digit jittering between two values turns
+ * back and barely moves, however often it changes.
  */
 const REVERSAL_DEADBAND = 2;
 /** Digits a second at which a drum starts to blur, then blurs more, then most. */
@@ -63,11 +62,14 @@ function nextPosition(position: number, from: number, to: number): number {
 
 /**
  * One digit on a drum: it rolls through the digits between, from wherever it is, so a fast number
- * still passes every digit on its way (widgets/digits.md). Unlike an odometer's, a rising number
- * rolls down, so it looks like it rises. The strip counts down from 0 to 1, over and over, and moves
- * in whole turns, so it covers the drum however far it lags behind. With motion blur, a copy of 0–9
- * blurred only vertically shows over the digits by how fast the drum rolls, and fades as it stops.
- * With reduced motion, nothing rolls or blurs.
+ * still passes every digit on its way. Unlike an odometer's, a rising number rolls down, so it looks
+ * like it rises. The strip counts down from 0 to 1, over and over, and moves in whole turns, so it
+ * covers the drum however far it lags behind. With motion blur, a copy of 0–9 blurred only vertically
+ * shows over the digits by how fast the drum rolls, and fades as it stops. With reduced motion,
+ * nothing rolls or blurs.
+ *
+ * Don't slide changed digits in and out, which teleports them at speed, nor blur with a CSS filter,
+ * which blurs every way, or with text shadows, which halve the frame rate.
  */
 const Drum = memo(function Drum({ count, dim }: { count: number; dim: boolean }) {
   const [drum, setDrum] = useState({ blur: 0 as 0 | BlurLevel, count, position: count % 10, steps: 0 });
@@ -151,9 +153,9 @@ const Drum = memo(function Drum({ count, dim }: { count: number; dim: boolean })
 
 /**
  * A number's digits on drums, its leading zeros dim (design/numbers.md), as the Readout and the Bar
- * show them (widgets/digits.md). Its decimals follow its whole digits without a separator, smaller
- * (`fraction`), so they read as the least of the number. Inherits its size and colour; it's as wide
- * as `numberWidth` characters.
+ * show them. Its decimals follow its whole digits without a separator, smaller (`fraction`), so they
+ * read as the least of the number. Inherits its size and colour; it's as wide as `numberWidth`
+ * characters.
  */
 export function Digits({ number }: { number: ReadoutNumber }) {
   const whole = [...(number.zeros + number.digits)];
@@ -192,8 +194,8 @@ export function Digits({ number }: { number: ReadoutNumber }) {
 
 /**
  * A number with no value yet: a dim dash in each place, smaller in its decimals' places as `Digits`
- * draws them, so nothing jumps when a value arrives (widgets/digits.md). `width` is the number's, in
- * characters (`numberWidth`).
+ * draws them, so nothing jumps when a value arrives. `width` is the number's, in characters
+ * (`numberWidth`).
  */
 export function Dashes({ decimals = 0, width }: { decimals?: number | undefined; width: number }) {
   const whole = Math.max(decimals > 0 ? 0 : 1, Math.round(width - decimals * FRACTION_SCALE));

@@ -270,10 +270,10 @@ function LiveDecimals({ themeName }: { themeName: string }) {
 }
 
 /**
- * Decimals without a decimal separator (widgets/digits.md): smaller, on the whole digits' baseline,
- * and counted smaller when a widget sizes its digits, on a Readout in every state and on Bars,
- * including one too short for anything but its track; with no value yet, their dashes are smaller
- * too. The values change 10 times a second, so the decimals' drums roll.
+ * Decimals without a decimal separator: smaller, on the whole digits' baseline, and counted smaller
+ * when a widget sizes its digits, on a Readout in every state and on Bars, including one too short
+ * for anything but its track; with no value yet, their dashes are smaller too. The values change 10
+ * times a second, so the decimals' drums roll.
  */
 /**
  * Every state in Phosphor CRT, a monochrome theme: warning fills (`warning.fill`), as critical does,
