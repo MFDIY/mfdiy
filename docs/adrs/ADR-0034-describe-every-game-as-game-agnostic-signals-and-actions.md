@@ -1,7 +1,7 @@
 # ADR-0034: Describe every game as game-agnostic signals and actions, mapped by an adapter
 
 Date: 2026-12-11
-Knowledge: [Signals and sources](../knowledge/bridge/signals-and-sources.md), [The packages](../knowledge/development/packages.md)
+Knowledge: [The packages](../knowledge/development/packages.md)
 
 ## Status
 

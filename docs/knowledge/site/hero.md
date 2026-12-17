@@ -42,7 +42,7 @@ flights loop, stay in range and reach the alerts they show.
 - **The incoming-missile signal is a number with a critical alert at 1**, not an on/off signal: only a
   number's alerts turn a Light critical today (issue [#120](https://github.com/MFDIY/mfdiy/issues/120)).
 - The signals the Combat page needs are in the catalogue as drafts, like the rest
-  ([Signals and sources](../bridge/signals-and-sources.md)).
+  ([the catalogue](../../../packages/adapter-star-citizen/src/index.ts)).
 
 ### The themes
 

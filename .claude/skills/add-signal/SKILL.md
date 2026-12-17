@@ -10,9 +10,7 @@ Widgets never see a game's own data: a game's adapter describes it as signals (v
 and actions (what a press asks the game to do), and the bridge sends the catalogue to every device
 when it connects (ADR-0034). So adding one is a change to the adapter alone: the builder lists it, the
 app subscribes to it and the simulator drifts it without code of their own. What's agreed about
-signals, sources and the game is on
-[Signals and sources](../../../docs/knowledge/bridge/signals-and-sources.md); the `bridge` rule loads
-with the files.
+signals, sources and the game is in the `bridge` rule, which loads with the files.
 
 ## 1. Is it real?
 
@@ -79,8 +77,8 @@ and press it on the MFD.
 
 ## 5. Record it
 
-Update `docs/knowledge/bridge/signals-and-sources.md` if what's agreed about the catalogue changed, and
-the research note's list of what the catalogue lacks.
+Update the `bridge` rule if what's agreed about the catalogue changed (invoke `edit-context` with
+`rule bridge`), and the research note's list of what the catalogue lacks.
 
 ## Before committing
 

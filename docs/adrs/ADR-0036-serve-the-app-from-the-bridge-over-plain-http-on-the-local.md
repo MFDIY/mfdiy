@@ -1,7 +1,7 @@
 # ADR-0036: Serve the app from the bridge over plain HTTP on the local network
 
 Date: 2026-12-11
-Knowledge: [Running the bridge](../knowledge/bridge/running-the-bridge.md), [Who can reach the bridge](../knowledge/bridge/security.md), [The Windows download](../knowledge/bridge/windows-download.md), [The protocol](../knowledge/bridge/protocol.md)
+Knowledge: none
 
 ## Status
 

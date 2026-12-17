@@ -8,10 +8,7 @@ export type ConnectDeviceProfile = {
 export type ConnectDeviceProps = {
   /** The address the code holds, one of `addresses`; the first when left out. */
   address?: string | undefined;
-  /**
-   * Where other devices can open the app, the likeliest first, e.g. `http://192.168.1.20`
-   * (bridge/running-the-bridge.md).
-   */
+  /** Where other devices can open the app, the likeliest first (`lanAddresses`), e.g. `http://192.168.1.20`. */
   addresses: readonly string[];
   /** Fires with the address chosen, when the gaming PC has more than one. */
   onAddressChange: (address: string) => void;

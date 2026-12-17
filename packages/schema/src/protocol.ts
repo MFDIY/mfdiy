@@ -21,7 +21,8 @@ import { ThemeSchema } from './tokens.js';
 
 /**
  * WebSocket protocol between the bridge and browsers. Bump `PROTOCOL_VERSION` on any breaking
- * change; the app refuses to talk to a bridge with a different version.
+ * change; the app refuses to talk to a bridge with a different version. As the bridge serves the app
+ * it was built with, the two differ only when a device keeps an old page open across an update.
  */
 export const PROTOCOL_VERSION = 3;
 
@@ -52,7 +53,7 @@ export const HelloMessageSchema = v.object({
   protocol: v.number(),
   /**
    * Where other devices on the network can open the app, such as `http://192.168.1.20`, the
-   * likeliest first (bridge/running-the-bridge.md). Empty when the gaming PC isn't on a network.
+   * likeliest first (`lanAddresses`). Empty when the gaming PC isn't on a network.
    * Optional, so a bridge that doesn't send it still reaches the protocol check.
    */
   addresses: v.optional(v.pipe(v.array(v.pipe(v.string(), v.url())), v.maxLength(16)), []),

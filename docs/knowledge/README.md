@@ -36,18 +36,6 @@ How a player builds a profile in the profile editor.
 - [Connecting data and alerts](builder/connecting-data.md): a slot's signal, its alerts and Reset.
 - [Shared subgrids](builder/shared-subgrids.md): widgets on every page, and entering a subgrid.
 
-## The bridge
-
-The app on the gaming PC that serves the app, holds the game's data and keeps the library.
-
-- [Running the bridge](bridge/running-the-bridge.md): serving the app, ports, the console, addresses
-  and its folder.
-- [The protocol](bridge/protocol.md): what the bridge and the app say over the WebSocket.
-- [Signals and sources](bridge/signals-and-sources.md): the catalogue, adapters, the simulator and the
-  game.
-- [Who can reach the bridge](bridge/security.md): which connections it takes and what it checks.
-- [The Windows download](bridge/windows-download.md): the zip, its launcher, and Windows' prompts.
-
 ## Design
 
 MFDIY's own look, worn by the builder's chrome and the landing page.

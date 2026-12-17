@@ -89,7 +89,7 @@ what would fix it), or **not checked** (why). What the change doesn't touch is f
     from elsewhere come with a licence that allows them.
 12. **No game's trademarks** in MFDIY's name or branding.
 13. **It's safe for players.** What a shared file, a website or another device can do through MFDIY stays
-    within [Who can reach the bridge](../../../docs/knowledge/bridge/security.md).
+    within what the `bridge` rule guards against (Who can reach it).
 14. **CI passes** on this commit (not checked while it waits or runs), and nothing was switched off to get there: a test, a lint rule, a
     `!visual` tag.
 

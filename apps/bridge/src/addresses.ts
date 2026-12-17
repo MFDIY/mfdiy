@@ -8,8 +8,8 @@ const VIRTUAL_ADAPTER =
   /vethernet|hyper-v|wsl|virtualbox|vmware|vmnet|vbox|docker|br-|tailscale|zerotier|vpn|tun|tap|utun/i;
 
 /**
- * The addresses other devices on the network can open the app at, the likeliest first
- * (bridge/running-the-bridge.md): a home network's ranges before others, and real adapters before
+ * The addresses other devices on the network can open the app at, the likeliest first, as the first
+ * is the one in every QR code: a home network's ranges before others, and real adapters before
  * virtual ones. Loopback and self-assigned (169.254.x.x) addresses are left out, since no other
  * device can use them.
  */

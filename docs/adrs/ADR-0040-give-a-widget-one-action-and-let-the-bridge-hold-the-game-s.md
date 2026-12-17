@@ -1,7 +1,7 @@
 # ADR-0040: Give a widget one action, and let the bridge hold the game's key
 
 Date: 2026-12-11
-Knowledge: [Signals and sources](../knowledge/bridge/signals-and-sources.md), [Connecting data and alerts](../knowledge/builder/connecting-data.md)
+Knowledge: [Connecting data and alerts](../knowledge/builder/connecting-data.md)
 
 ## Status
 

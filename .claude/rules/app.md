@@ -11,7 +11,7 @@ paths:
 The app around the MFD: the home page, showing a profile, keeping the screen on, connecting a device and
 saving. A player sets up from the PC before flying, then reads the MFD mid-flight on a phone or tablet
 beside them. What's particular to one part is in its doc comment, so read that before changing it; how the
-app talks to the bridge is in `docs/knowledge/bridge/protocol.md`.
+app talks to the bridge is the `protocol` rule, which loads with its stores.
 
 - Keep telemetry and the library in their stores outside React, subscribed per signal (ADR-0035).
 
