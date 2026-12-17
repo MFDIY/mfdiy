@@ -36,17 +36,6 @@ How a player builds a profile in the profile editor.
 - [Connecting data and alerts](builder/connecting-data.md): a slot's signal, its alerts and Reset.
 - [Shared subgrids](builder/shared-subgrids.md): widgets on every page, and entering a subgrid.
 
-## The app
-
-The app around the MFD and the editor: showing it, keeping it on, connecting and saving.
-
-- [Showing a profile](app/showing-a-profile.md): its address, the header strip, Fullscreen and Edit,
-  and fitting the screen.
-- [Keeping the screen on](app/keeping-the-screen-on.md): tap to engage, Wake Lock and the silent video.
-- [Connecting a device](app/connecting-a-device.md): the QR codes and the Connect a device page.
-- [Saving profiles](app/saving-profiles.md): the Profiles tab, Save, revisions and conflicts, and the
-  library on the bridge.
-
 ## The bridge
 
 The app on the gaming PC that serves the app, holds the game's data and keeps the library.

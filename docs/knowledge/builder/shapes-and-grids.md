@@ -41,7 +41,7 @@ different devices.
 
 A **display** keeps the shape by default: the page as large as fits, centred, with bars in the theme's
 background. A profile can instead **stretch** to fill any screen; cells then become rectangles, and
-widgets cope. How the display does it is in [Showing a profile](../app/showing-a-profile.md).
+widgets cope. How the display does it is in `apps/app/src/mfd/ScreenShape.tsx`.
 
 ### The canvas's label and the profile's settings
 

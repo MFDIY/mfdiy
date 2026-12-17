@@ -15,9 +15,8 @@ export type QrCodeProps = {
 };
 
 /**
- * A QR code (app/connecting-a-device.md), as dark squares on light with its quiet zone, filling the
- * width it's given. Medium error correction, so a little glare on a monitor doesn't stop a phone
- * reading it.
+ * A QR code, as dark squares on light with its quiet zone, filling the width it's given. Medium error
+ * correction, so a little glare on a monitor doesn't stop a phone reading it.
  */
 export function QrCode({ label, value }: QrCodeProps) {
   const { modules } = create(value, { errorCorrectionLevel: 'M' });

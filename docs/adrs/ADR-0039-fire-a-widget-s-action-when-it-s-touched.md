@@ -41,7 +41,7 @@ Approach 2. An MFD answers the instant it's touched, like the physical buttons i
 **Exceptions:**
 
 - Tap to engage, which isn't a widget, answers a whole tap: browsers only count one as the gesture they
-  need ([Keeping the screen on](../knowledge/app/keeping-the-screen-on.md)).
+  need ([Keeping the screen on](https://github.com/MFDIY/mfdiy/blob/39ca046/docs/knowledge/app/keeping-the-screen-on.md)).
 
 ## Consequences
 

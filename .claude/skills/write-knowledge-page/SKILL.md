@@ -1,7 +1,7 @@
 ---
 name: write-knowledge-page
-description: Update a knowledge page in `docs/knowledge/`, in an area that still has them, or write a design page: what the code can't say (agreed behaviour, guards, design). Use before changing even a sentence of one. Why: `write-adr`; work to do: `write-issue`; checking pages against code: `detect-drift`.
-argument-hint: '[<area>/<topic> | update <page>]'
+description: Update a knowledge page in `docs/knowledge/` where an area still has them, write a design page (what the code can't say), or retire an area's pages. Use before changing even a sentence of one. Why: `write-adr`; work to do: `write-issue`; checking pages against code: `detect-drift`.
+argument-hint: '[<area>/<topic> | update <page> | retire <area>]'
 ---
 
 # Write a knowledge page
@@ -15,7 +15,7 @@ ADR-0002 and ADR-0050.
 
 **Pages are being retired, one area at a time (ADR-0050).** Update a page that's still there; never add one,
 outside `docs/knowledge/design/`. For an area with no pages, invoke `edit-context` with
-`where "<what's agreed>"`.
+`where "<what's agreed>"`. Retiring an area (`retire <area>`) is step 6 alone, then the checklist.
 
 ## 1. Where pages live
 
@@ -102,6 +102,48 @@ Don't add other `##` sections.
 - **About 800 words at most**, most far fewer. A longer page is usually holding mechanism; cut that
   before splitting it.
 
+## 6. Retire an area
+
+One area per pull request, which closes the area's issue in the "Knowledge pages retired" milestone
+(ADR-0050). Nothing is lost on the way: each statement on the pages ends up where the change it guards
+against would be made, or is named in the pull request as left to the code or dropped.
+
+- **Sort every statement.** Read each page against the code it names under `code`, then put each
+  statement in one place:
+  - **Why an obvious change fails, or what was tried and fails:** in the doc comment of the exported
+    thing it's about, a sentence each (the `code` rule). What holds across several files goes in the
+    area's scoped rule in `.claude/rules/`, in full: what to do, why, and what was ruled out
+    (`.claude/rules/widgets.md` shows the shape); invoke `edit-context` with `rule <area>`. Already
+    there with its reason: leave it. There without its reason: add the reason.
+  - **A decision with alternatives weighed:** it's in a record. Cite the record where the page was cited.
+  - **What the code does:** leave it to the code, its stories and its tests. Where the page and the code
+    disagree, say so in the pull request instead of picking one.
+  - **On trial and Open:** each an issue (invoke `write-issue` with `find "<words>"` first; it may exist
+    already), or named in the pull request as dropped. A trial with its result written down is done:
+    name it as such.
+- **Delete the pages** and the area's section in `docs/knowledge/README.md`.
+- **Fix what pointed at them.** `npm run check:context` lists every link and citation left:
+  - code that cites a page (`<area>/<topic>.md`): cite the record instead, or nothing;
+  - other areas' pages: link a record or name the rule, and change nothing else on them;
+  - records: invoke `write-adr` (their Knowledge lines drop the page; a link in their text goes to the
+    page at the last commit that had it);
+  - the area's rule, where it sent sessions to the pages, and any skill that names them.
+- **Fix the issues that link to the pages**, open ones, so their links outlive the pages: point each at
+  the page at the last commit that had it, and reword a "What success looks like" box that writes to a
+  page. Invoke `write-issue` with `<n>` for each.
+
+  ```sh
+  gh issue list --state open --limit 300 --json number,body --jq '.[] | select(.body | test("docs/knowledge/<area>/")) | .number'
+  ```
+
+- **Check that only comments changed in code.** Behaviour stays as it was, so no screenshot baseline
+  moves. The script compares each changed TypeScript file with `main`, comments stripped, and names
+  any that changed otherwise; a renamed test is the one change allowed:
+
+  ```sh
+  node .claude/skills/write-knowledge-page/scripts/comments-only.ts
+  ```
+
 ## After writing
 
 - [ ] Every sentence passes the test in step 2: no mechanism is left.
@@ -109,4 +151,8 @@ Don't add other `##` sections.
 - [ ] Every ADR the page cites links back to it on its Knowledge line (only that line may change in a
       merged record).
 - [ ] Every path under `code` exists, and every link resolves.
+- [ ] Retiring an area: every statement on its pages is beside the code, in a rule or a record, left
+      to the code, or an issue, and the pull request names what was left to the code or dropped.
+- [ ] Retiring an area: no open issue links to its pages on `main`, and `comments-only.ts` passes or
+      names only renamed tests.
 - [ ] `npx prettier --write` on the files you wrote.

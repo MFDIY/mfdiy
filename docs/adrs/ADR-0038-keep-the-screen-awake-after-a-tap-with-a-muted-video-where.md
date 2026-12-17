@@ -1,7 +1,7 @@
 # ADR-0038: Keep the screen awake after a tap, with a muted video where Wake Lock isn't allowed
 
 Date: 2026-12-11
-Knowledge: [Keeping the screen on](../knowledge/app/keeping-the-screen-on.md)
+Knowledge: none
 
 ## Status
 

@@ -13,7 +13,9 @@ export type KeepAwakeMethod = 'off' | 'starting' | 'unavailable' | 'video' | 'wa
 /**
  * Keeps the screen on, outside React. `engage()` must run in a user gesture (a tap), which browsers
  * ask for before they start it. Browsers release the lock and pause the video while the page is
- * hidden; both come back when it's shown again.
+ * hidden; both come back when it's shown again. Safari's video plays unmuted and every other
+ * browser's muted: don't make them the same, as Safari lets the screen turn off during a muted one,
+ * and elsewhere an unmuted one can pause the player's music.
  */
 export class KeepAwake {
   #listeners = new Set<() => void>();

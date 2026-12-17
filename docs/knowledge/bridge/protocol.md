@@ -46,7 +46,7 @@ that hears nothing back gives up after a while and shows the press as refused.
 
 A device asks for the profiles it shows or edits, and gets each again on every change, from any
 device. Every save, rename or delete names the revision it was made to, and the bridge refuses one made
-to an older revision ([Saving profiles](../app/saving-profiles.md)).
+to an older revision ([ADR-0041](../../adrs/ADR-0041-keep-profiles-in-one-library-on-the-bridge-saved-only-when.md)).
 
 ### Losing the connection
 

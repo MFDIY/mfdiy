@@ -12,7 +12,7 @@ decisions:
 
 What a player puts on every page, such as page buttons, a status line, the connection or the time: a
 grid of widgets placed once for the whole profile and shown on every page in the same place. The MFD has
-no chrome of its own ([Showing a profile](../app/showing-a-profile.md)), so this is how a profile gets
+no chrome of its own ([ADR-0026](../../adrs/ADR-0026-show-and-edit-a-profile-at-one-address-with-one-editor.md)), so this is how a profile gets
 its own. The code starts at `packages/schema/src/subgrids.ts` and `packages/builder/src/subgrids`.
 
 ## How it works
