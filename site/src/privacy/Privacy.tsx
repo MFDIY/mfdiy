@@ -7,13 +7,13 @@ import { SiteHeader } from '../header/SiteHeader.js';
 
 /**
  * Where players write about their data: the project's, so the maintainer's name stays out of it
- * (site/mailing-list.md).
+ * (ADR-0049). It forwards by Cloudflare's email routing, set up outside the repository.
  */
 export const PRIVACY_EMAIL = 'privacy@mfdiy.app';
 
 /**
  * mfdiy.app/privacy/: what the landing page's beta signup collects, why, who handles it and how to
- * have it removed (site/mailing-list.md), in the brand's Panel white (design/brand.md).
+ * have it removed (ADR-0049), in the brand's Panel white (design/brand.md).
  */
 export function Privacy() {
   return (
