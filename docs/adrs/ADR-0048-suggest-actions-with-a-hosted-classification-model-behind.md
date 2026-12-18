@@ -1,7 +1,7 @@
 # ADR-0048: Suggest actions with a hosted classification model behind MFDIY's own service, which holds its key
 
 Date: 2026-12-11
-Knowledge: [Paid offerings](../knowledge/product/paid-offerings.md)
+Knowledge: none
 
 ## Status
 

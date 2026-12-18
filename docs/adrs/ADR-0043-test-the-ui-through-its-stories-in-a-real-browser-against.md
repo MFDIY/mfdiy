@@ -1,7 +1,7 @@
 # ADR-0043: Test the UI through its stories in a real browser, against screenshots committed beside them
 
 Date: 2026-12-11
-Knowledge: [Testing](../knowledge/development/testing.md)
+Knowledge: none
 
 ## Status
 

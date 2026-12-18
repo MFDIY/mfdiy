@@ -59,7 +59,9 @@ jobs:
   # makes: a baseline holds only where it was made, and an ARM runner draws stories differently
   # from x64 even in the same container (ADR-0043). Stories run with --update, so any screenshot
   # written is new or changed: the job lists them and uploads them, and
-  # `npm run screenshots:linux` brings them into the branch to read and commit.
+  # `npm run screenshots:linux` brings them into the branch to read and commit. The job fails until
+  # they're committed, so a reviewer sees old and new side by side in the pull request, and approving
+  # it accepts them.
   screenshots:
     needs: playwright
     runs-on: ubuntu-24.04
