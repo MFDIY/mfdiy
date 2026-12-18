@@ -78,7 +78,7 @@ const startProfile = { fit: demoProfile.fit, name: 'My profile', shape: demoProf
 
 /**
  * The editor starts in the flagship theme, whichever the hero shows, and the script ends by choosing
- * Phosphor CRT for the profile (the maintainer, 2026-12-05).
+ * Phosphor CRT for the profile.
  */
 const startThemes: ProfileThemes | undefined = undefined;
 const finishedThemes: ProfileThemes = { profile: 'phosphor-crt' };
