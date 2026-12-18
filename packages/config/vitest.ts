@@ -8,9 +8,10 @@ import { join } from 'node:path';
  * Vitest projects for a package with a Storybook (ADR-0043):
  *
  * - `unit`: `*.test.ts(x)` files, in Node.
- * - `storybook`: every story as a test in Chromium. It renders, runs its `play` function and a11y
- *   checks, and is screenshotted (see `storybook.setup.ts`): compared with its Linux baseline in
- *   CI, saved to `.vitest/screenshots/` elsewhere.
+ * - `storybook`: every story as a test in Chromium. It renders, runs its `play` function and is
+ *   screenshotted (see `storybook.setup.ts`): compared with its Linux baseline in CI, saved to
+ *   `.vitest/screenshots/` elsewhere. Only ui's Storybook has the a11y addon, which reports a
+ *   failure without failing the test.
  *
  * Use as `test: { projects: storybookPackageProjects(import.meta.dirname) }` in `vite.config.ts`.
  */

@@ -26,6 +26,11 @@ paths:
   square button behind a hairline that inherits the box's border colour. A group of options
   (SegmentedControl) keeps a fixed frame instead.
 - Form components are controlled: the page owns the value.
+- Keep ui's types cheap to check: every package type-checks ui's source, so a slow type here slows the
+  check of every package that imports it, and CI's. A component generic over `Box`'s tag name casts its
+  props to `BoxProps<T>` before spreading them on `Box`, as `Surface` and instruments' `Frame` do: spread
+  uncast, TypeScript relates the attributes of every tag name, which once took 15 s of each check
+  (issue #126). Callers are still checked against the component's own props.
 - Put new shared pieces in `src/contexts` or `src/hooks`, and shared styles in `src/styles`, never in
   a component's folder: components already import each other across folders, which risks circular
   imports.
