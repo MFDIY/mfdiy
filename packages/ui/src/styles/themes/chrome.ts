@@ -5,7 +5,7 @@ import { mfdiy } from './mfdiy.js';
 /*
  * The builder interface's tokens (ADR-0005). Shared names (`surface`, `text.dim`, `status.critical`,
  * …) mean the same as in MFD themes and are resolved from the `mfdiy` theme along the same fallback
- * chains, once, at build time. The rest are private to the interface: interaction states, spacing,
+ * chains, once, at build time, as `mfdiy` never changes. The rest are private to the interface: interaction states, spacing,
  * sizes and the editing overlay. None of them can be changed by a user's theme.
  */
 
@@ -94,7 +94,7 @@ export const chromeTokens = {
   /** The one height every control shares (buttons, fields, …), so they always line up (design/controls.md). */
   'size.control': '32px',
   'size.canvas.handle': '24px',
-  /** A side panel beside the canvas, such as the widget library (builder/panels-and-sheets.md). */
+  /** A side panel beside the canvas, such as the widget library. */
   'size.panel': '280px',
   /**
    * A page in one column, padding included, as wide as the narrowest phone, so it's laid out the same

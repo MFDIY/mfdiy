@@ -11,9 +11,9 @@ function steady(signal: string, steadyUpTo: number, rest: Omit<Binding, 'signal'
 }
 
 /**
- * The keys that show each page: a shared subgrid (builder/shared-subgrids.md), the same in the same
- * place on every page, a row across the bottom, each lit while its page is shown. Placed on the
- * portrait grid's last row, it covers the landscape grid's last row too.
+ * The keys that show each page: a shared subgrid, the same in the same place on every page, a row
+ * across the bottom, each lit while its page is shown. Placed on the portrait grid's last row, it
+ * covers the landscape grid's last row too.
  */
 const pageKeys: SharedSubgrid = {
   id: 'page-keys',
@@ -37,7 +37,9 @@ const portrait = { orientation: 'portrait', grid: { columns: 4, rows: 8 } } as c
 /**
  * The hero's profile, as a player would build it: a calm Flight page to start on, and a Combat page
  * full of alerts, with a shared subgrid of keys across the bottom of both. Each page has a landscape
- * layout on near-square cells (10 × 6 at 16:10) and a portrait one (4 × 8).
+ * layout on near-square cells (10 × 6 at 16:10) and a portrait one (4 × 8). The Lock light is on
+ * incoming missiles, a number with a critical alert at 1, not an on/off signal: only a number's alerts
+ * turn a Light critical (issue #120).
  */
 export const demoProfile: MfdDocument = withDefaultThresholds(
   {

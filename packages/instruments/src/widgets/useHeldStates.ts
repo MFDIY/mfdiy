@@ -21,10 +21,10 @@ export function holdEnds(now: number, seconds: number, held: SignalState): numbe
 }
 
 /**
- * Steadies states (builder/connecting-data.md): a state rises at once, so a warning is never late,
- * but falls back only after the value has stayed back for that input's hold, in seconds, and a
- * critical one on the beat (`holdEnds`). Keyed by input; an input without a hold follows its state
- * directly. Only the state is held: the value stays live.
+ * Steadies states: a state rises at once, so a warning is never late, but falls back only after the
+ * value has stayed back for that input's hold, in seconds, so a value hovering at a level doesn't
+ * flicker, and a critical one on the beat (`holdEnds`). Keyed by input; an input without a hold
+ * follows its state directly. Only the state is held: the value stays live.
  */
 export function useHeldStates(
   states: Readonly<Record<string, SignalState>>,

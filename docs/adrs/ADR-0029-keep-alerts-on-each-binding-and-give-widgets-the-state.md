@@ -1,7 +1,7 @@
 # ADR-0029: Keep alerts on each binding, and give widgets the state
 
 Date: 2026-12-11
-Knowledge: [Connecting data and alerts](../knowledge/builder/connecting-data.md)
+Knowledge: none
 
 ## Status
 

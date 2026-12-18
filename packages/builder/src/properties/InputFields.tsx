@@ -28,25 +28,24 @@ type InputFieldsProps = {
   input: string;
   merge: Merge;
   onBlur: (event: FocusEvent<HTMLElement>) => void;
-  /** Fires with the changed binding; `merge` names a run of typing (builder/profile-editor.md). */
+  /** Fires with the changed binding; `merge` names a run of typing. */
   onChange: (binding: Binding, merge?: string) => void;
   onPick: () => void;
   /** Fires with the section opened, or `null` when it's closed; see `section`. */
   onSectionChange: (section: string | null) => void;
   /** Whether the widget needs this input to work, so having no signal is an error. */
   required: boolean;
-  /**
-   * The open section, Alerts, History or Steady numbers, kept by the editor across widgets
-   * (builder/connecting-data.md).
-   */
+  /** The open section, Alerts, History or Steady numbers, kept by the editor across widgets. */
   section: string | null;
   signal: SignalDefinition | undefined;
 };
 
 /**
- * Everything about one of a widget's inputs, on its slot's tab (builder/connecting-data.md): its
- * signal, then for a number an accordion of its alerts with Hold alert for, its history and its
- * steady numbers and updates per second, each summarised in its row, then Reset.
+ * Everything about one of a widget's inputs, on its slot's tab: its signal, then for a number an
+ * accordion of its alerts with Hold alert for, its history and its steady numbers and updates per
+ * second, each summarised in its row so a closed one can still be read, then Reset. A slot starts
+ * empty, as a widget is added without data, and an empty one the widget needs is an error, marked on
+ * its tab. Reset is always there for a number, greyed out while nothing differs, so nothing shifts.
  */
 export function InputFields({
   binding,

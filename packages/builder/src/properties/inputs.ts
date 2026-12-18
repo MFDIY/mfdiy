@@ -32,8 +32,8 @@ export const historyWindowLabels: Record<HistoryWindow, string> = {
 };
 
 /**
- * A new binding to a signal: its signal's default alerts (builder/connecting-data.md), and the
- * history window its input starts with, such as a Bar's 10 s.
+ * A new binding to a signal: its signal's default alerts, and the history window its input starts
+ * with, such as a Bar's 10 s.
  */
 export function defaultBinding(signal: SignalDefinition, historyDefault?: HistoryWindow): Binding {
   const binding = bindingFor(signal);
@@ -62,8 +62,8 @@ export function atDefaults(binding: Binding, signal: SignalDefinition, historyDe
 }
 
 /**
- * A binding's alerts at a glance, high first, e.g. "Low 25 / 10%", with a dash for a level that's off
- * (builder/connecting-data.md).
+ * A binding's alerts at a glance, high first, e.g. "Low 25 / 10%", with a dash for a level that's
+ * off.
  */
 export function alertsSummary(thresholds: ThresholdSettings | undefined, unit: string | undefined): string {
   const parts = (['high', 'low'] as const).flatMap(side => {
@@ -81,12 +81,12 @@ export function alertsSummary(thresholds: ThresholdSettings | undefined, unit: s
   return parts.length > 0 ? parts.join(' · ') : 'Off';
 }
 
-/** A binding's history at a glance: Off, or how far back it goes (builder/connecting-data.md). */
+/** A binding's history at a glance: Off, or how far back it goes. */
 export function historySummary(binding: Binding): string {
   return binding.history ? historyWindowLabels[binding.history.seconds] : 'Off';
 }
 
-/** A binding's steady numbers and updates per second at a glance, e.g. "2 m/s · 4/s" (builder/connecting-data.md). */
+/** A binding's steady numbers and updates per second at a glance, e.g. "2 m/s · 4/s". */
 export function steadySummary(binding: Binding, unit: string | undefined): string {
   const parts = [
     binding.steadyUpTo === undefined ? undefined : withUnit(binding.steadyUpTo, unit),

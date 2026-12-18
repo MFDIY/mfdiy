@@ -4,9 +4,8 @@ import type { StoredDocument } from '@mfdiy/schema';
 import { startProfileHistory } from '@mfdiy/builder/profileHistory';
 
 /**
- * A profile being edited in the app: its undo history (builder/profile-editor.md), and the saved
- * version on the bridge the changes were made to. Saving doesn't clear the history, so undo reaches
- * past a save.
+ * A profile being edited in the app: its undo history, and the saved version on the bridge the
+ * changes were made to. Saving doesn't clear the history, so undo reaches past a save.
  */
 export type Edit = ProfileHistory & {
   /** The saved version these changes were made to. */

@@ -69,8 +69,8 @@ export const Default = {} satisfies Story;
 export const Underlined = { args: { underline: true } } satisfies Story;
 
 /**
- * A tab with something to look at, such as a page with overlap (builder/profile-editor.md): marked,
- * with the reason in its tooltip and name.
+ * A tab with something to look at, such as a page with overlap: marked, with the reason in its
+ * tooltip and name.
  */
 export const Marked = {
   args: {

@@ -18,9 +18,9 @@ export type PanelSide = (typeof panelSides)[number];
 export type Panel = {
   content: ReactNode;
   /**
-   * As a sheet, closing it leaves its title in view at the bottom, to drag up again
-   * (builder/panels-and-sheets.md), and the main content stops above it. For a panel that always has
-   * something to show, like properties.
+   * As a sheet, closing it leaves its title in view at the bottom, to drag up again like a map's
+   * sheet, clear of the phone's swipe-up zone, and the main content stops above it. For a panel that
+   * always has something to show, like properties, so it's always within reach.
    */
   peek?: boolean | undefined;
   /** Names the sheet for assistive technology. */
@@ -31,9 +31,11 @@ export type Panel = {
 const SIDEBARS_MIN_WIDTH = 1100;
 
 /**
- * Whether panels dock as sidebars or open as sheets, in a layout this wide: sidebars only with
- * room for both and a mouse or pen to use them (builder/panels-and-sheets.md). For a page that has to
- * know before it shows a `PanelLayout`.
+ * Whether panels dock as sidebars or open as sheets, in a layout this wide: sidebars only with room
+ * for both and a mouse or pen to use them (ADR-0021). The pointer decides as well as the width, so a
+ * large touch-only tablet gets sheets: there, a finger moving over a sidebar's list scrolls it, which
+ * dragging a widget out of it would fight. For a page that has to know before it shows a
+ * `PanelLayout`.
  */
 export function panelFormFor(width: number, hasFinePointer: boolean): PanelForm {
   return hasFinePointer && width >= SIDEBARS_MIN_WIDTH ? 'sidebars' : 'sheets';
@@ -51,7 +53,7 @@ const SheetCoverContext = createContext(0);
 /**
  * How much of the screen's height, from the bottom, an open sheet covers while half open, as a
  * fraction; 0 with sidebars or no sheet open. Lets the main content keep something in view above it,
- * e.g. the canvas the selected widget (builder/pan-and-zoom.md).
+ * e.g. the canvas the selected widget.
  */
 export function useSheetCover(): number {
   return use(SheetCoverContext);
@@ -73,11 +75,11 @@ export type PanelLayoutProps = {
 };
 
 /**
- * Main content with a panel on either side, written once and shown in the form that suits the
- * screen (builder/panels-and-sheets.md): sidebars with a mouse or pen and room for them, sheets
- * otherwise, both switching together. Sidebars have a fixed width and a hairline towards the main
- * content, and pad and scroll their content, with the scrollbar at their edge; content doesn't scroll
- * itself. As sheets, the page decides which one is open, so there's only ever one. It's its own
+ * Main content with a panel on either side, written once and shown in the form that suits the screen:
+ * sidebars with a mouse or pen and room for them, sheets otherwise, both switching together. Sidebars
+ * have a fixed width and a hairline towards the main content, and pad and scroll their content, with
+ * the scrollbar at their edge; content doesn't scroll itself. As sheets, the page decides which one
+ * is open, so there's only ever one, and the main content takes almost the whole screen. It's its own
  * stacking context, so what stacks inside it (a sticky search field) never covers popups from
  * elsewhere on the page.
  */

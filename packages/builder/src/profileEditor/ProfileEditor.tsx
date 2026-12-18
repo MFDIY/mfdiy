@@ -36,13 +36,13 @@ export type ProfileEditorProps<H extends ProfileHistory> = {
   catalogue: Catalogue;
   /** There are changes to save: Save turns to the accent and can be pressed. */
   dirty?: boolean | undefined;
-  /** Names the exit after where it goes, e.g. "Back to Fighter" (builder/profile-editor.md). */
+  /** Names the exit after where it goes, e.g. "Back to Fighter". */
   exitLabel?: string | undefined;
   /** The profile being edited, and its undo history. */
   history: H;
-  /** The host's own profile actions, as `MenuItem`s, at the end of ☰, e.g. Save as new (builder/profile-editor.md). */
+  /** The host's own profile actions, as `MenuItem`s, at the end of ☰, e.g. Save as new. */
   menu?: ReactNode;
-  /** Leaves the editor, from the page shown (builder/profile-editor.md). */
+  /** Leaves the editor, from the page shown. */
   onExit: (pageId: string) => void;
   /**
    * Changes the history, as `setState` does: the update is given the latest history, so an Undo
@@ -60,11 +60,14 @@ export type ProfileEditorProps<H extends ProfileHistory> = {
 };
 
 /**
- * The profile editor (builder/profile-editor.md): its header over the page being edited, with
- * everything between them. It adds, duplicates and deletes pages, enters shared subgrids, copies and
- * pastes, keeps the player's theme choices and undoes and redoes. A host brings the rest: the profile
- * and where it's saved, what widgets show, and where the exit leads. It fills what it's placed in; it
- * needs a `ToastProvider` around it.
+ * The profile editor, written once for every host (ADR-0027): its header over the page being edited,
+ * with everything between them. It adds, duplicates and deletes pages, enters shared subgrids, copies
+ * and pastes, keeps the player's theme choices and undoes and redoes. A host brings the rest: the
+ * profile and where it's saved, what widgets show, where the exit leads, and the undo history and the
+ * page shown, which it keeps so it can tell what's unsaved. Undo reaches everything, past a save too,
+ * and shows the page it changed, so nothing destructive asks first: deleting a page happens at once,
+ * with Undo in a toast. There's no preview mode: the profile itself shows the MFD live, as it
+ * renders. It fills what it's placed in; it needs a `ToastProvider` around it.
  */
 export function ProfileEditor<H extends ProfileHistory>({
   catalogue,
@@ -85,12 +88,9 @@ export function ProfileEditor<H extends ProfileHistory>({
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [subgridId, setSubgridId] = useState<string | null>(null);
-  /** A page just duplicated, whose name is focused when it's shown (builder/properties-panel.md). */
+  /** A page just duplicated, whose name is focused when it's shown. */
   const [focusNameOf, setFocusNameOf] = useState<string | null>(null);
-  /**
-   * The widget or shared subgrid last copied, to paste on any page or shared subgrid of the profile
-   * (builder/arranging-widgets.md).
-   */
+  /** The widget or shared subgrid last copied, to paste on any page or shared subgrid of the profile. */
   const [copied, setCopied] = useState<Copied | null>(null);
 
   const viewRef = useRef<CanvasView>(null);
@@ -178,7 +178,7 @@ export function ProfileEditor<H extends ProfileHistory>({
 
   /**
    * A copy of a page wears the same theme as the page, and its name is
-   * focused to rename it (builder/properties-panel.md).
+   * focused to rename it.
    */
   function handleDuplicatePage(id: string) {
     const duplicated = duplicatePage(document, id);
@@ -193,7 +193,7 @@ export function ProfileEditor<H extends ProfileHistory>({
     setFocusNameOf(duplicated.id);
   }
 
-  /** Deletes at once, with Undo in a toast rather than a question first (builder/profile-editor.md). */
+  /** Deletes at once, with Undo in a toast rather than a question first. */
   function handleDeletePage(deleted: Page) {
     const removed = removePage(document, deleted.id);
     const after = removed.document;

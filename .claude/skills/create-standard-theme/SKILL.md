@@ -66,8 +66,8 @@ npm run test:stories:changed
 
 - Its doc comment says what it's after, its fonts and how it tells warning and critical apart; a
   monochrome one cites ADR-0008.
-- The landing page's hero shows a chosen few (`docs/knowledge/site/hero.md`); add it there only if a
-  code owner asks.
+- The landing page's hero shows a chosen few (`SHOWCASE` in `site/src/hero/Hero.tsx`); add it there
+  only if a code owner asks.
 
 ## Before committing
 

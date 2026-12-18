@@ -1,7 +1,7 @@
 # ADR-0004: Build every look on an MFD from theme tokens, and keep themes as data
 
 Date: 2026-12-11
-Knowledge: [The packages](../knowledge/development/packages.md)
+Knowledge: none
 
 ## Status
 

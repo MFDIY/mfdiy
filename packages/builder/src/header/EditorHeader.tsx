@@ -21,12 +21,12 @@ export type EditorHeaderProps = {
   canUndo: boolean;
   /** There are changes to save: Save turns to the accent and can be pressed. */
   dirty?: boolean | undefined;
-  /** Names the exit after where it goes, e.g. "Back to Fighter" (builder/profile-editor.md). */
+  /** Names the exit after where it goes, e.g. "Back to Fighter". */
   exitLabel?: string | undefined;
-  /** Every profile action but Save, as `MenuItem`s (builder/profile-editor.md). */
+  /** Every profile action but Save, as `MenuItem`s with their keys shown, the host's own included. */
   menu: ReactNode;
   onAddPage: () => void;
-  /** Leaves the editor for the profile (builder/profile-editor.md). */
+  /** Leaves the editor for the profile. */
   onExit: () => void;
   onPageChange: (id: string) => void;
   onRedo: () => void;
@@ -40,13 +40,19 @@ export type EditorHeaderProps = {
 };
 
 /**
- * The builder's header, in one row exactly a control high (builder/profile-editor.md): the logomark
- * and a divider, the page tabs with "+", then undo, redo, Save, a menu (☰) with every other profile
- * action, and an exit (×) back to the profile, side by side. Save shows whether there's anything to
- * save. On a desktop a little room follows the exit; on narrower screens the logomark and its divider
- * give way, and on a phone undo and redo move to the top of the menu, so the tabs have the row. Spans
- * the page, and answers to its width: the row and the menu, which opens outside the header, change
- * together. It draws no hairline: what it's placed in does.
+ * The builder's header, in one row exactly a control high: the logomark and a divider, the page tabs
+ * with "+", then undo, redo, Save, a menu (☰) with every other profile action, and an exit (×) back
+ * to the profile, side by side. The logomark, in the page's accent, is the one coloured part of the
+ * chrome. The profile's name isn't here: the canvas's label shows it. The page tabs are navigation,
+ * growing with the pages, never a segmented control, and have no menu of their own: a page is
+ * renamed, duplicated and deleted in its properties. Tabs that don't fit go behind one icon button
+ * rather than a "+N" label, so the row fits the narrowest phone. Save shows whether there's anything
+ * to save, itself: no status text beside it, as text of changing length shifts the buttons around it,
+ * and it stays beside ☰ on a phone, so pending changes always show. On a desktop a little room
+ * follows the exit; on narrower screens the logomark and its divider give way, and on a phone undo
+ * and redo move to the top of the menu, so the tabs have the row. Spans the page, and answers to its
+ * width: the row and the menu, which opens outside the header, change together. It draws no hairline:
+ * what it's placed in does.
  */
 export function EditorHeader({
   accent,

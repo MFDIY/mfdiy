@@ -11,9 +11,8 @@ export type CanvasLabelProps = {
 };
 
 /**
- * Names what's on the canvas, above the page's top-left corner like an artboard's name
- * (builder/shapes-and-grids.md): the profile and page, then the shape and grid. Pressing it shows the
- * profile's settings.
+ * Names what's on the canvas, above the page's top-left corner like an artboard's name: the profile
+ * and page, then the shape and grid. Pressing it shows the profile's settings.
  */
 export function CanvasLabel({ detail, onPress, pressed, title }: CanvasLabelProps) {
   return (

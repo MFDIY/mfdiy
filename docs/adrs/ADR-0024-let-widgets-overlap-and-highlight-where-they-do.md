@@ -1,7 +1,7 @@
 # ADR-0024: Let widgets overlap, and highlight where they do
 
 Date: 2026-12-11
-Knowledge: [Shapes and grids](../knowledge/builder/shapes-and-grids.md), [Shared subgrids](../knowledge/builder/shared-subgrids.md)
+Knowledge: none
 
 ## Status
 

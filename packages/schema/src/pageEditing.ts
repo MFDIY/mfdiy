@@ -15,7 +15,7 @@ export function newPageId(document: MfdDocument): string {
 
 /**
  * The document with an empty page at the end, named "Page _n_", its grid seeded from the profile's
- * shape as it is now (builder/shapes-and-grids.md, builder/profile-editor.md).
+ * shape as it is now.
  */
 export function addPage(document: MfdDocument): { document: MfdDocument; id: string } {
   const names = new Set(document.pages.map(page => page.name));
@@ -42,7 +42,7 @@ export function cloneName(name: string): string {
   return `${name.slice(0, MAX_PAGE_NAME_LENGTH - CLONE_SUFFIX.length).trimEnd()}${CLONE_SUFFIX}`;
 }
 
-/** The document with a copy of a page right after it, named "_Name_ (clone)" (builder/properties-panel.md). */
+/** The document with a copy of a page right after it, named "_Name_ (clone)". */
 export function duplicatePage(document: MfdDocument, id: string): { document: MfdDocument; id: string } {
   const index = document.pages.findIndex(page => page.id === id);
   const page = document.pages[index];
@@ -74,7 +74,7 @@ export function removePage(document: MfdDocument, id: string): { document: MfdDo
   return { document: { ...document, pages }, id: next?.id ?? id };
 }
 
-/** The pages no page button leads to from the first page, directly or through others (builder/shared-subgrids.md). */
+/** The pages no page button leads to from the first page, directly or through others. */
 export function unreachablePages(document: MfdDocument): Set<string> {
   const shared = (document.subgrids ?? []).flatMap(subgrid => subgrid.widgets);
   const targetsOf = (page: Page) =>

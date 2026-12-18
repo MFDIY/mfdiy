@@ -22,10 +22,12 @@ export type PanelTaskProps = {
 };
 
 /**
- * A side task inside a panel, like choosing a widget's data (builder/panels-and-sheets.md): in a
- * sidebar, it takes the panel's place until it's done; on a sheet, it opens as a modal sheet stacked
- * on top. Either way, the task shows its own way back, as the sheet has no buttons of its own. Put it
- * in a `PanelLayout` panel, around the panel's content.
+ * A side task inside a panel, like choosing a widget's data: in a sidebar, it takes the panel's place
+ * until it's done; on a sheet, it opens as a modal sheet stacked on top, at the height the sheet
+ * under it rests at, which follows it as it's dragged. One backdrop darkens the page under the whole
+ * stack, never one per sheet. Either way, the task shows its own way back, as the sheet has no
+ * buttons of its own. A panel's code doesn't depend on which. Put it in a `PanelLayout` panel, around
+ * the panel's content.
  */
 export function PanelTask({ children, onClose, task }: PanelTaskProps) {
   const form = usePanelForm();

@@ -139,14 +139,18 @@ export function SheetPeekSpace() {
 }
 
 /**
- * A sheet that slides up from the bottom of the screen, built on Base UI's Drawer (ADR-0033,
- * builder/panels-and-sheets.md). It isn't modal: what's above it stays in view and can still be
- * pressed, like a map above a place's details. It rests at half or full height, and only its content
- * scrolls. It has no buttons of its own, only a handle with its title under it, the same peeking or
- * open: it's dragged or flicked between its stops, Escape closes it, and its content closes it where
- * that makes sense. Opening it focuses the sheet itself, never a field, so no on-screen keyboard
- * covers it until a field is tapped. A sheet that's already showing when it mounts, such as a peeking
- * one on a page just switched to, appears where it rests; it slides only once it moves or is touched.
+ * A sheet that slides up from the bottom of the screen, built on Base UI's Drawer (ADR-0033). It
+ * isn't modal: what's above it stays in view and can still be pressed, like a map above a place's
+ * details. It rests at half or full height, and only its content scrolls. Half open, it never grows
+ * from its content, unlike a sheet in Maps or iOS: pushing up only scrolls, so what's above stays in
+ * view, and opening fully is a deliberate drag on its header. It has no buttons of its own, so every
+ * row goes to the content, only a handle with its title under it, the same peeking or open, so
+ * nothing shifts when it's let go: it's dragged or flicked between its stops, Escape closes it, and
+ * its content closes it where that makes sense. It may scroll, unlike an MFD page, as it's the
+ * builder's interface (ADR-0022). Opening it focuses the sheet itself, never a field, so no on-screen
+ * keyboard covers it until a field is tapped. A sheet that's already showing when it mounts, such as
+ * a peeking one on a page just switched to, appears where it rests; it slides only once it moves or
+ * is touched.
  */
 export function Sheet({
   children,

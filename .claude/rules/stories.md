@@ -6,8 +6,12 @@ paths:
 
 # Stories
 
-- Stories are the UI tests (ADR-0043, `docs/knowledge/development/testing.md`): keep components driven by props, so every state worth checking
-  can be a story. The `verify` skill says how to run and update them.
+- Stories are the UI tests (ADR-0043): keep components "stupid", driven by props with few smarts inside,
+  so every state worth checking can be a story. The `verify` skill says how to run and update them.
+- Build a component of ui, instruments or the builder in its Storybook first, in isolation, and check it
+  there; instruments' Storybook is also where themes are tried.
+- Keep each package's preview showing the chrome as the app does, popups and sheets included, so a
+  story's screenshot shows what a player sees.
 - Every component has a Documentation page (`autodocs`) and a `Default` story whose props are all
   `undefined` or their default values. Pages of examples that aren't a component (`Instruments/Tokens`)
   opt out with `!autodocs`.

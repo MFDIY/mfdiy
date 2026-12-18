@@ -21,7 +21,8 @@ const REPAINT_MS = 100;
  * A display mode and an accent, and beside them an MFD wearing the theme
  * they seed, every step of its palette, its warning and its critical worked out as the theme editor
  * works them out. While the picker is dragged, the MFD takes a new accent at most 10 times a second,
- * as restyling it for each is the costly part.
+ * as restyling it for each is the costly part. The MFD is held still, or every pick would restart
+ * every colour's transition and dragging the picker would stutter.
  */
 export function SeedYourOwn() {
   const [accent, setAccent] = useState(FIRST_ACCENT);

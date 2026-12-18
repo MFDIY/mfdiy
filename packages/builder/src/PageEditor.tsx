@@ -90,37 +90,31 @@ export type PageEditorProps = Omit<
   | 'surround'
 > & {
   catalogue: Catalogue;
-  /** Receives Copy and Paste, for the header's menu (builder/arranging-widgets.md). */
+  /** Receives Copy and Paste, for the header's menu. */
   clipboardRef?: Ref<PageEditorClipboard> | undefined;
   /**
-   * The widget or shared subgrid last copied (builder/arranging-widgets.md). Paste adds a widget to
-   * the grid being edited, and a shared subgrid to the profile, but not inside another one.
+   * The widget or shared subgrid last copied. Paste adds a widget to the grid being edited, and a
+   * shared subgrid to the profile, but not inside another one.
    */
   copied?: Copied | null | undefined;
-  /** The shared subgrid entered, if any: its widgets are edited instead of the page's (builder/shared-subgrids.md). */
+  /** The shared subgrid entered, if any: its widgets are edited instead of the page's. */
   enteredSubgridId?: string | null | undefined;
   /**
    * Opens the page's properties with its name field focused when the editor is shown, e.g. on a page
-   * just duplicated (builder/properties-panel.md).
+   * just duplicated.
    */
   focusPageName?: boolean | undefined;
-  /**
-   * `merge` names a run of typing in one field; changes with the same one are one undo step
-   * (builder/profile-editor.md).
-   */
+  /** `merge` names a run of typing in one field; changes with the same one are one undo step. */
   onChange: (page: Page, merge?: string) => void;
-  /**
-   * Receives the selected widget or shared subgrid when it's copied; without it, nothing is copied
-   * (builder/arranging-widgets.md).
-   */
+  /** Receives the selected widget or shared subgrid when it's copied; without it, nothing is copied. */
   onCopy?: ((copied: Copied) => void) | undefined;
   /** Deletes the page; greyed out without it, as on a profile's last page. */
   onDeletePage?: (() => void) | undefined;
   /** Duplicates the page; greyed out without it. */
   onDuplicatePage?: (() => void) | undefined;
-  /** Enters a shared subgrid, or leaves it with `null` (builder/shared-subgrids.md). */
+  /** Enters a shared subgrid, or leaves it with `null`. */
   onEnterSubgrid?: ((id: string | null) => void) | undefined;
-  /** Changes the profile's name, shape or fit, from its settings (builder/shapes-and-grids.md). */
+  /** Changes the profile's name, shape or fit, from its settings. */
   onProfileChange?: ((profile: ProfileSettings, merge?: string) => void) | undefined;
   /** Changes the player's themes for the profile and its pages (ADR-0012); without it, there are no theme fields. */
   onThemesChange?: ((themes: ProfileThemes | undefined) => void) | undefined;
@@ -140,23 +134,23 @@ export type PageEditorProps = Omit<
    * canvas shows the page in the theme it wears through `documentTokens`.
    */
   themes?: ProfileThemes | undefined;
-  /** No page button leads to the page (builder/shared-subgrids.md). */
+  /** No page button leads to the page. */
   unreachable?: boolean | undefined;
-  /** Receives a `CanvasView`, to zoom from outside, e.g. the header's menu (builder/pan-and-zoom.md). */
+  /** Receives a `CanvasView`, to zoom from outside, e.g. the header's menu. */
   viewRef?: Ref<CanvasView> | undefined;
 };
 
 /**
- * Copy and Paste, which the header's menu offers, as do Ctrl+C and Ctrl+V (⌘C and ⌘V on a Mac;
- * builder/arranging-widgets.md). Delete and Backspace remove the selection.
+ * Copy and Paste, which the header's menu offers, as do Ctrl+C and Ctrl+V (⌘C and ⌘V on a Mac).
+ * Delete and Backspace remove the selection. They're the only way between grids: a widget is never
+ * dragged from a page into a shared subgrid or out of one (ADR-0030).
  */
 export type PageEditorClipboard = {
   /** Copies the selected widget or shared subgrid, if any. */
   copy: () => void;
   /**
-   * Adds a copy of what was copied where it was, and selects it: a widget to the grid being edited,
-   * a shared subgrid to the profile. Inside a shared subgrid, a shared subgrid isn't pasted
-   * (builder/arranging-widgets.md).
+   * Adds a copy of what was copied where it was, and selects it: a widget to the grid being edited, a
+   * shared subgrid to the profile. Inside a shared subgrid, a shared subgrid isn't pasted.
    */
   paste: () => void;
 };
@@ -194,12 +188,15 @@ const HINT = 'Tap a cell, or drag a widget onto the page.';
 const PAN_HINT = 'Use two fingers to move or zoom the page.';
 
 /**
- * The canvas between the widget library and the properties panel (builder/arranging-widgets.md,
- * builder/panels-and-sheets.md), laid out by PanelLayout. A widget is added where a cell was marked,
- * or where it's dropped; never somewhere guessed. As sidebars, the library is there to drag from; as
- * sheets, it opens when a cell is tapped. The properties panel (builder/properties-panel.md) shows
- * the selected widget, or the page; as a sheet, it peeks while a widget is moved or resized. Use one
- * per page, with the page's id as its key.
+ * The canvas between the widget library and the properties panel, laid out by PanelLayout (ADR-0021).
+ * A widget is added where a cell was marked, or where it's dropped; never somewhere guessed, and
+ * never from a palette centred over the canvas, which would cover the cell. As sidebars, the library
+ * is there to drag from; as sheets, it opens half-way when a cell is tapped, so the marked cell stays
+ * in view, and closes fully, as it's only needed after a tap. The properties panel shows the selected
+ * widget, or the page, so it's never empty and the canvas doesn't change size with the selection; as
+ * a sheet, it peeks while a widget is moved or resized, and selecting a widget opens it half-way.
+ * Swiping it down lets it peek without letting go of the widget. Use one per page, with the page's id
+ * as its key.
  */
 export function PageEditor({
   catalogue,
@@ -324,7 +321,7 @@ export function PageEditor({
 
   useImperativeHandle(clipboardRef, () => ({ copy, paste }));
 
-  /** Removes the selected widget, or shared subgrid, as its properties' Remove does (builder/properties-panel.md). */
+  /** Removes the selected widget, or shared subgrid, as its properties' Remove does. */
   function removeSelected() {
     if (selectedId === null) {
       return;
@@ -406,7 +403,7 @@ export function PageEditor({
       : smallest;
   }
 
-  /** Adds a widget of a type, without data yet (builder/arranging-widgets.md); its properties ask for that next. */
+  /** Adds a widget of a type, without data yet; its properties ask for that next. */
   function add(type: string, point: GridPoint) {
     if (type === SUBGRID_TYPE) {
       const added = addSubgrid(subgrids, place(type, point), pageLayout.grid);
@@ -514,7 +511,7 @@ export function PageEditor({
   function handleItemPointerDown(id: string, event: PointerEvent<HTMLElement>) {
     const manifest = library.manifest(id);
 
-    // Fingers scroll the list; only a mouse or pen drags out of it (builder/panels-and-sheets.md).
+    // Fingers scroll the list; only a mouse or pen drags out of it.
     if (!manifest || event.pointerType === 'touch' || event.button !== 0) {
       return;
     }
@@ -831,7 +828,7 @@ function editSubgrid(
 
 /**
  * The library's list. Only in a sidebar, never a sheet, do rows drag out and does Ctrl/⌘+F focus the
- * search (builder/panels-and-sheets.md).
+ * search.
  */
 function LibraryList({ draggable, onItemPointerDown, still, ...restProps }: SearchListProps & { still: boolean }) {
   const sidebar = usePanelForm() === 'sidebars';

@@ -1,7 +1,7 @@
 # ADR-0026: Show and edit a profile at one address, with one editor
 
 Date: 2026-12-11
-Knowledge: [The profile editor](../knowledge/builder/profile-editor.md)
+Knowledge: none
 
 ## Status
 

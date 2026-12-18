@@ -114,7 +114,7 @@ export const PageAccentAmber = {
   args: { accent: accents['Amber CRT'], pageId: 'flight', pages: twoPages }
 } satisfies Story;
 
-/** A page where shared subgrids overlap its widgets is marked, so room can be made (builder/shared-subgrids.md). */
+/** A page where shared subgrids overlap its widgets is marked, so room can be made. */
 export const PageWithOverlap = {
   args: {
     pageId: 'flight',

@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 
 /**
  * Writes `src/components/Icon/paths.ts` from Material Symbols, Sharp, weight 300 (design/brand.md).
- * Add a name from https://fonts.google.com/icons here and run `npm run icons -w @mfdiy/ui`.
+ * Only the icons listed here are bundled, so they work offline like the fonts. Add a name from https://fonts.google.com/icons here and run `npm run icons -w @mfdiy/ui`.
  */
 const names = [
   'add',
