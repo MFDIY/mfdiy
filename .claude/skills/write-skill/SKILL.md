@@ -91,8 +91,9 @@ raises `skillListingBudgetFraction` in `.claude/settings.json`, and the pull req
   as an example and skips its links and citations.
 - **Hold for anyone.** Skills load for every contributor: name a role ("a code owner",
   `.github/CODEOWNERS`), never a person, and no personal paths or memory.
-- **Reading that would flood the session** (a whole area, many files) goes to a subagent: say which
-  kind (Explore for lookups, general-purpose for synthesis) and exactly what it returns.
+- **Reading that would flood the session** (a whole area, many files) goes to a subagent where the
+  session may start one: say which kind (Explore for lookups, general-purpose for synthesis), exactly
+  what it returns, and how to do the reading without one.
 - **MFDIY's writing:** plain words, short sentences, British spelling.
 
 ## 5. Scripts and references

@@ -28,8 +28,9 @@ From the argument, or ask:
   `code` covers it, the ADRs those pages cite, and the skills that name it
   (`git grep -l <path> -- .claude`).
 
-For more than a handful of files, give each layer to its own subagent (general-purpose), asking for
-findings in the shape of section 4 and nothing else, so the reading stays out of this context.
+For more than a handful of files, give each layer to its own subagent (general-purpose), where the
+session may start one, asking for findings in the shape of section 4 and nothing else, so the reading
+stays out of this context. Otherwise go through one layer at a time.
 
 ## 3. What to check
 
