@@ -5,7 +5,7 @@ import { mfdiy } from './mfdiy.js';
 /*
  * The builder interface's tokens (ADR-0005). Shared names (`surface`, `text.dim`, `status.critical`,
  * …) mean the same as in MFD themes and are resolved from the `mfdiy` theme along the same fallback
- * chains, once, at build time. The rest are private to the interface: interaction states, spacing,
+ * chains, once, at build time, as `mfdiy` never changes. The rest are private to the interface: interaction states, spacing,
  * sizes and the editing overlay. None of them can be changed by a user's theme.
  */
 

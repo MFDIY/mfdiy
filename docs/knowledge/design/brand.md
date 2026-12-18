@@ -14,30 +14,24 @@ decisions:
 # The brand
 
 MFDIY's own look, worn by the builder's chrome and the landing page: **Panel white**, flat and
-colourless, so the player's MFD is the most colourful thing on screen. It speaks the same token
-vocabulary as MFD themes, but a player's theme never reaches it
-([ADR-0005](../../adrs/ADR-0005-give-the-brand-the-mfds-token-names-under-variables-of-its.md)). See
-`packages/ui`'s Storybook and https://mfdiy.app; the brand's theme is
-`packages/ui/src/styles/themes/mfdiy.ts`.
+colourless, so the player's MFD is the most colourful thing on screen. See `packages/ui`'s Storybook and
+https://mfdiy.app; the brand's theme is `packages/ui/src/styles/themes/mfdiy.ts`. The chrome is built
+from `Box` and MFDIY's own components on Base UI
+([ADR-0032](../../adrs/ADR-0032-style-with-vanilla-extract-and-build-every-screen-from-box.md),
+[ADR-0033](../../adrs/ADR-0033-build-interactive-components-on-base-ui-wrapped-in-packages.md)), which
+behave as [Controls](controls.md) says.
 
 ## How it works
 
 ### One vocabulary, two scopes
 
 - **Choosing a theme never changes the chrome**, unless designed to, as the logomark takes the theme's
-  accent. The chrome borrows the names MFD themes use for what it shares with them (`surface`,
-  `text.dim`, `accent`, `status.warning`, the colour scales, the text font;
-  [Theme contract](../themes/contract.md)), so there's one set of names to learn, document and build the
-  theme editor for, never a promise that the two look alike.
+  accent. The chrome borrows the names MFD themes use for what it shares with them, so there's one set
+  of names to learn, never a promise that the two look alike
+  ([ADR-0005](../../adrs/ADR-0005-give-the-brand-the-mfds-token-names-under-variables-of-its.md)).
 - **Not shared:** spacing and sizing. An MFD's sizes scale with its cell and the screen; the chrome's
-  are in pixels and rem, with touch-sized targets.
-- **The brand theme, `mfdiy`**, sets the shared primitives. It's dark only, with no light and dark
-  colour schemes, and never changes.
-- **Separate variables.** The chrome uses its own prefix, `--ui-*`, never `--mfd-*`, so a player's theme
-  can't reach it, not even the editing controls drawn over an MFD.
-- **Plain values.** As `mfdiy` never changes, the chrome gets each shared token's value directly, never
-  through a chain of fallbacks.
-- **Private chrome tokens** sit in the same namespace, never in the theme contract. Style props expose them by role (the `ui` rule).
+  don't, and its targets are touch-sized.
+- **The brand theme, `mfdiy`**, is dark only, with no light and dark colour schemes, and never changes.
 
 ### Panel white
 
@@ -56,7 +50,7 @@ vocabulary as MFD themes, but a player's theme never reaches it
 
 ### Type
 
-- **Martian Mono, condensed**, mono, bundled like every font ([Fonts](../themes/fonts.md)).
+- **Martian Mono, condensed.**
 - **Uppercase only for short labels and buttons**; names, values, descriptions and headings in mixed
   case, for readability.
 - **A few sizes**; only the landing page's headline is larger than a heading.
@@ -65,9 +59,8 @@ vocabulary as MFD themes, but a player's theme never reaches it
 ### Icons
 
 Material Symbols, Sharp, weight 300: square ends to match the square controls, strokes about as thick as
-the text and the hairlines, one size, made for controls. Only the icons the chrome uses are bundled, so
-they work offline like the fonts (`npm run icons -w @mfdiy/ui` adds one). An icon-only button always has
-a name, shown as a tooltip with a mouse or a keyboard.
+the text and the hairlines, one size, made for controls. An icon-only button always has a name, shown as
+a tooltip with a mouse or a keyboard.
 
 ### Editing on the canvas
 
@@ -79,14 +72,5 @@ a name, shown as a tooltip with a mouse or a keyboard.
 
 ### The landing page
 
-The landing page wears the brand too, its content no wider than `size.page`. Colour on it comes
-from the MFD in its hero, and its logomark takes the accent of the theme that MFD wears.
-
-### How the chrome is built
-
-With vanilla-extract, and every screen from `Box` with style props
-([ADR-0032](../../adrs/ADR-0032-style-with-vanilla-extract-and-build-every-screen-from-box.md)); its
-components are MFDIY's own, on Base UI
-([ADR-0033](../../adrs/ADR-0033-build-interactive-components-on-base-ui-wrapped-in-packages.md), [Controls](controls.md),
-the `ui` and `styling` rules). Its looks come only from the shared semantic tokens and the `mfdiy` theme:
-no component tokens and no colour schemes of its own. Style props multiply only what's used.
+The landing page wears the brand too. Colour on it comes from the MFD in its hero, and its logomark takes
+the accent of the theme that MFD wears.

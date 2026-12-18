@@ -33,7 +33,7 @@ joins this table before it reaches the interface.
 | Where a profile is built and changed, opened by Edit                              | **profile editor**                                                        | editor (on its own), builder                                        |
 | Where a theme is made and changed                                                 | **theme editor**                                                          | editor (on its own), theme creator                                  |
 | A page of widgets showing a theme as it's made                                    | **preview** ("Preview")                                                   |                                                                     |
-| What a theme starts from: its colours, roundness and thickness                    | **seed** ("Seed again", not built yet)                                    | base, preset, template                                              |
+| What a theme starts from: its colours, roundness and thickness                    | **seed** ("Seed again")                                                   | base, preset, template                                              |
 | Making a theme from a file, and saving one as a file                              | **import**, **export** ("Import", "Export")                               | upload, download, load, open, share                                 |
 | Whether a theme is dark or light                                                  | **display mode** ("Display mode": Dark, Light)                            | background, brightness, scheme                                      |
 | A theme that comes with MFDIY and can't be changed                                | **standard theme** ("Cherenkov is a standard theme"; a copy: "Duplicate") | built-in, official, bundled, shipped, stock, preset, default, clone |
@@ -60,8 +60,3 @@ joins this table before it reaches the interface.
 - Code may name things otherwise (`MfdDocument`, `MfdRenderer`); the interface doesn't.
 
 How numbers and their units are written is in [Numbers](numbers.md).
-
-## Open
-
-- "Default theme", "on foot" and "in a vehicle" need words here before they reach the interface
-  ([Choosing a theme](../themes/choosing-a-theme.md#open)).

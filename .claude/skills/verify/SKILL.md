@@ -8,7 +8,7 @@ description: Check a change before committing: the checks it needs (types, lint,
 Run only what the change can break, scoped to the workspaces it touches. Don't write throwaway
 scripts or install tools: everything needed is in the repository. The one exception is driving your
 own Storybook with a real mouse or in full motion (section 4). If something is missing, say so
-instead of working around it. Background: ADR-0043 and the testing page (`docs/knowledge/development/testing.md`). A new worktree needs `npm ci` first
+instead of working around it. Background: ADR-0043 and the `development` rule. A new worktree needs `npm ci` first
 (`start-work`). CI (`.github/workflows/ci.yml`) runs every check below on each pull request, every
 story's screenshot included; these runs are how you find a problem before it does.
 
@@ -39,10 +39,11 @@ or write a story for it, never a script that clicks through the app.
   widget at its smallest). Tag them `!dev`: hidden in Storybook's sidebar, still tested. Reach the
   state through args where possible; use a `play` function only for what props can't express
   (focus, hover, an open popover, typing).
-- **What they do**: every story renders, runs its `play` function and a11y checks, and is
-  screenshotted. Only CI compares the screenshots, exactly, with the Linux baselines beside the story
+- **What they do**: every story renders, runs its `play` function and is screenshotted. Only ui's
+  stories run a11y checks, which report a failure in the test output without failing the test, so
+  read them there. Only CI compares the screenshots, exactly, with the Linux baselines beside the story
   (`__screenshots__/<file>/<story>-1-chromium-linux.png`), as a baseline holds only where it was made
-  ([Testing](../../../docs/knowledge/development/testing.md#screenshots)). Run here, each story's screenshot is saved to
+  (`.github/workflows/ci.yml` says why). Run here, each story's screenshot is saved to
   `<workspace>/.vitest/screenshots/<file>/<story>.png` instead, to look at.
 - **Run only what's needed** (see "Choosing what runs" below). By default, while working:
   `npm run test:stories:changed`. Before committing a change to a shared package (`ui`,

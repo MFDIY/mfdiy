@@ -1,7 +1,7 @@
 # ADR-0046: Release the core under MIT in a public repository, with paid features in separately licensed add-ons
 
 Date: 2026-12-11
-Knowledge: [Paid offerings](../knowledge/product/paid-offerings.md)
+Knowledge: none
 
 ## Status
 

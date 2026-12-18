@@ -5,7 +5,8 @@ code:
 
 # Controls
 
-The conventions every component in `packages/ui/src/components` follows, each agreed one by one. How they're built is the `ui` and `styling` rules'; their shared look is [the brand](brand.md).
+The conventions every component in `packages/ui/src/components` follows; see them in `packages/ui`'s
+Storybook. Their shared look is [the brand](brand.md).
 
 ## How it works
 
@@ -13,12 +14,10 @@ The conventions every component in `packages/ui/src/components` follows, each ag
 
 - **One control size.** Buttons, fields and every other control share one height, so they always line
   up, larger on touch screens than with a mouse. A button has no size of its own.
-- **Variants only when a screen needs them.** Text variants set type only; colour is a separate choice.
+- **Variants only when a screen needs them.**
 
 ### States
 
-- **Hover, pressed, focus, disabled, selected and destructive** are the chrome's own, never in the theme
-  contract.
 - **Focus.** Buttons and links show a hairline ring outside their border; fields show focus by
   brightening their border to white instead.
 - **Selected text inverts**: white background, dark text, like the primary button.
@@ -32,8 +31,6 @@ The conventions every component in `packages/ui/src/components` follows, each ag
   can be clearable.
 - **Clear buttons** in fields are square buttons inside the field's box, like a number field's − and +,
   behind a hairline in the border's colour.
-- **A menu tells its trigger whether it's open**, so a trigger (a dropdown, a split button) can look
-  active in whatever way suits it.
 - **Numbers** in fields are right-aligned, their unit in a fixed place after them
   ([Numbers](numbers.md)).
 
@@ -63,8 +60,7 @@ The conventions every component in `packages/ui/src/components` follows, each ag
 ### Sheets and dialogs
 
 - **Stacked sheets step back by rising, never by shrinking**: each sheet under the top one shows a strip
-  just above it, more for each one further back. Chosen over also scaling them down, like stacked
-  toasts, by comparing both in Storybook.
+  just above it, more for each one further back. They aren't also scaled down, like stacked toasts.
 - **Dialogs**: the title and actions stay in place and only the content between them scrolls, a hairline
   marking content that continues out of view. A dialog starts with focus on its first field, or on
   itself, never on a button, so Enter can't fire an action by accident. Only a dismissible dialog has a

@@ -23,30 +23,7 @@ How an MFD's look is themed, and how players choose and make themes.
 
 MFDIY's own look, worn by the builder's chrome and the landing page.
 
-- [The brand](design/brand.md): Panel white, the `mfdiy` theme and the chrome's tokens.
+- [The brand](design/brand.md): Panel white, type, icons and the editing overlay.
 - [Controls](design/controls.md): how the chrome's components behave.
 - [Numbers](design/numbers.md): how numbers and units are written, on the MFD and in the chrome.
 - [The glossary](design/glossary.md): one word for each thing, in everything a player reads.
-
-## Product
-
-What MFDIY offers, and who pays for what.
-
-- [Paid offerings](product/paid-offerings.md): what stays free, who pays, and the plans to come.
-
-## The site
-
-The landing page at https://mfdiy.app, and the mailing list.
-
-- [The landing page](site/landing-page.md): its copy, sections, accent, resting out of view and the
-  social preview.
-- [The hero](site/hero.md): the live MFD, its two pages, their flights and the themes.
-- [The played editor](site/played-editor.md): the profile editor playing itself, and `/try/`.
-- [The mailing list](site/mailing-list.md): signing up, confirming, and the privacy page.
-
-## Development
-
-How the repository is built and checked.
-
-- [The packages](development/packages.md): the workspaces, who uses whom, and what lint enforces.
-- [Testing](development/testing.md): stories as tests, screenshots, and the commands.
