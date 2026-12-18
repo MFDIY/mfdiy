@@ -101,7 +101,7 @@ describe('editing as a page', () => {
   });
 });
 
-describe('overlap (builder/shared-subgrids.md)', () => {
+describe('overlap', () => {
   const layout: Layout = {
     orientation: 'any',
     grid: { columns: 24, rows: 15 },
@@ -147,7 +147,7 @@ describe('overlap (builder/shared-subgrids.md)', () => {
   });
 });
 
-describe('copying and duplicating (builder/arranging-widgets.md)', () => {
+describe('copying and duplicating', () => {
   const buttons: SharedSubgrid = {
     ...strip,
     areas: { show: { column: 1, row: 1, columnSpan: 4, rowSpan: 2 } },

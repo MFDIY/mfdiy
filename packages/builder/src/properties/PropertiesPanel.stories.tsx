@@ -173,7 +173,7 @@ type DemoProps = {
   focusPageName: boolean;
   /** The profile's only page, which can't be deleted. */
   onlyPage: boolean;
-  /** Shows the profile's settings, as after pressing the canvas's label (builder/shapes-and-grids.md). */
+  /** Shows the profile's settings, as after pressing the canvas's label. */
   profile: boolean;
   /** A slot's section open at first. */
   section: string | null;
@@ -183,7 +183,7 @@ type DemoProps = {
   themeName: string;
   /** The player's themes for the profile and its pages at first (ADR-0012). */
   themes: ProfileThemes | undefined;
-  /** No page button leads to the page (builder/shared-subgrids.md). */
+  /** No page button leads to the page. */
   unreachable: boolean;
 };
 
@@ -290,7 +290,7 @@ type Story = StoryObj<typeof meta>;
 /** With nothing selected, the panel shows the page: its name and grid, with Duplicate and Delete. */
 export const Page: Story = {};
 
-/** No page button shows this page, so the MFD can't get to it; the editor says so (builder/shared-subgrids.md). */
+/** No page button shows this page, so the MFD can't get to it; the editor says so. */
 export const UnreachablePage: Story = { args: { unreachable: true } };
 
 /** A profile always has a page, so its only one can't be deleted. */
@@ -298,7 +298,7 @@ export const OnlyPage: Story = { args: { onlyPage: true } };
 
 /**
  * After pressing the canvas's label: the profile's name and shape, and what displays do on a screen
- * of another shape (builder/shapes-and-grids.md).
+ * of another shape.
  */
 export const Profile: Story = { args: { profile: true } };
 
@@ -355,7 +355,7 @@ export const PageThemeLinksToProfile: Story = {
   }
 };
 
-/** A page just duplicated: its name is focused and selected, ready to rename (builder/properties-panel.md). */
+/** A page just duplicated: its name is focused and selected, ready to rename. */
 export const PageJustDuplicated: Story = {
   args: { focusPageName: true },
   play: async ({ canvasElement }) => {
@@ -506,8 +506,8 @@ export const PageActionLightsALight: Story = {
 };
 
 /**
- * Just added from the library, it opens on Widget (builder/properties-panel.md); its Value tab is
- * marked, as it isn't connected to anything yet (builder/connecting-data.md).
+ * Just added from the library, it opens on Widget; its Value tab is marked, as it isn't connected to
+ * anything yet.
  */
 export const NotConnected: Story = {
   args: { selectedId: 'empty' },
@@ -516,10 +516,10 @@ export const NotConnected: Story = {
   }
 };
 
-/** A slot's tab, not connected yet: the Signal row says so in the critical colour (builder/connecting-data.md). */
+/** A slot's tab, not connected yet: the Signal row says so in the critical colour. */
 export const NotConnectedValue: Story = { args: { tab: VALUE_TAB, selectedId: 'empty' } };
 
-/** Each tab shows its own part: the widget, a slot's data, or the action (builder/properties-panel.md). */
+/** Each tab shows its own part: the widget, a slot's data, or the action. */
 export const SwitchingTabs: Story = {
   tags: ['!dev', '!visual'],
   args: { selectedId: 'gear' },
@@ -543,7 +543,7 @@ export const TabItDoesNotHave: Story = {
   }
 };
 
-/** Choosing a widget's data replaces the panel, with a way back (builder/panels-and-sheets.md). */
+/** Choosing a widget's data replaces the panel, with a way back. */
 export const PickingData: Story = {
   args: { tab: VALUE_TAB, selectedId: 'fuel' },
   play: async ({ canvasElement, userEvent }) => {
@@ -575,7 +575,7 @@ export const PickingType: Story = {
   }
 };
 
-/** Changing to a type that can't keep everything asks first, and says what would go (builder/properties-panel.md). */
+/** Changing to a type that can't keep everything asks first, and says what would go. */
 export const SwapAsksFirst: Story = {
   args: { selectedId: 'gear' },
   play: async ({ canvasElement, userEvent }) => {
@@ -587,7 +587,7 @@ export const SwapAsksFirst: Story = {
   }
 };
 
-/** Picking data copies the signal's default thresholds (builder/connecting-data.md). */
+/** Picking data copies the signal's default thresholds. */
 export const PickingDataCopiesDefaults: Story = {
   tags: ['!dev', '!visual'],
   args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'empty' },
@@ -608,7 +608,7 @@ export const PickingDataCopiesDefaults: Story = {
 
 /**
  * Each level is switched on and off by itself. Off, it's greyed out but shows where it would start;
- * switched off again, it keeps the value it was given (builder/connecting-data.md).
+ * switched off again, it keeps the value it was given.
  */
 export const SwitchingALevel: Story = {
   tags: ['!dev', '!visual'],
@@ -633,10 +633,7 @@ export const SwitchingALevel: Story = {
   }
 };
 
-/**
- * A light that only turns red: its warning is switched off but keeps the 30 % it was set to
- * (builder/connecting-data.md).
- */
+/** A light that only turns red: its warning is switched off but keeps the 30 % it was set to. */
 export const AlertSwitchedOff: Story = {
   args: { section: ALERTS_SECTION, tab: VALUE_TAB, selectedId: 'fuel-critical' }
 };

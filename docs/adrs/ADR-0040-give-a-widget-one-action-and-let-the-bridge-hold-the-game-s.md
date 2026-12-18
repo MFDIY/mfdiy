@@ -1,7 +1,7 @@
 # ADR-0040: Give a widget one action, and let the bridge hold the game's key
 
 Date: 2026-12-11
-Knowledge: [Connecting data and alerts](../knowledge/builder/connecting-data.md)
+Knowledge: none
 
 ## Status
 
@@ -42,7 +42,7 @@ function that needs another action gets a widget of its own, or goes on another 
 
 - Guarded buttons: agreed, not built (issue [#87](https://github.com/MFDIY/mfdiy/issues/87)).
 - Holds: agreed, not built beyond the protocol. Whether any allowed game action needs one is known only
-  once the bridge connects to the game ([Connecting data](../knowledge/builder/connecting-data.md)).
+  once the bridge connects to the game ([Connecting data](https://github.com/MFDIY/mfdiy/blob/e93e880/docs/knowledge/builder/connecting-data.md)).
 
 ## Consequences
 

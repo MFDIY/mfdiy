@@ -13,8 +13,8 @@ paths:
 - Build interactive components on Base UI, wrapped in our own components and styled with the chrome's
   tokens (ADR-0033). Where Base UI has no part, build it here on `Box` and the styling contract
   (tokens, Sprinkles, style props; ADR-0032). Never handroll what either solves.
-- How `PanelLayout`, `PanelTask` and `Sheet` place the builder's panels is in
-  `docs/knowledge/builder/panels-and-sheets.md`.
+- How `PanelLayout`, `PanelTask` and `Sheet` place the builder's panels, and why, is in their doc comments;
+  how the profile editor uses them is in the `builder` rule.
 - Style Base UI's parts with `className={designSystem({ … })}`, or a function of the part's state
   (`state => designSystem({ backgroundColor: state.highlighted ? 'hover' : 'transparent' })`), so they
   reuse Sprinkles' classes. A `.css.ts` is only for what Sprinkles can't express, such as Base UI's CSS

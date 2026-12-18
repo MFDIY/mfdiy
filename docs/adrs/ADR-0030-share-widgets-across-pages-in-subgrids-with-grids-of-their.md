@@ -1,7 +1,7 @@
 # ADR-0030: Share widgets across pages in subgrids with grids of their own
 
 Date: 2026-12-11
-Knowledge: [Shared subgrids](../knowledge/builder/shared-subgrids.md)
+Knowledge: none
 
 ## Status
 

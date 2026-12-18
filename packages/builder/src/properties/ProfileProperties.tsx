@@ -9,10 +9,7 @@ import { ShapeField } from './ShapeField.js';
 import { ThemeField } from './ThemeField.js';
 import { Typing, useTyping } from './fields.js';
 
-/**
- * What the profile's settings change: its name and shape, and how displays use the shape
- * (builder/shapes-and-grids.md).
- */
+/** What the profile's settings change: its name and shape, and how displays use the shape. */
 export type ProfileSettings = Pick<MfdDocument, 'fit' | 'name' | 'shape'>;
 
 const fitItems = [
@@ -21,10 +18,7 @@ const fitItems = [
 ] as const satisfies readonly { label: string; value: ScreenFit }[];
 
 export type ProfilePropertiesProps = {
-  /**
-   * `merge` names a run of typing in one field; changes with the same one are one undo step
-   * (builder/profile-editor.md).
-   */
+  /** `merge` names a run of typing in one field; changes with the same one are one undo step. */
   onChange: (profile: ProfileSettings, merge?: string) => void;
   /** Chooses the profile's theme (themes/choosing-a-theme.md). Without it, there's no theme field. */
   onThemeChange?: ((id: string) => void) | undefined;
@@ -34,10 +28,10 @@ export type ProfilePropertiesProps = {
 };
 
 /**
- * What the panel shows after pressing the canvas's label (builder/shapes-and-grids.md): the profile's
- * name, its shape, what a display does on a screen of another shape, and its theme
- * (themes/choosing-a-theme.md). Changing the shape leaves every page's grid as it is; pages added
- * later get square-ish cells for the new shape.
+ * What the panel shows after pressing the canvas's label: the profile's name, its shape (ADR-0023),
+ * what a display does on a screen of another shape, and its theme (themes/choosing-a-theme.md).
+ * Changing the shape leaves every page's grid as it is; pages added later get square-ish cells for
+ * the new shape.
  */
 export function ProfileProperties({ onChange, onThemeChange, profile, theme }: ProfilePropertiesProps) {
   const typing = useTyping('profile', profile);

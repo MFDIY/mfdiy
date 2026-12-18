@@ -34,7 +34,7 @@ export type FieldProps = {
  * A label, a control, and what explains it: a description and an error. Built on Base UI's Field
  * (ADR-0033), which ties the label and messages to the control for assistive technology. With
  * `onDisabledChange`, a switch at the end of the label row turns the field on and off, such as an
- * alert level (builder/connecting-data.md): the label names both.
+ * alert level: the label names both.
  */
 export function Field({
   children,

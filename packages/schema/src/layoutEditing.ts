@@ -1,14 +1,14 @@
-import type { Area, Grid, Layout, Page, WidgetInstance } from './document.js';
-
+import { DEFAULT_SHAPE, type Area, type Grid, type Layout, type Page, type WidgetInstance } from './document.js';
 import { areasOverlap } from './layout.js';
+import { seedGrid } from './shape.js';
 
 /*
  * Pure layout edits for the builder: every function returns a new value and knows nothing about
- * pixels, pointers or React. See builder/arranging-widgets.md.
+ * pixels, pointers or React (ADR-0025).
  */
 
-/** The grid a new page starts with. */
-export const DEFAULT_GRID: Grid = { columns: 24, rows: 16 };
+/** The grid a new page of the default shape starts with (`seedGrid`). */
+export const DEFAULT_GRID: Grid = seedGrid(DEFAULT_SHAPE);
 
 /** A size, or a distance to move or resize by, in whole cells. */
 export type CellSize = { columns: number; rows: number };
@@ -149,7 +149,10 @@ export function withArea(layout: Layout, id: string, area: Area): Layout {
   return { ...layout, areas: { ...layout.areas, [id]: area } };
 }
 
-/** The page with one widget stacked above all others. Later widgets are on top. */
+/**
+ * The page with one widget stacked above all others. Later widgets are on top, and a widget moved
+ * comes to the front, so it doesn't vanish behind another once it's let go of.
+ */
 export function bringToFront(page: Page, id: string): Page {
   return {
     ...page,
@@ -316,10 +319,7 @@ export function removeWidget(page: Page, id: string): Page {
   };
 }
 
-/**
- * The page with a copy of a widget on top, at the same size in the nearest free spot
- * (builder/arranging-widgets.md).
- */
+/** The page with a copy of a widget on top, at the same size in the nearest free spot. */
 export function duplicateWidget(page: Page, layout: Layout, id: string): { page: Page; id: string } {
   const widget = page.widgets.find(candidate => candidate.id === id);
   const area = layout.areas[id];
@@ -342,10 +342,7 @@ export function duplicateWidget(page: Page, layout: Layout, id: string): { page:
   };
 }
 
-/**
- * A widget as it was copied: its settings, and where it was on the grid it was copied from
- * (builder/arranging-widgets.md).
- */
+/** A widget as it was copied: its settings, and where it was on the grid it was copied from. */
 export type CopiedWidget = {
   area: Area;
   grid: Grid;
@@ -362,9 +359,9 @@ export function copyWidget(page: Page, layout: Layout, id: string): CopiedWidget
 }
 
 /**
- * The page with a copied widget pasted on top, exactly where it was (builder/arranging-widgets.md):
- * the same cells on a grid of the same size, otherwise the same share of the grid, scaled as when a
- * grid's size changes and kept on it. Whatever is already there is overlapped.
+ * The page with a copied widget pasted on top, exactly where it was: the same cells on a grid of the
+ * same size, otherwise the same share of the grid, scaled as when a grid's size changes and kept on
+ * it. Whatever is already there is overlapped.
  */
 export function pasteWidget(
   page: Page,

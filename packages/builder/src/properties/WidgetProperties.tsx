@@ -45,19 +45,19 @@ export type WidgetPropertiesProps = {
   /** Fires with a slot's section opened or closed; see `section`. */
   onSectionChange: (section: string | null) => void;
   onSelect: (id: string | null) => void;
-  /** Fires with the tab picked, which the editor keeps across selections (builder/properties-panel.md). */
+  /** Fires with the tab picked, which the editor keeps across selections. */
   onTabChange: (tab: string) => void;
   page: Page;
   /** The profile's pages, which a page button can show. */
   pages: readonly PageChoice[];
-  /** A slot's open section, which the editor keeps across selections, as the tab (builder/connecting-data.md). */
+  /** A slot's open section, which the editor keeps across selections, as the tab. */
   section: string | null;
-  /** The open tab; one the widget doesn't have opens Widget instead (builder/properties-panel.md). */
+  /** The open tab; one the widget doesn't have opens Widget instead. */
   tab: string;
   widget: WidgetInstance;
 };
 
-/** A side task that replaces the properties for a moment (builder/panels-and-sheets.md). */
+/** A side task that replaces the properties for a moment. */
 type Picking = { kind: 'action' } | { kind: 'signal'; input: string } | { kind: 'type' };
 
 const manifests = Object.values(widgetManifests).sort((a, b) => a.label.localeCompare(b.label));
@@ -66,7 +66,14 @@ const NO_ACTION = 'none';
 
 const PAGE_PREFIX = 'page:';
 
-/** The properties of one widget (ADR-0028), generated from its manifest. Key it by the widget's id. */
+/**
+ * The properties of one widget (ADR-0028), generated from its manifest. Duplicate and Remove sit by
+ * its name, next to what they act on; in a sheet, whose header names the widget, they're buttons with
+ * text on the first row. Tabs that stick while the fields scroll, so the panel is never one long
+ * column: Widget, with Place last as the way to edit without dragging; one per slot, named after the
+ * slot; and Action, one optional field, as a widget takes at most one action (ADR-0040). Key it by
+ * the widget's id.
+ */
 export function WidgetProperties({
   catalogue,
   documentTokens,

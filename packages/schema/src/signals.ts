@@ -27,8 +27,8 @@ export const ThresholdLevelsSchema = v.object({
 export type ThresholdLevels = v.InferOutput<typeof ThresholdLevelsSchema>;
 
 /**
- * When a number needs attention: below the `low` levels, above the `high` ones, or both, as
- * G-force does. A side that's left out is off (builder/connecting-data.md).
+ * When a number needs attention: below the `low` levels, above the `high` ones, or both, as G-force
+ * does. A side that's left out is off.
  */
 export const ThresholdsSchema = v.object({
   high: v.optional(ThresholdLevelsSchema),
@@ -53,8 +53,8 @@ export const NumberSignalSchema = v.object({
   /** Copied into a binding when the signal is picked, so a new widget warns without setting up. */
   thresholds: v.optional(ThresholdsSchema),
   /**
-   * The range is only a guess, e.g. a balance or a ship's speed, so a gauge of it would mislead;
-   * left out, `min` to `max` means something, like 0–100 % (builder/connecting-data.md).
+   * The range is only a guess, e.g. a balance or a ship's speed, so a gauge of it would mislead; left
+   * out, `min` to `max` means something, like 0–100 %.
    */
   unbounded: v.optional(v.boolean())
 });

@@ -1,7 +1,7 @@
 # ADR-0028: Generate the properties panel from the widget's manifest
 
 Date: 2026-12-11
-Knowledge: [The properties panel](../knowledge/builder/properties-panel.md), [Connecting data and alerts](../knowledge/builder/connecting-data.md)
+Knowledge: none
 
 ## Status
 

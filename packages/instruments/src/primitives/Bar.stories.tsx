@@ -23,7 +23,7 @@ import { cell, pageCell } from './shared.css.js';
 
 const TICK_MS = 50;
 const FIXED_NOW = 1_000_000;
-/** How long the live stories hold a state, like a binding's Hold alert for (builder/connecting-data.md). */
+/** How long the live stories hold a state, like a binding's Hold alert for. */
 const HOLD_SECONDS = 1;
 
 function seeded(seed: number): () => number {
@@ -774,8 +774,8 @@ type LiveBarProps = {
 };
 
 /**
- * A live bar, its state held for a second as the app holds a binding's state
- * (builder/connecting-data.md), its number steadied when asked; the fill always follows the value.
+ * A live bar, its state held for a second as the app holds a binding's state, its number steadied
+ * when asked; the fill always follows the value.
  */
 function LiveBar({ live, orientation, rangeless = false, signal, steady }: LiveBarProps) {
   const shown = useSteadyNumber(live.value, {

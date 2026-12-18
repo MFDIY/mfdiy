@@ -47,10 +47,9 @@ export type TypeSwap = {
 };
 
 /**
- * The widget as another type, keeping as much as it can (builder/properties-panel.md): every option
- * the new type has too, each binding whose input the new type has and that accepts its signal, and
- * the action if the new type takes one. A signal the catalogue doesn't know is kept, as nothing says
- * it doesn't fit.
+ * The widget as another type, keeping as much as it can: every option the new type has too, each
+ * binding whose input the new type has and that accepts its signal, and the action if the new type
+ * takes one. A signal the catalogue doesn't know is kept, as nothing says it doesn't fit.
  */
 export function swapType(
   widget: WidgetInstance,
@@ -94,7 +93,7 @@ export function swapType(
   return { widget: next, lost };
 }
 
-/** The page on a grid of another size, its widgets scaled to the same share of it (builder/shapes-and-grids.md). */
+/** The page on a grid of another size, its widgets scaled to the same share of it. */
 export function resizeGrid(page: Page, layout: Layout, grid: Grid): Page {
   const minSizes = Object.fromEntries(page.widgets.map(widget => [widget.id, widgetMinSize(widget, grid)]));
 

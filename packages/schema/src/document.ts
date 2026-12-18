@@ -5,9 +5,9 @@ import { IdSchema } from './signals.js';
 import { TokenValuesSchema } from './tokens.js';
 
 /**
- * An MFD document: what the builder edits and the display renders. This is a first draft;
- * expect it to grow (transforms, groups, the edge-button rail). Layout rules:
- * builder/shapes-and-grids.md.
+ * An MFD document: what the builder edits and the display renders. This is a first draft; expect it
+ * to grow (transforms, groups, the edge-button rail). Sizes and places are in cells and shares of the
+ * page, never pixels, so a layout renders on any screen (ADR-0021).
  */
 export const DOCUMENT_SCHEMA_VERSION = 3;
 
@@ -47,8 +47,9 @@ export const HistorySchema = v.pipe(
 export type History = v.InferOutput<typeof HistorySchema>;
 
 /**
- * One alert level as the player set it: its value, kept while the level is switched off
- * (builder/connecting-data.md).
+ * One alert level as the player set it: its value, kept while the level is switched off. The value is
+ * in the signal's own unit, never a share of its range, so correcting a signal's range never changes
+ * what an alert means.
  */
 export const ThresholdSettingSchema = v.object({
   on: v.boolean(),
@@ -83,7 +84,7 @@ export type ThresholdSettings = v.InferOutput<typeof ThresholdSettingsSchema>;
 export const BindingSchema = v.object({
   /** The value's recent history under the widget's value; left out, off (ADR-0020). */
   history: v.optional(HistorySchema),
-  /** How long a state is held after the value is back before it falls, in seconds (builder/connecting-data.md). */
+  /** How long a state is held after the value is back before it falls, in seconds. */
   holdSeconds: v.optional(v.pipe(v.number(), v.minValue(0), v.maxValue(60))),
   signal: IdSchema,
   /**
@@ -163,7 +164,7 @@ export const PageSchema = v.pipe(
     id: PageIdSchema,
     name: v.pipe(v.string(), v.minLength(1), v.maxLength(MAX_PAGE_NAME_LENGTH)),
     widgets: v.array(WidgetInstanceSchema),
-    /** Version 1 uses exactly one layout; orientation variants come later (builder/shapes-and-grids.md). */
+    /** Version 1 uses exactly one layout; orientation variants come later. */
     layouts: v.pipe(v.array(LayoutSchema), v.minLength(1), v.maxLength(3)),
     /** Per-page theme overrides. */
     tokens: v.optional(TokenValuesSchema)
@@ -230,7 +231,7 @@ export const ShapeSchema = v.object({
 
 export type Shape = v.InferOutput<typeof ShapeSchema>;
 
-/** Close to most tablets: Android's 16:10, between it and an iPad's 4.3:3 (builder/shapes-and-grids.md). */
+/** Close to most tablets: Android's 16:10, between it and an iPad's 4.3:3. */
 export const DEFAULT_SHAPE: Shape = { height: 10, width: 16 };
 
 export const screenFits = ['contain', 'stretch'] as const;
