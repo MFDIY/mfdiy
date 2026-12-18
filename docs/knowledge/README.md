@@ -45,12 +45,6 @@ MFDIY's own look, worn by the builder's chrome and the landing page.
 - [Numbers](design/numbers.md): how numbers and units are written, on the MFD and in the chrome.
 - [The glossary](design/glossary.md): one word for each thing, in everything a player reads.
 
-## Product
-
-What MFDIY offers, and who pays for what.
-
-- [Paid offerings](product/paid-offerings.md): what stays free, who pays, and the plans to come.
-
 ## Development
 
 How the repository is built and checked.
