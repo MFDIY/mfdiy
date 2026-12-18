@@ -18,7 +18,7 @@ signals, sources and the game is in the `bridge` rule, which loads with the file
   `docs/research/star-citizen-telemetry.md`, including its list of what the catalogue lacks, and say
   in the pull request what the signal rests on. An unverified range is marked `unbounded` (below).
 - Its label and group are words players read: in the glossary's terms (the `words-players-read`
-  rule), a new term added to `docs/knowledge/design/glossary.md` first.
+  rule), a new term added to `docs/design/glossary.md` first.
 
 ## 2. Declare it
 
@@ -40,7 +40,7 @@ What each field may be is `SignalDefinitionSchema` and `ActionDefinitionSchema` 
   keeps the signal off widgets that need a range that means something, like the Bar.
 - **Its alerts**: default `thresholds` where the signal has an obvious danger (the shared
   `runningLow` and `overheating`); a player can change them per widget.
-- **A unit** as the game counts it, written as [Numbers](../../../docs/knowledge/design/numbers.md)
+- **A unit** as the game counts it, written as [Numbers](../../../docs/design/numbers.md)
   says.
 - **A new kind** of signal (beyond the `signalKinds` there) is a change to every widget's manifest and
   the simulator: raise it before building.

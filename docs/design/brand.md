@@ -17,8 +17,8 @@ MFDIY's own look, worn by the builder's chrome and the landing page: **Panel whi
 colourless, so the player's MFD is the most colourful thing on screen. See `packages/ui`'s Storybook and
 https://mfdiy.app; the brand's theme is `packages/ui/src/styles/themes/mfdiy.ts`. The chrome is built
 from `Box` and MFDIY's own components on Base UI
-([ADR-0032](../../adrs/ADR-0032-style-with-vanilla-extract-and-build-every-screen-from-box.md),
-[ADR-0033](../../adrs/ADR-0033-build-interactive-components-on-base-ui-wrapped-in-packages.md)), which
+([ADR-0032](../adrs/ADR-0032-style-with-vanilla-extract-and-build-every-screen-from-box.md),
+[ADR-0033](../adrs/ADR-0033-build-interactive-components-on-base-ui-wrapped-in-packages.md)), which
 behave as [Controls](controls.md) says.
 
 ## How it works
@@ -28,7 +28,7 @@ behave as [Controls](controls.md) says.
 - **Choosing a theme never changes the chrome**, unless designed to, as the logomark takes the theme's
   accent. The chrome borrows the names MFD themes use for what it shares with them, so there's one set
   of names to learn, never a promise that the two look alike
-  ([ADR-0005](../../adrs/ADR-0005-give-the-brand-the-mfds-token-names-under-variables-of-its.md)).
+  ([ADR-0005](../adrs/ADR-0005-give-the-brand-the-mfds-token-names-under-variables-of-its.md)).
 - **Not shared:** spacing and sizing. An MFD's sizes scale with its cell and the screen; the chrome's
   don't, and its targets are touch-sized.
 - **The brand theme, `mfdiy`**, is dark only, with no light and dark colour schemes, and never changes.

@@ -1,7 +1,7 @@
 # ADR-0015: Track all of MFDIY's work on GitHub
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

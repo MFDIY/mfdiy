@@ -1,7 +1,7 @@
 # ADR-0028: Generate the properties panel from the widget's manifest
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

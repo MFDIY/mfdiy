@@ -74,14 +74,14 @@ what would fix it), or **not checked** (why). What the change doesn't touch is f
    what could break. A widget, page or control works on phones, tablets and desktops.
 4. **It follows the rules** for the files it touches: list them with
    `node .claude/skills/edit-context/scripts/context.ts match <file>…`.
-5. **It keeps to accepted decisions**, the ADRs its area's knowledge pages cite. A change of mind is a new
+5. **It keeps to accepted decisions**, the ADRs its area's rules and doc comments cite. A change of mind is a new
    record.
 6. **A code owner accepts each new ADR**, as approving the pull request does. Name each one, with its
    decision in a sentence.
 7. **A code owner chose each look, motion and interaction** it changes. Not chosen yet: it needs options
    to compare: invoke `compare-looks`. Name what to try, and where.
 8. **Every new or changed screenshot was looked at**, and the description says why it changed.
-9. **The context changed with the code:** the knowledge page, rule or skill the change makes untrue. It
+9. **The context changed with the code:** the design page, rule, doc comment or skill the change makes untrue. It
    tells other sessions only what a code owner would.
 10. **Nothing private:** no private notes, people's names, email addresses or personal paths, in the files,
     commit messages or screenshots.

@@ -1,7 +1,7 @@
 # ADR-0002: Record decisions as ADRs that never change, and move the legacy records behind redirects
 
 Date: 2026-12-09
-Knowledge: none
+Design: none
 
 ## Status
 

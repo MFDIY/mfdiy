@@ -1,7 +1,7 @@
 # ADR-0029: Keep alerts on each binding, and give widgets the state
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

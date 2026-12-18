@@ -1,7 +1,7 @@
 # ADR-0014: Make every theme set every primitive itself
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

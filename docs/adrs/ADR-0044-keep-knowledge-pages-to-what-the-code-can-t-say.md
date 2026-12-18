@@ -1,7 +1,7 @@
 # ADR-0044: Keep knowledge pages to what the code can't say
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

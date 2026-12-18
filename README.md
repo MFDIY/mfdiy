@@ -36,7 +36,7 @@ npm run build
 npm start       # prints the addresses to open on other devices
 ```
 
-The bridge currently runs a **simulator** that generates plausible telemetry; connecting to the game itself is next. See [`CLAUDE.md`](CLAUDE.md) for the repository layout, [`docs/adrs/`](docs/adrs/README.md) for decisions and [`docs/knowledge/`](docs/knowledge/README.md) for how each part works.
+The bridge currently runs a **simulator** that generates plausible telemetry; connecting to the game itself is next. See [`CLAUDE.md`](CLAUDE.md) for the repository layout, [`docs/adrs/`](docs/adrs/README.md) for decisions and [`docs/design/`](docs/design/README.md) for MFDIY's own look and words.
 
 ## Status
 

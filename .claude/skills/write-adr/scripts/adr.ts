@@ -121,7 +121,7 @@ const writeIndex = () => {
 const template = (number: number, title: string, supersedes: AdrRecord[]) => `# ${adrId(number)}: ${title}
 
 Date: ${today()}
-Knowledge: <!-- Links to the knowledge pages that carry this decision forward, or "none". -->
+Design: <!-- Links to the design pages that carry this decision forward, or "none". -->
 
 ## Status
 

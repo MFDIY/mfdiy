@@ -6,7 +6,7 @@
  *   node .claude/skills/create-pull-request/scripts/pr-facts.ts [<base> [<head>]]
  *
  * A base or head given (a stacked branch, a past change) replaces `main` and `HEAD`.
- * Prints the commits, then the files that change by kind: records, knowledge pages, context, stories,
+ * Prints the commits, then the files that change by kind: records, design pages, context, stories,
  * screenshot baselines (as story names) and `package.json` files. Uncommitted changes are listed as a warning.
  */
 import { execFileSync } from 'node:child_process';
@@ -61,8 +61,8 @@ section('Records (approving the pull request accepts the ones added)', [
   ...listed(path => /^docs\/decisions\/\d{4}-/.test(path))
 ]);
 section(
-  'Knowledge pages',
-  listed(path => path.startsWith('docs/knowledge/'))
+  'Design pages',
+  listed(path => path.startsWith('docs/design/'))
 );
 section(
   'Context: say which correction or convention each carries',

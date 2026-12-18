@@ -1,7 +1,7 @@
 # ADR-0042: Accept WebSockets only from the bridge's own pages at a local address
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

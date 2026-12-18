@@ -1,7 +1,7 @@
 # ADR-0009: Give a theme's lengths in thousandths of the screen
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

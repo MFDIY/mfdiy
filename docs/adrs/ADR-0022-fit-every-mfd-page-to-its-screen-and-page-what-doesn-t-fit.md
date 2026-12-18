@@ -1,7 +1,7 @@
 # ADR-0022: Fit every MFD page to its screen, and page what doesn't fit
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

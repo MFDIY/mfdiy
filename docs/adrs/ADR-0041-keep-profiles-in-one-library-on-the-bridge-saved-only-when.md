@@ -1,7 +1,7 @@
 # ADR-0041: Keep profiles in one library on the bridge, saved only when the player says
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

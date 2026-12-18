@@ -1,7 +1,7 @@
 # ADR-0050: Keep what the code can't say beside the code and retire the knowledge pages
 
 Date: 2026-12-16
-Knowledge: none
+Design: none
 
 ## Status
 

@@ -1,7 +1,7 @@
 # ADR-0024: Let widgets overlap, and highlight where they do
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

@@ -27,7 +27,7 @@ its manifest lists and its component reads. Its kinds are the `OptionSpec` type 
 `widgets/manifest.ts`: `string`, `number` (with `min` and `max`), `boolean`, or `choice` (with
 `choices`). Give it:
 
-- a `label` in the glossary's words (add a new term to `docs/knowledge/design/glossary.md` first);
+- a `label` in the glossary's words (add a new term to `docs/design/glossary.md` first);
 - a `default`, which is what every saved widget without the option shows;
 - a `description` where the label alone doesn't say what it does (the panel shows it in a hint);
 - `withoutAction` if it applies only while the widget has no action (the panel hides it then).

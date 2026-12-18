@@ -1,7 +1,7 @@
 # ADR-0037: Build the landing page's MFDs from the app's own packages
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

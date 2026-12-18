@@ -1,13 +1,13 @@
 ---
 name: edit-context
-description: Decide where project context goes and write it: rules, `CLAUDE.md`, budgets, the context check. Use before editing either, after Claude got something wrong, or for "where does this go?". Decisions: `write-adr`; work: `write-issue`; a page that's left: `write-knowledge-page`; skills: `write-skill`.
+description: Decide where project context goes and write it: rules, `CLAUDE.md`, budgets, the context check. Use before editing either, after Claude got something wrong, or for "where does this go?". Decisions: `write-adr`; work: `write-issue`; design pages: `write-design-page`; skills: `write-skill`.
 argument-hint: '[where "<convention or correction>" | rule <topic> | budget]'
 ---
 
 # Edit the project's context
 
 Everything a Claude session knows about MFDIY comes from the repository's context: `CLAUDE.md`, rules,
-skills, knowledge pages and ADRs; work to do is in GitHub issues (`write-issue`). This skill decides where a piece of context belongs and
+skills, design pages and ADRs; work to do is in GitHub issues (`write-issue`). This skill decides where a piece of context belongs and
 how to write a rule. The layers and their budgets are recorded in ADR-0001.
 
 **A wrong output is a context bug.** When Claude gets something wrong, or someone corrects it,
@@ -24,17 +24,18 @@ Ask these in order and stop at the first yes.
 | Is it architecture, or a choice a newcomer wouldn't expect, with a why?             | An ADR: `write-adr`                                  |
 | Is it how the code does something (files, steps, defaults, limits)?                 | The code: a test or a comment beside it, never prose |
 | Is it why an obvious change to one thing fails?                                     | That thing's doc comment (the `code` rule)           |
-| Is it a word players read, or a design convention?                                  | `docs/knowledge/design/`: `write-knowledge-page`     |
+| Is it a word players read, or a design convention?                                  | `docs/design/`: `write-design-page`                  |
 | Is it work to do, waiting on someone, or not yet decided?                           | A GitHub issue (`write-issue`)                       |
 | Is it a repeatable procedure with steps, commands or a script?                      | A skill: `write-skill`                               |
 | Is it a must or never that applies whenever certain files are touched?              | A rule scoped to those paths                         |
 | Is it a must or never that truly applies to every task, code or not?                | An always-loaded rule (rare: check the budget)       |
 | Is it what a newcomer needs first: what MFDIY is, where things live, how to run it? | `CLAUDE.md`                                          |
 
-- **One home per fact.** Elsewhere, link to it. A rule may name the knowledge page, ADR, constant or
+- **One home per fact.** Elsewhere, link to it. A rule may name the design page, ADR, constant or
   story that holds the detail; it never copies it.
 - **No status anywhere but issues.** What was built when, and by which pull request, is in git. `CLAUDE.md` and rules never say "built", "done" or "on trial".
-- **Knowledge pages are being retired** (ADR-0050): keep the ones left true, and add none.
+- **Design pages are references** for words and looks no single file owns (ADR-0050): add one only for
+  such a reference, and have a rule name it for the files it covers.
 - **A test, lint rule or type beats a sentence.** If code can enforce it, enforce it there and let the
   rule point at the check (as `tokenGraph.test.ts` does for tokens), or drop the rule.
 
@@ -75,7 +76,7 @@ paths:
   Claude who that is: write them so they hold for anyone. Where a role is the rule (approving, choosing
   looks), name the role, "a code owner" (`.github/CODEOWNERS`), never a person. No names, emails or
   personal paths.
-- **Players' words** for anything a player reads, per the glossary (`docs/knowledge/design/glossary.md`), in British English.
+- **Players' words** for anything a player reads, per the glossary (`docs/design/glossary.md`), in British English.
 - **Group by heading** once a rule file holds separate parts. A part that's only about some of the files is a
   rule of its own, scoped to those.
 
@@ -95,7 +96,7 @@ area's rule or skill.
 | A skill's `SKILL.md`                                           | about 10 KB at most      |
 | A skill's description                                          | about 300 characters     |
 | Every skill's name and description together                    | a quarter of the listing |
-| A knowledge page                                               | about 800 words          |
+| A design page                                                  | about 800 words          |
 
 The first two and the listing are hard: they hold what every session pays for, so the check fails
 over them. The rest are soft: the check warns, and a warning is a prompt to look for detail in the

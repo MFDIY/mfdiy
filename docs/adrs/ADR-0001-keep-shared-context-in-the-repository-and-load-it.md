@@ -1,7 +1,7 @@
 # ADR-0001: Keep shared context in the repository and load it progressively
 
 Date: 2026-12-09
-Knowledge: none
+Design: none
 
 ## Status
 

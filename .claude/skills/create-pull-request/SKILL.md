@@ -15,7 +15,7 @@ without having seen the conversation, so it has to stand on its own.
 The context changes with the code, in this pull request. For each that applies, before the checks:
 
 - **A correction or a new convention:** invoke `edit-context` with `where "<it>"`.
-- **Behaviour a knowledge page describes**, in an area that still has pages: invoke `write-knowledge-page` with `update <page>`.
+- **Words or looks a design page describes:** invoke `write-design-page` with `update <page>`.
 - **A decision that was agreed:** invoke `write-adr` with `new "<decision>"`.
 
 Then invoke `verify`, unless its checks have run since the last change.
@@ -57,7 +57,7 @@ node .claude/skills/create-pull-request/scripts/pr-facts.ts
 ```
 
 It lists the branch's commits and its files by kind against `main`: records added or changed,
-knowledge pages, context (rules, skills, `CLAUDE.md`), stories, baselines by story
+design pages, context (rules, skills, `CLAUDE.md`), stories, baselines by story
 name, `package.json` files, and anything not yet committed. Every line it prints belongs in the
 description.
 
@@ -78,7 +78,7 @@ end with the attribution line Claude Code gives the session.
 - **Changes, a bullet each,** short: point at the diff rather than retelling it, and say what the
   diff can't. Every group `pr-facts.ts` printed is covered:
   - an ADR it adds: "Approving this accepts ADR-NNNN (<title>)", since it does (ADR-0002);
-  - the knowledge pages and context it changes, and the correction or convention each carries;
+  - the design pages and context it changes, and the correction or convention each carries;
   - baselines added, changed or removed, by story, and why;
   - for a look, motion or feel, where to try it, the story or page and the device, as reviewers
     judge those by trying them (the `contributing` rule);

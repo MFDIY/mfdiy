@@ -12,7 +12,7 @@ on why there's none. A draft says what it waits on. -->
 ## Changes
 
 <!-- What changes, a bullet each, pointing at the diff rather than retelling it. When they apply, say
-too: the ADR that approving this accepts; the knowledge pages it changes; the baselines it adds,
+too: the ADR that approving this accepts; the design pages it changes; the baselines it adds,
 changes or removes, and why; where to try a look, motion or feel; what ran to check it. -->
 
 ## Considerations

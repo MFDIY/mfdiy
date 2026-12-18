@@ -1,7 +1,7 @@
 # ADR-0006: Layer tokens in three tiers, with a token of its own for every part
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

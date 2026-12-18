@@ -97,7 +97,7 @@ your branch to read and commit (the `verify` skill).
 ### Context changes with the code
 
 A wrong answer from Claude is a gap in the context. When a session gets something wrong, fix the
-rule, skill or knowledge page that should have prevented it, in the same pull request
+rule, skill or design page that should have prevented it, in the same pull request
 ([ADR-0001](docs/adrs/ADR-0001-keep-shared-context-in-the-repository-and-load-it.md), the
 `edit-context` skill).
 

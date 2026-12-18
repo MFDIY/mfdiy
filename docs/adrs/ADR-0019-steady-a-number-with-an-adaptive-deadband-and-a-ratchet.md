@@ -1,7 +1,7 @@
 # ADR-0019: Steady a number with an adaptive deadband and a ratchet
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

@@ -1,7 +1,7 @@
 # ADR-0003: Land every change through a pull request
 
 Date: 2026-12-09
-Knowledge: none
+Design: none
 
 ## Status
 
