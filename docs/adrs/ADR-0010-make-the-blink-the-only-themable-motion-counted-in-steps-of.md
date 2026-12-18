@@ -1,7 +1,7 @@
 # ADR-0010: Make the blink the only themable motion, counted in steps of one beat
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

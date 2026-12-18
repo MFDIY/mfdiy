@@ -66,7 +66,7 @@ characters it says:
 - **what it replaces**, when a command or an edit by hand would seem to do ("Use instead of
   `gh issue create`"): Claude passes over a skill for work it can already do without one;
 - **its confusable siblings**, and what each is for instead: "What's agreed about a part:
-  `write-knowledge-page`". When you add a skill, add it to the description of each sibling it could be
+  `write-design-page`". When you add a skill, add it to the description of each sibling it could be
   mistaken for, too.
 
 Every session lists every skill's name and description, within a budget a share of the context window

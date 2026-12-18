@@ -1,7 +1,7 @@
 # ADR-0018: Size a widget's insides in shares of the page's cell
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

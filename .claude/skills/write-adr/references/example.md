@@ -8,7 +8,7 @@ should.
 # ADR-0042: Let the bridge decide what reaches the local network
 
 Date: 2026-11-24
-Knowledge: [The bridge](../knowledge/bridge/bridge.md), [Actions](../knowledge/bridge/actions.md)
+Design: none
 
 ## Status
 

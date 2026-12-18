@@ -1,7 +1,7 @@
 # ADR-0034: Describe every game as game-agnostic signals and actions, mapped by an adapter
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

@@ -16,8 +16,8 @@ generator: each component is copied in shape from a sibling. The `ui`, `styling`
 - Look for it first: `packages/ui/src/components/index.ts` lists every component, and Storybook shows
   them (`npm run dev -w @mfdiy/ui`, port 6006). A variant or a prop on an existing component is
   usually the answer.
-- Read `docs/knowledge/design/controls.md` (size, states, lists, groups, sheets), and
-  `docs/knowledge/design/brand.md` if it brings a look of its own.
+- Read `docs/design/controls.md` (size, states, lists, groups, sheets), and
+  `docs/design/brand.md` if it brings a look of its own.
 - **Base UI first.** If Base UI has the part (its docs list them; ui imports them by subpath, such as
   `@base-ui/react/switch`), wrap it. Otherwise build it here on `Box` and the styling contract.
 - A new look or interaction is a code owner's choice: invoke `compare-looks` to build the options
@@ -97,4 +97,4 @@ starts with a user. Stories of the screens that change show the swap: run
 - [ ] Invoke `verify`. For ui that's `npm run typecheck -w @mfdiy/ui`, then everything ui's consumers render
       (`npm run test:stories`), as ui is shared.
 - [ ] If the look was a choice, a code owner made it, and `controls.md` says what's agreed: invoke
-      `write-knowledge-page` with `update design/controls`.
+      `write-design-page` with `update controls`.

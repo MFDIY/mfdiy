@@ -1,7 +1,7 @@
 # ADR-0011: Bundle the fonts a theme can use, each with tabular digits
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

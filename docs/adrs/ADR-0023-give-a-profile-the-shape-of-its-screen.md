@@ -1,7 +1,7 @@
 # ADR-0023: Give a profile the shape of its screen
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

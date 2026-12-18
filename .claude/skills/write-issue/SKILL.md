@@ -9,7 +9,7 @@ argument-hint: '[new "<title>" | find "<words>" | <n>]'
 Every piece of work MFDIY tracks is a GitHub issue, never in another tool
 ([ADR-0015](../../../docs/adrs/ADR-0015-track-all-of-mfdiy-s-work-on-github.md)). Each is a problem one pull
 request can solve, written and marked the same way every time, so anyone can tell from a filter what it is and
-whether it's free to take. Issues hold work to do; what's settled stays in the repository (ADRs, knowledge
+whether it's free to take. Issues hold work to do; what's settled stays in the repository (ADRs, design pages,
 rules, comments).
 
 ## 1. New, or a change?
@@ -132,7 +132,7 @@ gh issue create --title "<title>" --body-file <file> --type Feature --label "are
 node .claude/skills/write-issue/scripts/plan.ts <n> --status Backlog --priority Wishlist --effort Small
 ```
 
-Then link it in the pull request that raised it. Where a knowledge page noted the work, take it off the
+Then link it in the pull request that raised it. Where a design page noted the work, take it off the
 page.
 
 ## 5. Change it

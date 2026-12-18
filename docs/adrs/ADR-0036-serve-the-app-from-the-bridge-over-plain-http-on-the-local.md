@@ -1,7 +1,7 @@
 # ADR-0036: Serve the app from the bridge over plain HTTP on the local network
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

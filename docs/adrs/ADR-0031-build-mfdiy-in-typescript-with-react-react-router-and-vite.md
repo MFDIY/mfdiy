@@ -1,7 +1,7 @@
 # ADR-0031: Build MFDIY in TypeScript with React, React Router and Vite, in one npm workspaces repository
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

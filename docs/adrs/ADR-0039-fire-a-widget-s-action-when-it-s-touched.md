@@ -1,7 +1,7 @@
 # ADR-0039: Fire a widget's action when it's touched
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

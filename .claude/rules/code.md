@@ -14,7 +14,7 @@ paths:
 - Say why an obvious change fails in the doc comment of the exported thing it's about, in a sentence
   ("Never fitted to the values in view, which makes jitter look like wild swings"), and only if a careful
   reader couldn't work it out (ADR-0050). What must hold across several files is a scoped rule.
-- Cite the record that holds the decision (`ADR-0016`), or in an area that still has knowledge pages, the
-  page's path in `docs/knowledge/` (`design/numbers.md`), once per comment and without the heading, which
+- Cite the record that holds the decision (`ADR-0016`), or a design page by its path in `docs/`
+  (`design/numbers.md`), once per comment and without the heading, which
   may be renamed. `npm run check:context` checks both.
 - `useEffect` is for synchronising with external systems only; derive values during render.

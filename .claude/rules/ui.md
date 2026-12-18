@@ -6,10 +6,10 @@ paths:
 # The builder's design system
 
 - Read the design pages before changing a component's look or behaviour, and change the page in the
-  same pull request when what's agreed changes (the `write-knowledge-page` skill): the chrome's look in
-  `docs/knowledge/design/brand.md` (ADR-0005), how its components behave in
-  `docs/knowledge/design/controls.md`, and how a number field writes numbers in
-  `docs/knowledge/design/numbers.md`.
+  same pull request when what's agreed changes (the `write-design-page` skill): the chrome's look in
+  `docs/design/brand.md` (ADR-0005), how its components behave in
+  `docs/design/controls.md`, and how a number field writes numbers in
+  `docs/design/numbers.md`.
 - Build interactive components on Base UI, wrapped in our own components and styled with the chrome's
   tokens (ADR-0033). Where Base UI has no part, build it here on `Box` and the styling contract
   (tokens, Sprinkles, style props; ADR-0032). Never handroll what either solves.

@@ -1,7 +1,7 @@
 # ADR-0012: Keep players' theme choices in their library on the bridge
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

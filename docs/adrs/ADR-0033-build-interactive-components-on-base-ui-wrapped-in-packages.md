@@ -1,7 +1,7 @@
 # ADR-0033: Build interactive components on Base UI, wrapped in packages/ui
 
 Date: 2026-12-11
-Knowledge: [The brand](../knowledge/design/brand.md)
+Design: [The brand](../design/brand.md)
 
 ## Status
 

@@ -1,7 +1,7 @@
 # ADR-0025: Build dragging and resizing on Pointer Events in our own code
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

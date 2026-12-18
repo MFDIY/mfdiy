@@ -1,7 +1,7 @@
 # ADR-0032: Style with vanilla-extract, and build every screen from Box and its style props
 
 Date: 2026-12-11
-Knowledge: [The brand](../knowledge/design/brand.md)
+Design: [The brand](../design/brand.md)
 
 ## Status
 
@@ -66,4 +66,4 @@ syncs back, and drift from Bonsai is accepted.
 - Polymorphic `Box` types make type checks slow in every package that uses ui. _Mitigation:_
   incremental checks; building ui to declaration files if it keeps hurting.
 - Bonsai means nothing to a newcomer. _Mitigation:_ the mechanics are described in ui and on
-  [The brand](../knowledge/design/brand.md), never by its name alone.
+  [The brand](../design/brand.md), never by its name alone.

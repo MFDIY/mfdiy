@@ -97,7 +97,7 @@ invoke `write-issue` with `<n>` and give the issue back.
   brings, `node .claude/skills/edit-context/scripts/context.ts match <file>`.
 - The doc comments of what you'll change: they say why an obvious change fails, and cite the records
   behind it (`ADR-0016`).
-- The area's knowledge pages, if it still has any (`docs/knowledge/README.md`), and the ADRs they cite.
+- The design pages the rules name for those files (`docs/design/README.md`), and the ADRs they cite.
 - The issue, if the task is one: `gh issue view <n>` for the problem and what success looks like, then
   `gh issue view <n> --comments` for ideas for a fix.
 - A task that contradicts a decision is raised before building, not worked around (the

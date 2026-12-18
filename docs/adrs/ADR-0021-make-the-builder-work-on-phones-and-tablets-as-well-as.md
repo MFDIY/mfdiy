@@ -1,7 +1,7 @@
 # ADR-0021: Make the builder work on phones and tablets as well as desktops
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

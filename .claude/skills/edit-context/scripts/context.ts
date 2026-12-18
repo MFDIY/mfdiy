@@ -12,10 +12,9 @@
  *   context's Markdown (not research notes, which aren't context);
  * - a path in backticks that doesn't exist, from the repository root or the file's own folder (not in
  *   ADRs, which never change, nor paths git ignores);
- * - a rule's `paths` or a knowledge page's `code` that matches nothing;
+ * - a rule's `paths` or a design page's `code` that matches nothing;
  * - an `ADR-NNNN` citation, anywhere in the repository, of a record that doesn't exist;
- * - a knowledge page cited in code by its path in `docs/knowledge/` (`design/numbers.md`) that doesn't
- *   exist;
+ * - a design page cited in code by its path in `docs/` (`design/numbers.md`) that doesn't exist;
  * - a citation of a legacy record by its bare number (`0018`): its ADRs and pages took over (not in ADRs,
  *   which never change);
  * - a stale `docs/adrs/README.md` (`adr.ts index --check`);
@@ -31,7 +30,7 @@
  *   contributor's.
  *
  * It warns on citations of superseded records outside `docs/adrs/`, and on the soft budgets: a
- * skill, a skill's description or a knowledge page over its "about" size. In Markdown, code (fenced or in
+ * skill, a skill's description or a design page over its "about" size. In Markdown, code (fenced or in
  * backticks) is an example: its links and citations aren't checked.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -48,7 +47,7 @@ const CLAUDE_MD_BUDGET = 5 * KB;
 const ALWAYS_LOADED_BUDGET = 10 * KB;
 const SKILL_BUDGET = 10 * KB;
 const SKILL_DESCRIPTION_BUDGET = 300;
-const KNOWLEDGE_PAGE_WORDS = 800;
+const DESIGN_PAGE_WORDS = 800;
 const SMALLEST_CONTEXT_WINDOW = 1_000_000;
 const CHARACTERS_PER_TOKEN = 3;
 const DEFAULT_LISTING_FRACTION = 0.01;
@@ -133,7 +132,7 @@ const listingFraction = () => {
   return typeof skillListingBudgetFraction === 'number' ? skillListingBudgetFraction : DEFAULT_LISTING_FRACTION;
 };
 
-const knowledgePages = () => listFiles(join(root, 'docs', 'knowledge')).filter(file => !/(^|\/)README\.md$/.test(file));
+const designPages = () => listFiles(join(root, 'docs', 'design')).filter(file => !/(^|\/)README\.md$/.test(file));
 
 const budget = (exit = true): Over => {
   const rules = readRules();
@@ -172,10 +171,10 @@ const budget = (exit = true): Over => {
   console.log(`\nThe skills' listing, in tokens (hard: ✗ fails), at skillListingBudgetFraction ${fraction}`);
   row(over, 'Every skill, on a 1M-token window', listing, listingBudget, true, count);
 
-  const pages = knowledgePages();
-  if (pages.length > 0) console.log('\nKnowledge pages, in words');
+  const pages = designPages();
+  if (pages.length > 0) console.log('\nDesign pages, in words');
   for (const page of pages) {
-    row(over, relative(root, page), words(readFileSync(page, 'utf8')), KNOWLEDGE_PAGE_WORDS, false, count);
+    row(over, relative(root, page), words(readFileSync(page, 'utf8')), DESIGN_PAGE_WORDS, false, count);
   }
 
   if (exit) {
@@ -415,7 +414,7 @@ const check = () => {
 
   failures.push(...unmatchedGlobs(files).map(entry => `${entry}: this rule's glob matches no file`));
 
-  for (const page of knowledgePages()) {
+  for (const page of designPages()) {
     for (const entry of frontMatterPaths(readFileSync(page, 'utf8'), 'code')) {
       const path = entry.replace(/\/$/, '');
       const found = GLOB.test(path) ? files.some(file => matchesGlob(file, path)) : exists(path);
@@ -435,9 +434,8 @@ const check = () => {
         return [file.slice('docs/adrs/'.length, 'docs/adrs/'.length + 8), status] as const;
       })
   );
-  const areas = [...new Set(knowledgePages().map(page => relative(join(root, 'docs', 'knowledge'), dirname(page))))];
-  const pageCitation = new RegExp(`(?<![\\w/.-])(?:docs/knowledge/)?((?:${areas.join('|')})/[\\w-]+\\.md)\\b`, 'g');
-  const pattern = `ADR-[0-9]{4}|00[0-2][0-9]|(${areas.join('|')})/[a-z0-9-]+\\.md`;
+  const pageCitation = /(?<![\w/.-])(?:docs\/)?(design\/[\w-]+\.md)\b/g;
+  const pattern = `ADR-[0-9]{4}|00[0-2][0-9]|design/[a-z0-9-]+\\.md`;
   const cited = execFileSync(
     'git',
     ['grep', '--untracked', '-n', '-I', '-E', pattern, '--', '.', ':!package-lock.json'],
@@ -463,8 +461,8 @@ const check = () => {
     }
     if (!file!.endsWith('.md')) {
       for (const [, page] of line.matchAll(pageCitation)) {
-        if (!exists(`docs/knowledge/${page}`)) {
-          failures.push(`${file}:${lineNumber}: cites ${page}, which isn't in docs/knowledge/`);
+        if (!exists(`docs/${page}`)) {
+          failures.push(`${file}:${lineNumber}: cites ${page}, which isn't in docs/design/`);
         }
       }
     }

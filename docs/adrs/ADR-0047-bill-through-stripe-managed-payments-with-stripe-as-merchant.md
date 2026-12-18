@@ -1,7 +1,7 @@
 # ADR-0047: Bill through Stripe Managed Payments, with Stripe as merchant of record
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

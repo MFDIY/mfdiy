@@ -1,7 +1,7 @@
 # ADR-0049: Keep the mailing list in Resend behind a Cloudflare Worker, confirmed by a signed link
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

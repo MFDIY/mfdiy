@@ -1,7 +1,7 @@
 # ADR-0016: Let any widget take an action
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 

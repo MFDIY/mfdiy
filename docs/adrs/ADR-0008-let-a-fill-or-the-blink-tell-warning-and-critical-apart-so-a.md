@@ -1,7 +1,7 @@
 # ADR-0008: Let a fill or the blink tell warning and critical apart, so a theme can be monochrome
 
 Date: 2026-12-11
-Knowledge: none
+Design: none
 
 ## Status
 
