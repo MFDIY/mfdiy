@@ -61,8 +61,8 @@ Add the token to exactly one section's `tokens` in `themeSections`
 (`packages/builder/src/themeEditor/sections.ts`), beside its part's others. Its field comes from its
 `type`; nothing else lists it. `sections.test.ts` fails until it's in one section.
 
-A manifest's `tokens` (`packages/instruments/src/widgets/widgets.tsx`) list what a widget reads for
-per-widget overrides, which aren't built yet: add the token there too, to keep the list whole.
+A manifest's `tokens` (`packages/instruments/src/widgets/widgets.tsx`) list what a widget reads, the
+tokens a player may override on one widget: add the token there too, to keep the list whole.
 
 ## 6. Check it
 

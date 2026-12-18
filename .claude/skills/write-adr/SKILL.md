@@ -40,27 +40,29 @@ is `edit-context`'s to place.
 
 A record states a decision someone made, never one Claude proposes.
 
-- **With the maintainer**, the decision is agreed in conversation first. Keep a list of what's agreed
-  as you talk, and write the records once a round has settled (or when asked), not after every reply.
+- **With a code owner** (`.github/CODEOWNERS`), the decision is agreed in conversation first. Keep a
+  list of what's agreed as you talk, and write the records once a round has settled (or when asked),
+  not after every reply.
 - **Every record starts as `Accepted`.** Approving the pull request that adds it is what accepts it;
   rejecting it means closing the PR or asking for changes. There is no `Proposed` status: an idea not
   yet decided belongs in an issue (`write-issue`).
-- **A contributor** without the maintainer in the session writes the record as the decision they
+- **A contributor** without a code owner in the session writes the record as the decision they
   propose, and the PR review decides it.
 
-## 3. Research in a subagent first
+## 3. Read how things stand first
 
 Context must rest on how the code and the earlier decisions stand today. Unless the decision doesn't
-depend on the code (a workflow convention, say), send a subagent to gather a brief, so the reading
-stays out of this context:
+depend on the code (a workflow convention, say), read what it touches before writing: the files that
+implement the area, the records and design pages that mention it, and the earlier decisions that
+constrain it. What the conversation has already read counts.
 
-- **Explore** for lookups: which files implement the area, which records and design pages mention
-  it.
-- **general-purpose** for synthesis: how the area works today and which earlier decisions constrain it.
+A subagent pays its own start-up reading and hands back a report to read, so send one, where the
+session may start one, only for a wide look across many files or areas, briefed once: Explore for
+lookups, general-purpose for synthesis, asking for the current state and the constraints from ADRs,
+rules and design pages in about 300 words. Don't redo what it reports.
 
-Ask it for the current state, the constraints from ADRs, rules and design pages, and a word
-limit (about 300). If the brief turns up a constraint you didn't expect, stop and raise it before
-writing: the decision may not be the one that was agreed.
+If the reading turns up a constraint you didn't expect, stop and raise it before writing: the
+decision may not be the one that was agreed.
 
 ## 4. Create the file with the script
 

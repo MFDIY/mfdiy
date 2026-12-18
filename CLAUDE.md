@@ -29,7 +29,7 @@ the context that should have prevented it (the `edit-context` skill).
 - `apps/app`: the builder and the display (React Router 7, SPA mode). Telemetry in
   `src/telemetry/TelemetryStore.ts`, outside React; saved profiles and the player's themes in
   `src/documents/DocumentStore.ts`, over the same connection.
-- `apps/bridge`: the Node bridge: telemetry sources (`sources.ts`; only the simulator so far), the
+- `apps/bridge`: the Node bridge: telemetry sources (`sources.ts`), the
   profile and theme libraries, and the Windows download.
 - `apps/subscribe`: the beta signup, a Cloudflare Worker.
 - `packages/schema`: Valibot schemas for every public format.

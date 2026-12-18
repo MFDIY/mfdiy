@@ -52,7 +52,7 @@ particular to a new type:
 
 ## 4. The widget and its manifest
 
-In `packages/instruments/src/widgets/widgets.tsx`, beside the four built:
+In `packages/instruments/src/widgets/widgets.tsx`, beside the others:
 
 - **`<Type>Widget(props: WidgetProps)`**: reads its options with `readOption` and its labels with
   `inputLabel`, and wraps what it draws in `pressable(…)` if it can take an action.
