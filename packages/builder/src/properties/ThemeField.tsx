@@ -8,8 +8,8 @@ export type ThemeFieldProps = {
   /** A hint in a toggletip by the label (design/controls.md). */
   description?: string | undefined;
   /**
-   * The theme worn while none is chosen here, e.g. the profile's on a page: its card is dashed
-   * (themes/choosing-a-theme.md).
+   * The theme worn while none is chosen here, e.g. the profile's on a page: its card is dashed,
+   * as the theme worn.
    */
   impliedId?: string | undefined;
   /** A line under the label, such as where the theme comes from. */
@@ -20,7 +20,7 @@ export type ThemeFieldProps = {
 };
 
 /**
- * A choice of theme, each shown by its preview (themes/choosing-a-theme.md): for a profile, a page,
+ * A choice of theme, each shown by its preview (ADR-0012): for a profile, a page,
  * or a new profile. Offers every theme the player has, built-in ones first (`useThemeOptions`).
  */
 export function ThemeField({ description, impliedId, note, onChange, value }: ThemeFieldProps) {

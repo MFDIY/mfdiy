@@ -1,6 +1,8 @@
 # Fonts for MFD themes: measurements
 
-The evidence behind [Fonts](../knowledge/themes/fonts.md): every font considered for MFD themes, how
+The evidence behind the fonts a theme can use
+([ADR-0011](../adrs/ADR-0011-bundle-the-fonts-a-theme-can-use-each-with-tabular-digits.md), the `themes`
+rule): every font considered for MFD themes, how
 it measured against the rules a font must pass, and why the ones left out were left out. Use it when
 adding a font, or narrowing the set on trial. The values MFDIY draws with are the ones recorded in
 `packages/instruments/src/theme/fonts.ts`; where this note and that file differ, the file wins.

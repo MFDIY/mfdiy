@@ -27,7 +27,7 @@ const DocumentsContext = createContext<DocumentStore | undefined>(undefined);
 /**
  * Must be inside `<TelemetryProvider>`, whose connection it shares. Offers every theme the player
  * has, built-in ones first, then their own by name, to whatever chooses or wears one
- * (themes/choosing-a-theme.md).
+ * (ADR-0012).
  */
 export function DocumentsProvider({ children }: PropsWithChildren) {
   const link = useTelemetryStore();
@@ -66,7 +66,7 @@ export function useLibrary(): readonly DocumentSummary[] | undefined {
   return useSyncExternalStore(store.subscribeLibrary, store.getLibrary);
 }
 
-/** The player's own themes (themes/theme-library.md); undefined until the bridge has sent them. */
+/** The player's own themes; undefined until the bridge has sent them. */
 export function useThemes(): readonly StoredTheme[] | undefined {
   const store = useDocumentStore();
 

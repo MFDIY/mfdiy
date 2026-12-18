@@ -302,19 +302,19 @@ export const OnlyPage: Story = { args: { onlyPage: true } };
  */
 export const Profile: Story = { args: { profile: true } };
 
-/** The profile's theme chosen: every page wears it, unless the page overrides it (themes/choosing-a-theme.md). */
+/** The profile's theme chosen: every page wears it, unless the page overrides it. */
 export const ProfileTheme: Story = { args: { profile: true, themes: { profile: 'amber-crt' } } };
 
 /**
  * A page without a theme of its own wears the profile's, whose card is dashed; the note links to the
- * profile (themes/choosing-a-theme.md).
+ * profile.
  */
 export const PageWearsProfileTheme: Story = { args: { themes: { profile: 'amber-crt' } } };
 
-/** A page overriding the profile's theme, with Reset to wear the profile's again (themes/choosing-a-theme.md). */
+/** A page overriding the profile's theme, with Reset to wear the profile's again. */
 export const PageOverridesTheme: Story = { args: { themes: { pages: { flight: 'paper' }, profile: 'amber-crt' } } };
 
-/** Reset clears the page's own theme, so it wears the profile's again (themes/choosing-a-theme.md). */
+/** Reset clears the page's own theme, so it wears the profile's again. */
 export const ResettingPageTheme: Story = {
   tags: ['!dev', '!visual'],
   args: { themes: { pages: { flight: 'paper' }, profile: 'amber-crt' } },
@@ -329,8 +329,7 @@ export const ResettingPageTheme: Story = {
 };
 
 /**
- * Choosing the profile's own theme on a page is the same as Reset: the page follows the profile
- * (themes/choosing-a-theme.md).
+ * Choosing the profile's own theme on a page is the same as Reset: the page follows the profile.
  */
 export const ChoosingProfileThemeOnPage: Story = {
   tags: ['!dev', '!visual'],
@@ -344,7 +343,7 @@ export const ChoosingProfileThemeOnPage: Story = {
   }
 };
 
-/** The note's link shows the profile's properties, where its theme is chosen (themes/choosing-a-theme.md). */
+/** The note's link shows the profile's properties, where its theme is chosen. */
 export const PageThemeLinksToProfile: Story = {
   tags: ['!dev', '!visual'],
   play: async ({ canvasElement }) => {

@@ -36,7 +36,7 @@ const owners: Record<string, readonly string[]> = {
 
 /**
  * Semantic tokens that share a default on purpose, by that default: they mean different things that
- * only start out alike. A theme may set its background to a mid tone (themes/contract.md), while text
+ * only start out alike. A theme may set its background to a mid tone, while text
  * on a fill needs the far end of the scale to stay readable. Decided by the maintainer on 2026-12-02.
  */
 const sharedDefaults: Partial<Record<TokenName, readonly TokenName[]>> = {

@@ -183,7 +183,7 @@ function shortcut(key: string, shift = false) {
 }
 
 /**
- * Ctrl/⌘+Z undoes and Shift+Ctrl/⌘+Z redoes, as in the theme editor (themes/theme-library.md). In a
+ * Ctrl/⌘+Z undoes and Shift+Ctrl/⌘+Z redoes, as in the theme editor. In a
  * text field they undo the typing instead, and the profile's history is left alone.
  */
 export const UndoingWithTheKeyboard: Story = {

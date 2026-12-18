@@ -106,7 +106,7 @@ chooses the theme shown, never the profile" also reads as the player never choos
 # ADR-0007: Title
 
 Date: YYYY-MM-DD
-Knowledge: [Theme values](../knowledge/themes/values.md), [The theme contract](../knowledge/themes/contract.md)
+Knowledge: [Numbers](../knowledge/design/numbers.md), [The glossary](../knowledge/design/glossary.md)
 
 ## Status
 
@@ -119,7 +119,7 @@ Knowledge: [Theme values](../knowledge/themes/values.md), [The theme contract](.
 
 Four `##` sections, in this order, always. Don't rename, drop, reorder or add sections; plans, open
 questions and steps belong in the PR description or an issue. Only Context takes sub-headings.
-`Knowledge:` is `none` when no page exists yet.
+`Knowledge:` is `none` when no design page covers the decision.
 
 ### Status
 

@@ -8,7 +8,7 @@ import { cherenkov } from '../theme/themes.js';
 import { cellVariables } from './cellVariables.js';
 
 /*
- * The screen widgets are shown on outside a page, in the theme editor (themes/theme-editor.md) and in
+ * The screen widgets are shown on outside a page, in the theme editor and in
  * the stories: the same everywhere, so a widget looks the same while a theme is made on a phone or a
  * PC, and in Storybook as in the theme editor. 40 px is a cell of a new 16:10 page at 960 × 600
  * (`seedGrid`); a unit, a thousandth of the screen's shorter side (ADR-0009), is 0.64 px, as on a

@@ -19,7 +19,7 @@ export type PressableProps = {
   disabled?: boolean | undefined;
   /**
    * Holds what it shows still, the game's answer and the waiting lights paused at their start, so a
-   * specimen shows each state as it first appears (the theme editor, themes/theme-editor.md).
+   * specimen shows each state as it first appears (the theme editor's).
    */
   frozen?: boolean | undefined;
   /** Names it for assistive technology, where its content doesn't, such as a Light's legend (its `role="status"` hides it). */
@@ -27,7 +27,7 @@ export type PressableProps = {
   onPress: () => void;
   /**
    * A tap's ripple held still, partway spread, from this point: shares of the widget's width and
-   * height from its top left corner. For a specimen (the theme editor, themes/theme-editor.md); shown
+   * height from its top left corner. For a specimen (the theme editor's); shown
    * with reduced motion too, as it doesn't move.
    */
   ripple?: { x: number; y: number } | undefined;

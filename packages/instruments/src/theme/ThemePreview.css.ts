@@ -7,7 +7,7 @@ import { glow } from '../primitives/styleHelpers.js';
 
 import { fontFamily, token } from './token.js';
 
-/** The scales a preview shows, a row of swatches each: the whole palette (themes/choosing-a-theme.md). */
+/** The scales a preview shows, a row of swatches each: the whole palette. */
 export const previewScales = scaleNames;
 
 export const previewSteps = scaleSteps;

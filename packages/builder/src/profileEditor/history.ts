@@ -37,7 +37,7 @@ export function changeProfile<H extends ProfileHistory>(history: H, document: Mf
   return step(history, { document, themes: history.themes }, merge);
 }
 
-/** A change of theme for the profile or a page (themes/choosing-a-theme.md): an undo step of its own. */
+/** A change of theme for the profile or a page (ADR-0012): an undo step of its own. */
 export function changeProfileThemes<H extends ProfileHistory>(history: H, themes: ProfileThemes | undefined): H {
   return step(history, { document: history.document, themes });
 }

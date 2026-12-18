@@ -8,14 +8,13 @@ argument-hint: '[<Theme name>]'
 
 Standard themes are the looks every player starts from, picked in the profile editor and the app's
 Themes tab. Each is whole, setting every primitive itself (ADR-0014), and takes every colour from its
-own palette (ADR-0013), so the checks can hold it to its contrast. What's agreed about the set, and
-the checks each theme passes, is on [Standard themes](../../../docs/knowledge/themes/standard-themes.md);
-the `themes` rule loads with the files.
+own palette (ADR-0013), so the checks can hold it to its contrast. What must hold for the set, and
+the checks each theme passes, are in the `themes` rule, which loads with the files.
 
 ## 1. The idea, chosen by a code owner
 
 - Root it in a real display, a material or a light (the `looks` rule), and say what it adds that the
-  set lacks: the page lists the themes and what each is after.
+  set lacks: each theme's doc comment in `themes.ts` says what it's after.
 - **Its name**: evocative, after what makes its light or its surface, never a plain colour word, the
   game's terms or a brand. Offer a short, grouped shortlist with a recommendation (the `themes` rule).
 - **Its look**: build two to four candidates as palettes, shown side by side in a temporary story:
@@ -32,7 +31,7 @@ export const <camelName>: Theme = { schema: THEME_SCHEMA_VERSION, name: '<Theme 
 ```
 
 - **The palette**: the four scales `neutral`, `accent`, `warning` and `critical`, steps `.1` to `.9`,
-  counting contrast away from the background (a light theme reverses them). The contract page says
+  counting contrast away from the background (a light theme reverses them). The `themes` rule says
   what each scale is for.
 - **Every primitive** set here, never spread from another theme. Every colour that isn't a palette
   step names one.
@@ -56,7 +55,7 @@ npm run test:stories:changed
 
 - `themes.test.ts` checks that every primitive is set, every colour comes from the palette, text
   contrasts with the background and surface, and steps stay distinct. A failure is the palette to
-  fix, never the check (the page's "Held to their checks").
+  fix, never the check.
 - Baselines that show the list of themes move: `Built In Themes` in the instruments, the profile
   editor's and the properties panel's theme pickers. Read each, as `verify` says.
 - Look at it on every widget, in every alert state, in Storybook: `Instruments/Showcase` with the
@@ -65,8 +64,8 @@ npm run test:stories:changed
 
 ## 5. Record it
 
-- Invoke `write-knowledge-page` with `update themes/standard-themes`: add it under "The themes", and
-  under "Monochrome themes" if it is one.
+- Its doc comment says what it's after, its fonts and how it tells warning and critical apart; a
+  monochrome one cites ADR-0008.
 - The landing page's hero shows a chosen few (`SHOWCASE` in `site/src/hero/Hero.tsx`); add it there
   only if a code owner asks.
 
@@ -76,4 +75,4 @@ npm run test:stories:changed
 - [ ] Every primitive set, every colour a palette step; no other theme spread in.
 - [ ] In `themeOptions` with a lasting `id`; `themes.test.ts` passes.
 - [ ] Changed baselines read and listed in the commit.
-- [ ] `standard-themes.md` lists it.
+- [ ] Its doc comment says what it's after.

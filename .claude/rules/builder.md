@@ -10,7 +10,7 @@ paths:
 
 The profile editor, where a player builds a profile without writing code, on whatever they have to hand: a
 phone, a tablet or a PC. What follows holds across the builder; what's particular to one component is in its
-doc comment, so read that before changing it. The theme editor's pages are in `docs/knowledge/themes/`.
+doc comment, so read that before changing it. The theme editor is the `theme-editor` rule.
 
 - Develop the builder in Storybook first (`npm run dev -w @mfdiy/builder`), independent of the page hosting
   it.

@@ -31,20 +31,19 @@ export type PagePropertiesProps = {
   onDelete?: (() => void) | undefined;
   /** Duplicates the page; greyed out without it. */
   onDuplicate?: (() => void) | undefined;
-  /** Shows the profile's properties, from the page's theme (themes/choosing-a-theme.md). */
+  /** Shows the profile's properties, from the page's theme, where the profile's theme is chosen. */
   onShowProfile?: (() => void) | undefined;
   /**
    * Overrides the profile's theme on the page, or with `undefined` wears the profile's again
-   * (themes/choosing-a-theme.md). Without it, there's no theme field.
+   * (ADR-0012). Without it, there's no theme field.
    */
   onThemeChange?: ((id: string | undefined) => void) | undefined;
   page: Page;
   /**
-   * The id of the theme the profile wears, which the page wears unless it overrides it
-   * (themes/choosing-a-theme.md).
+   * The id of the theme the profile wears, which the page wears unless it overrides it.
    */
   profileTheme?: string | undefined;
-  /** The id of the page's own theme, overriding the profile's, if it has one (themes/choosing-a-theme.md). */
+  /** The id of the page's own theme, overriding the profile's, if it has one. */
   theme?: string | undefined;
   /** No page button leads to the page. */
   unreachable?: boolean | undefined;
@@ -191,8 +190,9 @@ type ThemeNoteProps = {
 };
 
 /**
- * Says that a page's theme overrides the profile's, which it links to, or that it wears it
- * (themes/choosing-a-theme.md).
+ * Says that a page's theme overrides the profile's, which it links to, or that it wears it.
+ * Choosing the profile's theme on a page is the same as Reset, so the page keeps following the
+ * profile.
  */
 function ThemeNote({ onReset, onShowProfile, overridden, profileTheme }: ThemeNoteProps) {
   const profiles = onShowProfile ? <TextButton onClick={onShowProfile}>profile’s theme</TextButton> : 'profile’s theme';

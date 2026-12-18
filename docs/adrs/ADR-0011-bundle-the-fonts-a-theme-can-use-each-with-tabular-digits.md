@@ -1,7 +1,7 @@
 # ADR-0011: Bundle the fonts a theme can use, each with tabular digits
 
 Date: 2026-12-11
-Knowledge: [Fonts](../knowledge/themes/fonts.md)
+Knowledge: none
 
 ## Status
 
@@ -50,7 +50,7 @@ beside its name, so values fill their width in any font.
 
 - Cyrillic isn't required.
 - Which fonts ship is open: every candidate that passes is bundled on trial
-  ([Fonts](../knowledge/themes/fonts.md)).
+  ([Fonts](https://github.com/MFDIY/mfdiy/blob/e93e880/docs/knowledge/themes/fonts.md)).
 
 ## Consequences
 

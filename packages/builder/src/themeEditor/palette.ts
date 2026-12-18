@@ -3,8 +3,8 @@ import type { ScaleName, ScaleStep, ScaleTokenName } from '@mfdiy/schema';
 type Roles = readonly [string, string, string, string, string, string, string, string, string];
 
 /**
- * What each step of each scale is generally for on an MFD, briefly, as the palette's tooltips say it
- * (themes/theme-editor.md): from step 1, the darkest, to step 9, the brightest.
+ * What each step of each scale is generally for on an MFD, briefly, as the palette's tooltips say it:
+ * from step 1, the darkest, to step 9, the brightest.
  */
 const roles: Record<ScaleName, Roles> = {
   neutral: [

@@ -20,16 +20,16 @@ const fitItems = [
 export type ProfilePropertiesProps = {
   /** `merge` names a run of typing in one field; changes with the same one are one undo step. */
   onChange: (profile: ProfileSettings, merge?: string) => void;
-  /** Chooses the profile's theme (themes/choosing-a-theme.md). Without it, there's no theme field. */
+  /** Chooses the profile's theme (ADR-0012). Without it, there's no theme field. */
   onThemeChange?: ((id: string) => void) | undefined;
   profile: ProfileSettings;
-  /** The id of the profile's theme, if one is chosen (themes/choosing-a-theme.md). */
+  /** The id of the profile's theme, if one is chosen; without one it wears Cherenkov. */
   theme?: string | undefined;
 };
 
 /**
  * What the panel shows after pressing the canvas's label: the profile's name, its shape (ADR-0023),
- * what a display does on a screen of another shape, and its theme (themes/choosing-a-theme.md).
+ * what a display does on a screen of another shape, and its theme.
  * Changing the shape leaves every page's grid as it is; pages added later get square-ish cells for
  * the new shape.
  */

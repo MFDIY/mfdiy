@@ -14,7 +14,7 @@
  *   ADRs, which never change, nor paths git ignores);
  * - a rule's `paths` or a knowledge page's `code` that matches nothing;
  * - an `ADR-NNNN` citation, anywhere in the repository, of a record that doesn't exist;
- * - a knowledge page cited in code by its path in `docs/knowledge/` (`themes/values.md`) that doesn't
+ * - a knowledge page cited in code by its path in `docs/knowledge/` (`design/numbers.md`) that doesn't
  *   exist;
  * - a citation of a legacy record by its bare number (`0018`): its ADRs and pages took over (not in ADRs,
  *   which never change);

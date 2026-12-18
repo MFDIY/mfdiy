@@ -46,8 +46,8 @@ export const StoredDocumentSchema = v.object({
 export type StoredDocument = v.InferOutput<typeof StoredDocumentSchema>;
 
 /**
- * A theme of the player's own as the bridge stores and sends it (themes/theme-library.md), with an id
- * from the bridge, which never matches a built-in theme's. Built-in themes are never stored.
+ * A theme of the player's own as the bridge stores and sends it, with an id from the bridge, which
+ * never matches a built-in theme's. Built-in themes are never stored, as they can't be changed.
  */
 export const StoredThemeSchema = v.object({
   id: DocumentIdSchema,
@@ -75,7 +75,7 @@ export function summariseDocument({ id, revision, updatedAt, document }: StoredD
   return { id, revision, updatedAt, name: document.name, game: document.game, pageCount: document.pages.length };
 }
 
-/** The theme chosen for a page, before falling back to the profile's (themes/choosing-a-theme.md). */
+/** The theme chosen for a page, before falling back to the profile's (ADR-0012). */
 export function chosenTheme(themes: ProfileThemes | undefined, pageId: string): string | undefined {
   return themes?.pages?.[pageId] ?? themes?.profile;
 }

@@ -7,7 +7,7 @@ import { VT323_SIZE } from '../src/theme/fontSize.js';
 
 /**
  * Writes the digits of a drum, blurred only vertically, as alpha masks the Readout fills with the
- * digits' own colour while a drum rolls fast, one per bundled font (themes/fonts.md): Martian Mono's,
+ * digits' own colour while a drum rolls fast, one per bundled font (ADR-0011): Martian Mono's,
  * the default, inline in `src/primitives/drumBlur.ts`; every other font's as a PNG in
  * `src/primitives/drumBlur/`, listed in `src/primitives/drumBlurMasks.ts`, so an MFD fetches only the
  * one its numbers font needs. Drawn in Chromium from each font's Latin file at the MFD's width, the

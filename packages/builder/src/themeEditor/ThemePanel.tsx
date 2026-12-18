@@ -22,11 +22,11 @@ export type ThemePanelProps = {
 };
 
 /**
- * The theme editor's fields, in sections (themes/theme-editor.md): the colour scales, then one
- * section per thing a theme styles, each headed by its widget as on the reference screen and, where
- * it sets lengths, a drawing that points at each. In one column, the section's title stays in view
- * while its fields scroll under it; where two columns fit, the title and head stay in view beside
- * them.
+ * The theme editor's fields, in sections: the colour scales, then one section per thing a theme
+ * styles, from what gives a theme its identity to what refines it, each headed by its widget as on
+ * the reference screen and, where it sets lengths, a drawing that points at each. In one column, the
+ * section's title stays in view while its fields scroll under it; where two columns fit, the title
+ * and head stay in view beside them.
  */
 export function ThemePanel({ onChange, values }: ThemePanelProps) {
   return (
@@ -164,9 +164,9 @@ function Section({ children, head, id, level = 'h2', spanning = false, title }: 
 }
 
 /**
- * The colour scales as a table (themes/theme-editor.md): a row per scale, named at its start, under a
- * header naming each step, so `neutral.5` is found without counting. Each step's tooltip says what
- * it's generally for.
+ * The colour scales as a table across the whole width on every device: a row per scale, named at its
+ * start, under a header naming each step, so `neutral.5` is found without counting. Each step's
+ * tooltip says what it's generally for.
  */
 function Palette({ onChange, values }: ThemePanelProps) {
   return (

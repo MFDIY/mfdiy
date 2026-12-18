@@ -56,7 +56,7 @@ export type ReferenceWidgetProps = {
 };
 
 /**
- * A widget as it looks on the reference screen (themes/theme-editor.md), on a patch of page with the
+ * A widget as it looks on the reference screen, never magnified, on a patch of page with the
  * gap around it. Cherenkov's gap, so the theme's moves nothing here. Inert: it shows the theme and
  * can't be pressed.
  */
@@ -80,7 +80,7 @@ export type ReferencePageProps = {
 };
 
 /**
- * Widgets as they look on the reference screen (themes/theme-editor.md), side by side on a patch of
+ * Widgets as they look on the reference screen, side by side on a patch of
  * page, `columns` to a row, with the gap around them. Cherenkov's gap, so the theme's moves nothing
  * here. Inert: it shows the theme and can't be pressed.
  */
@@ -125,7 +125,7 @@ export type ReferenceGridProps = {
 };
 
 /**
- * Four widgets as they look on the reference screen (themes/theme-editor.md), two by two as on a
+ * Four widgets as they look on the reference screen, two by two as on a
  * page, seen through a patch of page one widget in size, centred where they meet, so the gap between
  * them shows. The patch keeps its size, as a `ReferenceWidget`'s does; only the widgets in it follow
  * the theme's gap. Inert: it shows the theme and can't be pressed.

@@ -3,7 +3,7 @@ import type { SpecimenName } from './specimens.js';
 import { scaleNames, scaleSteps, type TokenName } from '@mfdiy/schema';
 
 /**
- * One section of the theme editor's panel (themes/theme-editor.md): the tokens it edits, and the
+ * One section of the theme editor's panel: the tokens of one thing it edits, and the
  * specimen that heads it, as on the reference screen.
  */
 export type ThemeSection = {
@@ -30,7 +30,8 @@ export const scaleSection = {
 /**
  * A specimen's size, in cells, the same in every section unless it sets its own: as large as fits the
  * narrowest phone's column at the reference screen's cell, so a widget is shown as it is, never
- * magnified (themes/theme-editor.md).
+ * magnified, which would show its labels larger than they can be. The same in every section, so they
+ * compare.
  */
 export const SPECIMEN_SIZE = { columns: 7, rows: 4 } as const;
 
