@@ -8,8 +8,8 @@ code:
 # Numbers
 
 How MFDIY writes numbers, on the MFD and in the chrome alike: as instruments do, so a changing value
-stays still where it can and a column of values lines up. The Readout and the Bar draw them
-with `Digits` (drums, smaller decimals).
+stays still where it can and a column of values lines up. See it in the stories
+`Primitives / Readout` and `Components / NumberField`.
 
 ## How it works
 
@@ -18,8 +18,7 @@ with `Digits` (drums, smaller decimals).
 Numbers that change, like a live speed, or that get compared, like a column of values, are
 right-aligned with their unit after them in a fixed place. A changing number then grows or
 shrinks only on the left, like an odometer, so its unit and last digit never move, and stacked numbers
-line up by place value. Text stays left-aligned. In the chrome this covers number fields; on the MFD, the Readout and the Bar. Every font a theme can use has tabular digits for this
-([Fonts](../themes/fonts.md)).
+line up by place value. Text stays left-aligned. Every font a theme can use has tabular digits for this.
 
 ### Zero has no sign
 
@@ -29,7 +28,7 @@ hovering around zero doesn't flicker between the two.
 ### Leading zeros
 
 A number on the MFD can be padded with zeros to a fixed number of digits (`0999`), so even its left
-edge stays still. Each widget that shows a number has a **Pad to digits** option, so the profile's author decides how many, rather than MFDIY guessing from a signal's range, which is
+edge stays still. The profile's author decides how many, never MFDIY from a signal's range, which is
 often only a guess. The sign comes before the zeros.
 
 The zeros are drawn dimmer than the digits that count. When a value turns warning or critical, its zeros take that colour too, dimmer.
@@ -45,5 +44,4 @@ The zeros are drawn dimmer than the digits that count. When a value turns warnin
 
 Everything a player reads as text, such as an accordion row's summary in the properties panel, follows
 the usual English rule: symbols are written against the number (`25%`, `90°`), units in letters after a
-space (`4 s`, `2 m/s`, `7 g`, `10 min`, `2 px`), and a rate is a number over a unit (`4/s`). In the builder, `withUnit` writes them. A field or widget that draws its unit as a part of its own (a number field, the Readout, the Bar) places it itself. The
-`words-players-read` rule holds this for every text.
+space (`4 s`, `2 m/s`, `7 g`, `10 min`, `2 px`), and a rate is a number over a unit (`4/s`).

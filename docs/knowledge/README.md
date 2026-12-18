@@ -40,7 +40,7 @@ How a player builds a profile in the profile editor.
 
 MFDIY's own look, worn by the builder's chrome and the landing page.
 
-- [The brand](design/brand.md): Panel white, the `mfdiy` theme and the chrome's tokens.
+- [The brand](design/brand.md): Panel white, type, icons and the editing overlay.
 - [Controls](design/controls.md): how the chrome's components behave.
 - [Numbers](design/numbers.md): how numbers and units are written, on the MFD and in the chrome.
 - [The glossary](design/glossary.md): one word for each thing, in everything a player reads.
