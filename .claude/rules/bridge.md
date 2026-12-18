@@ -37,6 +37,10 @@ say to each other is the `protocol` rule.
   - bound the library, in profiles and in themes, so a device can't fill the disk;
   - check every value of a theme against its type, so a shared theme can't load anything from elsewhere
     (ADR-0004).
+- Send game data off the PC, to MFDIY's service (the co-pilot, a relay), only while the player has turned
+  that feature on, and let them see what is sent; the service keeps nothing beyond what it needs to answer
+  (ADR-0048). Never decide in the bridge or the app whether someone has paid: only MFDIY's service checks,
+  as anyone can remove a check from MIT code (ADR-0046, ADR-0047).
 - The game's telemetry server has **no authentication**: anything that reaches it can read everything and
   press its actions. Keep it bound to the PC itself, with the bridge beside it the only thing that talks to
   it. The bridge decides what reaches the network.

@@ -26,7 +26,7 @@ with `npm run dev -w @mfdiy/site`.
 - **It describes what an MFD does** (reading at a glance, alerts, history, pressing to act, pages,
   fitting the screen), never which widget types exist, as more are coming.
 - It says plainly that everything a player uses is free and open source
-  ([Paid offerings](../product/paid-offerings.md)).
+  ([ADR-0045](../../adrs/ADR-0045-charge-only-people-who-earn-with-mfdiy-and-for-features-that.md)).
 
 ### The sections
 

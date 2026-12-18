@@ -1,7 +1,7 @@
 # ADR-0045: Charge only people who earn with MFDIY, and for features that cost money to run
 
 Date: 2026-12-11
-Knowledge: [Paid offerings](../knowledge/product/paid-offerings.md)
+Knowledge: none
 
 ## Status
 
